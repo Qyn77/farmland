@@ -1,0 +1,356 @@
+.page {
+  position: relative;
+  height: auto;
+  width: 100%;
+  padding-bottom: 10px ;
+}
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(/山水1.jpg) no-repeat;
+  background-size: cover;
+  opacity: 0.2;
+  /* 透明度0-1之间调整 */
+  z-index: -1;
+}
+.swiperIndex {
+  width: 100%;
+  height: 95vh;
+}
+.swiperIndex .swiperContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.swiperIndex .swiperContainer .swiperSlide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+  position: relative;
+}
+.swiperIndex .swiperContainer .swiperSlide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+.swiperIndex .swiperContainer .swiperSlide .slideImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.swiperIndex .swiperContainer .swiperSlide .leftText {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 5%;
+  width: 35%;
+  z-index: 2;
+  height: 320px;
+}
+.swiperIndex .swiperContainer .swiperSlide .leftText h3 {
+  font-size: 48px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.swiperIndex .swiperContainer .swiperSlide .leftText p {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 2rem;
+}
+.swiperIndex .swiperContainer .swiperSlide .smallImg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 999%;
+  height: 350px;
+}
+.swiperIndex .swiperContainer .swiperSlide .smallImg li {
+  float: left;
+  margin-right: 30px;
+  width: 230px;
+  height: 100%;
+  background-color: #89db7e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.swiperIndex .swiperContainer .swiperSlide .smallImg li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.5s ease-in-out;
+}
+.swiperIndex .swiperContainer :global .swiper-button-prev,
+.swiperIndex .swiperContainer :global .swiper-button-next {
+  color: #ffffff;
+  width: 100px;
+  height: 80px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 50px;
+  top: auto;
+  right: 0;
+  z-index: 10;
+}
+.swiperIndex .swiperContainer :global .swiper-button-prev::after,
+.swiperIndex .swiperContainer :global .swiper-button-next::after {
+  font-size: 40px;
+  font-weight: 700;
+}
+.swiperIndex .swiperContainer :global .swiper-button-prev {
+  left: calc(100% - 500px);
+}
+.swiperIndex .swiperContainer :global .swiper-button-next {
+  right: 250px;
+}
+.swiperIndex .swiperContainer :global .swiper-pagination {
+  position: absolute;
+  left: -30%;
+  bottom: 60px;
+  z-index: 10;
+}
+.swiperIndex .swiperContainer :global .swiper-pagination-bullet {
+  width: 100px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  border-radius: 15px;
+}
+.swiperIndex .swiperContainer :global .swiper-pagination-bullet-active {
+  background: #ffffff;
+}
+.swiperIndex .swiperContainer :global .swiper-button-prev,
+.swiperIndex .swiperContainer :global .swiper-button-next {
+  color: #ffffff;
+  width: 0px;
+  height: 60px;
+  border-radius: 50%;
+}
+.swiperIndex .swiperContainer :global .swiper-button-prev::after,
+.swiperIndex .swiperContainer :global .swiper-button-next::after {
+  font-size: 40px;
+}
+.swiperIndex:hover :global .swiper-pagination,
+.swiperIndex:hover :global .swiper-button-prev,
+.swiperIndex:hover :global .swiper-button-next {
+  visibility: visible;
+}
+.travelSection1 {
+  margin-top: 100px;
+  padding: 4rem 0;
+  animation: appear linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+.travelSection1 .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.travelSection1 .contentWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (max-width: 768px) {
+  .travelSection1 .contentWrapper {
+    flex-direction: column;
+  }
+}
+.travelSection1 .textSection {
+  flex: 1;
+  max-width: 50%;
+  padding-right: 2rem;
+}
+.travelSection1 .textSection .title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 1.5rem;
+}
+.travelSection1 .textSection .paragraph {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 2rem;
+}
+.travelSection1 .textSection .signature img {
+  width: 150px;
+  height: auto;
+}
+.travelSection1 .imageSection {
+  flex: 1;
+  max-width: 50%;
+  position: relative;
+}
+.travelSection1 .imageSection:hover .image1 {
+  animation: img1 0.5s forwards;
+}
+.travelSection1 .imageSection:hover .image2 {
+  animation: img2 0.5s forwards;
+}
+.travelSection1 .imageSection .imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+.travelSection1 .imageSection .image {
+  position: absolute;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s ease;
+}
+.travelSection1 .imageSection .image1 {
+  width: 350px;
+  height: 450px;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  animation: img11 0.5s forwards;
+}
+.travelSection1 .imageSection .image2 {
+  width: 350px;
+  height: 450px;
+  right: 50px;
+  top: 20px;
+  z-index: 2;
+  animation: img22 0.5s forwards;
+}
+.journeySection {
+  margin: 120px;
+  padding: 4rem 0;
+  animation: appear linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+.journeySection .journeyWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.journeySection .journeyWrapper .journeyContent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages {
+  flex: 1;
+  max-width: 50%;
+  position: relative;
+  padding-right: 2rem;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages .journeyImageContainer {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages .journeyImageContainer:hover .journeyPhotoOne {
+  animation: img1 0.5s forwards;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages .journeyImageContainer:hover .journeyPhotoTwo {
+  animation: img2 0.5s forwards;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages .journeyImageContainer .journeyPhoto {
+  position: absolute;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s ease;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages .journeyImageContainer .journeyPhotoOne {
+  width: 350px;
+  height: 450px;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  animation: img11 0.5s forwards;
+}
+.journeySection .journeyWrapper .journeyContent .journeyImages .journeyImageContainer .journeyPhotoTwo {
+  width: 350px;
+  height: 450px;
+  right: 50px;
+  top: 20px;
+  z-index: 1;
+  animation: img22 0.5s forwards;
+}
+.journeySection .journeyWrapper .journeyContent .journeyText {
+  flex: 1;
+  max-width: 50%;
+  padding-left: 2rem;
+}
+.journeySection .journeyWrapper .journeyContent .journeyText .journeyHeading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 1.5rem;
+}
+.journeySection .journeyWrapper .journeyContent .journeyText .journeyDescription {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 2rem;
+}
+.journeySection .journeyWrapper .journeyContent .journeyText .journeySign img {
+  width: 150px;
+  height: auto;
+}
+@keyframes img1 {
+  0% {
+    bottom: 0;
+  }
+  100% {
+    bottom: -80px;
+  }
+}
+@keyframes img11 {
+  0% {
+    bottom: -80px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+@keyframes img2 {
+  0% {
+    right: 50px;
+    top: 20px;
+  }
+  100% {
+    right: -10px;
+    top: -40px;
+  }
+}
+@keyframes img22 {
+  0% {
+    right: -10px;
+    top: -40px;
+  }
+  100% {
+    right: 50px;
+    top: 20px;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}

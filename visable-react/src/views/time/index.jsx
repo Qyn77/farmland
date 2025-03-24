@@ -1,0 +1,210 @@
+import React, { useState, useEffect, useRef } from 'react';
+import styles from './time.module.less';
+import NavIndex from '../../components/nav/navIndex';
+import SplitText from '@/utils/text';
+
+const Time = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeImage, setActiveImage] = useState('');
+  const [isShow, setIsShow] = useState(false);
+  const shellRef = useRef(null);
+  const itemRefs = useRef([]);
+
+  const timelineItems = [
+    {
+      imgSrc: './朝代/商周.jpg',
+      year: '前1600年-前256年',
+      desc: '数学与天文学奠基时期，《商高算经》记载勾股定理雏形，《周髀算经》确立盖天说理论体系',
+      dataText: '《商高算经》、《周髀算经》'
+    },
+    {
+      imgSrc: './朝代/春秋战国.jpg',
+      year: '前770年-前221年',
+      desc: '百家争鸣催生科技思想，《墨经》包含力学与光学原理，《考工记》规范手工业技术标准',
+      dataText: '《墨经》、《考工记》、《甘石星经》'
+    },
+    {
+      imgSrc: './朝代/西汉.jpg',
+      year: '前202年-8年',
+      desc: '农业技术体系化发展，《氾胜之书》创立区田法耕作技术，《淮南万毕术》记录物理化学实验',
+      dataText: '《氾胜之书》、《淮南万毕术》'
+    },
+    {
+      imgSrc: './朝代/东汉.jpg',
+      year: '25年-220年',
+      desc: '数学与医学里程碑，《九章算术》形成完整数学体系，《伤寒杂病论》奠定临床医学基础',
+      dataText: '《九章算术》、《伤寒杂病论》、《灵宪》'
+    },
+    {
+      imgSrc: './朝代/三国.jpg',
+      year: '220年-280年',
+      desc: '数学理论重大突破，刘徽《九章算术注》首创割圆术，求得圆周率近似值3.1416',
+      dataText: '《九章算术注》'
+    },
+    {
+      imgSrc: './朝代/两晋.jpg',
+      year: '265年-420年',
+      desc: '地理与化学发展时期，《南方草木状》开创植物分类学，《抱朴子》记载火药雏形',
+      dataText: '《南方草木状》、《抱朴子》'
+    },
+    {
+      imgSrc: './朝代/魏晋南北朝.jpg',
+      year: '220年-589年',
+      desc: '农业科技集大成者，《齐民要术》系统总结北方农业技术，《水经注》创立综合地理学',
+      dataText: '《齐民要术》、《水经注》、《本草经集注》'
+    },
+    {
+      imgSrc: './朝代/隋代.jpg',
+      year: '581年-618年',
+      desc: '医学理论体系完善，《诸病源候论》首次系统论述疾病病因与证候',
+      dataText: '《诸病源候论》'
+    },
+    {
+      imgSrc: './朝代/唐代.jpg',
+      year: '618年-907年',
+      desc: '多元科技繁荣期，《茶经》建立茶学体系，《海药本草》引进海外药物知识',
+      dataText: '《茶经》、《海药本草》、《开元占经》'
+    },
+    {
+      imgSrc: './朝代/五代十国.jpg',
+      year: '907年-979年',
+      desc: '物质理论研究突破，《化书》提出"虚化神，神化气"的物质转化理论',
+      dataText: '《化书》'
+    },
+    {
+      imgSrc: './朝代/宋朝.jpg',
+      year: '960年-1279年',
+      desc: '科技巅峰时期，《梦溪笔谈》记载磁偏角发现，《武经总要》收录最早火药配方',
+      dataText: '《梦溪笔谈》、《武经总要》、《数书九章》'
+    },
+    {
+      imgSrc: './朝代/元.jpg',
+      year: '1271年-1368年',
+      desc: '农业技术革新，《王祯农书》首创农器图谱系统，《农桑辑要》确立官方农学标准',
+      dataText: '《王祯农书》、《农桑辑要》'
+    },
+    {
+      imgSrc: './朝代/明朝.jpg',
+      year: '1368年-1644年',
+      desc: '技术百科全书时代，《天工开物》详述300余项工艺，《本草纲目》建立药物分类体系',
+      dataText: '《天工开物》、《本草纲目》、《农政全书》'
+    },
+    {
+      imgSrc: './朝代/清朝.jpg',
+      year: '1636年-1912年',
+      desc: '传统科技总结期，《畴人传》汇编历代科学家传记，《植物名实图考》完善植物分类',
+      dataText: '《畴人传》、《植物名实图考》'
+    }
+  ];
+
+  // 生命周期
+  useEffect(() => {
+    initTimeline();
+    itemRefs.current = itemRefs.current.slice(0, timelineItems.length);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // 初始化
+  const initTimeline = () => {
+    setActiveIndex(0);
+    setActiveImage(timelineItems[0].imgSrc);
+  };
+
+  // 滚动处理
+  const handleScroll = () => {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    setIsShow(scrollY > 100);
+
+    // 缓冲区域计算
+    const buffer = windowHeight * 0.2; // 20%的视口高度作为缓冲区
+
+    // 当滚动位置接近顶部时，激活第一个卡片
+    if (scrollY < 50) {
+      setActiveIndex(0);
+      setActiveImage(timelineItems[0].imgSrc);
+      return;
+    }
+
+    // 当滚动到底部时，激活最后一个卡片
+    if (scrollY + windowHeight >= documentHeight - buffer) {
+      updateActiveState(timelineItems.length - 1);
+      return;
+    }
+
+    // 计算每个卡片的可见性
+    timelineItems.forEach((_, index) => {
+      const element = itemRefs.current[index];
+      if (!element) return;
+
+      const { offsetTop, offsetHeight } = element;
+      const elementCenter = offsetTop + offsetHeight / 2;
+      const viewportCenter = scrollY + windowHeight / 2;
+
+      // 使用元素中心点与视口中心点的距离来判断
+      if (Math.abs(elementCenter - viewportCenter) < windowHeight * 0.3) {
+        updateActiveState(index);
+      }
+    });
+  };
+
+  // 状态更新
+  const updateActiveState = (index) => {
+    if (activeIndex !== index) {
+      setActiveIndex(index);
+      setActiveImage(timelineItems[index].imgSrc);
+    }
+  };
+
+  // 返回顶部
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  return (
+    <div className={styles['time-page']}>
+      {isShow && (
+        <div className={styles.toTop}>
+          <button className={styles['top-btn']} onClick={scrollToTop}>
+            返回<br />
+            顶部
+          </button>
+        </div>
+      )}
+      <div className={styles.shell} style={{ backgroundImage: `url(${activeImage})` }} ref={shellRef}>
+        <div className={styles.header}>
+          <SplitText
+            text="往昔先辈于自然万象寻规律，智慧薪火相传，照亮当代科研征途"
+            className={styles.title}
+            delay={20}
+            animationFrom={{ opacity: 0, transform: 'translate3d(0,40px,0)' }}
+            animationTo={{ opacity: 1, transform: 'translate3d(0,0,0)' }}
+            easing="easeOutCubic"
+          />
+        </div>
+        <div className={styles.nav}>
+          <NavIndex />
+        </div>
+        <div className={styles['timeline']}>
+          {timelineItems.map((item, index) => (
+            <div
+              key={index}
+              ref={el => itemRefs.current[index] = el}
+              className={`${styles.item} ${activeIndex === index ? styles['item--active'] : ''}`}
+              data-text={item.dataText}
+            >
+              <div className={styles['content']}>
+                <img className={styles['img']} src={item.imgSrc} alt="" />
+                <h2 className={styles['content-title']}>{item.year}</h2>
+                <p className={styles['content-desc']}>{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Time;

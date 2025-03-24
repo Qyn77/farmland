@@ -1,0 +1,215 @@
+.book-detail-container[data-v-a7f6e099] {
+  padding: 0.9375rem;
+  min-height: 90vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Microsoft Yahei', 'PingFang SC', sans-serif;
+}
+.book-detail-container .toc-button[data-v-a7f6e099] {
+  position: fixed;
+  top: 3.125rem;
+  right: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.book-detail-container .toc-button img[data-v-a7f6e099] {
+  width: 1.5625rem;
+  height: 1.5625rem;
+}
+.book-detail-container .toc-list[data-v-a7f6e099] {
+  position: fixed;
+  top: 4.375rem;
+  right: 1.25rem;
+  width: 17.5rem;
+  max-height: 70vh;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.375rem 1.25rem rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+.book-detail-container .toc-list .toc-scroll[data-v-a7f6e099] {
+  max-height: 60vh;
+  padding: 0.625rem 0;
+}
+.book-detail-container .toc-list .toc-item[data-v-a7f6e099] {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  color: #666;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+}
+.book-detail-container .toc-list .toc-item.active[data-v-a7f6e099] {
+  color: #5a7dff;
+  background: #f8f9ff;
+}
+.book-detail-container .toc-list .toc-item .chapter-index[data-v-a7f6e099] {
+  color: #999;
+  margin-right: 0.625rem;
+  font-size: 0.75rem;
+}
+.book-detail-container .toc-list .toc-item[data-v-a7f6e099]:active {
+  background-color: #f5f5f5;
+}
+.book-detail-container .star_btn[data-v-a7f6e099] {
+  margin: 0 auto;
+  width: 50%;
+  height: 2.5rem;
+  line-height: 2.5rem;
+  text-align: center;
+  color: #fff;
+  font-size: 0.875rem;
+  border-radius: 1.5625rem;
+  background: #4caf50;
+}
+.book-detail-container .book-content[data-v-a7f6e099] {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 0.375rem 0.9375rem rgba(0, 0, 0, 0.08);
+  margin-top: 3.125rem;
+}
+.book-detail-container .book-content.hide-before-read .cover-wrapper[data-v-a7f6e099],
+.book-detail-container .book-content.hide-before-read .book-meta[data-v-a7f6e099] {
+  display: block;
+}
+.book-detail-container .book-content.hide-before-read .chapter-card[data-v-a7f6e099],
+.book-detail-container .book-content.hide-before-read .pagination[data-v-a7f6e099],
+.book-detail-container .book-content.hide-before-read .action-buttons[data-v-a7f6e099] {
+  display: none;
+}
+.book-detail-container .book-content .cover-wrapper[data-v-a7f6e099] {
+  padding: 0.625rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.06);
+  margin: -3.125rem auto 1.25rem;
+  width: -webkit-fit-content;
+  width: fit-content;
+  transition: transform 0.3s;
+}
+.book-detail-container .book-content .cover-wrapper[data-v-a7f6e099]:active {
+  transform: scale(0.98);
+}
+.book-detail-container .book-content .cover-wrapper .book-cover[data-v-a7f6e099] {
+  width: 12.5rem;
+  height: 16.25rem;
+  border-radius: 0.375rem;
+}
+.book-detail-container .book-content .book-meta[data-v-a7f6e099] {
+  text-align: center;
+  margin-bottom: 1.5625rem;
+}
+.book-detail-container .book-content .book-meta .book-title[data-v-a7f6e099] {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.625rem;
+}
+.book-detail-container .book-content .book-meta .book-author[data-v-a7f6e099] {
+  display: block;
+  font-size: 0.875rem;
+  color: #888;
+  margin-bottom: 0.9375rem;
+}
+.book-detail-container .book-content .book-meta .divider[data-v-a7f6e099] {
+  width: 2.5rem;
+  height: 0.125rem;
+  background: #5a7dff;
+  margin: 0 auto 0.9375rem;
+  border-radius: 0.0625rem;
+}
+.book-detail-container .book-content .book-meta .book-description[data-v-a7f6e099] {
+  font-size: 0.8125rem;
+  color: #666;
+  line-height: 1.8;
+  padding: 0 1.25rem;
+}
+.book-detail-container .book-content .chapter-card[data-v-a7f6e099] {
+  background: #f8f9ff;
+  border-radius: 0.5rem;
+  padding: 0.9375rem;
+  margin-bottom: 1.25rem;
+}
+.book-detail-container .book-content .chapter-card .chapter-title[data-v-a7f6e099] {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.9375rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 0.0625rem solid #eee;
+}
+.book-detail-container .book-content .chapter-card .chapter-scroll[data-v-a7f6e099] {
+  max-height: 18.75rem;
+}
+.book-detail-container .book-content .chapter-card .chapter-text[data-v-a7f6e099] {
+  font-size: 0.875rem;
+  color: #555;
+  line-height: 1.8;
+  text-indent: 2em;
+}
+.book-detail-container .book-content .pagination[data-v-a7f6e099] {
+  text-align: center;
+  margin: 1.25rem 0;
+}
+.book-detail-container .book-content .pagination .page-indicator[data-v-a7f6e099] {
+  display: inline-flex;
+  align-items: baseline;
+  background: #f0f2f5;
+  padding: 0.375rem 1.25rem;
+  border-radius: 3.125rem;
+}
+.book-detail-container .book-content .pagination .page-indicator .current[data-v-a7f6e099] {
+  font-size: 1.125rem;
+  color: #4caf50;
+  font-weight: 600;
+}
+.book-detail-container .book-content .pagination .page-indicator .separator[data-v-a7f6e099] {
+  font-size: 0.875rem;
+  color: #999;
+  margin: 0 0.375rem;
+}
+.book-detail-container .book-content .pagination .page-indicator .total[data-v-a7f6e099] {
+  font-size: 0.875rem;
+  color: #666;
+}
+.book-detail-container .book-content .action-buttons[data-v-a7f6e099] {
+  display: flex;
+  gap: 0.9375rem;
+  justify-content: center;
+}
+.book-detail-container .book-content .action-buttons .btn[data-v-a7f6e099] {
+  flex: 1;
+  max-width: 9.375rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 1.5625rem;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-detail-container .book-content .action-buttons .btn.prev-btn[data-v-a7f6e099] {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #666;
+}
+.book-detail-container .book-content .action-buttons .btn.next-btn[data-v-a7f6e099] {
+  background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+  color: #fff;
+}
+.book-detail-container .book-content .action-buttons .btn[data-v-a7f6e099]:disabled {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+.book-detail-container .book-content .action-buttons .btn[data-v-a7f6e099]:active {
+  transform: scale(0.96);
+}

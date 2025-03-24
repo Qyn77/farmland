@@ -1,0 +1,104 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('../../assets/iconfont.54cd1e24.ttf?t=1741332409097') format('truetype');
+}
+.iconfont[data-v-79044ba6] {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.icon-user[data-v-79044ba6]:before {
+  content: "\e601";
+  font-size: 1rem;
+  color:#818181;
+}
+.icon-mima[data-v-79044ba6]:before {
+  content: "\e632";
+  font-size: 1rem;
+  color:#818181;
+}
+.icon-yanzhengma[data-v-79044ba6]:before {
+  content: "\e636";
+  font-size: 1rem;
+  color:#818181;
+}
+.icon-youxiang[data-v-79044ba6]:before {
+  content: "\e908";
+  font-size: 1rem;
+  color:#818181;
+}
+.back[data-v-79044ba6] {
+  position: relative;
+  width: 100vw;
+  height: 90vh;
+}
+.back .from[data-v-79044ba6] {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+}
+.back .from .input-style[data-v-79044ba6] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e5e5;
+  padding-left: 0.3125rem;
+  margin: 2.5vh 0;
+}
+.back .from .title[data-v-79044ba6] {
+  display: block;
+  margin-bottom: 1.5625rem;
+  width: 100%;
+  font-size: 8vw;
+  font-weight: 600;
+  text-align: center;
+}
+.back .from .in[data-v-79044ba6] {
+  flex: 1;
+  padding: 1.8vh 1.8vh;
+  font-size: 4vw;
+  height: 3vh;
+  line-height: 1.875rem;
+}
+.back .from .email[data-v-79044ba6] {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+}
+.back .from .email .email_in[data-v-79044ba6] {
+  display: block;
+  padding: 1.8vh 1.8vh;
+  font-size: 4vw;
+  height: 4vh;
+  width: 65%;
+  line-height: 4vh;
+}
+.back .from .email .send[data-v-79044ba6] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 25%;
+  font-size: 4vw;
+  text-align: center;
+  cursor: pointer;
+}
+.back .from .email .send[data-v-79044ba6]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.back .from .btn[data-v-79044ba6] {
+  font-size: 5vw;
+  background-color: #4CAF50;
+  /* 设置为绿色背景，这里使用了经典的绿色 #4CAF50 */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 7vh;
+}

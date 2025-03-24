@@ -1,0 +1,24 @@
+.content[data-v-16573309] {
+  padding: 20px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.content .video-item[data-v-16573309] {
+  margin-bottom: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.content .video-item uni-image[data-v-16573309],
+.content .video-item uni-video[data-v-16573309] {
+  width: 100%;
+  height: 200px;
+  display: block;
+}
+.content .video-item .video-title[data-v-16573309] {
+  display: block;
+  padding: 10px;
+  font-size: 16px;
+  color: #333;
+  background-color: #fff;
+}

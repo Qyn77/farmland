@@ -1,0 +1,96 @@
+.navbar[data-v-2202255b] {
+  background-color: #4caf50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  /* 防止导航栏被压缩 */
+}
+
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('../../assets/iconfont.72c159da.ttf?t=1741333421306') format('truetype');
+}
+.iconfont[data-v-a6ef5318] {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.icon-yongyan[data-v-a6ef5318]:before {
+  content: "\f00f5";
+  color: white;
+  font-size: 24px;
+}
+.icon-dianzan[data-v-a6ef5318]:before {
+  content: "\f010d";
+}
+.icon-pinglun[data-v-a6ef5318]:before {
+  content: "\e891";
+}
+.icon-shoucang[data-v-a6ef5318]:before {
+  content: "\e60a";
+}
+.navbar[data-v-a6ef5318] {
+  height: 50px;
+  background-color: #4caf50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  /* 防止导航栏被压缩 */
+}
+.container[data-v-a6ef5318] {
+  padding: 20px;
+}
+.container .article-list .article-item[data-v-a6ef5318] {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.container .article-list .article-item[data-v-a6ef5318]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+.container .article-list .article-item .article-title[data-v-a6ef5318] {
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #222;
+}
+.container .article-list .article-item .article-summary[data-v-a6ef5318] {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.container .article-list .article-item .article-time[data-v-a6ef5318] {
+  color: #999;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.container .publish-button[data-v-a6ef5318] {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 3.125rem;
+  height: 3.125rem;
+  background-color: #00bf1c;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

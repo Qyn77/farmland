@@ -1,0 +1,65 @@
+.navigation-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: transparent;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+}
+.navigation-bar .logo span {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #2c3e50, #42b983);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.navigation-bar .logo span:hover {
+  transform: scale(1.05);
+}
+.navigation-bar .nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navigation-bar .nav-links li {
+  position: relative;
+  font-size: 1.1rem;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+}
+.navigation-bar .nav-links li:hover {
+  color: #7f8c8d;
+  transform: translateY(-2px);
+}
+.navigation-bar .nav-links li:hover .underline {
+  width: 100%;
+}
+.navigation-bar .nav-links li.active {
+  color: #42b983;
+  font-weight: 600;
+}
+.navigation-bar .nav-links li.active .underline {
+  width: 100%;
+}
+.navigation-bar .nav-links li .underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #42b983;
+  transition: width 0.3s ease;
+}

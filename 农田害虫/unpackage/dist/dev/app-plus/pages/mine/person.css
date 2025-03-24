@@ -1,0 +1,89 @@
+.personal-info-container[data-v-29744a94] {
+  background-color: #f5f5f5;
+  min-height: 95vh;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+}
+.info-section[data-v-29744a94] {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px 1.875rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.info-item[data-v-29744a94] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.3s;
+  margin-bottom: 15px;
+}
+.info-item[data-v-29744a94]:hover {
+  background-color: #f9f9f9;
+}
+.label[data-v-29744a94] {
+  width: 5rem;
+  font-weight: 600;
+  color: #555;
+}
+.value[data-v-29744a94] {
+  flex: 2;
+  color: #666;
+}
+.clickable[data-v-29744a94] {
+  cursor: pointer;
+}
+.edit-icon[data-v-29744a94] {
+  padding-right: 0.625rem;
+  cursor: pointer;
+  font-size: 18px;
+  color: #9d9d99;
+}
+.input[data-v-29744a94],
+.textarea[data-v-29744a94] {
+  flex: 2;
+  border: 0px solid #e0e0e0;
+  font-size: 16px;
+  background-color: rgba(0, 0, 0, 0);
+}
+.input[data-v-29744a94]::-webkit-input-placeholder, .textarea[data-v-29744a94]::-webkit-input-placeholder {
+  font-size: 14px;
+  /* 修改提示文字字体大小 */
+}
+.input[data-v-29744a94]::placeholder,
+.textarea[data-v-29744a94]::placeholder {
+  font-size: 14px;
+  /* 修改提示文字字体大小 */
+}
+.textarea[data-v-29744a94] {
+  min-height: 80px;
+}
+.picker[data-v-29744a94] {
+  flex: 1;
+  font-size: 14px;
+  color: #666;
+}
+uni-button[data-v-29744a94] {
+  background-color: #66bb6a;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+uni-button[data-v-29744a94]:hover {
+  background-color: #4caf50;
+}
+uni-button[data-v-29744a94]:active {
+  background-color: #388e3c;
+}
+.break-word[data-v-29744a94] {
+  word-wrap: break-word;
+  word-break: break-all;
+}
+uni-picker[data-v-29744a94] {
+  width: 75%;
+}

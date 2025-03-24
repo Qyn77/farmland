@@ -1,0 +1,95 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('../../assets/iconfont.54cd1e24.ttf?t=1741332409097') format('truetype');
+}
+.iconfont[data-v-e4e4508d] {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.icon-user[data-v-e4e4508d]:before {
+  content: "\e601";
+  font-size: 1rem;
+  color:#818181;
+}
+.icon-mima[data-v-e4e4508d]:before {
+  content: "\e632";
+  font-size: 1rem;
+  color:#818181;
+}
+.icon-yanzhengma[data-v-e4e4508d]:before {
+  content: "\e636";
+  font-size: 1rem;
+  color:#818181;
+}
+.icon-youxiang[data-v-e4e4508d]:before {
+  content: "\e908";
+  font-size: 1rem;
+  color:#818181;
+}
+.back[data-v-e4e4508d] {
+  position: relative;
+  width: 100vw;
+  height: 90vh;
+}
+.back .form[data-v-e4e4508d] {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+}
+.back .form .input-style[data-v-e4e4508d] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e5e5;
+  margin: 2.5vh 0;
+  padding-left: 0.3125rem;
+}
+.back .form .title[data-v-e4e4508d] {
+  display: block;
+  margin-bottom: 1.5625rem;
+  width: 100%;
+  font-size: 10vw;
+  font-weight: 600;
+  text-align: center;
+}
+.back .form .in[data-v-e4e4508d] {
+  padding: 1.8vh 1.8vh;
+  font-size: 4vw;
+  height: 3vh;
+  line-height: 1.875rem;
+  color: #333;
+  flex: 1;
+}
+.back .form .in[data-v-e4e4508d] ::-webkit-input-placeholder {
+  color: #999;
+}
+.back .form .in[data-v-e4e4508d]:focus {
+  outline: none;
+  border-color: #007aff;
+}
+.back .form .forget[data-v-e4e4508d] {
+  display: block;
+  margin-bottom: 7vh;
+  width: 100%;
+  text-align: center;
+}
+.back .form .btn[data-v-e4e4508d] {
+  font-size: 5vw;
+  background-color: #4CAF50;
+  /* 设置为绿色背景，这里使用了经典的绿色 #4CAF50 */
+  color: #fff;
+  border: none;
+  border-radius: 0.3125rem;
+  padding: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+.back .form .btn[data-v-e4e4508d]:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}

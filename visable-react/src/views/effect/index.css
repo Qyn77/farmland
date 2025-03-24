@@ -1,0 +1,15 @@
+.page{
+  height: auto;
+  width: 100vw;
+}
+.c1{
+  width: 100%;
+  height: 100vh;
+}
+
+.c1{
+  background-color: #868383;
+}
+button{
+  margin-top: 80px;
+}

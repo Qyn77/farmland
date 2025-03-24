@@ -1,0 +1,80 @@
+.home-page {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('山水1.jpg') no-repeat;
+    // background: url('video.gif') no-repeat; /* 使用公共目录中的图片作为背景 */
+    background-size: cover;
+    filter: brightness(0.8);
+    z-index: 1;
+  }
+}
+
+.nav {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 42px;
+  background: url('山水1.jpg') no-repeat;
+}
+
+.content-layer {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75% !important;
+  /* 控制文本宽度，超过此宽度将换行 */
+  height: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  opacity: 0;
+  overflow: auto;
+  /* 添加滚动功能，以防内容过多 */
+  padding: 0 20px;
+  /* 添加左右内边距 */
+
+  &.content-visible {
+    opacity: 1;
+  }
+
+  .text {
+    width: 100%;
+    /* 控制文本宽度，超过此宽度将换行 */
+    text-align: center;
+    font-size: 64px;
+    font-family: "宋体", SimSun, serif;
+    font-weight: 900;
+    color: rgb(83, 114, 104);
+    margin: 0 auto;
+
+    /* 居中显示 */
+    span {
+      display: flex;
+      flex-wrap: wrap;
+      /* 确保文本会换行 */
+      justify-content: center;
+      /* 确保内容居中 */
+      line-height: 1.5;
+      /* 添加行高，使多行文本间距合适 */
+    }
+  }
+}
+.next{
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size:26px ;
+    color: #ffffff;
+    z-index: 999999999;
+}

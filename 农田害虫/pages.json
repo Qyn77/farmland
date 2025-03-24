@@ -1,0 +1,215 @@
+{
+	"pages": [{
+			"path": "pages/login/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/login/regist",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/login/forget",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/home/home",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/home/newsDetail",
+			"style": {
+				"navigationBarTitleText": "新闻详情"
+			}
+		},
+		{
+			"path": "pages/center/center",
+			"style": {
+				"navigationBarTitleText": "农田害虫",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/center/identify",
+			"style": {
+				"navigationBarTitleText": "害虫识别"
+			}
+		},
+		{
+			"path": "pages/center/addLiveDevice",
+			"style": {
+				"navigationBarTitleText": "添加设备"
+			}
+		},
+		{
+			"path": "pages/center/science",
+			"style": {
+				"navigationBarTitleText": "害虫科普"
+			}
+		},
+		{
+			"path": "pages/center/scienceDatail",
+			"style": {
+				"navigationBarTitleText": "害虫科普"
+			}
+		},
+		{
+			"path": "pages/instruction/instruction",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/instruction/books",
+			"style": {
+				"navigationBarTitleText": "农事书籍"
+			}
+		},
+		{
+			"path": "pages/instruction/bookdetail",
+			"style": {
+				"navigationBarTitleText": "农事书籍"
+			}
+		},
+		{
+			"path": "pages/instruction/articles",
+			"style": {
+				"navigationBarTitleText": "农事文章"
+			}
+		},
+		{
+			"path": "pages/instruction/article_detail",
+			"style": {
+				"navigationBarTitleText": "农事文章"
+			}
+		},
+		{
+			"path": "pages/instruction/videos",
+			"style": {
+				"navigationBarTitleText": "农事视频"
+			}
+		},
+		{
+			"path": "pages/instruction/ai-qa",
+			"style": {
+				"navigationBarTitleText": "AI 问答"
+			}
+		},
+		{
+			"path": "pages/community/community",
+			"style": {
+				"navigationBarTitleText": "农事社区",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/community/articleDetail",
+			"style": {
+				"navigationBarTitleText": "文章详情"
+			}
+		},
+		{
+			"path": "pages/community/articlePublish",
+			"style": {
+				"navigationBarTitleText": "文章发布"
+			}
+		},
+		{
+			"path": "pages/mine/mine",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/mine/person",
+			"style": {
+				"navigationBarTitleText": "个人资料"
+			}
+		},
+		{
+			"path": "pages/mine/setting",
+			"style": {
+				"navigationBarTitleText": "账号设置"
+			}
+		},
+		{
+			"path": "pages/mine/favourite",
+			"style": {
+				"navigationBarTitleText": "我的收藏"
+			}
+		},
+		{
+			"path": "pages/mine/community",
+			"style": {
+				"navigationBarTitleText": "社区动态"
+			}
+		},
+		{
+			"path": "pages/mine/avatar",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {},
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#1aad19",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "black",
+		"list": [{
+				"pagePath": "pages/home/home",
+				"text": "首页",
+				"iconPath": "static/home.png",
+				"selectedIconPath": "static/home1.png"
+			},
+			{
+				"pagePath": "pages/center/center",
+				"text": "农田害虫",
+				"iconPath": "static/bug3.png",
+				"selectedIconPath": "static/bug1.png"
+			},
+			{
+				"pagePath": "pages/instruction/instruction",
+				"text": "农事指示",
+				"iconPath": "static/instruction.png",
+				"selectedIconPath": "/static/instruction1.png"
+			},
+			{
+				"pagePath": "pages/community/community",
+				"text": "农事社区",
+				"iconPath": "static/community.png",
+				"selectedIconPath": "static/community1.png"
+			},
+			{
+				"pagePath": "pages/mine/mine",
+				"text": "我的",
+				"iconPath": "static/mine.png",
+				"selectedIconPath": "static/mine1.png"
+			}
+		]
+	}
+}

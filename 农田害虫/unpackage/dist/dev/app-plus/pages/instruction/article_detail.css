@@ -1,0 +1,24 @@
+.article-detail[data-v-103a729d] {
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 20px;
+}
+.article-detail .article-detail-title[data-v-103a729d] {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+.article-detail .article-detail-time[data-v-103a729d] {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.article-detail .article-detail-content[data-v-103a729d] {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+}

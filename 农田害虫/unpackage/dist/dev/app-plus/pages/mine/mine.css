@@ -1,0 +1,103 @@
+.navbar[data-v-2202255b] {
+  background-color: #4caf50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  /* 防止导航栏被压缩 */
+}
+
+.mine-container[data-v-7c2ebfa5] {
+  /* 设置背景图片 */
+  /* background-image: url('/static/background.jpg'); */
+  /* 让背景图片覆盖整个容器 */
+  background-size: cover;
+  /* 背景图片不重复 */
+  background-repeat: no-repeat;
+  /* 背景图片居中显示 */
+  background-position: center;
+  height: 80vh;
+}
+.navbar[data-v-7c2ebfa5] {
+  height: 50px;
+  background-color: #4caf50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  /* 防止导航栏被压缩 */
+}
+.user-info[data-v-7c2ebfa5] {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  /* 设置一定透明度，让背景隐约可见 */
+  padding: 20px 10px;
+  border-bottom: 2px solid #2e7d32;
+  /* 绿色分隔线 */
+  margin: 20px;
+}
+.avatar[data-v-7c2ebfa5] {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  margin-right: 20px;
+  border: 2px solid #2e7d32;
+  /* 绿色边框 */
+}
+.user-details[data-v-7c2ebfa5] {
+  display: flex;
+  flex-direction: column;
+}
+.username[data-v-7c2ebfa5] {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.user-email[data-v-7c2ebfa5] {
+  font-size: 0.875rem;
+  color: #999;
+}
+.function-list[data-v-7c2ebfa5] {
+  background-color: rgba(255, 255, 255, 0.8);
+  /* 设置一定透明度，让背景隐约可见 */
+  margin: 20px;
+  border-radius: 8px;
+  /* 添加圆角 */
+  overflow: hidden;
+  /* 防止内容溢出圆角 */
+}
+.function-item[data-v-7c2ebfa5] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.3s ease;
+  font-size: 0.9375rem;
+}
+.function-item[data-v-7c2ebfa5]:hover {
+  background-color: #e8f5e9;
+  /* 绿色悬停效果 */
+}
+.arrow[data-v-7c2ebfa5] {
+  width: 12px;
+  height: 12px;
+}
+.logout-btn[data-v-7c2ebfa5] {
+  margin: 3.125rem 1.25rem;
+  background-color: #2e7d32;
+  /* 绿色按钮 */
+  color: #fff;
+  border-radius: 5px;
+  padding: 12px;
+  transition: background-color 0.3s ease;
+}
+.logout-btn[data-v-7c2ebfa5]:hover {
+  background-color: #1b5e20;
+  /* 加深绿色悬停效果 */
+}
