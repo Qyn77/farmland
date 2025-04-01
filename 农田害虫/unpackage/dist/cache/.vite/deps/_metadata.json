@@ -1,13 +1,13 @@
 {
-  "hash": "f593945a",
-  "configHash": "e0968184",
-  "lockfileHash": "3aa881e4",
-  "browserHash": "4d5bd59d",
+  "hash": "4d765142",
+  "configHash": "9f3b1ea7",
+  "lockfileHash": "0d7ac3c3",
+  "browserHash": "b2e36800",
   "optimized": {
     "axios": {
       "src": "../../../../../node_modules/axios/index.js",
       "file": "axios.js",
-      "fileHash": "b530a075",
+      "fileHash": "7c3dc2df",
       "needsInterop": false
     }
   },

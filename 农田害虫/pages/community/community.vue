@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import getArticleList from '@/api/community.js';
+import { getArticleList } from '@/api/community.js';
 // 引入导航栏组件
 import NavBar from '@/components/NavBar.vue';
 export default {
@@ -47,7 +47,7 @@ export default {
   async onLoad() {
     // 调用获取文章列表的接口 
     try {
-      const res = await getArticleList(); 
+      const res = await getArticleList();
       if (res.code === 200) {
         // 处理 res
         const temp = {
@@ -56,21 +56,20 @@ export default {
           summary: res.rows[0].content,
           publishTime: "2024-10-01"
         };
-        this.articles.append(temp);
-      }else{
+        this.articles.push(temp);
+      } else {
         console.log("获取文章列表失败");
         uni.showToast({
           title: '获取文章列表失败11',
           icon: 'error'
         });
       }
-      
       // 处理 res
     } catch (error) {
       console.error("获取文章列表失败:", error);
       uni.showToast({
         title: error,
-        icon: 'error' 
+        icon: 'error'
       })
     }
 
@@ -83,7 +82,7 @@ export default {
     },
     goToPublishPage() {
       uni.navigateTo({
-        url: '/pages/community/articlePublish.vue'
+        url: '/pages/community/articlePublish'
       });
     }
   }

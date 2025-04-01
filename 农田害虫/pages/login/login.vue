@@ -73,13 +73,7 @@ export default {
 						this.isLoading = false;
 					}
 				});
-			} else {
-				uni.showToast({
-					title: '账号或密码错误',
-					icon: 'none'
-				});
-				this.isLoading = false;
-			}
+			} 
 			// 用户名和密码
 			const data = {
 				"username": this.username,

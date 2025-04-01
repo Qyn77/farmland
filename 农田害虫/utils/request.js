@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // 获取 baseURL，这里可以根据实际情况修改
-const baseURL = 'http://localhost:8080';
+const baseURL = 'http://123.249.36.252:8081';
 
 // 创建 Axios 实例
 const myAxios = axios.create({
@@ -30,15 +30,26 @@ myAxios.interceptors.response.use(
   (response) => {
     const res = response.data;
     if (res.code !== 200) {
+      console.error('接口请求错误', {
+        status: response.statusCode,
+        url: response.config.url,
+        errorData: res
+      });
       uni.showToast({
         title: res.message || '请求失败',
         icon: 'none'
       });
+	  console.log(res)
       return Promise.reject(new Error(res.message || '请求失败'));
     }
     return res; // 返回数据部分
   },
-  (error) => {
+  error => {
+    console.error('网络请求失败', {
+      url: error.config.url,
+      status: error.statusCode,
+      error: error.errMsg
+    });
     console.error('响应异常:', error.message);
     uni.showToast({
       title: '请求失败，请稍后重试',

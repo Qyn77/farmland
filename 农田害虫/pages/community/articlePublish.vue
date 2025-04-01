@@ -264,40 +264,41 @@ export default {
 		async handleSubmit() {
 			// 获取编译器的内容
 			this.editorCtx.getContents({
-				success: res => {
+				success: async res => {
 					console.log('提交内容:', res.html)
-					console.log('提交内容111:', res)
-					console.log(typeof res)
-					console.log(typeof res.html)
-					// 存储文章内容
 					this.content = res.html
+
+					const data = {
+						collect: "",
+						username: this.currentAccount,
+						title: this.title,
+						content: this.content,
+						likes: 0,
+						collects: 0,
+						categoryId: 0
+					};
+					console.log(data)
+					console.log(typeof data.content)
+					// 发送请求
+					const resApi = await addArticle(data);
+					if (resApi.code === 200) {
+						uni.showToast({
+							title: '提交成功',
+							icon: 'success'
+						});
+						setTimeout(() => {
+							uni.redirectTo({
+							  url: '/pages/community/community'
+							});
+						}, 1500);
+					} else {
+						uni.showToast({
+							title: '提交失败，请重写再试',
+							icon: 'none'
+						});
+					}
 				}
 			})
-			const data = {
-				collect: "",
-				username: currentAccount(),
-				title: this.title,
-				content: this.content,
-				likes: 0,
-				collects: 0,
-				categoryId: 0
-			};
-			// 发送请求
-			const res = await addArticle(data);
-			if (res.code === 200) {
-				uni.showToast({
-					title: '提交成功',
-					icon: 'success'
-				});
-				setTimeout(() => {
-					uni.navigateBack();
-				}, 1500);
-			} else {
-				uni.showToast({
-					title: '提交失败，请重写再试',
-					icon: 'none'
-				});
-			}
 		}
 	}
 }
