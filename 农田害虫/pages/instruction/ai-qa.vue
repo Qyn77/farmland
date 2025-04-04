@@ -59,7 +59,7 @@
 			this.setChatHistoryHeight();
 		},
 		methods: {
-			setChatHistoryHeight() {
+			ChasettHistoryHeight() {
 				const systemInfo = uni.getSystemInfoSync();
 				const inputContainerHeight = 70; // 输入区域的大致高度，可根据实际调整
 				const padding = 40; // 页面上下的总 padding

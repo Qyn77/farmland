@@ -7,7 +7,14 @@
         <view class="article-item" v-for="article in articles" :key="article.id" @click="goToArticleDetail(article.id)">
           <view class="article-title">{{ article.title }}</view>
           <view class="article-summary">{{ article.summary }}</view>
-          <view class="article-time">{{ article.publishTime }}</view>
+          <view class="article-time">
+            <view>{{ article.publishTime }}</view>
+            <view>
+              <i class="iconfont icon-dianzan"></i> {{ article.likes || 0 }}
+              <i class="iconfont icon-pinglun"></i> {{ article.comments || 0 }}
+              <i class="iconfont icon-shoucang"></i> {{ article.collects || 0 }}
+            </view>
+          </view>
         </view>
       </view>
       <!-- 发布文章按钮 -->
@@ -28,53 +35,40 @@ export default {
   },
   data() {
     return {
-      articles: [
-        {
-          id: 1,
-          title: "第一篇文章标题",
-          summary: "这是第一篇文章的简要内容。",
-          publishTime: "2024-10-01"
-        },
-        {
-          id: 2,
-          title: "第二篇文章标题",
-          summary: "这是第二篇文章的简要内容。",
-          publishTime: "2024-10-02"
-        }
-      ]
+      articles: []
     };
   },
   async onLoad() {
-    // 调用获取文章列表的接口 
-    try {
-      const res = await getArticleList();
-      if (res.code === 200) {
-        // 处理 res
-        const temp = {
-          id: res.rows[0].id,
-          title: res.rows[0].title,
-          summary: res.rows[0].content,
-          publishTime: "2024-10-01"
-        };
-        this.articles.push(temp);
-      } else {
-        console.log("获取文章列表失败");
+    await this.fetchArticleList();
+  },
+  methods: {
+    async fetchArticleList() {
+      try {
+        const res = await getArticleList();
+        if (res.code === 200) {
+          this.articles = res.rows.map(item => ({
+            id: item.id,
+            title: item.title,
+            summary: item.content,
+            publishTime: item.createTime || "2024-10-01",
+            likes: item.likes || 0,
+            comments: item.comments || 0,
+            collects: item.collects || 0
+          }));
+        } else {
+          uni.showToast({
+            title: '获取文章列表失败',
+            icon: 'error'
+          });
+        }
+      } catch (error) {
+        console.error("获取文章列表失败:", error);
         uni.showToast({
-          title: '获取文章列表失败11',
+          title: '获取文章列表失败',
           icon: 'error'
         });
       }
-      // 处理 res
-    } catch (error) {
-      console.error("获取文章列表失败:", error);
-      uni.showToast({
-        title: error,
-        icon: 'error'
-      })
-    }
-
-  },
-  methods: {
+    },
     goToArticleDetail(articleId) {
       uni.navigateTo({
         url: `/pages/community/articleDetail?id=${articleId}`
@@ -106,8 +100,9 @@ export default {
 
 .container {
   padding: 20px;
-
   .article-list {
+    height: calc(100vh - 100px); 
+    overflow-y: auto;
     .article-item {
       border: 1px solid #eee;
       border-radius: 10px;
@@ -137,9 +132,16 @@ export default {
       }
 
       .article-time {
+        display: flex;
+        justify-content: space-between;
         color: #999;
         font-size: 12px;
         margin-top: 10px;
+        
+        .iconfont {
+          font-size: 12px;
+          margin-left: 2px;
+        }
       }
     }
   }

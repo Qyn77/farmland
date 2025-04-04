@@ -48,6 +48,10 @@
 .container[data-v-a6ef5318] {
   padding: 20px;
 }
+.container .article-list[data-v-a6ef5318] {
+  height: calc(100vh - 100px);
+  overflow-y: auto;
+}
 .container .article-list .article-item[data-v-a6ef5318] {
   border: 1px solid #eee;
   border-radius: 10px;
@@ -74,9 +78,15 @@
   line-height: 1.4;
 }
 .container .article-list .article-item .article-time[data-v-a6ef5318] {
+  display: flex;
+  justify-content: space-between;
   color: #999;
   font-size: 12px;
   margin-top: 10px;
+}
+.container .article-list .article-item .article-time .iconfont[data-v-a6ef5318] {
+  font-size: 12px;
+  margin-left: 2px;
 }
 .container .publish-button[data-v-a6ef5318] {
   position: fixed;

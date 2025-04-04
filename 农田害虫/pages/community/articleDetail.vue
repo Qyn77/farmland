@@ -70,7 +70,7 @@ export default {
 		if (options.id) {
 			this.articleId = options.id;
 			// 调用方法获取文章详情
-			// this.fetchArticleDetail();
+			this.fetchArticleDetail();
 		} else {
 			uni.showToast({
 				title: '文章ID不存在',

@@ -48,6 +48,7 @@ export default {
 			e.preventDefault();
 			if (this.isLoading) return;
 			this.isLoading = true;
+
 			// 表单校验
 			if (!this.username || !this.password) {
 				uni.showToast({
@@ -57,66 +58,59 @@ export default {
 				this.isLoading = false;
 				return;
 			}
-			// 验证账号和密码
-			if (this.username === 'admin' && this.password === '123456') {
-				const userStore = useUserStore();
-				userStore.setUserInfo({
-					username: this.username
-				});
-				uni.showToast({
-					title: '登录成功',
-					icon: 'success'
-				});
-				uni.switchTab({
-					url: '/pages/home/home',
-					complete: () => {
-						this.isLoading = false;
-					}
-				});
-			} 
-			// 用户名和密码
-			const data = {
-				"username": this.username,
-				"password": this.password
-			}
-			// 请求结果
-			const res = await loginUser(data)
-			// 根据状态码进行判断
-			if (res.code === 200) {
-				// 存储token
-				const backendToken = res.token;
-				uni.setStorage({
-					key: 'token',
-					data: backendToken,
-					success: function () {
-						console.log('Token 存储成功');
-					},
-					fail: function (err) {
-						console.error('Token 存储失败:', err);
-					}
-				});
 
-				// 存储用户信息到Pinia
-				const accountStore = useAccountStore()
-				accountStore.setAccount(this.username)
-				console.log('用户信息已存储到 Pinia');
+			// 使用API登录，移除硬编码登录逻辑
+			try {
+				const data = {
+					"username": this.username,
+					"password": this.password
+				}
+				const res = await loginUser(data)
 
+				// 登录成功处理
+				if (res.code === 200) {
+					// 存储token
+					const backendToken = res.token;
+					uni.setStorage({
+						key: 'token',
+						data: backendToken,
+						success: function () {
+							console.log('Token 存储成功');
+						},
+						fail: function (err) {
+							console.error('Token 存储失败:', err);
+						}
+					});
+
+					// 存储用户信息到Pinia
+					const accountStore = useAccountStore()
+					accountStore.setAccount(this.username)
+					console.log('用户信息已存储到 Pinia');
+
+					uni.showToast({
+						title: '登录成功',
+						icon: 'success'
+					});
+					// 跳转首页
+					uni.switchTab({
+						url: '/pages/home/home',
+						complete: () => {
+							this.isLoading = false;
+						}
+					});
+				} else {
+					uni.showToast({
+						title: '账号或密码错误',
+						icon: 'none'
+					});
+				}
+			} catch (error) {
+				console.error('登录失败:', error);
 				uni.showToast({
-					title: '登录成功',
-					icon: 'success'
-				});
-				// 跳转首页
-				uni.switchTab({
-					url: '/pages/home/home',
-					complete: () => {
-						this.isLoading = false;
-					}
-				});
-			} else {
-				uni.showToast({
-					title: '账号或密码错误',
+					title: '登录失败，请检查网络',
 					icon: 'none'
 				});
+			} finally {
 				this.isLoading = false;
 			}
 		}

@@ -47,6 +47,9 @@
   border: none;
   outline: none;
 }
+.search-container .search-box .cancle-btn[data-v-07e72d3c] {
+  color: #777;
+}
 /* 新闻列表样式 */
 .news-scroll[data-v-07e72d3c] {
   max-height: 80%;

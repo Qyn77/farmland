@@ -1,6 +1,6 @@
 
-*[data-v-6f5de06a]{
-		box-sizing: border-box;
+*[data-v-6f5de06a] {
+  box-sizing: border-box;
 }
 .cropper-page[data-v-6f5de06a] {
   position: fixed;
@@ -26,8 +26,21 @@
 .crop-frame[data-v-6f5de06a] {
   position: absolute;
   border: 2px solid #fff;
-  box-shadow: 0 0 15px rgba(255,255,255,0.5);
-  pointer-events: auto; /* 启用触摸事件 */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  pointer-events: auto;
+}
+.guide-tip[data-v-6f5de06a] {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 20px;
+  margin: 0 50px;
 }
 .controls[data-v-6f5de06a] {
   position: fixed;
@@ -36,8 +49,18 @@
   right: 0;
   padding: 0 20px;
 }
+.slider-container[data-v-6f5de06a] {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+.slider-label[data-v-6f5de06a] {
+  color: white;
+  width: 80px;
+  font-size: 14px;
+}
 .size-slider[data-v-6f5de06a] {
-  margin: 10px 0;
+  flex: 1;
 }
 .confirm-btn[data-v-6f5de06a] {
   background: #4CD964;
@@ -45,4 +68,8 @@
   border-radius: 25px;
   height: 50px;
   line-height: 50px;
+}
+.confirm-btn[disabled][data-v-6f5de06a] {
+  background: #8ada9a;
+  color: rgba(255, 255, 255, 0.8);
 }

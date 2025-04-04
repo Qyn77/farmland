@@ -22,4 +22,6 @@
 }
 .login uni-button[data-v-d08ef7d4]{
 		width: 40%;
+		background-color: #fff;
+		opacity: 0.8;
 };

@@ -58,5 +58,7 @@
 	}
 	.login button{
 		width: 40%;
+		background-color: #fff;
+		opacity: 0.8;
 	};
 </style>

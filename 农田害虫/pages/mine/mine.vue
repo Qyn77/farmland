@@ -234,11 +234,13 @@ export default {
 }
 
 .logout-btn {
+	position: relative;
+	top: 10px;
     margin: 100rpx 40rpx;
     background-color: #2e7d32; /* 绿色按钮 */
     color: #fff;
     border-radius: 5px;
-    padding: 12px;
+    // padding: 12px;
     transition: background-color 0.3s ease;
 
     &:hover {

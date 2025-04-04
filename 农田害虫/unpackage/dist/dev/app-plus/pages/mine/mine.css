@@ -89,12 +89,13 @@
   height: 12px;
 }
 .logout-btn[data-v-7c2ebfa5] {
+  position: relative;
+  top: 10px;
   margin: 3.125rem 1.25rem;
   background-color: #2e7d32;
   /* 绿色按钮 */
   color: #fff;
   border-radius: 5px;
-  padding: 12px;
   transition: background-color 0.3s ease;
 }
 .logout-btn[data-v-7c2ebfa5]:hover {

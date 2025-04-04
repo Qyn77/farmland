@@ -9,7 +9,7 @@
                 <text></text>
                 <input v-model="searchKeyword" placeholder="请输入关键词搜索" placeholder-class="placeholder-style"
                     @input="handleSearchInput" />
-                <text v-if="searchKeyword" @click="clearSearch">X</text>
+                <text v-if="searchKeyword" @click="clearSearch" class="cancle-btn">×</text>
             </view>
         </view>
 
@@ -145,6 +145,10 @@ export default {
             border: none;
             outline: none;
         }
+		
+		.cancle-btn {
+			color: #777;
+		}
     }
 }
 

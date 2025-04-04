@@ -2,40 +2,36 @@
 <template>
   <view class="cropper-page">
     <view class="canvas-wrapper">
-      <canvas 
-        canvas-id="mainCanvas"
-        :style="{ width: canvasWidth + 'px', height: canvasHeight + 'px' }"
-        @touchstart="handleTouchStart"
-        @touchmove="handleTouchMove"
-        @touchend="handleTouchEnd"
-      ></canvas>
-      <view 
-        class="crop-mask"
-        @touchstart="handleFrameTouchStart"
-        @touchmove="handleFrameTouchMove"
-      >
-        <view 
-          class="crop-frame"
-          :style="{
-            width: frameSize + 'px',
-            height: frameSize + 'px',
-            left: frameX + 'px',
-            top: frameY + 'px'
-          }"
-        ></view>
+      <canvas canvas-id="mainCanvas" :style="{ width: canvasWidth + 'px', height: canvasHeight + 'px' }"
+        @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"></canvas>
+      <view class="crop-mask" @touchstart="handleFrameTouchStart" @touchmove="handleFrameTouchMove">
+        <view class="crop-frame" :style="{
+          width: frameSize + 'px',
+          height: frameSize + 'px',
+          left: frameX + 'px',
+          top: frameY + 'px'
+        }"></view>
+      </view>
+
+      <!-- 添加临时Canvas用于裁剪，设置为不可见 -->
+      <canvas canvas-id="tempCanvas"
+        :style="{ width: frameSize + 'px', height: frameSize + 'px', position: 'absolute', opacity: 0 }"></canvas>
+
+      <!-- 添加引导提示 -->
+      <view class="guide-tip" v-if="showGuide">
+        <text>拖动图片调整位置，拖动框调整区域</text>
       </view>
     </view>
 
     <view class="controls">
-      <slider 
-        :value="frameSize" 
-        :min="minFrameSize" 
-        :max="maxFrameSize" 
-        @changing="handleSizeChange"
-        activeColor="#4CD964"
-        class="size-slider"
-      />
-      <button class="confirm-btn" @click="handleConfirm">完成裁剪</button>
+      <view class="slider-container">
+        <text class="slider-label">调整大小</text>
+        <slider :value="frameSize" :min="minFrameSize" :max="maxFrameSize" @changing="handleSizeChange"
+          activeColor="#4CD964" class="size-slider" />
+      </view>
+      <button class="confirm-btn" @click="handleConfirm" :disabled="isProcessing">
+        {{ isProcessing ? '处理中...' : '完成裁剪' }}
+      </button>
     </view>
   </view>
 </template>
@@ -58,16 +54,39 @@ export default {
       imageHeight: 0,
       minFrameSize: 100,
       maxFrameSize: 375,
-      frameStartX: 0,  // 新增X轴起始点
+      frameStartX: 0,
       frameStartY: 0,
-      isMovingFrame: false
+      isMovingFrame: false,
+      showGuide: true, // 显示引导提示
+      isProcessing: false // 处理状态标记
     }
   },
   onLoad(options) {
     this.initScreenSize()
     this.canvasContext = uni.createCanvasContext('mainCanvas', this)
+    this.tempCanvasContext = uni.createCanvasContext('tempCanvas', this)
+
     if (options.imgPath) {
+      // 显示加载提示
+      uni.showLoading({
+        title: '加载图片...'
+      })
       this.initCanvas(decodeURIComponent(options.imgPath))
+        .then(() => {
+          uni.hideLoading()
+          // 3秒后隐藏引导
+          setTimeout(() => {
+            this.showGuide = false
+          }, 3000)
+        })
+        .catch(error => {
+          uni.hideLoading()
+          uni.showToast({
+            title: '图片加载失败',
+            icon: 'none'
+          })
+          console.error('图片加载失败:', error)
+        })
     }
   },
   methods: {
@@ -75,7 +94,7 @@ export default {
       const systemInfo = uni.getSystemInfoSync()
       this.canvasWidth = systemInfo.windowWidth
       this.canvasHeight = systemInfo.windowHeight - 100
-      this.maxFrameSize = this.canvasWidth  // 最大宽度等于屏幕宽度
+      this.maxFrameSize = Math.min(this.canvasWidth, this.canvasHeight * 0.7) // 限制最大框大小
     },
 
     async initCanvas(imgPath) {
@@ -86,14 +105,22 @@ export default {
       this.imageRatio = width / height
 
       const viewportRatio = this.canvasWidth / this.canvasHeight
-      this.scale = this.imageRatio > viewportRatio ? 
-        this.canvasWidth / width : 
+      this.scale = this.imageRatio > viewportRatio ?
+        this.canvasWidth / width :
         this.canvasHeight / height
 
       this.offsetX = (this.canvasWidth - width * this.scale) / 2
       this.offsetY = (this.canvasHeight - height * this.scale) / 2
 
-      this.frameSize = Math.min(this.maxFrameSize, this.canvasWidth * 0.8)
+      // 优化初始框大小：在确保不超出图像的情况下，取合适的框大小
+      const scaledImgWidth = width * this.scale
+      const scaledImgHeight = height * this.scale
+      this.frameSize = Math.min(
+        this.maxFrameSize,
+        scaledImgWidth * 0.8,
+        scaledImgHeight * 0.8
+      )
+
       this.frameX = (this.canvasWidth - this.frameSize) / 2
       this.frameY = (this.canvasHeight - this.frameSize) / 2
 
@@ -127,15 +154,15 @@ export default {
       const touch = e.touches[0]
       const deltaX = touch.clientX - this.touchStartX
       const deltaY = touch.clientY - this.touchStartY
-      
+
       const scaledWidth = this.imageWidth * this.scale
       const scaledHeight = this.imageHeight * this.scale
       const maxOffsetX = Math.max(0, (scaledWidth - this.canvasWidth) / 2)
       const maxOffsetY = Math.max(0, (scaledHeight - this.canvasHeight) / 2)
-      
+
       this.offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, this.offsetX + deltaX))
       this.offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, this.offsetY + deltaY))
-      
+
       this.touchStartX = touch.clientX
       this.touchStartY = touch.clientY
       this.drawImage()
@@ -160,7 +187,7 @@ export default {
         this.canvasWidth - this.frameSize,
         this.frameX + deltaX
       ))
-      
+
       const newY = Math.max(0, Math.min(
         this.canvasHeight - this.frameSize,
         this.frameY + deltaY
@@ -177,7 +204,7 @@ export default {
     handleSizeChange(e) {
       const oldCenterX = this.frameX + this.frameSize / 2
       this.frameSize = Math.min(e.detail.value, this.canvasWidth)
-      
+
       // 保持中心点不变的X轴计算
       this.frameX = oldCenterX - this.frameSize / 2
       this.frameX = Math.max(0, Math.min(
@@ -186,34 +213,99 @@ export default {
       ))
     },
 
+    handleTouchEnd() {
+      this.isMovingFrame = false
+    },
+
     async handleConfirm() {
+      if (this.isProcessing) return
+
+      this.isProcessing = true
+      uni.showLoading({
+        title: '处理中...'
+      })
+
       try {
+        // 计算裁剪区域相对于实际图像的坐标
+        const imgLeft = this.offsetX
+        const imgTop = this.offsetY
+        const imgWidth = this.imageWidth * this.scale
+        const imgHeight = this.imageHeight * this.scale
+
+        // 计算裁剪区域在原图上的比例位置
+        const frameRelativeX = (this.frameX - imgLeft) / imgWidth
+        const frameRelativeY = (this.frameY - imgTop) / imgHeight
+        const frameRelativeWidth = this.frameSize / imgWidth
+        const frameRelativeHeight = this.frameSize / imgHeight
+
+        // 计算在原图上的实际像素位置
+        const srcX = Math.max(0, Math.floor(frameRelativeX * this.imageWidth))
+        const srcY = Math.max(0, Math.floor(frameRelativeY * this.imageHeight))
+        const srcWidth = Math.min(
+          Math.floor(frameRelativeWidth * this.imageWidth),
+          this.imageWidth - srcX
+        )
+        const srcHeight = Math.min(
+          Math.floor(frameRelativeHeight * this.imageHeight),
+          this.imageHeight - srcY
+        )
+
+        console.log('裁剪参数:', {
+          图像位置: { x: imgLeft, y: imgTop, w: imgWidth, h: imgHeight },
+          框位置: { x: this.frameX, y: this.frameY, size: this.frameSize },
+          原图裁剪: { x: srcX, y: srcY, w: srcWidth, h: srcHeight }
+        })
+
+        // 在临时画布上绘制裁剪区域
+        this.tempCanvasContext.clearRect(0, 0, this.frameSize, this.frameSize)
+        this.tempCanvasContext.drawImage(
+          this.sourcePath,
+          srcX, srcY, srcWidth, srcHeight,
+          0, 0, this.frameSize, this.frameSize
+        )
+
+        // 等待绘制完成
+        await new Promise(resolve => {
+          this.tempCanvasContext.draw(false, resolve)
+        })
+
+        // 延迟一小段时间确保绘制完全完成
+        await new Promise(resolve => setTimeout(resolve, 100))
+
+        // 导出裁剪后的图片
         const res = await new Promise((resolve, reject) => {
           uni.canvasToTempFilePath({
-            canvasId: 'mainCanvas',
-            x: this.frameX - this.offsetX,
-            y: this.frameY - this.offsetY,
-            width: this.frameSize,
-            height: this.frameSize,
-            destWidth: 800,
-            destHeight: 800,
+            canvasId: 'tempCanvas',
+            destWidth: 300,
+            destHeight: 300,
             fileType: 'png',
-            quality: 0.9,
+            quality: 1.0,
             success: resolve,
             fail: reject
           }, this)
         })
 
+        uni.hideLoading()
         uni.$emit('avatarCropped', res.tempFilePath)
         uni.navigateBack()
       } catch (error) {
-        uni.showToast({ title: '裁剪失败', icon: 'none' })
+        uni.hideLoading()
+        console.error('裁剪失败:', error)
+        uni.showToast({
+          title: '裁剪失败，请重试',
+          icon: 'none'
+        })
+        this.isProcessing = false
       }
     },
 
     getImageInfo(path) {
-      return new Promise(resolve => {
-        uni.getImageInfo({ src: path, success: resolve })
+      return new Promise((resolve, reject) => {
+        uni.getImageInfo({
+          src: path,
+          success: resolve,
+          fail: reject
+        })
       })
     }
   }
@@ -221,9 +313,10 @@ export default {
 </script>
 
 <style scoped>
-	*{
-		box-sizing: border-box;
-	}
+* {
+  box-sizing: border-box;
+}
+
 .cropper-page {
   position: fixed;
   top: 0;
@@ -251,8 +344,22 @@ export default {
 .crop-frame {
   position: absolute;
   border: 2px solid #fff;
-  box-shadow: 0 0 15px rgba(255,255,255,0.5);
-  pointer-events: auto; /* 启用触摸事件 */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  pointer-events: auto;
+}
+
+.guide-tip {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 20px;
+  margin: 0 50px;
 }
 
 .controls {
@@ -263,8 +370,20 @@ export default {
   padding: 0 20px;
 }
 
+.slider-container {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.slider-label {
+  color: white;
+  width: 80px;
+  font-size: 14px;
+}
+
 .size-slider {
-  margin: 10px 0;
+  flex: 1;
 }
 
 .confirm-btn {
@@ -273,5 +392,10 @@ export default {
   border-radius: 25px;
   height: 50px;
   line-height: 50px;
+}
+
+.confirm-btn[disabled] {
+  background: #8ada9a;
+  color: rgba(255, 255, 255, 0.8);
 }
 </style>

@@ -38,7 +38,7 @@ if (uni.restoreGlobal) {
     }
     return target;
   };
-  const _sfc_main$u = {
+  const _sfc_main$t = {
     data() {
       return {};
     },
@@ -57,7 +57,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("view", { class: "back_on" }, [
         vue.createElementVNode("view", { class: "login" }, [
@@ -71,7 +71,7 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesLoginIndex = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$t], ["__scopeId", "data-v-d08ef7d4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/index.vue"]]);
+  const PagesLoginIndex = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$s], ["__scopeId", "data-v-d08ef7d4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/index.vue"]]);
   function formatAppLog(type, filename, ...args) {
     if (uni.__log__) {
       uni.__log__(type, filename, ...args);
@@ -79,2439 +79,1677 @@ if (uni.restoreGlobal) {
       console[type].apply(console, [...args, filename]);
     }
   }
-  function bind(fn, thisArg) {
-    return function wrap() {
-      return fn.apply(thisArg, arguments);
+  const baseURL = "http://123.249.36.252:8081";
+  const pendingRequests = /* @__PURE__ */ new Map();
+  const generateRequestKey = (config) => {
+    const { url, method, data } = config;
+    return `${method}_${url}_${JSON.stringify(data || {})}`;
+  };
+  const addPendingRequest = (config, requestTask) => {
+    const requestKey = generateRequestKey(config);
+    pendingRequests.set(requestKey, requestTask);
+  };
+  const removePendingRequest = (config) => {
+    const requestKey = generateRequestKey(config);
+    pendingRequests.delete(requestKey);
+  };
+  const cancelDuplicateRequest = (config) => {
+    const requestKey = generateRequestKey(config);
+    if (pendingRequests.has(requestKey)) {
+      const requestTask = pendingRequests.get(requestKey);
+      requestTask.abort();
+      pendingRequests.delete(requestKey);
+    }
+  };
+  const handleError = (error, reject) => {
+    formatAppLog("error", "at utils/request.js:55", "请求失败详情:", error);
+    let message = "网络请求失败";
+    if (error.errMsg) {
+      if (error.errMsg.includes("timeout")) {
+        message = "请求超时，请检查网络";
+      } else if (error.errMsg.includes("fail")) {
+        message = "网络连接失败，请检查网络设置";
+      }
+    }
+    uni.showToast({
+      title: message,
+      icon: "none",
+      duration: 2e3
+    });
+    reject(error);
+  };
+  const request = (options) => {
+    const config = {
+      url: options.url,
+      method: options.method || "GET",
+      data: options.data,
+      timeout: options.timeout || 3e4,
+      // 默认30秒超时
+      cancelDuplicate: options.cancelDuplicate !== false,
+      // 默认取消重复请求
+      showLoading: options.showLoading || false,
+      // 是否显示loading
+      loadingText: options.loadingText || "加载中...",
+      // loading文字
+      retry: options.retry || 0,
+      // 重试次数
+      retryDelay: options.retryDelay || 1e3,
+      // 重试延迟
+      cache: options.cache || false
+      // 是否缓存结果
     };
-  }
-  const { toString } = Object.prototype;
-  const { getPrototypeOf } = Object;
-  const kindOf = /* @__PURE__ */ ((cache) => (thing) => {
-    const str = toString.call(thing);
-    return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
-  })(/* @__PURE__ */ Object.create(null));
-  const kindOfTest = (type) => {
-    type = type.toLowerCase();
-    return (thing) => kindOf(thing) === type;
-  };
-  const typeOfTest = (type) => (thing) => typeof thing === type;
-  const { isArray } = Array;
-  const isUndefined = typeOfTest("undefined");
-  function isBuffer(val) {
-    return val !== null && !isUndefined(val) && val.constructor !== null && !isUndefined(val.constructor) && isFunction(val.constructor.isBuffer) && val.constructor.isBuffer(val);
-  }
-  const isArrayBuffer = kindOfTest("ArrayBuffer");
-  function isArrayBufferView(val) {
-    let result;
-    if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView) {
-      result = ArrayBuffer.isView(val);
-    } else {
-      result = val && val.buffer && isArrayBuffer(val.buffer);
-    }
-    return result;
-  }
-  const isString = typeOfTest("string");
-  const isFunction = typeOfTest("function");
-  const isNumber = typeOfTest("number");
-  const isObject = (thing) => thing !== null && typeof thing === "object";
-  const isBoolean = (thing) => thing === true || thing === false;
-  const isPlainObject = (val) => {
-    if (kindOf(val) !== "object") {
-      return false;
-    }
-    const prototype2 = getPrototypeOf(val);
-    return (prototype2 === null || prototype2 === Object.prototype || Object.getPrototypeOf(prototype2) === null) && !(Symbol.toStringTag in val) && !(Symbol.iterator in val);
-  };
-  const isDate = kindOfTest("Date");
-  const isFile = kindOfTest("File");
-  const isBlob = kindOfTest("Blob");
-  const isFileList = kindOfTest("FileList");
-  const isStream = (val) => isObject(val) && isFunction(val.pipe);
-  const isFormData = (thing) => {
-    let kind;
-    return thing && (typeof FormData === "function" && thing instanceof FormData || isFunction(thing.append) && ((kind = kindOf(thing)) === "formdata" || // detect form-data instance
-    kind === "object" && isFunction(thing.toString) && thing.toString() === "[object FormData]"));
-  };
-  const isURLSearchParams = kindOfTest("URLSearchParams");
-  const [isReadableStream, isRequest, isResponse, isHeaders] = ["ReadableStream", "Request", "Response", "Headers"].map(kindOfTest);
-  const trim = (str) => str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
-  function forEach(obj, fn, { allOwnKeys = false } = {}) {
-    if (obj === null || typeof obj === "undefined") {
-      return;
-    }
-    let i;
-    let l;
-    if (typeof obj !== "object") {
-      obj = [obj];
-    }
-    if (isArray(obj)) {
-      for (i = 0, l = obj.length; i < l; i++) {
-        fn.call(null, obj[i], i, obj);
-      }
-    } else {
-      const keys = allOwnKeys ? Object.getOwnPropertyNames(obj) : Object.keys(obj);
-      const len = keys.length;
-      let key;
-      for (i = 0; i < len; i++) {
-        key = keys[i];
-        fn.call(null, obj[key], key, obj);
-      }
-    }
-  }
-  function findKey(obj, key) {
-    key = key.toLowerCase();
-    const keys = Object.keys(obj);
-    let i = keys.length;
-    let _key;
-    while (i-- > 0) {
-      _key = keys[i];
-      if (key === _key.toLowerCase()) {
-        return _key;
-      }
-    }
-    return null;
-  }
-  const _global = (() => {
-    if (typeof globalThis !== "undefined")
-      return globalThis;
-    return typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : global;
-  })();
-  const isContextDefined = (context) => !isUndefined(context) && context !== _global;
-  function merge() {
-    const { caseless } = isContextDefined(this) && this || {};
-    const result = {};
-    const assignValue = (val, key) => {
-      const targetKey = caseless && findKey(result, key) || key;
-      if (isPlainObject(result[targetKey]) && isPlainObject(val)) {
-        result[targetKey] = merge(result[targetKey], val);
-      } else if (isPlainObject(val)) {
-        result[targetKey] = merge({}, val);
-      } else if (isArray(val)) {
-        result[targetKey] = val.slice();
-      } else {
-        result[targetKey] = val;
-      }
-    };
-    for (let i = 0, l = arguments.length; i < l; i++) {
-      arguments[i] && forEach(arguments[i], assignValue);
-    }
-    return result;
-  }
-  const extend = (a, b, thisArg, { allOwnKeys } = {}) => {
-    forEach(b, (val, key) => {
-      if (thisArg && isFunction(val)) {
-        a[key] = bind(val, thisArg);
-      } else {
-        a[key] = val;
-      }
-    }, { allOwnKeys });
-    return a;
-  };
-  const stripBOM = (content) => {
-    if (content.charCodeAt(0) === 65279) {
-      content = content.slice(1);
-    }
-    return content;
-  };
-  const inherits = (constructor, superConstructor, props, descriptors2) => {
-    constructor.prototype = Object.create(superConstructor.prototype, descriptors2);
-    constructor.prototype.constructor = constructor;
-    Object.defineProperty(constructor, "super", {
-      value: superConstructor.prototype
-    });
-    props && Object.assign(constructor.prototype, props);
-  };
-  const toFlatObject = (sourceObj, destObj, filter, propFilter) => {
-    let props;
-    let i;
-    let prop;
-    const merged = {};
-    destObj = destObj || {};
-    if (sourceObj == null)
-      return destObj;
-    do {
-      props = Object.getOwnPropertyNames(sourceObj);
-      i = props.length;
-      while (i-- > 0) {
-        prop = props[i];
-        if ((!propFilter || propFilter(prop, sourceObj, destObj)) && !merged[prop]) {
-          destObj[prop] = sourceObj[prop];
-          merged[prop] = true;
-        }
-      }
-      sourceObj = filter !== false && getPrototypeOf(sourceObj);
-    } while (sourceObj && (!filter || filter(sourceObj, destObj)) && sourceObj !== Object.prototype);
-    return destObj;
-  };
-  const endsWith = (str, searchString, position) => {
-    str = String(str);
-    if (position === void 0 || position > str.length) {
-      position = str.length;
-    }
-    position -= searchString.length;
-    const lastIndex = str.indexOf(searchString, position);
-    return lastIndex !== -1 && lastIndex === position;
-  };
-  const toArray = (thing) => {
-    if (!thing)
-      return null;
-    if (isArray(thing))
-      return thing;
-    let i = thing.length;
-    if (!isNumber(i))
-      return null;
-    const arr = new Array(i);
-    while (i-- > 0) {
-      arr[i] = thing[i];
-    }
-    return arr;
-  };
-  const isTypedArray = /* @__PURE__ */ ((TypedArray) => {
-    return (thing) => {
-      return TypedArray && thing instanceof TypedArray;
-    };
-  })(typeof Uint8Array !== "undefined" && getPrototypeOf(Uint8Array));
-  const forEachEntry = (obj, fn) => {
-    const generator = obj && obj[Symbol.iterator];
-    const iterator = generator.call(obj);
-    let result;
-    while ((result = iterator.next()) && !result.done) {
-      const pair = result.value;
-      fn.call(obj, pair[0], pair[1]);
-    }
-  };
-  const matchAll = (regExp, str) => {
-    let matches;
-    const arr = [];
-    while ((matches = regExp.exec(str)) !== null) {
-      arr.push(matches);
-    }
-    return arr;
-  };
-  const isHTMLForm = kindOfTest("HTMLFormElement");
-  const toCamelCase = (str) => {
-    return str.toLowerCase().replace(
-      /[-_\s]([a-z\d])(\w*)/g,
-      function replacer(m, p1, p2) {
-        return p1.toUpperCase() + p2;
-      }
-    );
-  };
-  const hasOwnProperty = (({ hasOwnProperty: hasOwnProperty2 }) => (obj, prop) => hasOwnProperty2.call(obj, prop))(Object.prototype);
-  const isRegExp = kindOfTest("RegExp");
-  const reduceDescriptors = (obj, reducer) => {
-    const descriptors2 = Object.getOwnPropertyDescriptors(obj);
-    const reducedDescriptors = {};
-    forEach(descriptors2, (descriptor, name) => {
-      let ret;
-      if ((ret = reducer(descriptor, name, obj)) !== false) {
-        reducedDescriptors[name] = ret || descriptor;
-      }
-    });
-    Object.defineProperties(obj, reducedDescriptors);
-  };
-  const freezeMethods = (obj) => {
-    reduceDescriptors(obj, (descriptor, name) => {
-      if (isFunction(obj) && ["arguments", "caller", "callee"].indexOf(name) !== -1) {
-        return false;
-      }
-      const value = obj[name];
-      if (!isFunction(value))
-        return;
-      descriptor.enumerable = false;
-      if ("writable" in descriptor) {
-        descriptor.writable = false;
-        return;
-      }
-      if (!descriptor.set) {
-        descriptor.set = () => {
-          throw Error("Can not rewrite read-only method '" + name + "'");
-        };
-      }
-    });
-  };
-  const toObjectSet = (arrayOrString, delimiter) => {
-    const obj = {};
-    const define = (arr) => {
-      arr.forEach((value) => {
-        obj[value] = true;
-      });
-    };
-    isArray(arrayOrString) ? define(arrayOrString) : define(String(arrayOrString).split(delimiter));
-    return obj;
-  };
-  const noop = () => {
-  };
-  const toFiniteNumber = (value, defaultValue) => {
-    return value != null && Number.isFinite(value = +value) ? value : defaultValue;
-  };
-  const ALPHA = "abcdefghijklmnopqrstuvwxyz";
-  const DIGIT = "0123456789";
-  const ALPHABET = {
-    DIGIT,
-    ALPHA,
-    ALPHA_DIGIT: ALPHA + ALPHA.toUpperCase() + DIGIT
-  };
-  const generateString = (size = 16, alphabet = ALPHABET.ALPHA_DIGIT) => {
-    let str = "";
-    const { length } = alphabet;
-    while (size--) {
-      str += alphabet[Math.random() * length | 0];
-    }
-    return str;
-  };
-  function isSpecCompliantForm(thing) {
-    return !!(thing && isFunction(thing.append) && thing[Symbol.toStringTag] === "FormData" && thing[Symbol.iterator]);
-  }
-  const toJSONObject = (obj) => {
-    const stack = new Array(10);
-    const visit = (source, i) => {
-      if (isObject(source)) {
-        if (stack.indexOf(source) >= 0) {
-          return;
-        }
-        if (!("toJSON" in source)) {
-          stack[i] = source;
-          const target = isArray(source) ? [] : {};
-          forEach(source, (value, key) => {
-            const reducedValue = visit(value, i + 1);
-            !isUndefined(reducedValue) && (target[key] = reducedValue);
-          });
-          stack[i] = void 0;
-          return target;
-        }
-      }
-      return source;
-    };
-    return visit(obj, 0);
-  };
-  const isAsyncFn = kindOfTest("AsyncFunction");
-  const isThenable = (thing) => thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch);
-  const _setImmediate = ((setImmediateSupported, postMessageSupported) => {
-    if (setImmediateSupported) {
-      return setImmediate;
-    }
-    return postMessageSupported ? ((token, callbacks) => {
-      _global.addEventListener("message", ({ source, data }) => {
-        if (source === _global && data === token) {
-          callbacks.length && callbacks.shift()();
-        }
-      }, false);
-      return (cb) => {
-        callbacks.push(cb);
-        _global.postMessage(token, "*");
-      };
-    })(`axios@${Math.random()}`, []) : (cb) => setTimeout(cb);
-  })(
-    typeof setImmediate === "function",
-    isFunction(_global.postMessage)
-  );
-  const asap = typeof queueMicrotask !== "undefined" ? queueMicrotask.bind(_global) : typeof process !== "undefined" && process.nextTick || _setImmediate;
-  const utils$1 = {
-    isArray,
-    isArrayBuffer,
-    isBuffer,
-    isFormData,
-    isArrayBufferView,
-    isString,
-    isNumber,
-    isBoolean,
-    isObject,
-    isPlainObject,
-    isReadableStream,
-    isRequest,
-    isResponse,
-    isHeaders,
-    isUndefined,
-    isDate,
-    isFile,
-    isBlob,
-    isRegExp,
-    isFunction,
-    isStream,
-    isURLSearchParams,
-    isTypedArray,
-    isFileList,
-    forEach,
-    merge,
-    extend,
-    trim,
-    stripBOM,
-    inherits,
-    toFlatObject,
-    kindOf,
-    kindOfTest,
-    endsWith,
-    toArray,
-    forEachEntry,
-    matchAll,
-    isHTMLForm,
-    hasOwnProperty,
-    hasOwnProp: hasOwnProperty,
-    // an alias to avoid ESLint no-prototype-builtins detection
-    reduceDescriptors,
-    freezeMethods,
-    toObjectSet,
-    toCamelCase,
-    noop,
-    toFiniteNumber,
-    findKey,
-    global: _global,
-    isContextDefined,
-    ALPHABET,
-    generateString,
-    isSpecCompliantForm,
-    toJSONObject,
-    isAsyncFn,
-    isThenable,
-    setImmediate: _setImmediate,
-    asap
-  };
-  function AxiosError(message, code, config, request, response) {
-    Error.call(this);
-    if (Error.captureStackTrace) {
-      Error.captureStackTrace(this, this.constructor);
-    } else {
-      this.stack = new Error().stack;
-    }
-    this.message = message;
-    this.name = "AxiosError";
-    code && (this.code = code);
-    config && (this.config = config);
-    request && (this.request = request);
-    if (response) {
-      this.response = response;
-      this.status = response.status ? response.status : null;
-    }
-  }
-  utils$1.inherits(AxiosError, Error, {
-    toJSON: function toJSON() {
-      return {
-        // Standard
-        message: this.message,
-        name: this.name,
-        // Microsoft
-        description: this.description,
-        number: this.number,
-        // Mozilla
-        fileName: this.fileName,
-        lineNumber: this.lineNumber,
-        columnNumber: this.columnNumber,
-        stack: this.stack,
-        // Axios
-        config: utils$1.toJSONObject(this.config),
-        code: this.code,
-        status: this.status
-      };
-    }
-  });
-  const prototype$1 = AxiosError.prototype;
-  const descriptors = {};
-  [
-    "ERR_BAD_OPTION_VALUE",
-    "ERR_BAD_OPTION",
-    "ECONNABORTED",
-    "ETIMEDOUT",
-    "ERR_NETWORK",
-    "ERR_FR_TOO_MANY_REDIRECTS",
-    "ERR_DEPRECATED",
-    "ERR_BAD_RESPONSE",
-    "ERR_BAD_REQUEST",
-    "ERR_CANCELED",
-    "ERR_NOT_SUPPORT",
-    "ERR_INVALID_URL"
-    // eslint-disable-next-line func-names
-  ].forEach((code) => {
-    descriptors[code] = { value: code };
-  });
-  Object.defineProperties(AxiosError, descriptors);
-  Object.defineProperty(prototype$1, "isAxiosError", { value: true });
-  AxiosError.from = (error, code, config, request, response, customProps) => {
-    const axiosError = Object.create(prototype$1);
-    utils$1.toFlatObject(error, axiosError, function filter(obj) {
-      return obj !== Error.prototype;
-    }, (prop) => {
-      return prop !== "isAxiosError";
-    });
-    AxiosError.call(axiosError, error.message, code, config, request, response);
-    axiosError.cause = error;
-    axiosError.name = error.name;
-    customProps && Object.assign(axiosError, customProps);
-    return axiosError;
-  };
-  const httpAdapter = null;
-  function isVisitable(thing) {
-    return utils$1.isPlainObject(thing) || utils$1.isArray(thing);
-  }
-  function removeBrackets(key) {
-    return utils$1.endsWith(key, "[]") ? key.slice(0, -2) : key;
-  }
-  function renderKey(path, key, dots) {
-    if (!path)
-      return key;
-    return path.concat(key).map(function each(token, i) {
-      token = removeBrackets(token);
-      return !dots && i ? "[" + token + "]" : token;
-    }).join(dots ? "." : "");
-  }
-  function isFlatArray(arr) {
-    return utils$1.isArray(arr) && !arr.some(isVisitable);
-  }
-  const predicates = utils$1.toFlatObject(utils$1, {}, null, function filter(prop) {
-    return /^is[A-Z]/.test(prop);
-  });
-  function toFormData(obj, formData, options) {
-    if (!utils$1.isObject(obj)) {
-      throw new TypeError("target must be an object");
-    }
-    formData = formData || new FormData();
-    options = utils$1.toFlatObject(options, {
-      metaTokens: true,
-      dots: false,
-      indexes: false
-    }, false, function defined(option, source) {
-      return !utils$1.isUndefined(source[option]);
-    });
-    const metaTokens = options.metaTokens;
-    const visitor = options.visitor || defaultVisitor;
-    const dots = options.dots;
-    const indexes = options.indexes;
-    const _Blob = options.Blob || typeof Blob !== "undefined" && Blob;
-    const useBlob = _Blob && utils$1.isSpecCompliantForm(formData);
-    if (!utils$1.isFunction(visitor)) {
-      throw new TypeError("visitor must be a function");
-    }
-    function convertValue(value) {
-      if (value === null)
-        return "";
-      if (utils$1.isDate(value)) {
-        return value.toISOString();
-      }
-      if (!useBlob && utils$1.isBlob(value)) {
-        throw new AxiosError("Blob is not supported. Use a Buffer instead.");
-      }
-      if (utils$1.isArrayBuffer(value) || utils$1.isTypedArray(value)) {
-        return useBlob && typeof Blob === "function" ? new Blob([value]) : Buffer.from(value);
-      }
-      return value;
-    }
-    function defaultVisitor(value, key, path) {
-      let arr = value;
-      if (value && !path && typeof value === "object") {
-        if (utils$1.endsWith(key, "{}")) {
-          key = metaTokens ? key : key.slice(0, -2);
-          value = JSON.stringify(value);
-        } else if (utils$1.isArray(value) && isFlatArray(value) || (utils$1.isFileList(value) || utils$1.endsWith(key, "[]")) && (arr = utils$1.toArray(value))) {
-          key = removeBrackets(key);
-          arr.forEach(function each(el, index) {
-            !(utils$1.isUndefined(el) || el === null) && formData.append(
-              // eslint-disable-next-line no-nested-ternary
-              indexes === true ? renderKey([key], index, dots) : indexes === null ? key : key + "[]",
-              convertValue(el)
-            );
-          });
-          return false;
-        }
-      }
-      if (isVisitable(value)) {
-        return true;
-      }
-      formData.append(renderKey(path, key, dots), convertValue(value));
-      return false;
-    }
-    const stack = [];
-    const exposedHelpers = Object.assign(predicates, {
-      defaultVisitor,
-      convertValue,
-      isVisitable
-    });
-    function build(value, path) {
-      if (utils$1.isUndefined(value))
-        return;
-      if (stack.indexOf(value) !== -1) {
-        throw Error("Circular reference detected in " + path.join("."));
-      }
-      stack.push(value);
-      utils$1.forEach(value, function each(el, key) {
-        const result = !(utils$1.isUndefined(el) || el === null) && visitor.call(
-          formData,
-          el,
-          utils$1.isString(key) ? key.trim() : key,
-          path,
-          exposedHelpers
-        );
-        if (result === true) {
-          build(el, path ? path.concat(key) : [key]);
-        }
-      });
-      stack.pop();
-    }
-    if (!utils$1.isObject(obj)) {
-      throw new TypeError("data must be an object");
-    }
-    build(obj);
-    return formData;
-  }
-  function encode$1(str) {
-    const charMap = {
-      "!": "%21",
-      "'": "%27",
-      "(": "%28",
-      ")": "%29",
-      "~": "%7E",
-      "%20": "+",
-      "%00": "\0"
-    };
-    return encodeURIComponent(str).replace(/[!'()~]|%20|%00/g, function replacer(match) {
-      return charMap[match];
-    });
-  }
-  function AxiosURLSearchParams(params, options) {
-    this._pairs = [];
-    params && toFormData(params, this, options);
-  }
-  const prototype = AxiosURLSearchParams.prototype;
-  prototype.append = function append(name, value) {
-    this._pairs.push([name, value]);
-  };
-  prototype.toString = function toString2(encoder) {
-    const _encode = encoder ? function(value) {
-      return encoder.call(this, value, encode$1);
-    } : encode$1;
-    return this._pairs.map(function each(pair) {
-      return _encode(pair[0]) + "=" + _encode(pair[1]);
-    }, "").join("&");
-  };
-  function encode(val) {
-    return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+").replace(/%5B/gi, "[").replace(/%5D/gi, "]");
-  }
-  function buildURL(url, params, options) {
-    if (!params) {
-      return url;
-    }
-    const _encode = options && options.encode || encode;
-    if (utils$1.isFunction(options)) {
-      options = {
-        serialize: options
-      };
-    }
-    const serializeFn = options && options.serialize;
-    let serializedParams;
-    if (serializeFn) {
-      serializedParams = serializeFn(params, options);
-    } else {
-      serializedParams = utils$1.isURLSearchParams(params) ? params.toString() : new AxiosURLSearchParams(params, options).toString(_encode);
-    }
-    if (serializedParams) {
-      const hashmarkIndex = url.indexOf("#");
-      if (hashmarkIndex !== -1) {
-        url = url.slice(0, hashmarkIndex);
-      }
-      url += (url.indexOf("?") === -1 ? "?" : "&") + serializedParams;
-    }
-    return url;
-  }
-  class InterceptorManager {
-    constructor() {
-      this.handlers = [];
-    }
-    /**
-     * Add a new interceptor to the stack
-     *
-     * @param {Function} fulfilled The function to handle `then` for a `Promise`
-     * @param {Function} rejected The function to handle `reject` for a `Promise`
-     *
-     * @return {Number} An ID used to remove interceptor later
-     */
-    use(fulfilled, rejected, options) {
-      this.handlers.push({
-        fulfilled,
-        rejected,
-        synchronous: options ? options.synchronous : false,
-        runWhen: options ? options.runWhen : null
-      });
-      return this.handlers.length - 1;
-    }
-    /**
-     * Remove an interceptor from the stack
-     *
-     * @param {Number} id The ID that was returned by `use`
-     *
-     * @returns {Boolean} `true` if the interceptor was removed, `false` otherwise
-     */
-    eject(id) {
-      if (this.handlers[id]) {
-        this.handlers[id] = null;
-      }
-    }
-    /**
-     * Clear all interceptors from the stack
-     *
-     * @returns {void}
-     */
-    clear() {
-      if (this.handlers) {
-        this.handlers = [];
-      }
-    }
-    /**
-     * Iterate over all the registered interceptors
-     *
-     * This method is particularly useful for skipping over any
-     * interceptors that may have become `null` calling `eject`.
-     *
-     * @param {Function} fn The function to call for each interceptor
-     *
-     * @returns {void}
-     */
-    forEach(fn) {
-      utils$1.forEach(this.handlers, function forEachHandler(h) {
-        if (h !== null) {
-          fn(h);
-        }
-      });
-    }
-  }
-  const transitionalDefaults = {
-    silentJSONParsing: true,
-    forcedJSONParsing: true,
-    clarifyTimeoutError: false
-  };
-  const URLSearchParams$1 = typeof URLSearchParams !== "undefined" ? URLSearchParams : AxiosURLSearchParams;
-  const FormData$1 = typeof FormData !== "undefined" ? FormData : null;
-  const Blob$1 = typeof Blob !== "undefined" ? Blob : null;
-  const platform$1 = {
-    isBrowser: true,
-    classes: {
-      URLSearchParams: URLSearchParams$1,
-      FormData: FormData$1,
-      Blob: Blob$1
-    },
-    protocols: ["http", "https", "file", "blob", "url", "data"]
-  };
-  const hasBrowserEnv = typeof window !== "undefined" && typeof document !== "undefined";
-  const _navigator = typeof navigator === "object" && navigator || void 0;
-  const hasStandardBrowserEnv = hasBrowserEnv && (!_navigator || ["ReactNative", "NativeScript", "NS"].indexOf(_navigator.product) < 0);
-  const hasStandardBrowserWebWorkerEnv = (() => {
-    return typeof WorkerGlobalScope !== "undefined" && // eslint-disable-next-line no-undef
-    self instanceof WorkerGlobalScope && typeof self.importScripts === "function";
-  })();
-  const origin = hasBrowserEnv && window.location.href || "http://localhost";
-  const utils = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-    __proto__: null,
-    hasBrowserEnv,
-    hasStandardBrowserEnv,
-    hasStandardBrowserWebWorkerEnv,
-    navigator: _navigator,
-    origin
-  }, Symbol.toStringTag, { value: "Module" }));
-  const platform = {
-    ...utils,
-    ...platform$1
-  };
-  function toURLEncodedForm(data, options) {
-    return toFormData(data, new platform.classes.URLSearchParams(), Object.assign({
-      visitor: function(value, key, path, helpers) {
-        if (platform.isNode && utils$1.isBuffer(value)) {
-          this.append(key, value.toString("base64"));
-          return false;
-        }
-        return helpers.defaultVisitor.apply(this, arguments);
-      }
-    }, options));
-  }
-  function parsePropPath(name) {
-    return utils$1.matchAll(/\w+|\[(\w*)]/g, name).map((match) => {
-      return match[0] === "[]" ? "" : match[1] || match[0];
-    });
-  }
-  function arrayToObject(arr) {
-    const obj = {};
-    const keys = Object.keys(arr);
-    let i;
-    const len = keys.length;
-    let key;
-    for (i = 0; i < len; i++) {
-      key = keys[i];
-      obj[key] = arr[key];
-    }
-    return obj;
-  }
-  function formDataToJSON(formData) {
-    function buildPath(path, value, target, index) {
-      let name = path[index++];
-      if (name === "__proto__")
-        return true;
-      const isNumericKey = Number.isFinite(+name);
-      const isLast = index >= path.length;
-      name = !name && utils$1.isArray(target) ? target.length : name;
-      if (isLast) {
-        if (utils$1.hasOwnProp(target, name)) {
-          target[name] = [target[name], value];
+    const fullUrl = baseURL + config.url;
+    formatAppLog("log", "at utils/request.js:100", `[请求开始] ${config.method} ${fullUrl}`, config.data || "");
+    if (config.cache) {
+      const cacheKey = `request_cache_${generateRequestKey(config)}`;
+      const cacheData = uni.getStorageSync(cacheKey);
+      if (cacheData) {
+        const { data, expireTime } = JSON.parse(cacheData);
+        if (expireTime > Date.now()) {
+          formatAppLog("log", "at utils/request.js:109", `[请求缓存] 使用缓存数据: ${config.url}`);
+          return Promise.resolve(data);
         } else {
-          target[name] = value;
-        }
-        return !isNumericKey;
-      }
-      if (!target[name] || !utils$1.isObject(target[name])) {
-        target[name] = [];
-      }
-      const result = buildPath(path, value, target[name], index);
-      if (result && utils$1.isArray(target[name])) {
-        target[name] = arrayToObject(target[name]);
-      }
-      return !isNumericKey;
-    }
-    if (utils$1.isFormData(formData) && utils$1.isFunction(formData.entries)) {
-      const obj = {};
-      utils$1.forEachEntry(formData, (name, value) => {
-        buildPath(parsePropPath(name), value, obj, 0);
-      });
-      return obj;
-    }
-    return null;
-  }
-  function stringifySafely(rawValue, parser, encoder) {
-    if (utils$1.isString(rawValue)) {
-      try {
-        (parser || JSON.parse)(rawValue);
-        return utils$1.trim(rawValue);
-      } catch (e) {
-        if (e.name !== "SyntaxError") {
-          throw e;
+          uni.removeStorageSync(cacheKey);
         }
       }
     }
-    return (encoder || JSON.stringify)(rawValue);
-  }
-  const defaults = {
-    transitional: transitionalDefaults,
-    adapter: ["xhr", "http", "fetch"],
-    transformRequest: [function transformRequest(data, headers) {
-      const contentType = headers.getContentType() || "";
-      const hasJSONContentType = contentType.indexOf("application/json") > -1;
-      const isObjectPayload = utils$1.isObject(data);
-      if (isObjectPayload && utils$1.isHTMLForm(data)) {
-        data = new FormData(data);
-      }
-      const isFormData2 = utils$1.isFormData(data);
-      if (isFormData2) {
-        return hasJSONContentType ? JSON.stringify(formDataToJSON(data)) : data;
-      }
-      if (utils$1.isArrayBuffer(data) || utils$1.isBuffer(data) || utils$1.isStream(data) || utils$1.isFile(data) || utils$1.isBlob(data) || utils$1.isReadableStream(data)) {
-        return data;
-      }
-      if (utils$1.isArrayBufferView(data)) {
-        return data.buffer;
-      }
-      if (utils$1.isURLSearchParams(data)) {
-        headers.setContentType("application/x-www-form-urlencoded;charset=utf-8", false);
-        return data.toString();
-      }
-      let isFileList2;
-      if (isObjectPayload) {
-        if (contentType.indexOf("application/x-www-form-urlencoded") > -1) {
-          return toURLEncodedForm(data, this.formSerializer).toString();
-        }
-        if ((isFileList2 = utils$1.isFileList(data)) || contentType.indexOf("multipart/form-data") > -1) {
-          const _FormData = this.env && this.env.FormData;
-          return toFormData(
-            isFileList2 ? { "files[]": data } : data,
-            _FormData && new _FormData(),
-            this.formSerializer
-          );
-        }
-      }
-      if (isObjectPayload || hasJSONContentType) {
-        headers.setContentType("application/json", false);
-        return stringifySafely(data);
-      }
-      return data;
-    }],
-    transformResponse: [function transformResponse(data) {
-      const transitional = this.transitional || defaults.transitional;
-      const forcedJSONParsing = transitional && transitional.forcedJSONParsing;
-      const JSONRequested = this.responseType === "json";
-      if (utils$1.isResponse(data) || utils$1.isReadableStream(data)) {
-        return data;
-      }
-      if (data && utils$1.isString(data) && (forcedJSONParsing && !this.responseType || JSONRequested)) {
-        const silentJSONParsing = transitional && transitional.silentJSONParsing;
-        const strictJSONParsing = !silentJSONParsing && JSONRequested;
-        try {
-          return JSON.parse(data);
-        } catch (e) {
-          if (strictJSONParsing) {
-            if (e.name === "SyntaxError") {
-              throw AxiosError.from(e, AxiosError.ERR_BAD_RESPONSE, this, null, this.response);
-            }
-            throw e;
-          }
-        }
-      }
-      return data;
-    }],
-    /**
-     * A timeout in milliseconds to abort a request. If set to 0 (default) a
-     * timeout is not created.
-     */
-    timeout: 0,
-    xsrfCookieName: "XSRF-TOKEN",
-    xsrfHeaderName: "X-XSRF-TOKEN",
-    maxContentLength: -1,
-    maxBodyLength: -1,
-    env: {
-      FormData: platform.classes.FormData,
-      Blob: platform.classes.Blob
-    },
-    validateStatus: function validateStatus(status) {
-      return status >= 200 && status < 300;
-    },
-    headers: {
-      common: {
-        "Accept": "application/json, text/plain, */*",
-        "Content-Type": void 0
-      }
-    }
-  };
-  utils$1.forEach(["delete", "get", "head", "post", "put", "patch"], (method) => {
-    defaults.headers[method] = {};
-  });
-  const defaults$1 = defaults;
-  const ignoreDuplicateOf = utils$1.toObjectSet([
-    "age",
-    "authorization",
-    "content-length",
-    "content-type",
-    "etag",
-    "expires",
-    "from",
-    "host",
-    "if-modified-since",
-    "if-unmodified-since",
-    "last-modified",
-    "location",
-    "max-forwards",
-    "proxy-authorization",
-    "referer",
-    "retry-after",
-    "user-agent"
-  ]);
-  const parseHeaders = (rawHeaders) => {
-    const parsed = {};
-    let key;
-    let val;
-    let i;
-    rawHeaders && rawHeaders.split("\n").forEach(function parser(line) {
-      i = line.indexOf(":");
-      key = line.substring(0, i).trim().toLowerCase();
-      val = line.substring(i + 1).trim();
-      if (!key || parsed[key] && ignoreDuplicateOf[key]) {
-        return;
-      }
-      if (key === "set-cookie") {
-        if (parsed[key]) {
-          parsed[key].push(val);
-        } else {
-          parsed[key] = [val];
-        }
-      } else {
-        parsed[key] = parsed[key] ? parsed[key] + ", " + val : val;
-      }
-    });
-    return parsed;
-  };
-  const $internals = Symbol("internals");
-  function normalizeHeader(header) {
-    return header && String(header).trim().toLowerCase();
-  }
-  function normalizeValue(value) {
-    if (value === false || value == null) {
-      return value;
-    }
-    return utils$1.isArray(value) ? value.map(normalizeValue) : String(value);
-  }
-  function parseTokens(str) {
-    const tokens = /* @__PURE__ */ Object.create(null);
-    const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
-    let match;
-    while (match = tokensRE.exec(str)) {
-      tokens[match[1]] = match[2];
-    }
-    return tokens;
-  }
-  const isValidHeaderName = (str) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
-  function matchHeaderValue(context, value, header, filter, isHeaderNameFilter) {
-    if (utils$1.isFunction(filter)) {
-      return filter.call(this, value, header);
-    }
-    if (isHeaderNameFilter) {
-      value = header;
-    }
-    if (!utils$1.isString(value))
-      return;
-    if (utils$1.isString(filter)) {
-      return value.indexOf(filter) !== -1;
-    }
-    if (utils$1.isRegExp(filter)) {
-      return filter.test(value);
-    }
-  }
-  function formatHeader(header) {
-    return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str) => {
-      return char.toUpperCase() + str;
-    });
-  }
-  function buildAccessors(obj, header) {
-    const accessorName = utils$1.toCamelCase(" " + header);
-    ["get", "set", "has"].forEach((methodName) => {
-      Object.defineProperty(obj, methodName + accessorName, {
-        value: function(arg1, arg2, arg3) {
-          return this[methodName].call(this, header, arg1, arg2, arg3);
-        },
-        configurable: true
-      });
-    });
-  }
-  class AxiosHeaders {
-    constructor(headers) {
-      headers && this.set(headers);
-    }
-    set(header, valueOrRewrite, rewrite) {
-      const self2 = this;
-      function setHeader(_value, _header, _rewrite) {
-        const lHeader = normalizeHeader(_header);
-        if (!lHeader) {
-          throw new Error("header name must be a non-empty string");
-        }
-        const key = utils$1.findKey(self2, lHeader);
-        if (!key || self2[key] === void 0 || _rewrite === true || _rewrite === void 0 && self2[key] !== false) {
-          self2[key || _header] = normalizeValue(_value);
-        }
-      }
-      const setHeaders = (headers, _rewrite) => utils$1.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite));
-      if (utils$1.isPlainObject(header) || header instanceof this.constructor) {
-        setHeaders(header, valueOrRewrite);
-      } else if (utils$1.isString(header) && (header = header.trim()) && !isValidHeaderName(header)) {
-        setHeaders(parseHeaders(header), valueOrRewrite);
-      } else if (utils$1.isHeaders(header)) {
-        for (const [key, value] of header.entries()) {
-          setHeader(value, key, rewrite);
-        }
-      } else {
-        header != null && setHeader(valueOrRewrite, header, rewrite);
-      }
-      return this;
-    }
-    get(header, parser) {
-      header = normalizeHeader(header);
-      if (header) {
-        const key = utils$1.findKey(this, header);
-        if (key) {
-          const value = this[key];
-          if (!parser) {
-            return value;
-          }
-          if (parser === true) {
-            return parseTokens(value);
-          }
-          if (utils$1.isFunction(parser)) {
-            return parser.call(this, value, key);
-          }
-          if (utils$1.isRegExp(parser)) {
-            return parser.exec(value);
-          }
-          throw new TypeError("parser must be boolean|regexp|function");
-        }
-      }
-    }
-    has(header, matcher) {
-      header = normalizeHeader(header);
-      if (header) {
-        const key = utils$1.findKey(this, header);
-        return !!(key && this[key] !== void 0 && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
-      }
-      return false;
-    }
-    delete(header, matcher) {
-      const self2 = this;
-      let deleted = false;
-      function deleteHeader(_header) {
-        _header = normalizeHeader(_header);
-        if (_header) {
-          const key = utils$1.findKey(self2, _header);
-          if (key && (!matcher || matchHeaderValue(self2, self2[key], key, matcher))) {
-            delete self2[key];
-            deleted = true;
-          }
-        }
-      }
-      if (utils$1.isArray(header)) {
-        header.forEach(deleteHeader);
-      } else {
-        deleteHeader(header);
-      }
-      return deleted;
-    }
-    clear(matcher) {
-      const keys = Object.keys(this);
-      let i = keys.length;
-      let deleted = false;
-      while (i--) {
-        const key = keys[i];
-        if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
-          delete this[key];
-          deleted = true;
-        }
-      }
-      return deleted;
-    }
-    normalize(format) {
-      const self2 = this;
-      const headers = {};
-      utils$1.forEach(this, (value, header) => {
-        const key = utils$1.findKey(headers, header);
-        if (key) {
-          self2[key] = normalizeValue(value);
-          delete self2[header];
-          return;
-        }
-        const normalized = format ? formatHeader(header) : String(header).trim();
-        if (normalized !== header) {
-          delete self2[header];
-        }
-        self2[normalized] = normalizeValue(value);
-        headers[normalized] = true;
-      });
-      return this;
-    }
-    concat(...targets) {
-      return this.constructor.concat(this, ...targets);
-    }
-    toJSON(asStrings) {
-      const obj = /* @__PURE__ */ Object.create(null);
-      utils$1.forEach(this, (value, header) => {
-        value != null && value !== false && (obj[header] = asStrings && utils$1.isArray(value) ? value.join(", ") : value);
-      });
-      return obj;
-    }
-    [Symbol.iterator]() {
-      return Object.entries(this.toJSON())[Symbol.iterator]();
-    }
-    toString() {
-      return Object.entries(this.toJSON()).map(([header, value]) => header + ": " + value).join("\n");
-    }
-    get [Symbol.toStringTag]() {
-      return "AxiosHeaders";
-    }
-    static from(thing) {
-      return thing instanceof this ? thing : new this(thing);
-    }
-    static concat(first, ...targets) {
-      const computed = new this(first);
-      targets.forEach((target) => computed.set(target));
-      return computed;
-    }
-    static accessor(header) {
-      const internals = this[$internals] = this[$internals] = {
-        accessors: {}
-      };
-      const accessors = internals.accessors;
-      const prototype2 = this.prototype;
-      function defineAccessor(_header) {
-        const lHeader = normalizeHeader(_header);
-        if (!accessors[lHeader]) {
-          buildAccessors(prototype2, _header);
-          accessors[lHeader] = true;
-        }
-      }
-      utils$1.isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
-      return this;
-    }
-  }
-  AxiosHeaders.accessor(["Content-Type", "Content-Length", "Accept", "Accept-Encoding", "User-Agent", "Authorization"]);
-  utils$1.reduceDescriptors(AxiosHeaders.prototype, ({ value }, key) => {
-    let mapped = key[0].toUpperCase() + key.slice(1);
-    return {
-      get: () => value,
-      set(headerValue) {
-        this[mapped] = headerValue;
-      }
-    };
-  });
-  utils$1.freezeMethods(AxiosHeaders);
-  const AxiosHeaders$1 = AxiosHeaders;
-  function transformData(fns, response) {
-    const config = this || defaults$1;
-    const context = response || config;
-    const headers = AxiosHeaders$1.from(context.headers);
-    let data = context.data;
-    utils$1.forEach(fns, function transform(fn) {
-      data = fn.call(config, data, headers.normalize(), response ? response.status : void 0);
-    });
-    headers.normalize();
-    return data;
-  }
-  function isCancel(value) {
-    return !!(value && value.__CANCEL__);
-  }
-  function CanceledError(message, config, request) {
-    AxiosError.call(this, message == null ? "canceled" : message, AxiosError.ERR_CANCELED, config, request);
-    this.name = "CanceledError";
-  }
-  utils$1.inherits(CanceledError, AxiosError, {
-    __CANCEL__: true
-  });
-  function settle(resolve, reject, response) {
-    const validateStatus = response.config.validateStatus;
-    if (!response.status || !validateStatus || validateStatus(response.status)) {
-      resolve(response);
-    } else {
-      reject(new AxiosError(
-        "Request failed with status code " + response.status,
-        [AxiosError.ERR_BAD_REQUEST, AxiosError.ERR_BAD_RESPONSE][Math.floor(response.status / 100) - 4],
-        response.config,
-        response.request,
-        response
-      ));
-    }
-  }
-  function parseProtocol(url) {
-    const match = /^([-+\w]{1,25})(:?\/\/|:)/.exec(url);
-    return match && match[1] || "";
-  }
-  function speedometer(samplesCount, min) {
-    samplesCount = samplesCount || 10;
-    const bytes = new Array(samplesCount);
-    const timestamps = new Array(samplesCount);
-    let head = 0;
-    let tail = 0;
-    let firstSampleTS;
-    min = min !== void 0 ? min : 1e3;
-    return function push(chunkLength) {
-      const now = Date.now();
-      const startedAt = timestamps[tail];
-      if (!firstSampleTS) {
-        firstSampleTS = now;
-      }
-      bytes[head] = chunkLength;
-      timestamps[head] = now;
-      let i = tail;
-      let bytesCount = 0;
-      while (i !== head) {
-        bytesCount += bytes[i++];
-        i = i % samplesCount;
-      }
-      head = (head + 1) % samplesCount;
-      if (head === tail) {
-        tail = (tail + 1) % samplesCount;
-      }
-      if (now - firstSampleTS < min) {
-        return;
-      }
-      const passed = startedAt && now - startedAt;
-      return passed ? Math.round(bytesCount * 1e3 / passed) : void 0;
-    };
-  }
-  function throttle(fn, freq) {
-    let timestamp = 0;
-    let threshold = 1e3 / freq;
-    let lastArgs;
-    let timer;
-    const invoke = (args, now = Date.now()) => {
-      timestamp = now;
-      lastArgs = null;
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-      fn.apply(null, args);
-    };
-    const throttled = (...args) => {
-      const now = Date.now();
-      const passed = now - timestamp;
-      if (passed >= threshold) {
-        invoke(args, now);
-      } else {
-        lastArgs = args;
-        if (!timer) {
-          timer = setTimeout(() => {
-            timer = null;
-            invoke(lastArgs);
-          }, threshold - passed);
-        }
-      }
-    };
-    const flush = () => lastArgs && invoke(lastArgs);
-    return [throttled, flush];
-  }
-  const progressEventReducer = (listener, isDownloadStream, freq = 3) => {
-    let bytesNotified = 0;
-    const _speedometer = speedometer(50, 250);
-    return throttle((e) => {
-      const loaded = e.loaded;
-      const total = e.lengthComputable ? e.total : void 0;
-      const progressBytes = loaded - bytesNotified;
-      const rate = _speedometer(progressBytes);
-      const inRange = loaded <= total;
-      bytesNotified = loaded;
-      const data = {
-        loaded,
-        total,
-        progress: total ? loaded / total : void 0,
-        bytes: progressBytes,
-        rate: rate ? rate : void 0,
-        estimated: rate && total && inRange ? (total - loaded) / rate : void 0,
-        event: e,
-        lengthComputable: total != null,
-        [isDownloadStream ? "download" : "upload"]: true
-      };
-      listener(data);
-    }, freq);
-  };
-  const progressEventDecorator = (total, throttled) => {
-    const lengthComputable = total != null;
-    return [(loaded) => throttled[0]({
-      lengthComputable,
-      total,
-      loaded
-    }), throttled[1]];
-  };
-  const asyncDecorator = (fn) => (...args) => utils$1.asap(() => fn(...args));
-  const isURLSameOrigin = platform.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2, isMSIE) => (url) => {
-    url = new URL(url, platform.origin);
-    return origin2.protocol === url.protocol && origin2.host === url.host && (isMSIE || origin2.port === url.port);
-  })(
-    new URL(platform.origin),
-    platform.navigator && /(msie|trident)/i.test(platform.navigator.userAgent)
-  ) : () => true;
-  const cookies = platform.hasStandardBrowserEnv ? (
-    // Standard browser envs support document.cookie
-    {
-      write(name, value, expires, path, domain, secure) {
-        const cookie = [name + "=" + encodeURIComponent(value)];
-        utils$1.isNumber(expires) && cookie.push("expires=" + new Date(expires).toGMTString());
-        utils$1.isString(path) && cookie.push("path=" + path);
-        utils$1.isString(domain) && cookie.push("domain=" + domain);
-        secure === true && cookie.push("secure");
-        document.cookie = cookie.join("; ");
-      },
-      read(name) {
-        const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
-        return match ? decodeURIComponent(match[3]) : null;
-      },
-      remove(name) {
-        this.write(name, "", Date.now() - 864e5);
-      }
-    }
-  ) : (
-    // Non-standard browser env (web workers, react-native) lack needed support.
-    {
-      write() {
-      },
-      read() {
-        return null;
-      },
-      remove() {
-      }
-    }
-  );
-  function isAbsoluteURL(url) {
-    return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
-  }
-  function combineURLs(baseURL2, relativeURL) {
-    return relativeURL ? baseURL2.replace(/\/?\/$/, "") + "/" + relativeURL.replace(/^\/+/, "") : baseURL2;
-  }
-  function buildFullPath(baseURL2, requestedURL) {
-    if (baseURL2 && !isAbsoluteURL(requestedURL)) {
-      return combineURLs(baseURL2, requestedURL);
-    }
-    return requestedURL;
-  }
-  const headersToObject = (thing) => thing instanceof AxiosHeaders$1 ? { ...thing } : thing;
-  function mergeConfig(config1, config2) {
-    config2 = config2 || {};
-    const config = {};
-    function getMergedValue(target, source, prop, caseless) {
-      if (utils$1.isPlainObject(target) && utils$1.isPlainObject(source)) {
-        return utils$1.merge.call({ caseless }, target, source);
-      } else if (utils$1.isPlainObject(source)) {
-        return utils$1.merge({}, source);
-      } else if (utils$1.isArray(source)) {
-        return source.slice();
-      }
-      return source;
-    }
-    function mergeDeepProperties(a, b, prop, caseless) {
-      if (!utils$1.isUndefined(b)) {
-        return getMergedValue(a, b, prop, caseless);
-      } else if (!utils$1.isUndefined(a)) {
-        return getMergedValue(void 0, a, prop, caseless);
-      }
-    }
-    function valueFromConfig2(a, b) {
-      if (!utils$1.isUndefined(b)) {
-        return getMergedValue(void 0, b);
-      }
-    }
-    function defaultToConfig2(a, b) {
-      if (!utils$1.isUndefined(b)) {
-        return getMergedValue(void 0, b);
-      } else if (!utils$1.isUndefined(a)) {
-        return getMergedValue(void 0, a);
-      }
-    }
-    function mergeDirectKeys(a, b, prop) {
-      if (prop in config2) {
-        return getMergedValue(a, b);
-      } else if (prop in config1) {
-        return getMergedValue(void 0, a);
-      }
-    }
-    const mergeMap = {
-      url: valueFromConfig2,
-      method: valueFromConfig2,
-      data: valueFromConfig2,
-      baseURL: defaultToConfig2,
-      transformRequest: defaultToConfig2,
-      transformResponse: defaultToConfig2,
-      paramsSerializer: defaultToConfig2,
-      timeout: defaultToConfig2,
-      timeoutMessage: defaultToConfig2,
-      withCredentials: defaultToConfig2,
-      withXSRFToken: defaultToConfig2,
-      adapter: defaultToConfig2,
-      responseType: defaultToConfig2,
-      xsrfCookieName: defaultToConfig2,
-      xsrfHeaderName: defaultToConfig2,
-      onUploadProgress: defaultToConfig2,
-      onDownloadProgress: defaultToConfig2,
-      decompress: defaultToConfig2,
-      maxContentLength: defaultToConfig2,
-      maxBodyLength: defaultToConfig2,
-      beforeRedirect: defaultToConfig2,
-      transport: defaultToConfig2,
-      httpAgent: defaultToConfig2,
-      httpsAgent: defaultToConfig2,
-      cancelToken: defaultToConfig2,
-      socketPath: defaultToConfig2,
-      responseEncoding: defaultToConfig2,
-      validateStatus: mergeDirectKeys,
-      headers: (a, b, prop) => mergeDeepProperties(headersToObject(a), headersToObject(b), prop, true)
-    };
-    utils$1.forEach(Object.keys(Object.assign({}, config1, config2)), function computeConfigValue(prop) {
-      const merge2 = mergeMap[prop] || mergeDeepProperties;
-      const configValue = merge2(config1[prop], config2[prop], prop);
-      utils$1.isUndefined(configValue) && merge2 !== mergeDirectKeys || (config[prop] = configValue);
-    });
-    return config;
-  }
-  const resolveConfig = (config) => {
-    const newConfig = mergeConfig({}, config);
-    let { data, withXSRFToken, xsrfHeaderName, xsrfCookieName, headers, auth } = newConfig;
-    newConfig.headers = headers = AxiosHeaders$1.from(headers);
-    newConfig.url = buildURL(buildFullPath(newConfig.baseURL, newConfig.url), config.params, config.paramsSerializer);
-    if (auth) {
-      headers.set(
-        "Authorization",
-        "Basic " + btoa((auth.username || "") + ":" + (auth.password ? unescape(encodeURIComponent(auth.password)) : ""))
-      );
-    }
-    let contentType;
-    if (utils$1.isFormData(data)) {
-      if (platform.hasStandardBrowserEnv || platform.hasStandardBrowserWebWorkerEnv) {
-        headers.setContentType(void 0);
-      } else if ((contentType = headers.getContentType()) !== false) {
-        const [type, ...tokens] = contentType ? contentType.split(";").map((token) => token.trim()).filter(Boolean) : [];
-        headers.setContentType([type || "multipart/form-data", ...tokens].join("; "));
-      }
-    }
-    if (platform.hasStandardBrowserEnv) {
-      withXSRFToken && utils$1.isFunction(withXSRFToken) && (withXSRFToken = withXSRFToken(newConfig));
-      if (withXSRFToken || withXSRFToken !== false && isURLSameOrigin(newConfig.url)) {
-        const xsrfValue = xsrfHeaderName && xsrfCookieName && cookies.read(xsrfCookieName);
-        if (xsrfValue) {
-          headers.set(xsrfHeaderName, xsrfValue);
-        }
-      }
-    }
-    return newConfig;
-  };
-  const isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
-  const xhrAdapter = isXHRAdapterSupported && function(config) {
-    return new Promise(function dispatchXhrRequest(resolve, reject) {
-      const _config = resolveConfig(config);
-      let requestData = _config.data;
-      const requestHeaders = AxiosHeaders$1.from(_config.headers).normalize();
-      let { responseType, onUploadProgress, onDownloadProgress } = _config;
-      let onCanceled;
-      let uploadThrottled, downloadThrottled;
-      let flushUpload, flushDownload;
-      function done() {
-        flushUpload && flushUpload();
-        flushDownload && flushDownload();
-        _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
-        _config.signal && _config.signal.removeEventListener("abort", onCanceled);
-      }
-      let request = new XMLHttpRequest();
-      request.open(_config.method.toUpperCase(), _config.url, true);
-      request.timeout = _config.timeout;
-      function onloadend() {
-        if (!request) {
-          return;
-        }
-        const responseHeaders = AxiosHeaders$1.from(
-          "getAllResponseHeaders" in request && request.getAllResponseHeaders()
-        );
-        const responseData = !responseType || responseType === "text" || responseType === "json" ? request.responseText : request.response;
-        const response = {
-          data: responseData,
-          status: request.status,
-          statusText: request.statusText,
-          headers: responseHeaders,
-          config,
-          request
-        };
-        settle(function _resolve(value) {
-          resolve(value);
-          done();
-        }, function _reject(err) {
-          reject(err);
-          done();
-        }, response);
-        request = null;
-      }
-      if ("onloadend" in request) {
-        request.onloadend = onloadend;
-      } else {
-        request.onreadystatechange = function handleLoad() {
-          if (!request || request.readyState !== 4) {
-            return;
-          }
-          if (request.status === 0 && !(request.responseURL && request.responseURL.indexOf("file:") === 0)) {
-            return;
-          }
-          setTimeout(onloadend);
-        };
-      }
-      request.onabort = function handleAbort() {
-        if (!request) {
-          return;
-        }
-        reject(new AxiosError("Request aborted", AxiosError.ECONNABORTED, config, request));
-        request = null;
-      };
-      request.onerror = function handleError() {
-        reject(new AxiosError("Network Error", AxiosError.ERR_NETWORK, config, request));
-        request = null;
-      };
-      request.ontimeout = function handleTimeout() {
-        let timeoutErrorMessage = _config.timeout ? "timeout of " + _config.timeout + "ms exceeded" : "timeout exceeded";
-        const transitional = _config.transitional || transitionalDefaults;
-        if (_config.timeoutErrorMessage) {
-          timeoutErrorMessage = _config.timeoutErrorMessage;
-        }
-        reject(new AxiosError(
-          timeoutErrorMessage,
-          transitional.clarifyTimeoutError ? AxiosError.ETIMEDOUT : AxiosError.ECONNABORTED,
-          config,
-          request
-        ));
-        request = null;
-      };
-      requestData === void 0 && requestHeaders.setContentType(null);
-      if ("setRequestHeader" in request) {
-        utils$1.forEach(requestHeaders.toJSON(), function setRequestHeader(val, key) {
-          request.setRequestHeader(key, val);
-        });
-      }
-      if (!utils$1.isUndefined(_config.withCredentials)) {
-        request.withCredentials = !!_config.withCredentials;
-      }
-      if (responseType && responseType !== "json") {
-        request.responseType = _config.responseType;
-      }
-      if (onDownloadProgress) {
-        [downloadThrottled, flushDownload] = progressEventReducer(onDownloadProgress, true);
-        request.addEventListener("progress", downloadThrottled);
-      }
-      if (onUploadProgress && request.upload) {
-        [uploadThrottled, flushUpload] = progressEventReducer(onUploadProgress);
-        request.upload.addEventListener("progress", uploadThrottled);
-        request.upload.addEventListener("loadend", flushUpload);
-      }
-      if (_config.cancelToken || _config.signal) {
-        onCanceled = (cancel) => {
-          if (!request) {
-            return;
-          }
-          reject(!cancel || cancel.type ? new CanceledError(null, config, request) : cancel);
-          request.abort();
-          request = null;
-        };
-        _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
-        if (_config.signal) {
-          _config.signal.aborted ? onCanceled() : _config.signal.addEventListener("abort", onCanceled);
-        }
-      }
-      const protocol = parseProtocol(_config.url);
-      if (protocol && platform.protocols.indexOf(protocol) === -1) {
-        reject(new AxiosError("Unsupported protocol " + protocol + ":", AxiosError.ERR_BAD_REQUEST, config));
-        return;
-      }
-      request.send(requestData || null);
-    });
-  };
-  const composeSignals = (signals, timeout) => {
-    const { length } = signals = signals ? signals.filter(Boolean) : [];
-    if (timeout || length) {
-      let controller = new AbortController();
-      let aborted;
-      const onabort = function(reason) {
-        if (!aborted) {
-          aborted = true;
-          unsubscribe();
-          const err = reason instanceof Error ? reason : this.reason;
-          controller.abort(err instanceof AxiosError ? err : new CanceledError(err instanceof Error ? err.message : err));
-        }
-      };
-      let timer = timeout && setTimeout(() => {
-        timer = null;
-        onabort(new AxiosError(`timeout ${timeout} of ms exceeded`, AxiosError.ETIMEDOUT));
-      }, timeout);
-      const unsubscribe = () => {
-        if (signals) {
-          timer && clearTimeout(timer);
-          timer = null;
-          signals.forEach((signal2) => {
-            signal2.unsubscribe ? signal2.unsubscribe(onabort) : signal2.removeEventListener("abort", onabort);
-          });
-          signals = null;
-        }
-      };
-      signals.forEach((signal2) => signal2.addEventListener("abort", onabort));
-      const { signal } = controller;
-      signal.unsubscribe = () => utils$1.asap(unsubscribe);
-      return signal;
-    }
-  };
-  const composeSignals$1 = composeSignals;
-  const streamChunk = function* (chunk, chunkSize) {
-    let len = chunk.byteLength;
-    if (!chunkSize || len < chunkSize) {
-      yield chunk;
-      return;
-    }
-    let pos = 0;
-    let end;
-    while (pos < len) {
-      end = pos + chunkSize;
-      yield chunk.slice(pos, end);
-      pos = end;
-    }
-  };
-  const readBytes = async function* (iterable, chunkSize) {
-    for await (const chunk of readStream(iterable)) {
-      yield* streamChunk(chunk, chunkSize);
-    }
-  };
-  const readStream = async function* (stream) {
-    if (stream[Symbol.asyncIterator]) {
-      yield* stream;
-      return;
-    }
-    const reader = stream.getReader();
-    try {
-      for (; ; ) {
-        const { done, value } = await reader.read();
-        if (done) {
-          break;
-        }
-        yield value;
-      }
-    } finally {
-      await reader.cancel();
-    }
-  };
-  const trackStream = (stream, chunkSize, onProgress, onFinish) => {
-    const iterator = readBytes(stream, chunkSize);
-    let bytes = 0;
-    let done;
-    let _onFinish = (e) => {
-      if (!done) {
-        done = true;
-        onFinish && onFinish(e);
-      }
-    };
-    return new ReadableStream({
-      async pull(controller) {
-        try {
-          const { done: done2, value } = await iterator.next();
-          if (done2) {
-            _onFinish();
-            controller.close();
-            return;
-          }
-          let len = value.byteLength;
-          if (onProgress) {
-            let loadedBytes = bytes += len;
-            onProgress(loadedBytes);
-          }
-          controller.enqueue(new Uint8Array(value));
-        } catch (err) {
-          _onFinish(err);
-          throw err;
-        }
-      },
-      cancel(reason) {
-        _onFinish(reason);
-        return iterator.return();
-      }
-    }, {
-      highWaterMark: 2
-    });
-  };
-  const isFetchSupported = typeof fetch === "function" && typeof Request === "function" && typeof Response === "function";
-  const isReadableStreamSupported = isFetchSupported && typeof ReadableStream === "function";
-  const encodeText = isFetchSupported && (typeof TextEncoder === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder()) : async (str) => new Uint8Array(await new Response(str).arrayBuffer()));
-  const test = (fn, ...args) => {
-    try {
-      return !!fn(...args);
-    } catch (e) {
-      return false;
-    }
-  };
-  const supportsRequestStream = isReadableStreamSupported && test(() => {
-    let duplexAccessed = false;
-    const hasContentType = new Request(platform.origin, {
-      body: new ReadableStream(),
-      method: "POST",
-      get duplex() {
-        duplexAccessed = true;
-        return "half";
-      }
-    }).headers.has("Content-Type");
-    return duplexAccessed && !hasContentType;
-  });
-  const DEFAULT_CHUNK_SIZE = 64 * 1024;
-  const supportsResponseStream = isReadableStreamSupported && test(() => utils$1.isReadableStream(new Response("").body));
-  const resolvers = {
-    stream: supportsResponseStream && ((res) => res.body)
-  };
-  isFetchSupported && ((res) => {
-    ["text", "arrayBuffer", "blob", "formData", "stream"].forEach((type) => {
-      !resolvers[type] && (resolvers[type] = utils$1.isFunction(res[type]) ? (res2) => res2[type]() : (_, config) => {
-        throw new AxiosError(`Response type '${type}' is not supported`, AxiosError.ERR_NOT_SUPPORT, config);
-      });
-    });
-  })(new Response());
-  const getBodyLength = async (body) => {
-    if (body == null) {
-      return 0;
-    }
-    if (utils$1.isBlob(body)) {
-      return body.size;
-    }
-    if (utils$1.isSpecCompliantForm(body)) {
-      const _request = new Request(platform.origin, {
-        method: "POST",
-        body
-      });
-      return (await _request.arrayBuffer()).byteLength;
-    }
-    if (utils$1.isArrayBufferView(body) || utils$1.isArrayBuffer(body)) {
-      return body.byteLength;
-    }
-    if (utils$1.isURLSearchParams(body)) {
-      body = body + "";
-    }
-    if (utils$1.isString(body)) {
-      return (await encodeText(body)).byteLength;
-    }
-  };
-  const resolveBodyLength = async (headers, body) => {
-    const length = utils$1.toFiniteNumber(headers.getContentLength());
-    return length == null ? getBodyLength(body) : length;
-  };
-  const fetchAdapter = isFetchSupported && (async (config) => {
-    let {
-      url,
-      method,
-      data,
-      signal,
-      cancelToken,
-      timeout,
-      onDownloadProgress,
-      onUploadProgress,
-      responseType,
-      headers,
-      withCredentials = "same-origin",
-      fetchOptions
-    } = resolveConfig(config);
-    responseType = responseType ? (responseType + "").toLowerCase() : "text";
-    let composedSignal = composeSignals$1([signal, cancelToken && cancelToken.toAbortSignal()], timeout);
-    let request;
-    const unsubscribe = composedSignal && composedSignal.unsubscribe && (() => {
-      composedSignal.unsubscribe();
-    });
-    let requestContentLength;
-    try {
-      if (onUploadProgress && supportsRequestStream && method !== "get" && method !== "head" && (requestContentLength = await resolveBodyLength(headers, data)) !== 0) {
-        let _request = new Request(url, {
-          method: "POST",
-          body: data,
-          duplex: "half"
-        });
-        let contentTypeHeader;
-        if (utils$1.isFormData(data) && (contentTypeHeader = _request.headers.get("content-type"))) {
-          headers.setContentType(contentTypeHeader);
-        }
-        if (_request.body) {
-          const [onProgress, flush] = progressEventDecorator(
-            requestContentLength,
-            progressEventReducer(asyncDecorator(onUploadProgress))
-          );
-          data = trackStream(_request.body, DEFAULT_CHUNK_SIZE, onProgress, flush);
-        }
-      }
-      if (!utils$1.isString(withCredentials)) {
-        withCredentials = withCredentials ? "include" : "omit";
-      }
-      const isCredentialsSupported = "credentials" in Request.prototype;
-      request = new Request(url, {
-        ...fetchOptions,
-        signal: composedSignal,
-        method: method.toUpperCase(),
-        headers: headers.normalize().toJSON(),
-        body: data,
-        duplex: "half",
-        credentials: isCredentialsSupported ? withCredentials : void 0
-      });
-      let response = await fetch(request);
-      const isStreamResponse = supportsResponseStream && (responseType === "stream" || responseType === "response");
-      if (supportsResponseStream && (onDownloadProgress || isStreamResponse && unsubscribe)) {
-        const options = {};
-        ["status", "statusText", "headers"].forEach((prop) => {
-          options[prop] = response[prop];
-        });
-        const responseContentLength = utils$1.toFiniteNumber(response.headers.get("content-length"));
-        const [onProgress, flush] = onDownloadProgress && progressEventDecorator(
-          responseContentLength,
-          progressEventReducer(asyncDecorator(onDownloadProgress), true)
-        ) || [];
-        response = new Response(
-          trackStream(response.body, DEFAULT_CHUNK_SIZE, onProgress, () => {
-            flush && flush();
-            unsubscribe && unsubscribe();
-          }),
-          options
-        );
-      }
-      responseType = responseType || "text";
-      let responseData = await resolvers[utils$1.findKey(resolvers, responseType) || "text"](response, config);
-      !isStreamResponse && unsubscribe && unsubscribe();
-      return await new Promise((resolve, reject) => {
-        settle(resolve, reject, {
-          data: responseData,
-          headers: AxiosHeaders$1.from(response.headers),
-          status: response.status,
-          statusText: response.statusText,
-          config,
-          request
-        });
-      });
-    } catch (err) {
-      unsubscribe && unsubscribe();
-      if (err && err.name === "TypeError" && /fetch/i.test(err.message)) {
-        throw Object.assign(
-          new AxiosError("Network Error", AxiosError.ERR_NETWORK, config, request),
-          {
-            cause: err.cause || err
-          }
-        );
-      }
-      throw AxiosError.from(err, err && err.code, config, request);
-    }
-  });
-  const knownAdapters = {
-    http: httpAdapter,
-    xhr: xhrAdapter,
-    fetch: fetchAdapter
-  };
-  utils$1.forEach(knownAdapters, (fn, value) => {
-    if (fn) {
-      try {
-        Object.defineProperty(fn, "name", { value });
-      } catch (e) {
-      }
-      Object.defineProperty(fn, "adapterName", { value });
-    }
-  });
-  const renderReason = (reason) => `- ${reason}`;
-  const isResolvedHandle = (adapter) => utils$1.isFunction(adapter) || adapter === null || adapter === false;
-  const adapters = {
-    getAdapter: (adapters2) => {
-      adapters2 = utils$1.isArray(adapters2) ? adapters2 : [adapters2];
-      const { length } = adapters2;
-      let nameOrAdapter;
-      let adapter;
-      const rejectedReasons = {};
-      for (let i = 0; i < length; i++) {
-        nameOrAdapter = adapters2[i];
-        let id;
-        adapter = nameOrAdapter;
-        if (!isResolvedHandle(nameOrAdapter)) {
-          adapter = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
-          if (adapter === void 0) {
-            throw new AxiosError(`Unknown adapter '${id}'`);
-          }
-        }
-        if (adapter) {
-          break;
-        }
-        rejectedReasons[id || "#" + i] = adapter;
-      }
-      if (!adapter) {
-        const reasons = Object.entries(rejectedReasons).map(
-          ([id, state]) => `adapter ${id} ` + (state === false ? "is not supported by the environment" : "is not available in the build")
-        );
-        let s = length ? reasons.length > 1 ? "since :\n" + reasons.map(renderReason).join("\n") : " " + renderReason(reasons[0]) : "as no adapter specified";
-        throw new AxiosError(
-          `There is no suitable adapter to dispatch the request ` + s,
-          "ERR_NOT_SUPPORT"
-        );
-      }
-      return adapter;
-    },
-    adapters: knownAdapters
-  };
-  function throwIfCancellationRequested(config) {
-    if (config.cancelToken) {
-      config.cancelToken.throwIfRequested();
-    }
-    if (config.signal && config.signal.aborted) {
-      throw new CanceledError(null, config);
-    }
-  }
-  function dispatchRequest(config) {
-    throwIfCancellationRequested(config);
-    config.headers = AxiosHeaders$1.from(config.headers);
-    config.data = transformData.call(
-      config,
-      config.transformRequest
-    );
-    if (["post", "put", "patch"].indexOf(config.method) !== -1) {
-      config.headers.setContentType("application/x-www-form-urlencoded", false);
-    }
-    const adapter = adapters.getAdapter(config.adapter || defaults$1.adapter);
-    return adapter(config).then(function onAdapterResolution(response) {
-      throwIfCancellationRequested(config);
-      response.data = transformData.call(
-        config,
-        config.transformResponse,
-        response
-      );
-      response.headers = AxiosHeaders$1.from(response.headers);
-      return response;
-    }, function onAdapterRejection(reason) {
-      if (!isCancel(reason)) {
-        throwIfCancellationRequested(config);
-        if (reason && reason.response) {
-          reason.response.data = transformData.call(
-            config,
-            config.transformResponse,
-            reason.response
-          );
-          reason.response.headers = AxiosHeaders$1.from(reason.response.headers);
-        }
-      }
-      return Promise.reject(reason);
-    });
-  }
-  const VERSION = "1.7.9";
-  const validators$1 = {};
-  ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i) => {
-    validators$1[type] = function validator2(thing) {
-      return typeof thing === type || "a" + (i < 1 ? "n " : " ") + type;
-    };
-  });
-  const deprecatedWarnings = {};
-  validators$1.transitional = function transitional(validator2, version, message) {
-    function formatMessage(opt, desc) {
-      return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
-    }
-    return (value, opt, opts) => {
-      if (validator2 === false) {
-        throw new AxiosError(
-          formatMessage(opt, " has been removed" + (version ? " in " + version : "")),
-          AxiosError.ERR_DEPRECATED
-        );
-      }
-      if (version && !deprecatedWarnings[opt]) {
-        deprecatedWarnings[opt] = true;
-        formatAppLog(
-          "warn",
-          "at node_modules/axios/lib/helpers/validator.js:43",
-          formatMessage(
-            opt,
-            " has been deprecated since v" + version + " and will be removed in the near future"
-          )
-        );
-      }
-      return validator2 ? validator2(value, opt, opts) : true;
-    };
-  };
-  validators$1.spelling = function spelling(correctSpelling) {
-    return (value, opt) => {
-      formatAppLog("warn", "at node_modules/axios/lib/helpers/validator.js:58", `${opt} is likely a misspelling of ${correctSpelling}`);
-      return true;
-    };
-  };
-  function assertOptions(options, schema, allowUnknown) {
-    if (typeof options !== "object") {
-      throw new AxiosError("options must be an object", AxiosError.ERR_BAD_OPTION_VALUE);
-    }
-    const keys = Object.keys(options);
-    let i = keys.length;
-    while (i-- > 0) {
-      const opt = keys[i];
-      const validator2 = schema[opt];
-      if (validator2) {
-        const value = options[opt];
-        const result = value === void 0 || validator2(value, opt, options);
-        if (result !== true) {
-          throw new AxiosError("option " + opt + " must be " + result, AxiosError.ERR_BAD_OPTION_VALUE);
-        }
-        continue;
-      }
-      if (allowUnknown !== true) {
-        throw new AxiosError("Unknown option " + opt, AxiosError.ERR_BAD_OPTION);
-      }
-    }
-  }
-  const validator = {
-    assertOptions,
-    validators: validators$1
-  };
-  const validators = validator.validators;
-  class Axios {
-    constructor(instanceConfig) {
-      this.defaults = instanceConfig;
-      this.interceptors = {
-        request: new InterceptorManager(),
-        response: new InterceptorManager()
-      };
-    }
-    /**
-     * Dispatch a request
-     *
-     * @param {String|Object} configOrUrl The config specific for this request (merged with this.defaults)
-     * @param {?Object} config
-     *
-     * @returns {Promise} The Promise to be fulfilled
-     */
-    async request(configOrUrl, config) {
-      try {
-        return await this._request(configOrUrl, config);
-      } catch (err) {
-        if (err instanceof Error) {
-          let dummy = {};
-          Error.captureStackTrace ? Error.captureStackTrace(dummy) : dummy = new Error();
-          const stack = dummy.stack ? dummy.stack.replace(/^.+\n/, "") : "";
-          try {
-            if (!err.stack) {
-              err.stack = stack;
-            } else if (stack && !String(err.stack).endsWith(stack.replace(/^.+\n.+\n/, ""))) {
-              err.stack += "\n" + stack;
-            }
-          } catch (e) {
-          }
-        }
-        throw err;
-      }
-    }
-    _request(configOrUrl, config) {
-      if (typeof configOrUrl === "string") {
-        config = config || {};
-        config.url = configOrUrl;
-      } else {
-        config = configOrUrl || {};
-      }
-      config = mergeConfig(this.defaults, config);
-      const { transitional, paramsSerializer, headers } = config;
-      if (transitional !== void 0) {
-        validator.assertOptions(transitional, {
-          silentJSONParsing: validators.transitional(validators.boolean),
-          forcedJSONParsing: validators.transitional(validators.boolean),
-          clarifyTimeoutError: validators.transitional(validators.boolean)
-        }, false);
-      }
-      if (paramsSerializer != null) {
-        if (utils$1.isFunction(paramsSerializer)) {
-          config.paramsSerializer = {
-            serialize: paramsSerializer
-          };
-        } else {
-          validator.assertOptions(paramsSerializer, {
-            encode: validators.function,
-            serialize: validators.function
-          }, true);
-        }
-      }
-      validator.assertOptions(config, {
-        baseUrl: validators.spelling("baseURL"),
-        withXsrfToken: validators.spelling("withXSRFToken")
-      }, true);
-      config.method = (config.method || this.defaults.method || "get").toLowerCase();
-      let contextHeaders = headers && utils$1.merge(
-        headers.common,
-        headers[config.method]
-      );
-      headers && utils$1.forEach(
-        ["delete", "get", "head", "post", "put", "patch", "common"],
-        (method) => {
-          delete headers[method];
-        }
-      );
-      config.headers = AxiosHeaders$1.concat(contextHeaders, headers);
-      const requestInterceptorChain = [];
-      let synchronousRequestInterceptors = true;
-      this.interceptors.request.forEach(function unshiftRequestInterceptors(interceptor) {
-        if (typeof interceptor.runWhen === "function" && interceptor.runWhen(config) === false) {
-          return;
-        }
-        synchronousRequestInterceptors = synchronousRequestInterceptors && interceptor.synchronous;
-        requestInterceptorChain.unshift(interceptor.fulfilled, interceptor.rejected);
-      });
-      const responseInterceptorChain = [];
-      this.interceptors.response.forEach(function pushResponseInterceptors(interceptor) {
-        responseInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
-      });
-      let promise;
-      let i = 0;
-      let len;
-      if (!synchronousRequestInterceptors) {
-        const chain = [dispatchRequest.bind(this), void 0];
-        chain.unshift.apply(chain, requestInterceptorChain);
-        chain.push.apply(chain, responseInterceptorChain);
-        len = chain.length;
-        promise = Promise.resolve(config);
-        while (i < len) {
-          promise = promise.then(chain[i++], chain[i++]);
-        }
-        return promise;
-      }
-      len = requestInterceptorChain.length;
-      let newConfig = config;
-      i = 0;
-      while (i < len) {
-        const onFulfilled = requestInterceptorChain[i++];
-        const onRejected = requestInterceptorChain[i++];
-        try {
-          newConfig = onFulfilled(newConfig);
-        } catch (error) {
-          onRejected.call(this, error);
-          break;
-        }
-      }
-      try {
-        promise = dispatchRequest.call(this, newConfig);
-      } catch (error) {
-        return Promise.reject(error);
-      }
-      i = 0;
-      len = responseInterceptorChain.length;
-      while (i < len) {
-        promise = promise.then(responseInterceptorChain[i++], responseInterceptorChain[i++]);
-      }
-      return promise;
-    }
-    getUri(config) {
-      config = mergeConfig(this.defaults, config);
-      const fullPath = buildFullPath(config.baseURL, config.url);
-      return buildURL(fullPath, config.params, config.paramsSerializer);
-    }
-  }
-  utils$1.forEach(["delete", "get", "head", "options"], function forEachMethodNoData(method) {
-    Axios.prototype[method] = function(url, config) {
-      return this.request(mergeConfig(config || {}, {
-        method,
-        url,
-        data: (config || {}).data
-      }));
-    };
-  });
-  utils$1.forEach(["post", "put", "patch"], function forEachMethodWithData(method) {
-    function generateHTTPMethod(isForm) {
-      return function httpMethod(url, data, config) {
-        return this.request(mergeConfig(config || {}, {
-          method,
-          headers: isForm ? {
-            "Content-Type": "multipart/form-data"
-          } : {},
-          url,
-          data
-        }));
-      };
-    }
-    Axios.prototype[method] = generateHTTPMethod();
-    Axios.prototype[method + "Form"] = generateHTTPMethod(true);
-  });
-  const Axios$1 = Axios;
-  class CancelToken {
-    constructor(executor) {
-      if (typeof executor !== "function") {
-        throw new TypeError("executor must be a function.");
-      }
-      let resolvePromise;
-      this.promise = new Promise(function promiseExecutor(resolve) {
-        resolvePromise = resolve;
-      });
-      const token = this;
-      this.promise.then((cancel) => {
-        if (!token._listeners)
-          return;
-        let i = token._listeners.length;
-        while (i-- > 0) {
-          token._listeners[i](cancel);
-        }
-        token._listeners = null;
-      });
-      this.promise.then = (onfulfilled) => {
-        let _resolve;
-        const promise = new Promise((resolve) => {
-          token.subscribe(resolve);
-          _resolve = resolve;
-        }).then(onfulfilled);
-        promise.cancel = function reject() {
-          token.unsubscribe(_resolve);
-        };
-        return promise;
-      };
-      executor(function cancel(message, config, request) {
-        if (token.reason) {
-          return;
-        }
-        token.reason = new CanceledError(message, config, request);
-        resolvePromise(token.reason);
+    if (config.showLoading) {
+      uni.showLoading({
+        title: config.loadingText,
+        mask: true
       });
     }
-    /**
-     * Throws a `CanceledError` if cancellation has been requested.
-     */
-    throwIfRequested() {
-      if (this.reason) {
-        throw this.reason;
+    return new Promise((resolve, reject) => {
+      if (config.cancelDuplicate) {
+        cancelDuplicateRequest(config);
       }
-    }
-    /**
-     * Subscribe to the cancel signal
-     */
-    subscribe(listener) {
-      if (this.reason) {
-        listener(this.reason);
-        return;
-      }
-      if (this._listeners) {
-        this._listeners.push(listener);
-      } else {
-        this._listeners = [listener];
-      }
-    }
-    /**
-     * Unsubscribe from the cancel signal
-     */
-    unsubscribe(listener) {
-      if (!this._listeners) {
-        return;
-      }
-      const index = this._listeners.indexOf(listener);
-      if (index !== -1) {
-        this._listeners.splice(index, 1);
-      }
-    }
-    toAbortSignal() {
-      const controller = new AbortController();
-      const abort = (err) => {
-        controller.abort(err);
-      };
-      this.subscribe(abort);
-      controller.signal.unsubscribe = () => this.unsubscribe(abort);
-      return controller.signal;
-    }
-    /**
-     * Returns an object that contains a new `CancelToken` and a function that, when called,
-     * cancels the `CancelToken`.
-     */
-    static source() {
-      let cancel;
-      const token = new CancelToken(function executor(c) {
-        cancel = c;
-      });
-      return {
-        token,
-        cancel
-      };
-    }
-  }
-  const CancelToken$1 = CancelToken;
-  function spread(callback) {
-    return function wrap(arr) {
-      return callback.apply(null, arr);
-    };
-  }
-  function isAxiosError(payload) {
-    return utils$1.isObject(payload) && payload.isAxiosError === true;
-  }
-  const HttpStatusCode = {
-    Continue: 100,
-    SwitchingProtocols: 101,
-    Processing: 102,
-    EarlyHints: 103,
-    Ok: 200,
-    Created: 201,
-    Accepted: 202,
-    NonAuthoritativeInformation: 203,
-    NoContent: 204,
-    ResetContent: 205,
-    PartialContent: 206,
-    MultiStatus: 207,
-    AlreadyReported: 208,
-    ImUsed: 226,
-    MultipleChoices: 300,
-    MovedPermanently: 301,
-    Found: 302,
-    SeeOther: 303,
-    NotModified: 304,
-    UseProxy: 305,
-    Unused: 306,
-    TemporaryRedirect: 307,
-    PermanentRedirect: 308,
-    BadRequest: 400,
-    Unauthorized: 401,
-    PaymentRequired: 402,
-    Forbidden: 403,
-    NotFound: 404,
-    MethodNotAllowed: 405,
-    NotAcceptable: 406,
-    ProxyAuthenticationRequired: 407,
-    RequestTimeout: 408,
-    Conflict: 409,
-    Gone: 410,
-    LengthRequired: 411,
-    PreconditionFailed: 412,
-    PayloadTooLarge: 413,
-    UriTooLong: 414,
-    UnsupportedMediaType: 415,
-    RangeNotSatisfiable: 416,
-    ExpectationFailed: 417,
-    ImATeapot: 418,
-    MisdirectedRequest: 421,
-    UnprocessableEntity: 422,
-    Locked: 423,
-    FailedDependency: 424,
-    TooEarly: 425,
-    UpgradeRequired: 426,
-    PreconditionRequired: 428,
-    TooManyRequests: 429,
-    RequestHeaderFieldsTooLarge: 431,
-    UnavailableForLegalReasons: 451,
-    InternalServerError: 500,
-    NotImplemented: 501,
-    BadGateway: 502,
-    ServiceUnavailable: 503,
-    GatewayTimeout: 504,
-    HttpVersionNotSupported: 505,
-    VariantAlsoNegotiates: 506,
-    InsufficientStorage: 507,
-    LoopDetected: 508,
-    NotExtended: 510,
-    NetworkAuthenticationRequired: 511
-  };
-  Object.entries(HttpStatusCode).forEach(([key, value]) => {
-    HttpStatusCode[value] = key;
-  });
-  const HttpStatusCode$1 = HttpStatusCode;
-  function createInstance(defaultConfig) {
-    const context = new Axios$1(defaultConfig);
-    const instance = bind(Axios$1.prototype.request, context);
-    utils$1.extend(instance, Axios$1.prototype, context, { allOwnKeys: true });
-    utils$1.extend(instance, context, null, { allOwnKeys: true });
-    instance.create = function create(instanceConfig) {
-      return createInstance(mergeConfig(defaultConfig, instanceConfig));
-    };
-    return instance;
-  }
-  const axios = createInstance(defaults$1);
-  axios.Axios = Axios$1;
-  axios.CanceledError = CanceledError;
-  axios.CancelToken = CancelToken$1;
-  axios.isCancel = isCancel;
-  axios.VERSION = VERSION;
-  axios.toFormData = toFormData;
-  axios.AxiosError = AxiosError;
-  axios.Cancel = axios.CanceledError;
-  axios.all = function all(promises) {
-    return Promise.all(promises);
-  };
-  axios.spread = spread;
-  axios.isAxiosError = isAxiosError;
-  axios.mergeConfig = mergeConfig;
-  axios.AxiosHeaders = AxiosHeaders$1;
-  axios.formToJSON = (thing) => formDataToJSON(utils$1.isHTMLForm(thing) ? new FormData(thing) : thing);
-  axios.getAdapter = adapters.getAdapter;
-  axios.HttpStatusCode = HttpStatusCode$1;
-  axios.default = axios;
-  const baseURL = "http://localhost:8080";
-  const myAxios = axios.create({
-    baseURL,
-    timeout: 1e4
-  });
-  myAxios.interceptors.request.use(
-    (config) => {
-      config.headers["Content-Type"] = "application/json;charset=UTF-8";
       const token = uni.getStorageSync("token");
-      if (token) {
-        config.headers["Authorization"] = `Bearer ${token}`;
-      }
-      return config;
-    },
-    (error) => {
-      formatAppLog("error", "at utils/request.js:23", "请求异常:", error);
-      return Promise.reject(error);
-    }
-  );
-  myAxios.interceptors.response.use(
-    (response) => {
-      const res = response.data;
-      if (res.code !== 1 && res.code !== 0) {
-        uni.showToast({
-          title: res.message || "请求失败",
-          icon: "none"
-        });
-        return Promise.reject(new Error(res.message || "请求失败"));
-      }
-      return res;
-    },
-    (error) => {
-      formatAppLog("error", "at utils/request.js:42", "响应异常:", error.message);
-      uni.showToast({
-        title: "请求失败，请稍后重试",
-        icon: "none"
+      const requestTask = uni.request({
+        url: fullUrl,
+        method: config.method,
+        data: config.data,
+        timeout: config.timeout,
+        header: {
+          "Content-Type": "application/json;charset=UTF-8",
+          "Authorization": token ? `Bearer ${token}` : ""
+        },
+        success: (res) => {
+          removePendingRequest(config);
+          if (config.showLoading) {
+            uni.hideLoading();
+          }
+          formatAppLog("log", "at utils/request.js:153", `[请求成功] ${config.method} ${fullUrl}`, res);
+          if (res.statusCode === 200) {
+            if (res.data.code === 200) {
+              if (config.cache) {
+                const cacheKey = `request_cache_${generateRequestKey(config)}`;
+                const cacheData = {
+                  data: res.data,
+                  expireTime: Date.now() + 5 * 60 * 1e3
+                  // 默认缓存5分钟
+                };
+                uni.setStorageSync(cacheKey, JSON.stringify(cacheData));
+              }
+              resolve(res.data);
+            } else {
+              formatAppLog("error", "at utils/request.js:169", `[业务错误] ${res.data.message || "请求失败"}`, res.data);
+              uni.showToast({
+                title: res.data.message || "请求失败",
+                icon: "none"
+              });
+              reject(res.data);
+            }
+          } else if (res.statusCode === 401) {
+            uni.removeStorageSync("token");
+            uni.showToast({
+              title: "登录状态已过期，请重新登录",
+              icon: "none",
+              duration: 2e3
+            });
+            setTimeout(() => {
+              uni.reLaunch({
+                url: "/pages/login/login"
+              });
+            }, 1e3);
+            reject(res);
+          } else {
+            handleError({
+              statusCode: res.statusCode,
+              errMsg: `HTTP错误 ${res.statusCode}`
+            }, reject);
+          }
+        },
+        fail: (err) => {
+          removePendingRequest(config);
+          if (config.showLoading) {
+            uni.hideLoading();
+          }
+          if (config.retry > 0) {
+            config.retry--;
+            formatAppLog("log", "at utils/request.js:212", `[请求重试] 剩余次数: ${config.retry}`);
+            setTimeout(() => {
+              request(config).then(resolve).catch(reject);
+            }, config.retryDelay);
+            return;
+          }
+          handleError(err, reject);
+        },
+        complete: () => {
+          formatAppLog("log", "at utils/request.js:223", `[请求完成] ${config.method} ${fullUrl}`);
+        }
       });
-      return Promise.reject(error);
-    }
-  );
-  const loginUser = async (data) => {
-    return myAxios.post("/login", data);
+      addPendingRequest(config, requestTask);
+    });
   };
-  const resetPassword$1 = async (data) => {
-    return myAxios.put("/system/user/profile/updatePwd", data);
+  request.get = (url, data, options = {}) => {
+    return request({
+      url,
+      method: "GET",
+      data,
+      ...options
+    });
+  };
+  request.post = (url, data, options = {}) => {
+    return request({
+      url,
+      method: "POST",
+      data,
+      ...options
+    });
+  };
+  request.put = (url, data, options = {}) => {
+    return request({
+      url,
+      method: "PUT",
+      data,
+      ...options
+    });
+  };
+  request.delete = (url, data, options = {}) => {
+    return request({
+      url,
+      method: "DELETE",
+      data,
+      ...options
+    });
+  };
+  const registerUser = async (data) => {
+    return request.post("/register", data);
+  };
+  const loginUser = async (data) => {
+    return request.post("/login", data, {
+      showLoading: true,
+      loadingText: "登录中..."
+    });
+  };
+  const resetPassword = async (data) => {
+    return request.put("/system/user/profile/updatePwd", data);
   };
   const sendCodeRegister = async (data) => {
-    return myAxios.post("/captchaImage", data);
+    return request.post("/captchaImage", data);
   };
-  const _sfc_main$t = {
+  const verifyCaptcha = async (data) => {
+    return await request.post("/verifyCaptcha", data);
+  };
+  var isVue2 = false;
+  function set(target, key, val) {
+    if (Array.isArray(target)) {
+      target.length = Math.max(target.length, key);
+      target.splice(key, 1, val);
+      return val;
+    }
+    target[key] = val;
+    return val;
+  }
+  function del(target, key) {
+    if (Array.isArray(target)) {
+      target.splice(key, 1);
+      return;
+    }
+    delete target[key];
+  }
+  function getDevtoolsGlobalHook() {
+    return getTarget().__VUE_DEVTOOLS_GLOBAL_HOOK__;
+  }
+  function getTarget() {
+    return typeof navigator !== "undefined" && typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {};
+  }
+  const isProxyAvailable = typeof Proxy === "function";
+  const HOOK_SETUP = "devtools-plugin:setup";
+  const HOOK_PLUGIN_SETTINGS_SET = "plugin:settings:set";
+  let supported;
+  let perf;
+  function isPerformanceSupported() {
+    var _a;
+    if (supported !== void 0) {
+      return supported;
+    }
+    if (typeof window !== "undefined" && window.performance) {
+      supported = true;
+      perf = window.performance;
+    } else if (typeof global !== "undefined" && ((_a = global.perf_hooks) === null || _a === void 0 ? void 0 : _a.performance)) {
+      supported = true;
+      perf = global.perf_hooks.performance;
+    } else {
+      supported = false;
+    }
+    return supported;
+  }
+  function now() {
+    return isPerformanceSupported() ? perf.now() : Date.now();
+  }
+  class ApiProxy {
+    constructor(plugin, hook) {
+      this.target = null;
+      this.targetQueue = [];
+      this.onQueue = [];
+      this.plugin = plugin;
+      this.hook = hook;
+      const defaultSettings = {};
+      if (plugin.settings) {
+        for (const id in plugin.settings) {
+          const item = plugin.settings[id];
+          defaultSettings[id] = item.defaultValue;
+        }
+      }
+      const localSettingsSaveId = `__vue-devtools-plugin-settings__${plugin.id}`;
+      let currentSettings = Object.assign({}, defaultSettings);
+      try {
+        const raw = localStorage.getItem(localSettingsSaveId);
+        const data = JSON.parse(raw);
+        Object.assign(currentSettings, data);
+      } catch (e) {
+      }
+      this.fallbacks = {
+        getSettings() {
+          return currentSettings;
+        },
+        setSettings(value) {
+          try {
+            localStorage.setItem(localSettingsSaveId, JSON.stringify(value));
+          } catch (e) {
+          }
+          currentSettings = value;
+        },
+        now() {
+          return now();
+        }
+      };
+      if (hook) {
+        hook.on(HOOK_PLUGIN_SETTINGS_SET, (pluginId, value) => {
+          if (pluginId === this.plugin.id) {
+            this.fallbacks.setSettings(value);
+          }
+        });
+      }
+      this.proxiedOn = new Proxy({}, {
+        get: (_target, prop) => {
+          if (this.target) {
+            return this.target.on[prop];
+          } else {
+            return (...args) => {
+              this.onQueue.push({
+                method: prop,
+                args
+              });
+            };
+          }
+        }
+      });
+      this.proxiedTarget = new Proxy({}, {
+        get: (_target, prop) => {
+          if (this.target) {
+            return this.target[prop];
+          } else if (prop === "on") {
+            return this.proxiedOn;
+          } else if (Object.keys(this.fallbacks).includes(prop)) {
+            return (...args) => {
+              this.targetQueue.push({
+                method: prop,
+                args,
+                resolve: () => {
+                }
+              });
+              return this.fallbacks[prop](...args);
+            };
+          } else {
+            return (...args) => {
+              return new Promise((resolve) => {
+                this.targetQueue.push({
+                  method: prop,
+                  args,
+                  resolve
+                });
+              });
+            };
+          }
+        }
+      });
+    }
+    async setRealTarget(target) {
+      this.target = target;
+      for (const item of this.onQueue) {
+        this.target.on[item.method](...item.args);
+      }
+      for (const item of this.targetQueue) {
+        item.resolve(await this.target[item.method](...item.args));
+      }
+    }
+  }
+  function setupDevtoolsPlugin(pluginDescriptor, setupFn) {
+    const descriptor = pluginDescriptor;
+    const target = getTarget();
+    const hook = getDevtoolsGlobalHook();
+    const enableProxy = isProxyAvailable && descriptor.enableEarlyProxy;
+    if (hook && (target.__VUE_DEVTOOLS_PLUGIN_API_AVAILABLE__ || !enableProxy)) {
+      hook.emit(HOOK_SETUP, pluginDescriptor, setupFn);
+    } else {
+      const proxy = enableProxy ? new ApiProxy(descriptor, hook) : null;
+      const list = target.__VUE_DEVTOOLS_PLUGINS__ = target.__VUE_DEVTOOLS_PLUGINS__ || [];
+      list.push({
+        pluginDescriptor: descriptor,
+        setupFn,
+        proxy
+      });
+      if (proxy)
+        setupFn(proxy.proxiedTarget);
+    }
+  }
+  /*!
+   * pinia v2.1.7
+   * (c) 2023 Eduardo San Martin Morote
+   * @license MIT
+   */
+  let activePinia;
+  const setActivePinia = (pinia) => activePinia = pinia;
+  const piniaSymbol = Symbol("pinia");
+  function isPlainObject(o) {
+    return o && typeof o === "object" && Object.prototype.toString.call(o) === "[object Object]" && typeof o.toJSON !== "function";
+  }
+  var MutationType;
+  (function(MutationType2) {
+    MutationType2["direct"] = "direct";
+    MutationType2["patchObject"] = "patch object";
+    MutationType2["patchFunction"] = "patch function";
+  })(MutationType || (MutationType = {}));
+  const IS_CLIENT = typeof window !== "undefined";
+  const USE_DEVTOOLS = IS_CLIENT;
+  const _global = /* @__PURE__ */ (() => typeof window === "object" && window.window === window ? window : typeof self === "object" && self.self === self ? self : typeof global === "object" && global.global === global ? global : typeof globalThis === "object" ? globalThis : { HTMLElement: null })();
+  function bom(blob, { autoBom = false } = {}) {
+    if (autoBom && /^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(blob.type)) {
+      return new Blob([String.fromCharCode(65279), blob], { type: blob.type });
+    }
+    return blob;
+  }
+  function download(url, name, opts) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", url);
+    xhr.responseType = "blob";
+    xhr.onload = function() {
+      saveAs(xhr.response, name, opts);
+    };
+    xhr.onerror = function() {
+      console.error("could not download file");
+    };
+    xhr.send();
+  }
+  function corsEnabled(url) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("HEAD", url, false);
+    try {
+      xhr.send();
+    } catch (e) {
+    }
+    return xhr.status >= 200 && xhr.status <= 299;
+  }
+  function click(node) {
+    try {
+      node.dispatchEvent(new MouseEvent("click"));
+    } catch (e) {
+      const evt = document.createEvent("MouseEvents");
+      evt.initMouseEvent("click", true, true, window, 0, 0, 0, 80, 20, false, false, false, false, 0, null);
+      node.dispatchEvent(evt);
+    }
+  }
+  const _navigator = typeof navigator === "object" ? navigator : { userAgent: "" };
+  const isMacOSWebView = /* @__PURE__ */ (() => /Macintosh/.test(_navigator.userAgent) && /AppleWebKit/.test(_navigator.userAgent) && !/Safari/.test(_navigator.userAgent))();
+  const saveAs = !IS_CLIENT ? () => {
+  } : (
+    // Use download attribute first if possible (#193 Lumia mobile) unless this is a macOS WebView or mini program
+    typeof HTMLAnchorElement !== "undefined" && "download" in HTMLAnchorElement.prototype && !isMacOSWebView ? downloadSaveAs : (
+      // Use msSaveOrOpenBlob as a second approach
+      "msSaveOrOpenBlob" in _navigator ? msSaveAs : (
+        // Fallback to using FileReader and a popup
+        fileSaverSaveAs
+      )
+    )
+  );
+  function downloadSaveAs(blob, name = "download", opts) {
+    const a = document.createElement("a");
+    a.download = name;
+    a.rel = "noopener";
+    if (typeof blob === "string") {
+      a.href = blob;
+      if (a.origin !== location.origin) {
+        if (corsEnabled(a.href)) {
+          download(blob, name, opts);
+        } else {
+          a.target = "_blank";
+          click(a);
+        }
+      } else {
+        click(a);
+      }
+    } else {
+      a.href = URL.createObjectURL(blob);
+      setTimeout(function() {
+        URL.revokeObjectURL(a.href);
+      }, 4e4);
+      setTimeout(function() {
+        click(a);
+      }, 0);
+    }
+  }
+  function msSaveAs(blob, name = "download", opts) {
+    if (typeof blob === "string") {
+      if (corsEnabled(blob)) {
+        download(blob, name, opts);
+      } else {
+        const a = document.createElement("a");
+        a.href = blob;
+        a.target = "_blank";
+        setTimeout(function() {
+          click(a);
+        });
+      }
+    } else {
+      navigator.msSaveOrOpenBlob(bom(blob, opts), name);
+    }
+  }
+  function fileSaverSaveAs(blob, name, opts, popup) {
+    popup = popup || open("", "_blank");
+    if (popup) {
+      popup.document.title = popup.document.body.innerText = "downloading...";
+    }
+    if (typeof blob === "string")
+      return download(blob, name, opts);
+    const force = blob.type === "application/octet-stream";
+    const isSafari = /constructor/i.test(String(_global.HTMLElement)) || "safari" in _global;
+    const isChromeIOS = /CriOS\/[\d]+/.test(navigator.userAgent);
+    if ((isChromeIOS || force && isSafari || isMacOSWebView) && typeof FileReader !== "undefined") {
+      const reader = new FileReader();
+      reader.onloadend = function() {
+        let url = reader.result;
+        if (typeof url !== "string") {
+          popup = null;
+          throw new Error("Wrong reader.result type");
+        }
+        url = isChromeIOS ? url : url.replace(/^data:[^;]*;/, "data:attachment/file;");
+        if (popup) {
+          popup.location.href = url;
+        } else {
+          location.assign(url);
+        }
+        popup = null;
+      };
+      reader.readAsDataURL(blob);
+    } else {
+      const url = URL.createObjectURL(blob);
+      if (popup)
+        popup.location.assign(url);
+      else
+        location.href = url;
+      popup = null;
+      setTimeout(function() {
+        URL.revokeObjectURL(url);
+      }, 4e4);
+    }
+  }
+  function toastMessage(message, type) {
+    const piniaMessage = "🍍 " + message;
+    if (typeof __VUE_DEVTOOLS_TOAST__ === "function") {
+      __VUE_DEVTOOLS_TOAST__(piniaMessage, type);
+    } else if (type === "error") {
+      console.error(piniaMessage);
+    } else if (type === "warn") {
+      console.warn(piniaMessage);
+    } else {
+      console.log(piniaMessage);
+    }
+  }
+  function isPinia(o) {
+    return "_a" in o && "install" in o;
+  }
+  function checkClipboardAccess() {
+    if (!("clipboard" in navigator)) {
+      toastMessage(`Your browser doesn't support the Clipboard API`, "error");
+      return true;
+    }
+  }
+  function checkNotFocusedError(error) {
+    if (error instanceof Error && error.message.toLowerCase().includes("document is not focused")) {
+      toastMessage('You need to activate the "Emulate a focused page" setting in the "Rendering" panel of devtools.', "warn");
+      return true;
+    }
+    return false;
+  }
+  async function actionGlobalCopyState(pinia) {
+    if (checkClipboardAccess())
+      return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(pinia.state.value));
+      toastMessage("Global state copied to clipboard.");
+    } catch (error) {
+      if (checkNotFocusedError(error))
+        return;
+      toastMessage(`Failed to serialize the state. Check the console for more details.`, "error");
+      console.error(error);
+    }
+  }
+  async function actionGlobalPasteState(pinia) {
+    if (checkClipboardAccess())
+      return;
+    try {
+      loadStoresState(pinia, JSON.parse(await navigator.clipboard.readText()));
+      toastMessage("Global state pasted from clipboard.");
+    } catch (error) {
+      if (checkNotFocusedError(error))
+        return;
+      toastMessage(`Failed to deserialize the state from clipboard. Check the console for more details.`, "error");
+      console.error(error);
+    }
+  }
+  async function actionGlobalSaveState(pinia) {
+    try {
+      saveAs(new Blob([JSON.stringify(pinia.state.value)], {
+        type: "text/plain;charset=utf-8"
+      }), "pinia-state.json");
+    } catch (error) {
+      toastMessage(`Failed to export the state as JSON. Check the console for more details.`, "error");
+      console.error(error);
+    }
+  }
+  let fileInput;
+  function getFileOpener() {
+    if (!fileInput) {
+      fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = ".json";
+    }
+    function openFile() {
+      return new Promise((resolve, reject) => {
+        fileInput.onchange = async () => {
+          const files = fileInput.files;
+          if (!files)
+            return resolve(null);
+          const file = files.item(0);
+          if (!file)
+            return resolve(null);
+          return resolve({ text: await file.text(), file });
+        };
+        fileInput.oncancel = () => resolve(null);
+        fileInput.onerror = reject;
+        fileInput.click();
+      });
+    }
+    return openFile;
+  }
+  async function actionGlobalOpenStateFile(pinia) {
+    try {
+      const open2 = getFileOpener();
+      const result = await open2();
+      if (!result)
+        return;
+      const { text, file } = result;
+      loadStoresState(pinia, JSON.parse(text));
+      toastMessage(`Global state imported from "${file.name}".`);
+    } catch (error) {
+      toastMessage(`Failed to import the state from JSON. Check the console for more details.`, "error");
+      console.error(error);
+    }
+  }
+  function loadStoresState(pinia, state) {
+    for (const key in state) {
+      const storeState = pinia.state.value[key];
+      if (storeState) {
+        Object.assign(storeState, state[key]);
+      } else {
+        pinia.state.value[key] = state[key];
+      }
+    }
+  }
+  function formatDisplay(display) {
+    return {
+      _custom: {
+        display
+      }
+    };
+  }
+  const PINIA_ROOT_LABEL = "🍍 Pinia (root)";
+  const PINIA_ROOT_ID = "_root";
+  function formatStoreForInspectorTree(store) {
+    return isPinia(store) ? {
+      id: PINIA_ROOT_ID,
+      label: PINIA_ROOT_LABEL
+    } : {
+      id: store.$id,
+      label: store.$id
+    };
+  }
+  function formatStoreForInspectorState(store) {
+    if (isPinia(store)) {
+      const storeNames = Array.from(store._s.keys());
+      const storeMap = store._s;
+      const state2 = {
+        state: storeNames.map((storeId) => ({
+          editable: true,
+          key: storeId,
+          value: store.state.value[storeId]
+        })),
+        getters: storeNames.filter((id) => storeMap.get(id)._getters).map((id) => {
+          const store2 = storeMap.get(id);
+          return {
+            editable: false,
+            key: id,
+            value: store2._getters.reduce((getters, key) => {
+              getters[key] = store2[key];
+              return getters;
+            }, {})
+          };
+        })
+      };
+      return state2;
+    }
+    const state = {
+      state: Object.keys(store.$state).map((key) => ({
+        editable: true,
+        key,
+        value: store.$state[key]
+      }))
+    };
+    if (store._getters && store._getters.length) {
+      state.getters = store._getters.map((getterName) => ({
+        editable: false,
+        key: getterName,
+        value: store[getterName]
+      }));
+    }
+    if (store._customProperties.size) {
+      state.customProperties = Array.from(store._customProperties).map((key) => ({
+        editable: true,
+        key,
+        value: store[key]
+      }));
+    }
+    return state;
+  }
+  function formatEventData(events) {
+    if (!events)
+      return {};
+    if (Array.isArray(events)) {
+      return events.reduce((data, event) => {
+        data.keys.push(event.key);
+        data.operations.push(event.type);
+        data.oldValue[event.key] = event.oldValue;
+        data.newValue[event.key] = event.newValue;
+        return data;
+      }, {
+        oldValue: {},
+        keys: [],
+        operations: [],
+        newValue: {}
+      });
+    } else {
+      return {
+        operation: formatDisplay(events.type),
+        key: formatDisplay(events.key),
+        oldValue: events.oldValue,
+        newValue: events.newValue
+      };
+    }
+  }
+  function formatMutationType(type) {
+    switch (type) {
+      case MutationType.direct:
+        return "mutation";
+      case MutationType.patchFunction:
+        return "$patch";
+      case MutationType.patchObject:
+        return "$patch";
+      default:
+        return "unknown";
+    }
+  }
+  let isTimelineActive = true;
+  const componentStateTypes = [];
+  const MUTATIONS_LAYER_ID = "pinia:mutations";
+  const INSPECTOR_ID = "pinia";
+  const { assign: assign$1 } = Object;
+  const getStoreType = (id) => "🍍 " + id;
+  function registerPiniaDevtools(app, pinia) {
+    setupDevtoolsPlugin({
+      id: "dev.esm.pinia",
+      label: "Pinia 🍍",
+      logo: "https://pinia.vuejs.org/logo.svg",
+      packageName: "pinia",
+      homepage: "https://pinia.vuejs.org",
+      componentStateTypes,
+      app
+    }, (api) => {
+      if (typeof api.now !== "function") {
+        toastMessage("You seem to be using an outdated version of Vue Devtools. Are you still using the Beta release instead of the stable one? You can find the links at https://devtools.vuejs.org/guide/installation.html.");
+      }
+      api.addTimelineLayer({
+        id: MUTATIONS_LAYER_ID,
+        label: `Pinia 🍍`,
+        color: 15064968
+      });
+      api.addInspector({
+        id: INSPECTOR_ID,
+        label: "Pinia 🍍",
+        icon: "storage",
+        treeFilterPlaceholder: "Search stores",
+        actions: [
+          {
+            icon: "content_copy",
+            action: () => {
+              actionGlobalCopyState(pinia);
+            },
+            tooltip: "Serialize and copy the state"
+          },
+          {
+            icon: "content_paste",
+            action: async () => {
+              await actionGlobalPasteState(pinia);
+              api.sendInspectorTree(INSPECTOR_ID);
+              api.sendInspectorState(INSPECTOR_ID);
+            },
+            tooltip: "Replace the state with the content of your clipboard"
+          },
+          {
+            icon: "save",
+            action: () => {
+              actionGlobalSaveState(pinia);
+            },
+            tooltip: "Save the state as a JSON file"
+          },
+          {
+            icon: "folder_open",
+            action: async () => {
+              await actionGlobalOpenStateFile(pinia);
+              api.sendInspectorTree(INSPECTOR_ID);
+              api.sendInspectorState(INSPECTOR_ID);
+            },
+            tooltip: "Import the state from a JSON file"
+          }
+        ],
+        nodeActions: [
+          {
+            icon: "restore",
+            tooltip: 'Reset the state (with "$reset")',
+            action: (nodeId) => {
+              const store = pinia._s.get(nodeId);
+              if (!store) {
+                toastMessage(`Cannot reset "${nodeId}" store because it wasn't found.`, "warn");
+              } else if (typeof store.$reset !== "function") {
+                toastMessage(`Cannot reset "${nodeId}" store because it doesn't have a "$reset" method implemented.`, "warn");
+              } else {
+                store.$reset();
+                toastMessage(`Store "${nodeId}" reset.`);
+              }
+            }
+          }
+        ]
+      });
+      api.on.inspectComponent((payload, ctx) => {
+        const proxy = payload.componentInstance && payload.componentInstance.proxy;
+        if (proxy && proxy._pStores) {
+          const piniaStores = payload.componentInstance.proxy._pStores;
+          Object.values(piniaStores).forEach((store) => {
+            payload.instanceData.state.push({
+              type: getStoreType(store.$id),
+              key: "state",
+              editable: true,
+              value: store._isOptionsAPI ? {
+                _custom: {
+                  value: vue.toRaw(store.$state),
+                  actions: [
+                    {
+                      icon: "restore",
+                      tooltip: "Reset the state of this store",
+                      action: () => store.$reset()
+                    }
+                  ]
+                }
+              } : (
+                // NOTE: workaround to unwrap transferred refs
+                Object.keys(store.$state).reduce((state, key) => {
+                  state[key] = store.$state[key];
+                  return state;
+                }, {})
+              )
+            });
+            if (store._getters && store._getters.length) {
+              payload.instanceData.state.push({
+                type: getStoreType(store.$id),
+                key: "getters",
+                editable: false,
+                value: store._getters.reduce((getters, key) => {
+                  try {
+                    getters[key] = store[key];
+                  } catch (error) {
+                    getters[key] = error;
+                  }
+                  return getters;
+                }, {})
+              });
+            }
+          });
+        }
+      });
+      api.on.getInspectorTree((payload) => {
+        if (payload.app === app && payload.inspectorId === INSPECTOR_ID) {
+          let stores = [pinia];
+          stores = stores.concat(Array.from(pinia._s.values()));
+          payload.rootNodes = (payload.filter ? stores.filter((store) => "$id" in store ? store.$id.toLowerCase().includes(payload.filter.toLowerCase()) : PINIA_ROOT_LABEL.toLowerCase().includes(payload.filter.toLowerCase())) : stores).map(formatStoreForInspectorTree);
+        }
+      });
+      api.on.getInspectorState((payload) => {
+        if (payload.app === app && payload.inspectorId === INSPECTOR_ID) {
+          const inspectedStore = payload.nodeId === PINIA_ROOT_ID ? pinia : pinia._s.get(payload.nodeId);
+          if (!inspectedStore) {
+            return;
+          }
+          if (inspectedStore) {
+            payload.state = formatStoreForInspectorState(inspectedStore);
+          }
+        }
+      });
+      api.on.editInspectorState((payload, ctx) => {
+        if (payload.app === app && payload.inspectorId === INSPECTOR_ID) {
+          const inspectedStore = payload.nodeId === PINIA_ROOT_ID ? pinia : pinia._s.get(payload.nodeId);
+          if (!inspectedStore) {
+            return toastMessage(`store "${payload.nodeId}" not found`, "error");
+          }
+          const { path } = payload;
+          if (!isPinia(inspectedStore)) {
+            if (path.length !== 1 || !inspectedStore._customProperties.has(path[0]) || path[0] in inspectedStore.$state) {
+              path.unshift("$state");
+            }
+          } else {
+            path.unshift("state");
+          }
+          isTimelineActive = false;
+          payload.set(inspectedStore, path, payload.state.value);
+          isTimelineActive = true;
+        }
+      });
+      api.on.editComponentState((payload) => {
+        if (payload.type.startsWith("🍍")) {
+          const storeId = payload.type.replace(/^🍍\s*/, "");
+          const store = pinia._s.get(storeId);
+          if (!store) {
+            return toastMessage(`store "${storeId}" not found`, "error");
+          }
+          const { path } = payload;
+          if (path[0] !== "state") {
+            return toastMessage(`Invalid path for store "${storeId}":
+${path}
+Only state can be modified.`);
+          }
+          path[0] = "$state";
+          isTimelineActive = false;
+          payload.set(store, path, payload.state.value);
+          isTimelineActive = true;
+        }
+      });
+    });
+  }
+  function addStoreToDevtools(app, store) {
+    if (!componentStateTypes.includes(getStoreType(store.$id))) {
+      componentStateTypes.push(getStoreType(store.$id));
+    }
+    setupDevtoolsPlugin({
+      id: "dev.esm.pinia",
+      label: "Pinia 🍍",
+      logo: "https://pinia.vuejs.org/logo.svg",
+      packageName: "pinia",
+      homepage: "https://pinia.vuejs.org",
+      componentStateTypes,
+      app,
+      settings: {
+        logStoreChanges: {
+          label: "Notify about new/deleted stores",
+          type: "boolean",
+          defaultValue: true
+        }
+        // useEmojis: {
+        //   label: 'Use emojis in messages ⚡️',
+        //   type: 'boolean',
+        //   defaultValue: true,
+        // },
+      }
+    }, (api) => {
+      const now2 = typeof api.now === "function" ? api.now.bind(api) : Date.now;
+      store.$onAction(({ after, onError, name, args }) => {
+        const groupId = runningActionId++;
+        api.addTimelineEvent({
+          layerId: MUTATIONS_LAYER_ID,
+          event: {
+            time: now2(),
+            title: "🛫 " + name,
+            subtitle: "start",
+            data: {
+              store: formatDisplay(store.$id),
+              action: formatDisplay(name),
+              args
+            },
+            groupId
+          }
+        });
+        after((result) => {
+          activeAction = void 0;
+          api.addTimelineEvent({
+            layerId: MUTATIONS_LAYER_ID,
+            event: {
+              time: now2(),
+              title: "🛬 " + name,
+              subtitle: "end",
+              data: {
+                store: formatDisplay(store.$id),
+                action: formatDisplay(name),
+                args,
+                result
+              },
+              groupId
+            }
+          });
+        });
+        onError((error) => {
+          activeAction = void 0;
+          api.addTimelineEvent({
+            layerId: MUTATIONS_LAYER_ID,
+            event: {
+              time: now2(),
+              logType: "error",
+              title: "💥 " + name,
+              subtitle: "end",
+              data: {
+                store: formatDisplay(store.$id),
+                action: formatDisplay(name),
+                args,
+                error
+              },
+              groupId
+            }
+          });
+        });
+      }, true);
+      store._customProperties.forEach((name) => {
+        vue.watch(() => vue.unref(store[name]), (newValue, oldValue) => {
+          api.notifyComponentUpdate();
+          api.sendInspectorState(INSPECTOR_ID);
+          if (isTimelineActive) {
+            api.addTimelineEvent({
+              layerId: MUTATIONS_LAYER_ID,
+              event: {
+                time: now2(),
+                title: "Change",
+                subtitle: name,
+                data: {
+                  newValue,
+                  oldValue
+                },
+                groupId: activeAction
+              }
+            });
+          }
+        }, { deep: true });
+      });
+      store.$subscribe(({ events, type }, state) => {
+        api.notifyComponentUpdate();
+        api.sendInspectorState(INSPECTOR_ID);
+        if (!isTimelineActive)
+          return;
+        const eventData = {
+          time: now2(),
+          title: formatMutationType(type),
+          data: assign$1({ store: formatDisplay(store.$id) }, formatEventData(events)),
+          groupId: activeAction
+        };
+        if (type === MutationType.patchFunction) {
+          eventData.subtitle = "⤵️";
+        } else if (type === MutationType.patchObject) {
+          eventData.subtitle = "🧩";
+        } else if (events && !Array.isArray(events)) {
+          eventData.subtitle = events.type;
+        }
+        if (events) {
+          eventData.data["rawEvent(s)"] = {
+            _custom: {
+              display: "DebuggerEvent",
+              type: "object",
+              tooltip: "raw DebuggerEvent[]",
+              value: events
+            }
+          };
+        }
+        api.addTimelineEvent({
+          layerId: MUTATIONS_LAYER_ID,
+          event: eventData
+        });
+      }, { detached: true, flush: "sync" });
+      const hotUpdate = store._hotUpdate;
+      store._hotUpdate = vue.markRaw((newStore) => {
+        hotUpdate(newStore);
+        api.addTimelineEvent({
+          layerId: MUTATIONS_LAYER_ID,
+          event: {
+            time: now2(),
+            title: "🔥 " + store.$id,
+            subtitle: "HMR update",
+            data: {
+              store: formatDisplay(store.$id),
+              info: formatDisplay(`HMR update`)
+            }
+          }
+        });
+        api.notifyComponentUpdate();
+        api.sendInspectorTree(INSPECTOR_ID);
+        api.sendInspectorState(INSPECTOR_ID);
+      });
+      const { $dispose } = store;
+      store.$dispose = () => {
+        $dispose();
+        api.notifyComponentUpdate();
+        api.sendInspectorTree(INSPECTOR_ID);
+        api.sendInspectorState(INSPECTOR_ID);
+        api.getSettings().logStoreChanges && toastMessage(`Disposed "${store.$id}" store 🗑`);
+      };
+      api.notifyComponentUpdate();
+      api.sendInspectorTree(INSPECTOR_ID);
+      api.sendInspectorState(INSPECTOR_ID);
+      api.getSettings().logStoreChanges && toastMessage(`"${store.$id}" store installed 🆕`);
+    });
+  }
+  let runningActionId = 0;
+  let activeAction;
+  function patchActionForGrouping(store, actionNames, wrapWithProxy) {
+    const actions = actionNames.reduce((storeActions, actionName) => {
+      storeActions[actionName] = vue.toRaw(store)[actionName];
+      return storeActions;
+    }, {});
+    for (const actionName in actions) {
+      store[actionName] = function() {
+        const _actionId = runningActionId;
+        const trackedStore = wrapWithProxy ? new Proxy(store, {
+          get(...args) {
+            activeAction = _actionId;
+            return Reflect.get(...args);
+          },
+          set(...args) {
+            activeAction = _actionId;
+            return Reflect.set(...args);
+          }
+        }) : store;
+        activeAction = _actionId;
+        const retValue = actions[actionName].apply(trackedStore, arguments);
+        activeAction = void 0;
+        return retValue;
+      };
+    }
+  }
+  function devtoolsPlugin({ app, store, options }) {
+    if (store.$id.startsWith("__hot:")) {
+      return;
+    }
+    store._isOptionsAPI = !!options.state;
+    patchActionForGrouping(store, Object.keys(options.actions), store._isOptionsAPI);
+    const originalHotUpdate = store._hotUpdate;
+    vue.toRaw(store)._hotUpdate = function(newStore) {
+      originalHotUpdate.apply(this, arguments);
+      patchActionForGrouping(store, Object.keys(newStore._hmrPayload.actions), !!store._isOptionsAPI);
+    };
+    addStoreToDevtools(
+      app,
+      // FIXME: is there a way to allow the assignment from Store<Id, S, G, A> to StoreGeneric?
+      store
+    );
+  }
+  function createPinia() {
+    const scope = vue.effectScope(true);
+    const state = scope.run(() => vue.ref({}));
+    let _p = [];
+    let toBeInstalled = [];
+    const pinia = vue.markRaw({
+      install(app) {
+        setActivePinia(pinia);
+        {
+          pinia._a = app;
+          app.provide(piniaSymbol, pinia);
+          app.config.globalProperties.$pinia = pinia;
+          if (USE_DEVTOOLS) {
+            registerPiniaDevtools(app, pinia);
+          }
+          toBeInstalled.forEach((plugin) => _p.push(plugin));
+          toBeInstalled = [];
+        }
+      },
+      use(plugin) {
+        if (!this._a && !isVue2) {
+          toBeInstalled.push(plugin);
+        } else {
+          _p.push(plugin);
+        }
+        return this;
+      },
+      _p,
+      // it's actually undefined here
+      // @ts-expect-error
+      _a: null,
+      _e: scope,
+      _s: /* @__PURE__ */ new Map(),
+      state
+    });
+    if (USE_DEVTOOLS && typeof Proxy !== "undefined") {
+      pinia.use(devtoolsPlugin);
+    }
+    return pinia;
+  }
+  function patchObject(newState, oldState) {
+    for (const key in oldState) {
+      const subPatch = oldState[key];
+      if (!(key in newState)) {
+        continue;
+      }
+      const targetValue = newState[key];
+      if (isPlainObject(targetValue) && isPlainObject(subPatch) && !vue.isRef(subPatch) && !vue.isReactive(subPatch)) {
+        newState[key] = patchObject(targetValue, subPatch);
+      } else {
+        {
+          newState[key] = subPatch;
+        }
+      }
+    }
+    return newState;
+  }
+  const noop = () => {
+  };
+  function addSubscription(subscriptions, callback, detached, onCleanup = noop) {
+    subscriptions.push(callback);
+    const removeSubscription = () => {
+      const idx = subscriptions.indexOf(callback);
+      if (idx > -1) {
+        subscriptions.splice(idx, 1);
+        onCleanup();
+      }
+    };
+    if (!detached && vue.getCurrentScope()) {
+      vue.onScopeDispose(removeSubscription);
+    }
+    return removeSubscription;
+  }
+  function triggerSubscriptions(subscriptions, ...args) {
+    subscriptions.slice().forEach((callback) => {
+      callback(...args);
+    });
+  }
+  const fallbackRunWithContext = (fn) => fn();
+  function mergeReactiveObjects(target, patchToApply) {
+    if (target instanceof Map && patchToApply instanceof Map) {
+      patchToApply.forEach((value, key) => target.set(key, value));
+    }
+    if (target instanceof Set && patchToApply instanceof Set) {
+      patchToApply.forEach(target.add, target);
+    }
+    for (const key in patchToApply) {
+      if (!patchToApply.hasOwnProperty(key))
+        continue;
+      const subPatch = patchToApply[key];
+      const targetValue = target[key];
+      if (isPlainObject(targetValue) && isPlainObject(subPatch) && target.hasOwnProperty(key) && !vue.isRef(subPatch) && !vue.isReactive(subPatch)) {
+        target[key] = mergeReactiveObjects(targetValue, subPatch);
+      } else {
+        target[key] = subPatch;
+      }
+    }
+    return target;
+  }
+  const skipHydrateSymbol = Symbol("pinia:skipHydration");
+  function shouldHydrate(obj) {
+    return !isPlainObject(obj) || !obj.hasOwnProperty(skipHydrateSymbol);
+  }
+  const { assign } = Object;
+  function isComputed(o) {
+    return !!(vue.isRef(o) && o.effect);
+  }
+  function createOptionsStore(id, options, pinia, hot) {
+    const { state, actions, getters } = options;
+    const initialState = pinia.state.value[id];
+    let store;
+    function setup() {
+      if (!initialState && !hot) {
+        {
+          pinia.state.value[id] = state ? state() : {};
+        }
+      }
+      const localState = hot ? (
+        // use ref() to unwrap refs inside state TODO: check if this is still necessary
+        vue.toRefs(vue.ref(state ? state() : {}).value)
+      ) : vue.toRefs(pinia.state.value[id]);
+      return assign(localState, actions, Object.keys(getters || {}).reduce((computedGetters, name) => {
+        if (name in localState) {
+          console.warn(`[🍍]: A getter cannot have the same name as another state property. Rename one of them. Found with "${name}" in store "${id}".`);
+        }
+        computedGetters[name] = vue.markRaw(vue.computed(() => {
+          setActivePinia(pinia);
+          const store2 = pinia._s.get(id);
+          return getters[name].call(store2, store2);
+        }));
+        return computedGetters;
+      }, {}));
+    }
+    store = createSetupStore(id, setup, options, pinia, hot, true);
+    return store;
+  }
+  function createSetupStore($id, setup, options = {}, pinia, hot, isOptionsStore) {
+    let scope;
+    const optionsForPlugin = assign({ actions: {} }, options);
+    if (!pinia._e.active) {
+      throw new Error("Pinia destroyed");
+    }
+    const $subscribeOptions = {
+      deep: true
+      // flush: 'post',
+    };
+    {
+      $subscribeOptions.onTrigger = (event) => {
+        if (isListening) {
+          debuggerEvents = event;
+        } else if (isListening == false && !store._hotUpdating) {
+          if (Array.isArray(debuggerEvents)) {
+            debuggerEvents.push(event);
+          } else {
+            console.error("🍍 debuggerEvents should be an array. This is most likely an internal Pinia bug.");
+          }
+        }
+      };
+    }
+    let isListening;
+    let isSyncListening;
+    let subscriptions = [];
+    let actionSubscriptions = [];
+    let debuggerEvents;
+    const initialState = pinia.state.value[$id];
+    if (!isOptionsStore && !initialState && !hot) {
+      {
+        pinia.state.value[$id] = {};
+      }
+    }
+    const hotState = vue.ref({});
+    let activeListener;
+    function $patch(partialStateOrMutator) {
+      let subscriptionMutation;
+      isListening = isSyncListening = false;
+      {
+        debuggerEvents = [];
+      }
+      if (typeof partialStateOrMutator === "function") {
+        partialStateOrMutator(pinia.state.value[$id]);
+        subscriptionMutation = {
+          type: MutationType.patchFunction,
+          storeId: $id,
+          events: debuggerEvents
+        };
+      } else {
+        mergeReactiveObjects(pinia.state.value[$id], partialStateOrMutator);
+        subscriptionMutation = {
+          type: MutationType.patchObject,
+          payload: partialStateOrMutator,
+          storeId: $id,
+          events: debuggerEvents
+        };
+      }
+      const myListenerId = activeListener = Symbol();
+      vue.nextTick().then(() => {
+        if (activeListener === myListenerId) {
+          isListening = true;
+        }
+      });
+      isSyncListening = true;
+      triggerSubscriptions(subscriptions, subscriptionMutation, pinia.state.value[$id]);
+    }
+    const $reset = isOptionsStore ? function $reset2() {
+      const { state } = options;
+      const newState = state ? state() : {};
+      this.$patch(($state) => {
+        assign($state, newState);
+      });
+    } : (
+      /* istanbul ignore next */
+      () => {
+        throw new Error(`🍍: Store "${$id}" is built using the setup syntax and does not implement $reset().`);
+      }
+    );
+    function $dispose() {
+      scope.stop();
+      subscriptions = [];
+      actionSubscriptions = [];
+      pinia._s.delete($id);
+    }
+    function wrapAction(name, action) {
+      return function() {
+        setActivePinia(pinia);
+        const args = Array.from(arguments);
+        const afterCallbackList = [];
+        const onErrorCallbackList = [];
+        function after(callback) {
+          afterCallbackList.push(callback);
+        }
+        function onError(callback) {
+          onErrorCallbackList.push(callback);
+        }
+        triggerSubscriptions(actionSubscriptions, {
+          args,
+          name,
+          store,
+          after,
+          onError
+        });
+        let ret;
+        try {
+          ret = action.apply(this && this.$id === $id ? this : store, args);
+        } catch (error) {
+          triggerSubscriptions(onErrorCallbackList, error);
+          throw error;
+        }
+        if (ret instanceof Promise) {
+          return ret.then((value) => {
+            triggerSubscriptions(afterCallbackList, value);
+            return value;
+          }).catch((error) => {
+            triggerSubscriptions(onErrorCallbackList, error);
+            return Promise.reject(error);
+          });
+        }
+        triggerSubscriptions(afterCallbackList, ret);
+        return ret;
+      };
+    }
+    const _hmrPayload = /* @__PURE__ */ vue.markRaw({
+      actions: {},
+      getters: {},
+      state: [],
+      hotState
+    });
+    const partialStore = {
+      _p: pinia,
+      // _s: scope,
+      $id,
+      $onAction: addSubscription.bind(null, actionSubscriptions),
+      $patch,
+      $reset,
+      $subscribe(callback, options2 = {}) {
+        const removeSubscription = addSubscription(subscriptions, callback, options2.detached, () => stopWatcher());
+        const stopWatcher = scope.run(() => vue.watch(() => pinia.state.value[$id], (state) => {
+          if (options2.flush === "sync" ? isSyncListening : isListening) {
+            callback({
+              storeId: $id,
+              type: MutationType.direct,
+              events: debuggerEvents
+            }, state);
+          }
+        }, assign({}, $subscribeOptions, options2)));
+        return removeSubscription;
+      },
+      $dispose
+    };
+    const store = vue.reactive(assign(
+      {
+        _hmrPayload,
+        _customProperties: vue.markRaw(/* @__PURE__ */ new Set())
+        // devtools custom properties
+      },
+      partialStore
+      // must be added later
+      // setupStore
+    ));
+    pinia._s.set($id, store);
+    const runWithContext = pinia._a && pinia._a.runWithContext || fallbackRunWithContext;
+    const setupStore = runWithContext(() => pinia._e.run(() => (scope = vue.effectScope()).run(setup)));
+    for (const key in setupStore) {
+      const prop = setupStore[key];
+      if (vue.isRef(prop) && !isComputed(prop) || vue.isReactive(prop)) {
+        if (hot) {
+          set(hotState.value, key, vue.toRef(setupStore, key));
+        } else if (!isOptionsStore) {
+          if (initialState && shouldHydrate(prop)) {
+            if (vue.isRef(prop)) {
+              prop.value = initialState[key];
+            } else {
+              mergeReactiveObjects(prop, initialState[key]);
+            }
+          }
+          {
+            pinia.state.value[$id][key] = prop;
+          }
+        }
+        {
+          _hmrPayload.state.push(key);
+        }
+      } else if (typeof prop === "function") {
+        const actionValue = hot ? prop : wrapAction(key, prop);
+        {
+          setupStore[key] = actionValue;
+        }
+        {
+          _hmrPayload.actions[key] = prop;
+        }
+        optionsForPlugin.actions[key] = prop;
+      } else {
+        if (isComputed(prop)) {
+          _hmrPayload.getters[key] = isOptionsStore ? (
+            // @ts-expect-error
+            options.getters[key]
+          ) : prop;
+          if (IS_CLIENT) {
+            const getters = setupStore._getters || // @ts-expect-error: same
+            (setupStore._getters = vue.markRaw([]));
+            getters.push(key);
+          }
+        }
+      }
+    }
+    {
+      assign(store, setupStore);
+      assign(vue.toRaw(store), setupStore);
+    }
+    Object.defineProperty(store, "$state", {
+      get: () => hot ? hotState.value : pinia.state.value[$id],
+      set: (state) => {
+        if (hot) {
+          throw new Error("cannot set hotState");
+        }
+        $patch(($state) => {
+          assign($state, state);
+        });
+      }
+    });
+    {
+      store._hotUpdate = vue.markRaw((newStore) => {
+        store._hotUpdating = true;
+        newStore._hmrPayload.state.forEach((stateKey) => {
+          if (stateKey in store.$state) {
+            const newStateTarget = newStore.$state[stateKey];
+            const oldStateSource = store.$state[stateKey];
+            if (typeof newStateTarget === "object" && isPlainObject(newStateTarget) && isPlainObject(oldStateSource)) {
+              patchObject(newStateTarget, oldStateSource);
+            } else {
+              newStore.$state[stateKey] = oldStateSource;
+            }
+          }
+          set(store, stateKey, vue.toRef(newStore.$state, stateKey));
+        });
+        Object.keys(store.$state).forEach((stateKey) => {
+          if (!(stateKey in newStore.$state)) {
+            del(store, stateKey);
+          }
+        });
+        isListening = false;
+        isSyncListening = false;
+        pinia.state.value[$id] = vue.toRef(newStore._hmrPayload, "hotState");
+        isSyncListening = true;
+        vue.nextTick().then(() => {
+          isListening = true;
+        });
+        for (const actionName in newStore._hmrPayload.actions) {
+          const action = newStore[actionName];
+          set(store, actionName, wrapAction(actionName, action));
+        }
+        for (const getterName in newStore._hmrPayload.getters) {
+          const getter = newStore._hmrPayload.getters[getterName];
+          const getterValue = isOptionsStore ? (
+            // special handling of options api
+            vue.computed(() => {
+              setActivePinia(pinia);
+              return getter.call(store, store);
+            })
+          ) : getter;
+          set(store, getterName, getterValue);
+        }
+        Object.keys(store._hmrPayload.getters).forEach((key) => {
+          if (!(key in newStore._hmrPayload.getters)) {
+            del(store, key);
+          }
+        });
+        Object.keys(store._hmrPayload.actions).forEach((key) => {
+          if (!(key in newStore._hmrPayload.actions)) {
+            del(store, key);
+          }
+        });
+        store._hmrPayload = newStore._hmrPayload;
+        store._getters = newStore._getters;
+        store._hotUpdating = false;
+      });
+    }
+    if (USE_DEVTOOLS) {
+      const nonEnumerable = {
+        writable: true,
+        configurable: true,
+        // avoid warning on devtools trying to display this property
+        enumerable: false
+      };
+      ["_p", "_hmrPayload", "_getters", "_customProperties"].forEach((p) => {
+        Object.defineProperty(store, p, assign({ value: store[p] }, nonEnumerable));
+      });
+    }
+    pinia._p.forEach((extender) => {
+      if (USE_DEVTOOLS) {
+        const extensions = scope.run(() => extender({
+          store,
+          app: pinia._a,
+          pinia,
+          options: optionsForPlugin
+        }));
+        Object.keys(extensions || {}).forEach((key) => store._customProperties.add(key));
+        assign(store, extensions);
+      } else {
+        assign(store, scope.run(() => extender({
+          store,
+          app: pinia._a,
+          pinia,
+          options: optionsForPlugin
+        })));
+      }
+    });
+    if (store.$state && typeof store.$state === "object" && typeof store.$state.constructor === "function" && !store.$state.constructor.toString().includes("[native code]")) {
+      console.warn(`[🍍]: The "state" must be a plain object. It cannot be
+	state: () => new MyClass()
+Found in store "${store.$id}".`);
+    }
+    if (initialState && isOptionsStore && options.hydrate) {
+      options.hydrate(store.$state, initialState);
+    }
+    isListening = true;
+    isSyncListening = true;
+    return store;
+  }
+  function defineStore(idOrOptions, setup, setupOptions) {
+    let id;
+    let options;
+    const isSetupStore = typeof setup === "function";
+    if (typeof idOrOptions === "string") {
+      id = idOrOptions;
+      options = isSetupStore ? setupOptions : setup;
+    } else {
+      options = idOrOptions;
+      id = idOrOptions.id;
+      if (typeof id !== "string") {
+        throw new Error(`[🍍]: "defineStore()" must be passed a store id as its first argument.`);
+      }
+    }
+    function useStore(pinia, hot) {
+      const hasContext = vue.hasInjectionContext();
+      pinia = // in test mode, ignore the argument provided as we can always retrieve a
+      // pinia instance with getActivePinia()
+      pinia || (hasContext ? vue.inject(piniaSymbol, null) : null);
+      if (pinia)
+        setActivePinia(pinia);
+      if (!activePinia) {
+        throw new Error(`[🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.`);
+      }
+      pinia = activePinia;
+      if (!pinia._s.has(id)) {
+        if (isSetupStore) {
+          createSetupStore(id, setup, options, pinia);
+        } else {
+          createOptionsStore(id, options, pinia);
+        }
+        {
+          useStore._pinia = pinia;
+        }
+      }
+      const store = pinia._s.get(id);
+      if (hot) {
+        const hotId = "__hot:" + id;
+        const newStore = isSetupStore ? createSetupStore(hotId, setup, options, pinia, true) : createOptionsStore(hotId, assign({}, options), pinia, true);
+        hot._hotUpdate(newStore);
+        delete pinia.state.value[hotId];
+        pinia._s.delete(hotId);
+      }
+      if (IS_CLIENT) {
+        const currentInstance = vue.getCurrentInstance();
+        if (currentInstance && currentInstance.proxy && // avoid adding stores that are just built for hot module replacement
+        !hot) {
+          const vm = currentInstance.proxy;
+          const cache = "_pStores" in vm ? vm._pStores : vm._pStores = {};
+          cache[id] = store;
+        }
+      }
+      return store;
+    }
+    useStore.$id = id;
+    return useStore;
+  }
+  const useAccountStore = defineStore("account", () => {
+    const account = vue.ref(uni.getStorageSync("storedAccount") || "");
+    const setAccount = (newAccount) => {
+      account.value = newAccount;
+      uni.setStorageSync("storedAccount", newAccount);
+    };
+    const clearAccount = () => {
+      account.value = "";
+      uni.removeStorageSync("storedAccount");
+    };
+    return {
+      account,
+      setAccount,
+      clearAccount
+    };
+  });
+  const _sfc_main$s = {
     data() {
       return {
         username: "",
@@ -2539,62 +1777,56 @@ if (uni.restoreGlobal) {
           this.isLoading = false;
           return;
         }
-        if (this.username === "admin" && this.password === "123456") {
+        try {
+          const data = {
+            "username": this.username,
+            "password": this.password
+          };
+          const res = await loginUser(data);
+          if (res.code === 200) {
+            const backendToken = res.token;
+            uni.setStorage({
+              key: "token",
+              data: backendToken,
+              success: function() {
+                formatAppLog("log", "at pages/login/login.vue:78", "Token 存储成功");
+              },
+              fail: function(err) {
+                formatAppLog("error", "at pages/login/login.vue:81", "Token 存储失败:", err);
+              }
+            });
+            const accountStore = useAccountStore();
+            accountStore.setAccount(this.username);
+            formatAppLog("log", "at pages/login/login.vue:88", "用户信息已存储到 Pinia");
+            uni.showToast({
+              title: "登录成功",
+              icon: "success"
+            });
+            uni.switchTab({
+              url: "/pages/home/home",
+              complete: () => {
+                this.isLoading = false;
+              }
+            });
+          } else {
+            uni.showToast({
+              title: "账号或密码错误",
+              icon: "none"
+            });
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/login/login.vue:108", "登录失败:", error);
           uni.showToast({
-            title: "登录成功",
-            icon: "success"
-          });
-          uni.switchTab({
-            url: "/pages/home/home",
-            complete: () => {
-              this.isLoading = false;
-            }
-          });
-        } else {
-          uni.showToast({
-            title: "账号或密码错误",
+            title: "登录失败，请检查网络",
             icon: "none"
           });
-          this.isLoading = false;
-        }
-        const data = {
-          "username": this.username,
-          "password": this.password
-        };
-        const res = await loginUser(data);
-        if (res.code === 200 && res.data) {
-          const backendToken = res.data.token;
-          uni.setStorage({
-            key: "token",
-            data: backendToken,
-            success: function() {
-              formatAppLog("log", "at pages/login/login.vue:93", "Token 存储成功");
-            },
-            fail: function(err) {
-              formatAppLog("error", "at pages/login/login.vue:96", "Token 存储失败:", err);
-            }
-          });
-          uni.showToast({
-            title: "登录成功",
-            icon: "success"
-          });
-          uni.switchTab({
-            url: "/pages/home/home",
-            complete: () => {
-              this.isLoading = false;
-            }
-          });
-        } else {
-          uni.showToast({
-            title: "账号或密码错误",
-            icon: "none"
-          });
+        } finally {
           this.isLoading = false;
         }
       }
     }
   };
-  function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode(
         "form",
@@ -2658,8 +1890,8 @@ if (uni.restoreGlobal) {
       )
     ]);
   }
-  const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$s], ["__scopeId", "data-v-e4e4508d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/login.vue"]]);
-  const _sfc_main$s = {
+  const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-e4e4508d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/login.vue"]]);
+  const _sfc_main$r = {
     data() {
       return {
         account: "",
@@ -2669,7 +1901,8 @@ if (uni.restoreGlobal) {
         verificationCode: "",
         isSendingCode: false,
         countdown: 60,
-        timer: null
+        timer: null,
+        uuid: ""
       };
     },
     computed: {
@@ -2688,8 +1921,8 @@ if (uni.restoreGlobal) {
           this.$refs.emailInput.focus();
           return;
         }
-        const res = await sendCodeRegister(this.email);
-        if (res.code === 200 && res.data) {
+        const res = await sendCodeRegister({ email: this.email });
+        if (res.code === 200) {
           this.isSendingCode = true;
           this.timer = setInterval(() => {
             if (this.countdown > 0) {
@@ -2700,6 +1933,7 @@ if (uni.restoreGlobal) {
               this.countdown = 60;
             }
           }, 1e3);
+          this.uuid = res.uuid;
           uni.showToast({
             title: "发送验证码成功",
             icon: "success"
@@ -2767,23 +2001,35 @@ if (uni.restoreGlobal) {
           email: this.email,
           code: this.verificationCode
         };
-        const res = resetPassword(data);
-        if (res.code === 200 && res.data) {
-          uni.showToast({
-            title: "注册成功",
-            icon: "success"
-          });
-          this.account = "";
-          this.newPassword = "";
-          this.confirmPassword = "";
-          this.email = "";
-          this.verificationCode = "";
-          uni.switchTab({
-            url: "/pages/login/login"
-          });
+        const codeData = {
+          code: this.verificationCode,
+          uuid: this.uuid
+        };
+        const resCode = await verifyCaptcha(codeData);
+        if (resCode.code === 200) {
+          const res = await registerUser(data);
+          if (res.code === 200) {
+            uni.showToast({
+              title: "注册成功",
+              icon: "success"
+            });
+            this.account = "";
+            this.newPassword = "";
+            this.confirmPassword = "";
+            this.email = "";
+            this.verificationCode = "";
+            uni.navigateTo({
+              url: "/pages/login/login"
+            });
+          } else {
+            uni.showToast({
+              title: res.msg,
+              icon: "none"
+            });
+          }
         } else {
           uni.showToast({
-            title: res.msg,
+            title: "验证码错误",
             icon: "none"
           });
         }
@@ -2795,7 +2041,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("form", { class: "from" }, [
         vue.createElementVNode("text", { class: "title" }, "注 册"),
@@ -2921,8 +2167,8 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesLoginRegist = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-65b7b383"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/regist.vue"]]);
-  const _sfc_main$r = {
+  const PagesLoginRegist = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$q], ["__scopeId", "data-v-65b7b383"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/regist.vue"]]);
+  const _sfc_main$q = {
     data() {
       return {
         account: "",
@@ -3032,7 +2278,7 @@ if (uni.restoreGlobal) {
           email: this.email,
           code: this.verificationCode
         };
-        const res = resetPassword$1(data);
+        const res = resetPassword(data);
         if (res.code === 200 && res.data) {
           uni.showToast({
             title: "重置密码成功",
@@ -3060,7 +2306,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("form", { class: "from" }, [
         vue.createElementVNode("text", { class: "title" }, "重 置 密 码"),
@@ -3183,8 +2429,8 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$q], ["__scopeId", "data-v-79044ba6"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/forget.vue"]]);
-  const _sfc_main$q = {
+  const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-79044ba6"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/forget.vue"]]);
+  const _sfc_main$p = {
     props: {
       navTitle: {
         type: String,
@@ -3207,7 +2453,7 @@ if (uni.restoreGlobal) {
       // 可以在这里添加其他与导航栏计算相关的函数
     }
   };
-  function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock(
       "view",
       {
@@ -3227,8 +2473,8 @@ if (uni.restoreGlobal) {
       /* STYLE */
     );
   }
-  const NavBar = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-2202255b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/NavBar.vue"]]);
-  const _sfc_main$p = {
+  const NavBar = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$o], ["__scopeId", "data-v-2202255b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/NavBar.vue"]]);
+  const _sfc_main$o = {
     components: {
       NavBar
     },
@@ -3293,7 +2539,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
     return vue.openBlock(), vue.createElementBlock(
       vue.Fragment,
@@ -3325,8 +2571,9 @@ if (uni.restoreGlobal) {
               ]),
               $data.searchKeyword ? (vue.openBlock(), vue.createElementBlock("text", {
                 key: 0,
-                onClick: _cache[2] || (_cache[2] = (...args) => $options.clearSearch && $options.clearSearch(...args))
-              }, "X")) : vue.createCommentVNode("v-if", true)
+                onClick: _cache[2] || (_cache[2] = (...args) => $options.clearSearch && $options.clearSearch(...args)),
+                class: "cancle-btn"
+              }, "×")) : vue.createCommentVNode("v-if", true)
             ])
           ]),
           vue.createCommentVNode(" 新闻列表视觉优化 "),
@@ -3384,8 +2631,8 @@ if (uni.restoreGlobal) {
       /* STABLE_FRAGMENT */
     );
   }
-  const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$o], ["__scopeId", "data-v-07e72d3c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/home.vue"]]);
-  const _sfc_main$o = {
+  const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n], ["__scopeId", "data-v-07e72d3c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/home.vue"]]);
+  const _sfc_main$n = {
     components: {},
     data() {
       return {
@@ -3422,7 +2669,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createElementVNode("image", {
         src: $data.news.imageUrl,
@@ -3468,10 +2715,10 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesHomeNewsDetail = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n], ["__scopeId", "data-v-1e13f979"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/newsDetail.vue"]]);
+  const PagesHomeNewsDetail = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m], ["__scopeId", "data-v-1e13f979"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/newsDetail.vue"]]);
   const _imports_0$2 = "/static/farm.mp4";
-  const _sfc_main$n = {};
-  function _sfc_render$m(_ctx, _cache) {
+  const _sfc_main$m = {};
+  function _sfc_render$l(_ctx, _cache) {
     return vue.openBlock(), vue.createElementBlock("cover-view", { class: "video-monitor" }, [
       vue.createCommentVNode(" 这里模拟视频画面，实际使用时可替换为 video 组件 "),
       vue.createElementVNode("video", {
@@ -3480,8 +2727,8 @@ if (uni.restoreGlobal) {
       })
     ]);
   }
-  const videoMonitor = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m], ["__scopeId", "data-v-79e02cba"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/videoMonitor.vue"]]);
-  const _sfc_main$m = {
+  const videoMonitor = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l], ["__scopeId", "data-v-79e02cba"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/videoMonitor.vue"]]);
+  const _sfc_main$l = {
     props: {
       pestScienceData: {
         type: Array,
@@ -3516,7 +2763,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "pest-science" }, [
       vue.createElementVNode("view", { class: "search-bar" }, [
         vue.withDirectives(vue.createElementVNode(
@@ -3574,9 +2821,9 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesCenterScience = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l], ["__scopeId", "data-v-7d5b8b3d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/science.vue"]]);
+  const PagesCenterScience = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k], ["__scopeId", "data-v-7d5b8b3d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/science.vue"]]);
   const _imports_0$1 = "/static/1.png";
-  const _sfc_main$l = {
+  const _sfc_main$k = {
     components: {
       videoMonitor,
       NavBar,
@@ -3663,7 +2910,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     const _component_NavBar = vue.resolveComponent("NavBar");
     const _component_videoMonitor = vue.resolveComponent("videoMonitor");
@@ -3769,8 +3016,8 @@ if (uni.restoreGlobal) {
       ])) : vue.createCommentVNode("v-if", true)
     ]);
   }
-  const PagesCenterCenter = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k], ["__scopeId", "data-v-3f122818"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/center.vue"]]);
-  const _sfc_main$k = {
+  const PagesCenterCenter = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-3f122818"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/center.vue"]]);
+  const _sfc_main$j = {
     data() {
       return {
         selectedImage: "",
@@ -3811,7 +3058,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_icons = vue.resolveComponent("uni-icons");
     return vue.openBlock(), vue.createElementBlock("view", { class: "image-recognition-container" }, [
       vue.createCommentVNode(" 顶部说明区域 "),
@@ -3925,13 +3172,13 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesCenterIdentify = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-d5dd9ed4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/identify.vue"]]);
-  const _sfc_main$j = {
+  const PagesCenterIdentify = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i], ["__scopeId", "data-v-d5dd9ed4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/identify.vue"]]);
+  const _sfc_main$i = {
     components: {
       NavBar
     }
   };
-  function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "add-live-device-page" }, [
       vue.createElementVNode("view", { class: "content" }, [
         vue.createElementVNode("text", null, "添加直播设备相关内容"),
@@ -3954,7 +3201,7 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesCenterAddLiveDevice = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i], ["__scopeId", "data-v-fe2915d1"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/addLiveDevice.vue"]]);
+  const PagesCenterAddLiveDevice = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$h], ["__scopeId", "data-v-fe2915d1"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/addLiveDevice.vue"]]);
   const pestData = [
     {
       id: "001",
@@ -4013,7 +3260,7 @@ if (uni.restoreGlobal) {
       }
     }
   ];
-  const _sfc_main$i = {
+  const _sfc_main$h = {
     data() {
       return {
         pestDetail: {},
@@ -4074,7 +3321,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     return vue.openBlock(), vue.createElementBlock("view", { class: "pest-detail" }, [
       vue.createCommentVNode(" 全局加载遮罩 "),
@@ -4205,8 +3452,8 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesCenterScienceDatail = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$h], ["__scopeId", "data-v-84d8c407"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/scienceDatail.vue"]]);
-  const _sfc_main$h = {
+  const PagesCenterScienceDatail = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$g], ["__scopeId", "data-v-84d8c407"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/scienceDatail.vue"]]);
+  const _sfc_main$g = {
     data() {
       return {
         books: [
@@ -4264,7 +3511,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createCommentVNode(" 书籍列表 "),
       vue.createElementVNode("view", { class: "bookshelf" }, [
@@ -4307,8 +3554,8 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesInstructionBooks = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$g], ["__scopeId", "data-v-a9d23cfa"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/books.vue"]]);
-  const _sfc_main$g = {
+  const PagesInstructionBooks = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$f], ["__scopeId", "data-v-a9d23cfa"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/books.vue"]]);
+  const _sfc_main$f = {
     data() {
       return {
         articles: [
@@ -4335,7 +3582,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "content" }, [
       (vue.openBlock(true), vue.createElementBlock(
         vue.Fragment,
@@ -4376,8 +3623,8 @@ if (uni.restoreGlobal) {
       ))
     ]);
   }
-  const PagesInstructionArticles = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$f], ["__scopeId", "data-v-f030f117"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/articles.vue"]]);
-  const _sfc_main$f = {
+  const PagesInstructionArticles = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$e], ["__scopeId", "data-v-f030f117"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/articles.vue"]]);
+  const _sfc_main$e = {
     data() {
       return {
         videos: [
@@ -4457,7 +3704,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "content" }, [
       (vue.openBlock(true), vue.createElementBlock(
         vue.Fragment,
@@ -4497,11 +3744,16 @@ if (uni.restoreGlobal) {
       ))
     ]);
   }
-  const PagesInstructionVideos = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$e], ["__scopeId", "data-v-16573309"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/videos.vue"]]);
+  const PagesInstructionVideos = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$d], ["__scopeId", "data-v-16573309"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/videos.vue"]]);
   const getAi = async (data) => {
-    return myAxios.post("/api/qa/ask", data);
+    return request.post("/api/qa/ask", data, {
+      showLoading: true,
+      loadingText: "AI思考中...",
+      timeout: 6e4
+      // AI请求可能需要更长的超时时间
+    });
   };
-  const _sfc_main$e = {
+  const _sfc_main$d = {
     data() {
       return {
         question: "",
@@ -4521,7 +3773,7 @@ if (uni.restoreGlobal) {
       this.setChatHistoryHeight();
     },
     methods: {
-      setChatHistoryHeight() {
+      ChasettHistoryHeight() {
         const systemInfo = uni.getSystemInfoSync();
         const inputContainerHeight = 70;
         const padding = 40;
@@ -4602,8 +3854,8 @@ if (uni.restoreGlobal) {
       },
       formatTimestamp(timestamp) {
         const date = new Date(timestamp);
-        const now = /* @__PURE__ */ new Date();
-        if (date.toDateString() === now.toDateString()) {
+        const now2 = /* @__PURE__ */ new Date();
+        if (date.toDateString() === now2.toDateString()) {
           return date.toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit"
@@ -4614,7 +3866,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "ai-qa-container" }, [
       vue.createCommentVNode(" 聊天历史区域 "),
       vue.createElementVNode(
@@ -4717,8 +3969,8 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesInstructionAiQa = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$d], ["__scopeId", "data-v-4ea21d94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/ai-qa.vue"]]);
-  const _sfc_main$d = {
+  const PagesInstructionAiQa = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$c], ["__scopeId", "data-v-4ea21d94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/ai-qa.vue"]]);
+  const _sfc_main$c = {
     components: {
       Books: PagesInstructionBooks,
       Articles: PagesInstructionArticles,
@@ -4797,7 +4049,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
@@ -4860,9 +4112,9 @@ if (uni.restoreGlobal) {
       ], 44, ["current"])
     ]);
   }
-  const PagesInstructionInstruction = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$c], ["__scopeId", "data-v-ef339763"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/instruction.vue"]]);
+  const PagesInstructionInstruction = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$b], ["__scopeId", "data-v-ef339763"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/instruction.vue"]]);
   const _imports_0 = "/static/directory.svg";
-  const _sfc_main$c = {
+  const _sfc_main$b = {
     data() {
       return {
         book: {
@@ -4947,7 +4199,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock(
       vue.Fragment,
       null,
@@ -5132,8 +4384,8 @@ if (uni.restoreGlobal) {
       /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
     );
   }
-  const PagesInstructionBookdetail = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$b], ["__scopeId", "data-v-a7f6e099"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/bookdetail.vue"]]);
-  const _sfc_main$b = {
+  const PagesInstructionBookdetail = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$a], ["__scopeId", "data-v-a7f6e099"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/bookdetail.vue"]]);
+  const _sfc_main$a = {
     data() {
       return {
         article: {
@@ -5166,7 +4418,7 @@ if (uni.restoreGlobal) {
       this.article = articles.find((article) => article.id === articleId);
     }
   };
-  function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "article-detail" }, [
       vue.createElementVNode(
         "text",
@@ -5193,30 +4445,58 @@ if (uni.restoreGlobal) {
       )
     ]);
   }
-  const PagesInstructionArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$a], ["__scopeId", "data-v-103a729d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/article_detail.vue"]]);
-  const _sfc_main$a = {
+  const PagesInstructionArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$9], ["__scopeId", "data-v-103a729d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/article_detail.vue"]]);
+  const addArticle = async (data) => {
+    return request.post("/posts/posts", data, {
+      showLoading: true,
+      loadingText: "发布中..."
+    });
+  };
+  const getArticleList = async () => {
+    return request.get("/posts/posts/list", null, {
+      cache: true
+    });
+  };
+  const _sfc_main$9 = {
     components: {
       NavBar
     },
     data() {
       return {
-        articles: [
-          {
-            id: 1,
-            title: "第一篇文章标题",
-            summary: "这是第一篇文章的简要内容。",
-            publishTime: "2024-10-01"
-          },
-          {
-            id: 2,
-            title: "第二篇文章标题",
-            summary: "这是第二篇文章的简要内容。",
-            publishTime: "2024-10-02"
-          }
-        ]
+        articles: []
       };
     },
+    async onLoad() {
+      await this.fetchArticleList();
+    },
     methods: {
+      async fetchArticleList() {
+        try {
+          const res = await getArticleList();
+          if (res.code === 200) {
+            this.articles = res.rows.map((item) => ({
+              id: item.id,
+              title: item.title,
+              summary: item.content,
+              publishTime: item.createTime || "2024-10-01",
+              likes: item.likes || 0,
+              comments: item.comments || 0,
+              collects: item.collects || 0
+            }));
+          } else {
+            uni.showToast({
+              title: "获取文章列表失败",
+              icon: "error"
+            });
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/community/community.vue:65", "获取文章列表失败:", error);
+          uni.showToast({
+            title: "获取文章列表失败",
+            icon: "error"
+          });
+        }
+      },
       goToArticleDetail(articleId) {
         uni.navigateTo({
           url: `/pages/community/articleDetail?id=${articleId}`
@@ -5224,76 +4504,88 @@ if (uni.restoreGlobal) {
       },
       goToPublishPage() {
         uni.navigateTo({
-          url: "/pages/community/12"
+          url: "/pages/community/articlePublish"
         });
       }
     }
   };
-  function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
-    return vue.openBlock(), vue.createElementBlock(
-      vue.Fragment,
-      null,
-      [
-        vue.createElementVNode("view", null, [
-          vue.createVNode(_component_NavBar, { "nav-title": "社区" }),
-          vue.createElementVNode("view", { class: "container" }, [
-            vue.createCommentVNode(" 文章列表 "),
-            vue.createElementVNode("view", { class: "article-list" }, [
-              (vue.openBlock(true), vue.createElementBlock(
-                vue.Fragment,
-                null,
-                vue.renderList($data.articles, (article) => {
-                  return vue.openBlock(), vue.createElementBlock("view", {
-                    class: "article-item",
-                    key: article.id,
-                    onClick: ($event) => $options.goToArticleDetail(article.id)
-                  }, [
-                    vue.createElementVNode(
-                      "view",
-                      { class: "article-title" },
-                      vue.toDisplayString(article.title),
+    return vue.openBlock(), vue.createElementBlock("view", null, [
+      vue.createVNode(_component_NavBar, { "nav-title": "社区" }),
+      vue.createElementVNode("view", { class: "container" }, [
+        vue.createCommentVNode(" 文章列表 "),
+        vue.createElementVNode("view", { class: "article-list" }, [
+          (vue.openBlock(true), vue.createElementBlock(
+            vue.Fragment,
+            null,
+            vue.renderList($data.articles, (article) => {
+              return vue.openBlock(), vue.createElementBlock("view", {
+                class: "article-item",
+                key: article.id,
+                onClick: ($event) => $options.goToArticleDetail(article.id)
+              }, [
+                vue.createElementVNode(
+                  "view",
+                  { class: "article-title" },
+                  vue.toDisplayString(article.title),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode(
+                  "view",
+                  { class: "article-summary" },
+                  vue.toDisplayString(article.summary),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "article-time" }, [
+                  vue.createElementVNode(
+                    "view",
+                    null,
+                    vue.toDisplayString(article.publishTime),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode("view", null, [
+                    vue.createElementVNode("i", { class: "iconfont icon-dianzan" }),
+                    vue.createTextVNode(
+                      " " + vue.toDisplayString(article.likes || 0) + " ",
                       1
                       /* TEXT */
                     ),
-                    vue.createElementVNode(
-                      "view",
-                      { class: "article-summary" },
-                      vue.toDisplayString(article.summary),
+                    vue.createElementVNode("i", { class: "iconfont icon-pinglun" }),
+                    vue.createTextVNode(
+                      " " + vue.toDisplayString(article.comments || 0) + " ",
                       1
                       /* TEXT */
                     ),
-                    vue.createElementVNode(
-                      "view",
-                      { class: "article-time" },
-                      vue.toDisplayString(article.publishTime),
+                    vue.createElementVNode("i", { class: "iconfont icon-shoucang" }),
+                    vue.createTextVNode(
+                      " " + vue.toDisplayString(article.collects || 0),
                       1
                       /* TEXT */
                     )
-                  ], 8, ["onClick"]);
-                }),
-                128
-                /* KEYED_FRAGMENT */
-              ))
-            ]),
-            vue.createCommentVNode(" 发布文章按钮 "),
-            vue.createElementVNode("button", {
-              class: "publish-button",
-              onClick: _cache[0] || (_cache[0] = (...args) => $options.goToPublishPage && $options.goToPublishPage(...args))
-            }, [
-              vue.createElementVNode("i", { class: "iconfont icon-yongyan" })
-            ])
-          ])
+                  ])
+                ])
+              ], 8, ["onClick"]);
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          ))
         ]),
-        vue.createCommentVNode(" 导航栏 "),
-        vue.createCommentVNode(" 使用导航栏组件并传递标题文字 ")
-      ],
-      2112
-      /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
-    );
+        vue.createCommentVNode(" 发布文章按钮 "),
+        vue.createElementVNode("button", {
+          class: "publish-button",
+          onClick: _cache[0] || (_cache[0] = (...args) => $options.goToPublishPage && $options.goToPublishPage(...args))
+        }, [
+          vue.createElementVNode("i", { class: "iconfont icon-yongyan" })
+        ])
+      ])
+    ]);
   }
-  const PagesCommunityCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$9], ["__scopeId", "data-v-a6ef5318"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/community.vue"]]);
-  const _sfc_main$9 = {
+  const PagesCommunityCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-a6ef5318"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/community.vue"]]);
+  const _sfc_main$8 = {
     data() {
       return {
         article: {
@@ -5307,6 +4599,17 @@ if (uni.restoreGlobal) {
         showCommentBox: false,
         newComment: ""
       };
+    },
+    onLoad(options) {
+      if (options.id) {
+        this.articleId = options.id;
+        this.fetchArticleDetail();
+      } else {
+        uni.showToast({
+          title: "文章ID不存在",
+          icon: "none"
+        });
+      }
     },
     methods: {
       likeArticle() {
@@ -5332,7 +4635,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_icons = vue.resolveComponent("uni-icons");
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createElementVNode("view", { class: "article-content" }, [
@@ -5475,1099 +4778,21 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesCommunityArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-05b0641b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articleDetail.vue"]]);
-  const _sfc_main$8 = {
-    data() {
-      return {
-        title: "",
-        content: "",
-        images: [],
-        publishing: false
-      };
-    },
-    methods: {
-      async chooseImage() {
-        try {
-          const res = await uni.chooseImage({
-            count: 9 - this.images.length,
-            sizeType: ["compressed"],
-            sourceType: ["album", "camera"]
-          });
-          const tempFiles = res.tempFilePaths.map((url) => {
-            return { url, status: "uploading" };
-          });
-          this.images.push(...tempFiles);
-          setTimeout(() => {
-            this.images = this.images.map((img) => ({
-              ...img,
-              status: "success"
-            }));
-          }, 1500);
-        } catch (err) {
-          formatAppLog("error", "at pages/community/articlePublish.vue:127", "选择图片失败:", err);
-        }
-      },
-      removeImage(index) {
-        this.images.splice(index, 1);
-      },
-      insertText(syntax) {
-        this.content += syntax;
-        uni.pageScrollTo({ scrollTop: 9999, duration: 100 });
-      },
-      async publishArticle() {
-        if (!this.title.trim() || !this.content.trim()) {
-          return uni.showToast({ title: "请填写完整内容", icon: "none" });
-        }
-        this.publishing = true;
-        try {
-          await new Promise((resolve) => setTimeout(resolve, 1500));
-          uni.showToast({ title: "发布成功" });
-          setTimeout(() => uni.navigateBack(), 1500);
-        } finally {
-          this.publishing = false;
-        }
-      }
-    }
-  };
-  function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
-    const _component_uni_icons = vue.resolveComponent("uni-icons");
-    return vue.openBlock(), vue.createElementBlock("view", { class: "publish-container" }, [
-      vue.createCommentVNode(" 文章标题部分 "),
-      vue.createElementVNode("view", { class: "card" }, [
-        vue.createElementVNode("view", { class: "section" }, [
-          vue.createElementVNode("view", { class: "section-label" }, [
-            vue.createElementVNode("text", { class: "label-text" }, "文章标题"),
-            vue.createElementVNode("text", { class: "required" }, "*")
-          ]),
-          vue.withDirectives(vue.createElementVNode(
-            "input",
-            {
-              "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.title = $event),
-              placeholder: "请输入吸引人的标题...",
-              class: "input-field title-input"
-            },
-            null,
-            512
-            /* NEED_PATCH */
-          ), [
-            [vue.vModelText, $data.title]
-          ])
-        ])
-      ]),
-      vue.createCommentVNode(" 图片上传部分 "),
-      vue.createElementVNode("view", { class: "card" }, [
-        vue.createElementVNode("view", { class: "section" }, [
-          vue.createElementVNode("view", { class: "section-label" }, [
-            vue.createElementVNode("text", { class: "label-text" }, "添加图片"),
-            vue.createElementVNode("text", { class: "tip" }, "(最多9张)")
-          ]),
-          vue.createElementVNode("view", { class: "image-uploader" }, [
-            (vue.openBlock(true), vue.createElementBlock(
-              vue.Fragment,
-              null,
-              vue.renderList($data.images, (img, index) => {
-                return vue.openBlock(), vue.createElementBlock("view", {
-                  key: index,
-                  class: "image-preview"
-                }, [
-                  vue.createElementVNode("image", {
-                    src: img,
-                    class: "preview-image",
-                    mode: "aspectFill"
-                  }, null, 8, ["src"]),
-                  vue.createElementVNode("view", {
-                    class: "delete-icon",
-                    onClick: ($event) => $options.removeImage(index)
-                  }, "×", 8, ["onClick"])
-                ]);
-              }),
-              128
-              /* KEYED_FRAGMENT */
-            )),
-            $data.images.length < 9 ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "upload-button",
-              onClick: _cache[1] || (_cache[1] = (...args) => $options.chooseImage && $options.chooseImage(...args))
-            }, [
-              vue.createVNode(_component_uni_icons, {
-                type: "plusempty",
-                size: "28",
-                color: "#999"
-              }),
-              vue.createElementVNode("text", { class: "upload-text" }, "添加图片")
-            ])) : vue.createCommentVNode("v-if", true)
-          ])
-        ])
-      ]),
-      vue.createCommentVNode(" 文章内容部分 "),
-      vue.createElementVNode("view", { class: "card" }, [
-        vue.createElementVNode("view", { class: "section" }, [
-          vue.createElementVNode("view", { class: "section-label" }, [
-            vue.createElementVNode("text", { class: "label-text" }, "文章内容"),
-            vue.createElementVNode("text", { class: "required" }, "*")
-          ]),
-          vue.withDirectives(vue.createElementVNode(
-            "textarea",
-            {
-              "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.content = $event),
-              placeholder: "写下你的精彩内容...",
-              class: "textarea-field",
-              "show-confirm-bar": false,
-              "adjust-position": false,
-              "cursor-spacing": "20"
-            },
-            null,
-            512
-            /* NEED_PATCH */
-          ), [
-            [vue.vModelText, $data.content]
-          ])
-        ])
-      ]),
-      vue.createCommentVNode(" 工具栏 "),
-      vue.createElementVNode("view", { class: "toolbar" }, [
-        vue.createElementVNode("view", {
-          class: "tool-item",
-          onClick: _cache[3] || (_cache[3] = ($event) => $options.insertText("**加粗文字**"))
-        }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "compose",
-            size: "20",
-            color: "#666"
-          })
-        ]),
-        vue.createElementVNode("view", {
-          class: "tool-item",
-          onClick: _cache[4] || (_cache[4] = ($event) => $options.insertText("*斜体文字*"))
-        }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "italic",
-            size: "20",
-            color: "#666"
-          })
-        ]),
-        vue.createElementVNode("view", {
-          class: "tool-item",
-          onClick: _cache[5] || (_cache[5] = (...args) => $options.chooseImage && $options.chooseImage(...args))
-        }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "image",
-            size: "20",
-            color: "#666"
-          })
-        ])
-      ]),
-      vue.createCommentVNode(" 发布按钮 "),
-      vue.createElementVNode("button", {
-        onClick: _cache[6] || (_cache[6] = (...args) => $options.publishArticle && $options.publishArticle(...args)),
-        disabled: $data.publishing,
-        class: "publish-button",
-        "hover-class": "publish-button-hover"
-      }, vue.toDisplayString($data.publishing ? "发布中..." : "立即发布"), 9, ["disabled"]),
-      vue.createCommentVNode(" 页面底部提示 "),
-      vue.createElementVNode("view", { class: "footer" }, [
-        vue.createElementVNode("text", null, "优质内容有机会被推荐首页哦~")
-      ])
-    ]);
-  }
-  const PagesCommunityArticlePublish = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-bea5ef3b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articlePublish.vue"]]);
+  const PagesCommunityArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-05b0641b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articleDetail.vue"]]);
   const _sfc_main$7 = {
-    components: {
-      NavBar
-    },
-    created() {
-      this.avatarCroppedHandler = (url) => {
-        formatAppLog("log", "at pages/mine/mine.vue:45", "收到裁剪后的头像:", url);
-        this.avatarUrl = url;
-        uni.showToast({
-          title: "头像更新成功",
-          icon: "success"
-        });
-      };
-      uni.$on("avatarCropped", this.avatarCroppedHandler);
-    },
-    beforeDestroy() {
-      uni.$off("avatarCropped", this.avatarCroppedHandler);
-    },
-    data() {
-      return {
-        // 可以在这里存储用户信息，后续可以从接口获取
-        userInfo: {
-          username: "张三",
-          email: "zhangsan@example.com"
-        },
-        avatarUrl: "/static/1.png"
-        // 存储头像的 URL
-      };
-    },
-    methods: {
-      // 处理头像点击事件
-      handleAvatarClick() {
-        uni.showActionSheet({
-          itemList: ["查看头像", "更换头像"],
-          success: (res) => {
-            if (res.tapIndex === 0) {
-              this.viewAvatar();
-            } else if (res.tapIndex === 1) {
-              this.changeAvatar();
-            }
-          },
-          fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:81", res.errMsg);
-          }
-        });
-      },
-      // 查看头像
-      viewAvatar() {
-        uni.previewImage({
-          urls: [this.avatarUrl]
-        });
-      },
-      // 更换头像
-      changeAvatar() {
-        uni.chooseImage({
-          count: 1,
-          // success: (res) => {
-          //     this.avatarUrl = res.tempFilePaths[0];
-          //     // 这里可以添加上传头像到服务器的逻辑
-          // },
-          success: (res) => {
-            uni.navigateTo({
-              url: `/pages/mine/avatar?imgPath=${encodeURIComponent(res.tempFilePaths[0])}`
-            });
-          },
-          fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:105", res.errMsg);
-          }
-        });
-      },
-      // 处理功能项点击事件
-      handleFunctionClick(functionName) {
-        formatAppLog("log", "at pages/mine/mine.vue:111", `点击了 ${functionName}`);
-        if (functionName === "setting") {
-          uni.navigateTo({
-            url: "/pages/mine/setting"
-            // 根据实际路径调整
-          });
-        } else if (functionName === "person") {
-          uni.navigateTo({
-            url: "/pages/mine/person"
-            // 根据实际路径调整
-          });
-        } else if (functionName === "favourite") {
-          uni.navigateTo({
-            url: "/pages/mine/favourite"
-            // 根据实际路径调整
-          });
-        } else if (functionName === "community") {
-          uni.navigateTo({
-            url: "/pages/mine/community"
-            // 根据实际路径调整
-          });
-        }
-      },
-      // 处理退出登录事件
-      handleLogout() {
-        uni.showModal({
-          title: "提示",
-          content: "确定要退出登录吗？",
-          success: (res) => {
-            if (res.confirm) {
-              formatAppLog("log", "at pages/mine/mine.vue:137", "用户点击确定");
-              uni.clearStorageSync();
-              uni.reLaunch({
-                url: "/pages/login/index"
-              });
-            } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/mine.vue:144", "用户点击取消");
-            }
-          }
-        });
-      }
-    }
-  };
-  function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
-    const _component_NavBar = vue.resolveComponent("NavBar");
-    return vue.openBlock(), vue.createElementBlock("view", { class: "mine-container" }, [
-      vue.createCommentVNode(" 导航栏 "),
-      vue.createVNode(_component_NavBar, { "nav-title": "我的" }),
-      vue.createCommentVNode(" 用户信息部分 "),
-      vue.createElementVNode("view", { class: "user-info" }, [
-        vue.createElementVNode("image", {
-          class: "avatar",
-          src: $data.avatarUrl,
-          onClick: _cache[0] || (_cache[0] = (...args) => $options.handleAvatarClick && $options.handleAvatarClick(...args))
-        }, null, 8, ["src"]),
-        vue.createElementVNode("view", { class: "user-details" }, [
-          vue.createElementVNode("text", { class: "username" }, "张三"),
-          vue.createElementVNode("text", { class: "user-email" }, "zhangsan@example.com")
-        ])
-      ]),
-      vue.createCommentVNode(" 功能列表 "),
-      vue.createElementVNode("view", { class: "function-list" }, [
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[1] || (_cache[1] = ($event) => $options.handleFunctionClick("setting"))
-        }, [
-          vue.createElementVNode("text", null, "账号设置")
-        ]),
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[2] || (_cache[2] = ($event) => $options.handleFunctionClick("person"))
-        }, [
-          vue.createElementVNode("text", null, "个人资料")
-        ]),
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[3] || (_cache[3] = ($event) => $options.handleFunctionClick("favourite"))
-        }, [
-          vue.createElementVNode("text", null, "我的收藏")
-        ]),
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[4] || (_cache[4] = ($event) => $options.handleFunctionClick("community"))
-        }, [
-          vue.createElementVNode("text", null, "社区动态")
-        ])
-      ]),
-      vue.createCommentVNode(" 退出登录按钮 "),
-      vue.createElementVNode("button", {
-        class: "logout-btn",
-        onClick: _cache[5] || (_cache[5] = (...args) => $options.handleLogout && $options.handleLogout(...args))
-      }, "退出登录")
-    ]);
-  }
-  const PagesMineMine = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6], ["__scopeId", "data-v-7c2ebfa5"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/mine.vue"]]);
-  const _sfc_main$6 = {
-    components: {},
-    data() {
-      return {
-        userInfo: {
-          username: "",
-          account: "",
-          gender: "",
-          phone: "",
-          email: "",
-          introduction: "",
-          signature: "",
-          birthdate: ""
-        },
-        isEditingUsername: false,
-        isEditingAccount: false,
-        isEditingGender: false,
-        isEditingPhone: false,
-        isEditingEmail: false,
-        isEditingIntroduction: false,
-        isEditingSignature: false,
-        isEditingBirthdate: false,
-        genderOptions: ["男", "女", "其他"]
-      };
-    },
-    methods: {
-      startEditing(field) {
-        Object.keys(this).forEach((key) => {
-          if (key.startsWith("isEditing") && key !== `isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`) {
-            this[key] = false;
-          }
-        });
-        this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = true;
-        this.$nextTick(() => {
-          setTimeout(() => {
-            const inputRef = this.$refs[`${field}Input`] || this.$refs[`${field}Textarea`];
-            if (inputRef && typeof inputRef.focus === "function") {
-              inputRef.focus();
-            }
-          }, 300);
-        });
-      },
-      saveEditing(field) {
-        this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = false;
-        formatAppLog("log", "at pages/mine/person.vue:136", `保存 ${field}:`, this.userInfo[field]);
-      },
-      handleGenderChange(event) {
-        this.userInfo.gender = this.genderOptions[event.detail.value];
-        formatAppLog("log", "at pages/mine/person.vue:141", "选择的性别:", this.userInfo.gender);
-        this.isEditingGender = false;
-      },
-      handleBirthdateChange(event) {
-        this.userInfo.birthdate = event.detail.value;
-        formatAppLog("log", "at pages/mine/person.vue:147", "选择的出生日期:", this.userInfo.birthdate);
-        this.isEditingBirthdate = false;
-      }
-    }
-  };
-  function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "personal-info-container" }, [
-      vue.createElementVNode("view", { class: "info-section" }, [
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "用户名"),
-          !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value clickable",
-              onClick: _cache[0] || (_cache[0] = ($event) => $options.startEditing("username"))
-            },
-            vue.toDisplayString($data.userInfo.username || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingUsername ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "usernameInput",
-              "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.username = $event),
-              class: "input",
-              placeholder: "请输入用户名",
-              onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username"))
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.username]
-          ]) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[3] || (_cache[3] = ($event) => $options.startEditing("username"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "账号"),
-          !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value clickable",
-              onClick: _cache[4] || (_cache[4] = ($event) => $options.startEditing("account"))
-            },
-            vue.toDisplayString($data.userInfo.account || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingAccount ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "accountInput",
-              "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.userInfo.account = $event),
-              class: "input",
-              placeholder: "请输入账号",
-              onBlur: _cache[6] || (_cache[6] = ($event) => $options.saveEditing("account"))
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.account]
-          ]) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[7] || (_cache[7] = ($event) => $options.startEditing("account"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "性别"),
-          !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value clickable",
-              onClick: _cache[8] || (_cache[8] = ($event) => $options.startEditing("gender"))
-            },
-            vue.toDisplayString($data.userInfo.gender || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("picker", {
-            key: 1,
-            value: $data.genderOptions.indexOf($data.userInfo.gender),
-            range: $data.genderOptions,
-            onChange: _cache[9] || (_cache[9] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
-            onBlur: _cache[10] || (_cache[10] = ($event) => $options.saveEditing("gender"))
-          }, [
-            vue.createElementVNode(
-              "view",
-              { class: "picker" },
-              vue.toDisplayString($data.userInfo.gender || "请选择性别"),
-              1
-              /* TEXT */
-            )
-          ], 40, ["value", "range"])) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[11] || (_cache[11] = ($event) => $options.startEditing("gender"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "电话"),
-          !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value clickable",
-              onClick: _cache[12] || (_cache[12] = ($event) => $options.startEditing("phone"))
-            },
-            vue.toDisplayString($data.userInfo.phone || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingPhone ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "phoneInput",
-              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.phone = $event),
-              class: "input",
-              placeholder: "请输入电话",
-              onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("phone"))
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.phone]
-          ]) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[15] || (_cache[15] = ($event) => $options.startEditing("phone"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "邮箱"),
-          !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value clickable",
-              onClick: _cache[16] || (_cache[16] = ($event) => $options.startEditing("email"))
-            },
-            vue.toDisplayString($data.userInfo.email || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingEmail ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "emailInput",
-              "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $data.userInfo.email = $event),
-              class: "input",
-              placeholder: "请输入邮箱",
-              onBlur: _cache[18] || (_cache[18] = ($event) => $options.saveEditing("email"))
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.email]
-          ]) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[19] || (_cache[19] = ($event) => $options.startEditing("email"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "个人简介"),
-          !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value break-word clickable",
-              onClick: _cache[20] || (_cache[20] = ($event) => $options.startEditing("introduction"))
-            },
-            vue.toDisplayString($data.userInfo.introduction || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingIntroduction ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "textarea",
-            {
-              key: 1,
-              ref: "introductionTextarea",
-              "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => $data.userInfo.introduction = $event),
-              class: "textarea break-word",
-              placeholder: "请输入个人简介",
-              onBlur: _cache[22] || (_cache[22] = ($event) => $options.saveEditing("introduction"))
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.introduction]
-          ]) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[23] || (_cache[23] = ($event) => $options.startEditing("introduction"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "个性签名"),
-          !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value break-word clickable",
-              onClick: _cache[24] || (_cache[24] = ($event) => $options.startEditing("signature"))
-            },
-            vue.toDisplayString($data.userInfo.signature || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingSignature ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "textarea",
-            {
-              key: 1,
-              ref: "signatureTextarea",
-              "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => $data.userInfo.signature = $event),
-              class: "textarea break-word",
-              placeholder: "请输入个性签名",
-              onBlur: _cache[26] || (_cache[26] = ($event) => $options.saveEditing("signature"))
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.signature]
-          ]) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[27] || (_cache[27] = ($event) => $options.startEditing("signature"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "出生日期"),
-          !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock(
-            "view",
-            {
-              key: 0,
-              class: "value clickable",
-              onClick: _cache[28] || (_cache[28] = ($event) => $options.startEditing("birthdate"))
-            },
-            vue.toDisplayString($data.userInfo.birthdate || "未填写"),
-            1
-            /* TEXT */
-          )) : vue.createCommentVNode("v-if", true),
-          $data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("picker", {
-            key: 1,
-            mode: "date",
-            value: $data.userInfo.birthdate,
-            start: "1900-01-01",
-            end: "2100-12-31",
-            onChange: _cache[29] || (_cache[29] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
-            onBlur: _cache[30] || (_cache[30] = ($event) => $options.saveEditing("birthdate"))
-          }, [
-            vue.createElementVNode(
-              "view",
-              { class: "picker" },
-              vue.toDisplayString($data.userInfo.birthdate || "请选择出生日期"),
-              1
-              /* TEXT */
-            )
-          ], 40, ["value"])) : vue.createCommentVNode("v-if", true),
-          !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("text", {
-            key: 2,
-            class: "edit-icon",
-            onClick: _cache[31] || (_cache[31] = ($event) => $options.startEditing("birthdate"))
-          }, ">")) : vue.createCommentVNode("v-if", true)
-        ])
-      ])
-    ]);
-  }
-  const PagesMinePerson = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$5], ["__scopeId", "data-v-29744a94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/person.vue"]]);
-  const _sfc_main$5 = {
-    components: {},
-    data() {
-      return {
-        newEmail: "",
-        oldPassword: "",
-        newPassword: "",
-        appVersion: "1.0.0",
-        // 假设应用版本为 1.0.0
-        messageNotification: true,
-        // 消息通知默认开启
-        showPasswordInput: false,
-        // 控制密码输入框显示状态
-        showEmailInput: false
-        // 控制邮箱输入框显示状态
-      };
-    },
-    methods: {
-      changeEmail() {
-        formatAppLog("log", "at pages/mine/setting.vue:71", "修改邮箱为:", this.newEmail);
-        uni.showToast({
-          title: "邮箱修改成功",
-          icon: "success"
-        });
-        this.newEmail = "";
-        this.showEmailInput = false;
-      },
-      changePassword() {
-        formatAppLog("log", "at pages/mine/setting.vue:81", "旧密码:", this.oldPassword, "新密码:", this.newPassword);
-        uni.showToast({
-          title: "密码修改成功",
-          icon: "success"
-        });
-        this.oldPassword = "";
-        this.newPassword = "";
-        this.showPasswordInput = false;
-      },
-      clearCache() {
-        uni.clearStorageSync();
-        uni.showToast({
-          title: "缓存清除成功",
-          icon: "success"
-        });
-      },
-      deleteAccount() {
-        uni.showModal({
-          title: "提示",
-          content: "确定要注销账号吗？此操作不可逆！",
-          success: (res) => {
-            if (res.confirm) {
-              formatAppLog("log", "at pages/mine/setting.vue:105", "用户点击确定，执行账号注销操作");
-              uni.showToast({
-                title: "账号注销成功",
-                icon: "success"
-              });
-              uni.reLaunch({
-                url: "/pages/login/index"
-              });
-            } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/setting.vue:115", "用户点击取消");
-            }
-          }
-        });
-      },
-      toggleMessageNotification() {
-        formatAppLog("log", "at pages/mine/setting.vue:121", "消息通知状态:", this.messageNotification);
-        uni.showToast({
-          title: this.messageNotification ? "消息通知已开启" : "消息通知已关闭",
-          icon: "success"
-        });
-      },
-      togglePasswordInput() {
-        this.showPasswordInput = !this.showPasswordInput;
-      },
-      toggleEmailInput() {
-        this.showEmailInput = !this.showEmailInput;
-      },
-      sendVerificationCode() {
-        formatAppLog("log", "at pages/mine/setting.vue:135", "发送验证码到邮箱:", this.newEmail);
-        uni.showToast({
-          title: "验证码已发送",
-          icon: "success"
-        });
-      }
-    }
-  };
-  function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "settings-container" }, [
-      vue.createCommentVNode(" 密码修改 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("view", { class: "title-button-row" }, [
-          vue.createElementVNode("text", { class: "item-label" }, "密码修改"),
-          vue.createElementVNode(
-            "button",
-            {
-              onClick: _cache[0] || (_cache[0] = (...args) => $options.togglePasswordInput && $options.togglePasswordInput(...args)),
-              class: "seeting"
-            },
-            vue.toDisplayString($data.showPasswordInput ? "取消" : "编辑"),
-            1
-            /* TEXT */
-          )
-        ]),
-        $data.showPasswordInput ? (vue.openBlock(), vue.createElementBlock(
-          "view",
-          {
-            key: 0,
-            class: vue.normalizeClass(["input-container", { "fade-in": $data.showPasswordInput, "fade-out": !$data.showPasswordInput }])
-          },
-          [
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.oldPassword = $event),
-                type: "password",
-                placeholder: "请输入旧密码",
-                class: "input-field"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.oldPassword]
-            ]),
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.newPassword = $event),
-                type: "password",
-                placeholder: "请输入新密码",
-                class: "input-field"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.newPassword]
-            ]),
-            vue.createElementVNode("button", {
-              onClick: _cache[3] || (_cache[3] = (...args) => $options.changePassword && $options.changePassword(...args)),
-              class: "action-button"
-            }, "修 改")
-          ],
-          2
-          /* CLASS */
-        )) : vue.createCommentVNode("v-if", true)
-      ]),
-      vue.createCommentVNode(" 邮箱修改 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("view", { class: "title-button-row" }, [
-          vue.createElementVNode("text", { class: "item-label" }, "邮箱修改"),
-          vue.createElementVNode(
-            "button",
-            {
-              onClick: _cache[4] || (_cache[4] = (...args) => $options.toggleEmailInput && $options.toggleEmailInput(...args)),
-              class: "seeting"
-            },
-            vue.toDisplayString($data.showEmailInput ? "取消" : "编辑"),
-            1
-            /* TEXT */
-          )
-        ]),
-        $data.showEmailInput ? (vue.openBlock(), vue.createElementBlock(
-          "view",
-          {
-            key: 0,
-            class: vue.normalizeClass(["input-container", { "fade-in": $data.showEmailInput, "fade-out": !$data.showEmailInput }])
-          },
-          [
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.newEmail = $event),
-                placeholder: "请输入新邮箱",
-                class: "input-field"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.newEmail]
-            ]),
-            vue.createElementVNode("view", { class: "send" }, [
-              vue.withDirectives(vue.createElementVNode(
-                "input",
-                {
-                  "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $data.newEmail = $event),
-                  placeholder: "请输入验证码",
-                  class: "input-field"
-                },
-                null,
-                512
-                /* NEED_PATCH */
-              ), [
-                [vue.vModelText, $data.newEmail]
-              ]),
-              vue.createElementVNode("text", {
-                onClick: _cache[7] || (_cache[7] = (...args) => $options.sendVerificationCode && $options.sendVerificationCode(...args))
-              }, "发 送")
-            ]),
-            vue.createElementVNode("button", {
-              onClick: _cache[8] || (_cache[8] = (...args) => $options.changeEmail && $options.changeEmail(...args)),
-              class: "action-button"
-            }, "修 改")
-          ],
-          2
-          /* CLASS */
-        )) : vue.createCommentVNode("v-if", true)
-      ]),
-      vue.createCommentVNode(" 清除缓存 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("text", { class: "item-label" }, "清除缓存"),
-        vue.createElementVNode("button", {
-          onClick: _cache[9] || (_cache[9] = (...args) => $options.clearCache && $options.clearCache(...args)),
-          class: "action-button"
-        }, "清 除")
-      ]),
-      vue.createCommentVNode(" 账号注销 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("text", { class: "item-label" }, "账号注销"),
-        vue.createElementVNode("button", {
-          onClick: _cache[10] || (_cache[10] = (...args) => $options.deleteAccount && $options.deleteAccount(...args)),
-          class: "action-button danger-button"
-        }, "注销")
-      ]),
-      vue.createCommentVNode(" 版本展示 "),
-      vue.createElementVNode("view", { class: "setting-item version" }, [
-        vue.createElementVNode("text", { class: "item-label" }, "版本信息"),
-        vue.createElementVNode(
-          "text",
-          { class: "item-value" },
-          vue.toDisplayString($data.appVersion),
-          1
-          /* TEXT */
-        )
-      ])
-    ]);
-  }
-  const PagesMineSetting = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$4], ["__scopeId", "data-v-0bb48146"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/setting.vue"]]);
-  const _sfc_main$4 = {
-    data() {
-      return {
-        articles: [
-          {
-            id: 1,
-            title: "第一篇文章标题",
-            summary: "这是第一篇文章的简要内容。",
-            publishTime: "2024-10-01"
-          },
-          {
-            id: 2,
-            title: "第二篇文章标题",
-            summary: "这是第二篇文章的简要内容。",
-            publishTime: "2024-10-02"
-          }
-        ]
-      };
-    },
-    methods: {
-      goToArticleDetail(articleId) {
-        uni.navigateTo({
-          url: `/pages/community/articleDetail?id=${articleId}`
-        });
-      }
-    }
-  };
-  function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
-      vue.createCommentVNode(" 文章列表 "),
-      vue.createElementVNode("view", { class: "article-list" }, [
-        (vue.openBlock(true), vue.createElementBlock(
-          vue.Fragment,
-          null,
-          vue.renderList($data.articles, (article) => {
-            return vue.openBlock(), vue.createElementBlock("view", {
-              class: "article-item",
-              key: article.id,
-              onClick: ($event) => $options.goToArticleDetail(article.id)
-            }, [
-              vue.createElementVNode(
-                "view",
-                { class: "article-title" },
-                vue.toDisplayString(article.title),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-summary" },
-                vue.toDisplayString(article.summary),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-time" },
-                vue.toDisplayString(article.publishTime),
-                1
-                /* TEXT */
-              )
-            ], 8, ["onClick"]);
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        ))
-      ])
-    ]);
-  }
-  const PagesMineFavourite = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-8e4ff433"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/favourite.vue"]]);
-  const _sfc_main$3 = {
-    data() {
-      return {
-        articles: [
-          {
-            id: 1,
-            title: "第一篇文章标题",
-            summary: "这是第一篇文章的简要内容。",
-            publishTime: "2024-10-01"
-          },
-          {
-            id: 2,
-            title: "第二篇文章标题",
-            summary: "这是第二篇文章的简要内容。",
-            publishTime: "2024-10-02"
-          }
-        ]
-      };
-    },
-    methods: {
-      goToArticleDetail(articleId) {
-        uni.navigateTo({
-          url: `/pages/community/articleDetail?id=${articleId}`
-        });
-      }
-    }
-  };
-  function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
-      vue.createCommentVNode(" 文章列表 "),
-      vue.createElementVNode("view", { class: "article-list" }, [
-        (vue.openBlock(true), vue.createElementBlock(
-          vue.Fragment,
-          null,
-          vue.renderList($data.articles, (article) => {
-            return vue.openBlock(), vue.createElementBlock("view", {
-              class: "article-item",
-              key: article.id,
-              onClick: ($event) => $options.goToArticleDetail(article.id)
-            }, [
-              vue.createElementVNode(
-                "view",
-                { class: "article-title" },
-                vue.toDisplayString(article.title),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-summary" },
-                vue.toDisplayString(article.summary),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-time" },
-                vue.toDisplayString(article.publishTime),
-                1
-                /* TEXT */
-              )
-            ], 8, ["onClick"]);
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        ))
-      ])
-    ]);
-  }
-  const PagesMineCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-d05b716c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/community.vue"]]);
-  const _sfc_main$2 = {
     data() {
       return {
         readOnly: false,
-        formats: {}
+        formats: {},
+        title: "",
+        content: ""
       };
+    },
+    computed: {
+      // 直接读取store状态
+      currentAccount() {
+        return useAccountStore().account;
+      }
     },
     onLoad() {
       uni.loadFontFace({
@@ -6576,20 +4801,25 @@ if (uni.restoreGlobal) {
       });
     },
     methods: {
+      // 切换编辑器的只读状态
       readOnlyChange() {
         this.readOnly = !this.readOnly;
       },
+      // 编辑器准备就绪时的回调函数，初始化编辑器上下文
       onEditorReady() {
         uni.createSelectorQuery().select("#editor").context((res) => {
           this.editorCtx = res.context;
         }).exec();
       },
+      // 执行撤销操作
       undo() {
         this.editorCtx.undo();
       },
+      // 执行重做操作
       redo() {
         this.editorCtx.redo();
       },
+      // 设置文本格式，如加粗、斜体等
       format(e) {
         let {
           name,
@@ -6599,17 +4829,20 @@ if (uni.restoreGlobal) {
           return;
         this.editorCtx.format(name, value);
       },
+      // 监听编辑器状态变化，更新当前格式状态
       onStatusChange(e) {
         const formats = e.detail;
         this.formats = formats;
       },
+      // 在编辑器中插入分隔线
       insertDivider() {
         this.editorCtx.insertDivider({
           success: function() {
-            formatAppLog("log", "at pages/community/12.vue:201", "insert divider success");
+            formatAppLog("log", "at pages/community/articlePublish.vue:216", "insert divider success");
           }
         });
       },
+      // 清空编辑器内容，会弹出确认框
       clear() {
         uni.showModal({
           title: "清空编辑器",
@@ -6618,16 +4851,18 @@ if (uni.restoreGlobal) {
             if (res.confirm) {
               this.editorCtx.clear({
                 success: function(res2) {
-                  formatAppLog("log", "at pages/community/12.vue:213", "clear success");
+                  formatAppLog("log", "at pages/community/articlePublish.vue:229", "clear success");
                 }
               });
             }
           }
         });
       },
+      // 清除文本格式
       removeFormat() {
         this.editorCtx.removeFormat();
       },
+      // 在编辑器中插入当前日期
       insertDate() {
         const date = /* @__PURE__ */ new Date();
         const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
@@ -6635,6 +4870,7 @@ if (uni.restoreGlobal) {
           text: formatDate
         });
       },
+      // 选择并插入图片到编辑器
       insertImage() {
         uni.chooseImage({
           count: 1,
@@ -6643,27 +4879,52 @@ if (uni.restoreGlobal) {
               src: res.tempFilePaths[0],
               alt: "图像",
               success: function() {
-                formatAppLog("log", "at pages/community/12.vue:238", "insert image success");
+                formatAppLog("log", "at pages/community/articlePublish.vue:257", "insert image success");
               }
             });
           }
         });
       },
-      handleSubmit() {
+      // 提交文章内容，获取编辑器内容并返回上一页
+      async handleSubmit() {
         this.editorCtx.getContents({
-          success: (res) => {
-            formatAppLog("log", "at pages/community/12.vue:247", "提交内容:", res.html);
-            uni.showToast({
-              title: "提交成功",
-              icon: "success"
-            });
-            setTimeout(() => uni.navigateBack(), 1500);
+          success: async (res) => {
+            formatAppLog("log", "at pages/community/articlePublish.vue:268", "提交内容:", res.html);
+            this.content = res.html;
+            const data = {
+              collect: "",
+              username: this.currentAccount,
+              title: this.title,
+              content: this.content,
+              likes: 0,
+              collects: 0,
+              categoryId: 0
+            };
+            formatAppLog("log", "at pages/community/articlePublish.vue:280", data);
+            formatAppLog("log", "at pages/community/articlePublish.vue:281", typeof data.content);
+            const resApi = await addArticle(data);
+            if (resApi.code === 200) {
+              uni.showToast({
+                title: "提交成功",
+                icon: "success"
+              });
+              setTimeout(() => {
+                uni.redirectTo({
+                  url: "/pages/community/community"
+                });
+              }, 1500);
+            } else {
+              uni.showToast({
+                title: "提交失败，请重写再试",
+                icon: "none"
+              });
+            }
           }
         });
       }
     }
   };
-  function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "page-body" }, [
       vue.createElementVNode("view", { class: "submit-footer" }, [
         vue.createElementVNode("view", {
@@ -7028,7 +5289,7 @@ if (uni.restoreGlobal) {
         vue.withDirectives(vue.createElementVNode(
           "input",
           {
-            "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => _ctx.title = $event),
+            "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => $data.title = $event),
             placeholder: "请输入吸引人的标题...",
             class: "input-field title-input"
           },
@@ -7036,7 +5297,7 @@ if (uni.restoreGlobal) {
           512
           /* NEED_PATCH */
         ), [
-          [vue.vModelText, _ctx.title]
+          [vue.vModelText, $data.title]
         ])
       ]),
       vue.createElementVNode("view", { class: "editor-wrapper" }, [
@@ -7054,7 +5315,959 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesCommunity12 = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__scopeId", "data-v-55b9318c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/12.vue"]]);
+  const PagesCommunityArticlePublish = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6], ["__scopeId", "data-v-bea5ef3b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articlePublish.vue"]]);
+  const _sfc_main$6 = {
+    components: {
+      NavBar
+    },
+    created() {
+      this.avatarCroppedHandler = (url) => {
+        formatAppLog("log", "at pages/mine/mine.vue:45", "收到裁剪后的头像:", url);
+        this.avatarUrl = url;
+        uni.showToast({
+          title: "头像更新成功",
+          icon: "success"
+        });
+      };
+      uni.$on("avatarCropped", this.avatarCroppedHandler);
+    },
+    beforeDestroy() {
+      uni.$off("avatarCropped", this.avatarCroppedHandler);
+    },
+    data() {
+      return {
+        // 可以在这里存储用户信息，后续可以从接口获取
+        userInfo: {
+          username: "张三",
+          email: "zhangsan@example.com"
+        },
+        avatarUrl: "/static/1.png"
+        // 存储头像的 URL
+      };
+    },
+    methods: {
+      // 处理头像点击事件
+      handleAvatarClick() {
+        uni.showActionSheet({
+          itemList: ["查看头像", "更换头像"],
+          success: (res) => {
+            if (res.tapIndex === 0) {
+              this.viewAvatar();
+            } else if (res.tapIndex === 1) {
+              this.changeAvatar();
+            }
+          },
+          fail: (res) => {
+            formatAppLog("log", "at pages/mine/mine.vue:81", res.errMsg);
+          }
+        });
+      },
+      // 查看头像
+      viewAvatar() {
+        uni.previewImage({
+          urls: [this.avatarUrl]
+        });
+      },
+      // 更换头像
+      changeAvatar() {
+        uni.chooseImage({
+          count: 1,
+          // success: (res) => {
+          //     this.avatarUrl = res.tempFilePaths[0];
+          //     // 这里可以添加上传头像到服务器的逻辑
+          // },
+          success: (res) => {
+            uni.navigateTo({
+              url: `/pages/mine/avatar?imgPath=${encodeURIComponent(res.tempFilePaths[0])}`
+            });
+          },
+          fail: (res) => {
+            formatAppLog("log", "at pages/mine/mine.vue:105", res.errMsg);
+          }
+        });
+      },
+      // 处理功能项点击事件
+      handleFunctionClick(functionName) {
+        formatAppLog("log", "at pages/mine/mine.vue:111", `点击了 ${functionName}`);
+        if (functionName === "setting") {
+          uni.navigateTo({
+            url: "/pages/mine/setting"
+            // 根据实际路径调整
+          });
+        } else if (functionName === "person") {
+          uni.navigateTo({
+            url: "/pages/mine/person"
+            // 根据实际路径调整
+          });
+        } else if (functionName === "favourite") {
+          uni.navigateTo({
+            url: "/pages/mine/favourite"
+            // 根据实际路径调整
+          });
+        } else if (functionName === "community") {
+          uni.navigateTo({
+            url: "/pages/mine/community"
+            // 根据实际路径调整
+          });
+        }
+      },
+      // 处理退出登录事件
+      handleLogout() {
+        uni.showModal({
+          title: "提示",
+          content: "确定要退出登录吗？",
+          success: (res) => {
+            if (res.confirm) {
+              formatAppLog("log", "at pages/mine/mine.vue:137", "用户点击确定");
+              uni.clearStorageSync();
+              uni.reLaunch({
+                url: "/pages/login/index"
+              });
+            } else if (res.cancel) {
+              formatAppLog("log", "at pages/mine/mine.vue:144", "用户点击取消");
+            }
+          }
+        });
+      }
+    }
+  };
+  function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_NavBar = vue.resolveComponent("NavBar");
+    return vue.openBlock(), vue.createElementBlock("view", { class: "mine-container" }, [
+      vue.createCommentVNode(" 导航栏 "),
+      vue.createVNode(_component_NavBar, { "nav-title": "我的" }),
+      vue.createCommentVNode(" 用户信息部分 "),
+      vue.createElementVNode("view", { class: "user-info" }, [
+        vue.createElementVNode("image", {
+          class: "avatar",
+          src: $data.avatarUrl,
+          onClick: _cache[0] || (_cache[0] = (...args) => $options.handleAvatarClick && $options.handleAvatarClick(...args))
+        }, null, 8, ["src"]),
+        vue.createElementVNode("view", { class: "user-details" }, [
+          vue.createElementVNode("text", { class: "username" }, "张三"),
+          vue.createElementVNode("text", { class: "user-email" }, "zhangsan@example.com")
+        ])
+      ]),
+      vue.createCommentVNode(" 功能列表 "),
+      vue.createElementVNode("view", { class: "function-list" }, [
+        vue.createElementVNode("view", {
+          class: "function-item",
+          onClick: _cache[1] || (_cache[1] = ($event) => $options.handleFunctionClick("setting"))
+        }, [
+          vue.createElementVNode("text", null, "账号设置")
+        ]),
+        vue.createElementVNode("view", {
+          class: "function-item",
+          onClick: _cache[2] || (_cache[2] = ($event) => $options.handleFunctionClick("person"))
+        }, [
+          vue.createElementVNode("text", null, "个人资料")
+        ]),
+        vue.createElementVNode("view", {
+          class: "function-item",
+          onClick: _cache[3] || (_cache[3] = ($event) => $options.handleFunctionClick("favourite"))
+        }, [
+          vue.createElementVNode("text", null, "我的收藏")
+        ]),
+        vue.createElementVNode("view", {
+          class: "function-item",
+          onClick: _cache[4] || (_cache[4] = ($event) => $options.handleFunctionClick("community"))
+        }, [
+          vue.createElementVNode("text", null, "社区动态")
+        ])
+      ]),
+      vue.createCommentVNode(" 退出登录按钮 "),
+      vue.createElementVNode("button", {
+        class: "logout-btn",
+        onClick: _cache[5] || (_cache[5] = (...args) => $options.handleLogout && $options.handleLogout(...args))
+      }, "退出登录")
+    ]);
+  }
+  const PagesMineMine = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$5], ["__scopeId", "data-v-7c2ebfa5"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/mine.vue"]]);
+  const _sfc_main$5 = {
+    components: {},
+    data() {
+      return {
+        userInfo: {
+          username: "",
+          account: "",
+          gender: "",
+          phone: "",
+          email: "",
+          introduction: "",
+          signature: "",
+          birthdate: ""
+        },
+        isEditingUsername: false,
+        isEditingAccount: false,
+        isEditingGender: false,
+        isEditingPhone: false,
+        isEditingEmail: false,
+        isEditingIntroduction: false,
+        isEditingSignature: false,
+        isEditingBirthdate: false,
+        genderOptions: ["男", "女", "其他"]
+      };
+    },
+    methods: {
+      startEditing(field) {
+        Object.keys(this).forEach((key) => {
+          if (key.startsWith("isEditing") && key !== `isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`) {
+            this[key] = false;
+          }
+        });
+        this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = true;
+        this.$nextTick(() => {
+          setTimeout(() => {
+            const inputRef = this.$refs[`${field}Input`] || this.$refs[`${field}Textarea`];
+            if (inputRef && typeof inputRef.focus === "function") {
+              inputRef.focus();
+            }
+          }, 300);
+        });
+      },
+      saveEditing(field) {
+        this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = false;
+        formatAppLog("log", "at pages/mine/person.vue:136", `保存 ${field}:`, this.userInfo[field]);
+      },
+      handleGenderChange(event) {
+        this.userInfo.gender = this.genderOptions[event.detail.value];
+        formatAppLog("log", "at pages/mine/person.vue:141", "选择的性别:", this.userInfo.gender);
+        this.isEditingGender = false;
+      },
+      handleBirthdateChange(event) {
+        this.userInfo.birthdate = event.detail.value;
+        formatAppLog("log", "at pages/mine/person.vue:147", "选择的出生日期:", this.userInfo.birthdate);
+        this.isEditingBirthdate = false;
+      }
+    }
+  };
+  function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "personal-info-container" }, [
+      vue.createElementVNode("view", { class: "info-section" }, [
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "用户名"),
+          !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value clickable",
+              onClick: _cache[0] || (_cache[0] = ($event) => $options.startEditing("username"))
+            },
+            vue.toDisplayString($data.userInfo.username || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingUsername ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+            "input",
+            {
+              key: 1,
+              ref: "usernameInput",
+              "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.username = $event),
+              class: "input",
+              placeholder: "请输入用户名",
+              onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username"))
+            },
+            null,
+            544
+            /* NEED_HYDRATION, NEED_PATCH */
+          )), [
+            [vue.vModelText, $data.userInfo.username]
+          ]) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[3] || (_cache[3] = ($event) => $options.startEditing("username"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "账号"),
+          !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value clickable",
+              onClick: _cache[4] || (_cache[4] = ($event) => $options.startEditing("account"))
+            },
+            vue.toDisplayString($data.userInfo.account || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingAccount ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+            "input",
+            {
+              key: 1,
+              ref: "accountInput",
+              "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.userInfo.account = $event),
+              class: "input",
+              placeholder: "请输入账号",
+              onBlur: _cache[6] || (_cache[6] = ($event) => $options.saveEditing("account"))
+            },
+            null,
+            544
+            /* NEED_HYDRATION, NEED_PATCH */
+          )), [
+            [vue.vModelText, $data.userInfo.account]
+          ]) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[7] || (_cache[7] = ($event) => $options.startEditing("account"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "性别"),
+          !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value clickable",
+              onClick: _cache[8] || (_cache[8] = ($event) => $options.startEditing("gender"))
+            },
+            vue.toDisplayString($data.userInfo.gender || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("picker", {
+            key: 1,
+            value: $data.genderOptions.indexOf($data.userInfo.gender),
+            range: $data.genderOptions,
+            onChange: _cache[9] || (_cache[9] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
+            onBlur: _cache[10] || (_cache[10] = ($event) => $options.saveEditing("gender"))
+          }, [
+            vue.createElementVNode(
+              "view",
+              { class: "picker" },
+              vue.toDisplayString($data.userInfo.gender || "请选择性别"),
+              1
+              /* TEXT */
+            )
+          ], 40, ["value", "range"])) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[11] || (_cache[11] = ($event) => $options.startEditing("gender"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "电话"),
+          !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value clickable",
+              onClick: _cache[12] || (_cache[12] = ($event) => $options.startEditing("phone"))
+            },
+            vue.toDisplayString($data.userInfo.phone || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingPhone ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+            "input",
+            {
+              key: 1,
+              ref: "phoneInput",
+              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.phone = $event),
+              class: "input",
+              placeholder: "请输入电话",
+              onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("phone"))
+            },
+            null,
+            544
+            /* NEED_HYDRATION, NEED_PATCH */
+          )), [
+            [vue.vModelText, $data.userInfo.phone]
+          ]) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[15] || (_cache[15] = ($event) => $options.startEditing("phone"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "邮箱"),
+          !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value clickable",
+              onClick: _cache[16] || (_cache[16] = ($event) => $options.startEditing("email"))
+            },
+            vue.toDisplayString($data.userInfo.email || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingEmail ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+            "input",
+            {
+              key: 1,
+              ref: "emailInput",
+              "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $data.userInfo.email = $event),
+              class: "input",
+              placeholder: "请输入邮箱",
+              onBlur: _cache[18] || (_cache[18] = ($event) => $options.saveEditing("email"))
+            },
+            null,
+            544
+            /* NEED_HYDRATION, NEED_PATCH */
+          )), [
+            [vue.vModelText, $data.userInfo.email]
+          ]) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[19] || (_cache[19] = ($event) => $options.startEditing("email"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "个人简介"),
+          !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value break-word clickable",
+              onClick: _cache[20] || (_cache[20] = ($event) => $options.startEditing("introduction"))
+            },
+            vue.toDisplayString($data.userInfo.introduction || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingIntroduction ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+            "textarea",
+            {
+              key: 1,
+              ref: "introductionTextarea",
+              "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => $data.userInfo.introduction = $event),
+              class: "textarea break-word",
+              placeholder: "请输入个人简介",
+              onBlur: _cache[22] || (_cache[22] = ($event) => $options.saveEditing("introduction"))
+            },
+            null,
+            544
+            /* NEED_HYDRATION, NEED_PATCH */
+          )), [
+            [vue.vModelText, $data.userInfo.introduction]
+          ]) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[23] || (_cache[23] = ($event) => $options.startEditing("introduction"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "个性签名"),
+          !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value break-word clickable",
+              onClick: _cache[24] || (_cache[24] = ($event) => $options.startEditing("signature"))
+            },
+            vue.toDisplayString($data.userInfo.signature || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingSignature ? vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+            "textarea",
+            {
+              key: 1,
+              ref: "signatureTextarea",
+              "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => $data.userInfo.signature = $event),
+              class: "textarea break-word",
+              placeholder: "请输入个性签名",
+              onBlur: _cache[26] || (_cache[26] = ($event) => $options.saveEditing("signature"))
+            },
+            null,
+            544
+            /* NEED_HYDRATION, NEED_PATCH */
+          )), [
+            [vue.vModelText, $data.userInfo.signature]
+          ]) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[27] || (_cache[27] = ($event) => $options.startEditing("signature"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ]),
+        vue.createElementVNode("view", { class: "info-item" }, [
+          vue.createElementVNode("text", { class: "label" }, "出生日期"),
+          !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 0,
+              class: "value clickable",
+              onClick: _cache[28] || (_cache[28] = ($event) => $options.startEditing("birthdate"))
+            },
+            vue.toDisplayString($data.userInfo.birthdate || "未填写"),
+            1
+            /* TEXT */
+          )) : vue.createCommentVNode("v-if", true),
+          $data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("picker", {
+            key: 1,
+            mode: "date",
+            value: $data.userInfo.birthdate,
+            start: "1900-01-01",
+            end: "2100-12-31",
+            onChange: _cache[29] || (_cache[29] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
+            onBlur: _cache[30] || (_cache[30] = ($event) => $options.saveEditing("birthdate"))
+          }, [
+            vue.createElementVNode(
+              "view",
+              { class: "picker" },
+              vue.toDisplayString($data.userInfo.birthdate || "请选择出生日期"),
+              1
+              /* TEXT */
+            )
+          ], 40, ["value"])) : vue.createCommentVNode("v-if", true),
+          !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("text", {
+            key: 2,
+            class: "edit-icon",
+            onClick: _cache[31] || (_cache[31] = ($event) => $options.startEditing("birthdate"))
+          }, ">")) : vue.createCommentVNode("v-if", true)
+        ])
+      ])
+    ]);
+  }
+  const PagesMinePerson = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$4], ["__scopeId", "data-v-29744a94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/person.vue"]]);
+  const _sfc_main$4 = {
+    components: {},
+    data() {
+      return {
+        newEmail: "",
+        oldPassword: "",
+        newPassword: "",
+        appVersion: "1.0.0",
+        // 假设应用版本为 1.0.0
+        messageNotification: true,
+        // 消息通知默认开启
+        showPasswordInput: false,
+        // 控制密码输入框显示状态
+        showEmailInput: false
+        // 控制邮箱输入框显示状态
+      };
+    },
+    methods: {
+      changeEmail() {
+        formatAppLog("log", "at pages/mine/setting.vue:71", "修改邮箱为:", this.newEmail);
+        uni.showToast({
+          title: "邮箱修改成功",
+          icon: "success"
+        });
+        this.newEmail = "";
+        this.showEmailInput = false;
+      },
+      changePassword() {
+        formatAppLog("log", "at pages/mine/setting.vue:81", "旧密码:", this.oldPassword, "新密码:", this.newPassword);
+        uni.showToast({
+          title: "密码修改成功",
+          icon: "success"
+        });
+        this.oldPassword = "";
+        this.newPassword = "";
+        this.showPasswordInput = false;
+      },
+      clearCache() {
+        uni.clearStorageSync();
+        uni.showToast({
+          title: "缓存清除成功",
+          icon: "success"
+        });
+      },
+      deleteAccount() {
+        uni.showModal({
+          title: "提示",
+          content: "确定要注销账号吗？此操作不可逆！",
+          success: (res) => {
+            if (res.confirm) {
+              formatAppLog("log", "at pages/mine/setting.vue:105", "用户点击确定，执行账号注销操作");
+              uni.showToast({
+                title: "账号注销成功",
+                icon: "success"
+              });
+              uni.reLaunch({
+                url: "/pages/login/index"
+              });
+            } else if (res.cancel) {
+              formatAppLog("log", "at pages/mine/setting.vue:115", "用户点击取消");
+            }
+          }
+        });
+      },
+      toggleMessageNotification() {
+        formatAppLog("log", "at pages/mine/setting.vue:121", "消息通知状态:", this.messageNotification);
+        uni.showToast({
+          title: this.messageNotification ? "消息通知已开启" : "消息通知已关闭",
+          icon: "success"
+        });
+      },
+      togglePasswordInput() {
+        this.showPasswordInput = !this.showPasswordInput;
+      },
+      toggleEmailInput() {
+        this.showEmailInput = !this.showEmailInput;
+      },
+      sendVerificationCode() {
+        formatAppLog("log", "at pages/mine/setting.vue:135", "发送验证码到邮箱:", this.newEmail);
+        uni.showToast({
+          title: "验证码已发送",
+          icon: "success"
+        });
+      }
+    }
+  };
+  function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "settings-container" }, [
+      vue.createCommentVNode(" 密码修改 "),
+      vue.createElementVNode("view", { class: "setting-item" }, [
+        vue.createElementVNode("view", { class: "title-button-row" }, [
+          vue.createElementVNode("text", { class: "item-label" }, "密码修改"),
+          vue.createElementVNode(
+            "button",
+            {
+              onClick: _cache[0] || (_cache[0] = (...args) => $options.togglePasswordInput && $options.togglePasswordInput(...args)),
+              class: "seeting"
+            },
+            vue.toDisplayString($data.showPasswordInput ? "取消" : "编辑"),
+            1
+            /* TEXT */
+          )
+        ]),
+        $data.showPasswordInput ? (vue.openBlock(), vue.createElementBlock(
+          "view",
+          {
+            key: 0,
+            class: vue.normalizeClass(["input-container", { "fade-in": $data.showPasswordInput, "fade-out": !$data.showPasswordInput }])
+          },
+          [
+            vue.withDirectives(vue.createElementVNode(
+              "input",
+              {
+                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.oldPassword = $event),
+                type: "password",
+                placeholder: "请输入旧密码",
+                class: "input-field"
+              },
+              null,
+              512
+              /* NEED_PATCH */
+            ), [
+              [vue.vModelText, $data.oldPassword]
+            ]),
+            vue.withDirectives(vue.createElementVNode(
+              "input",
+              {
+                "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.newPassword = $event),
+                type: "password",
+                placeholder: "请输入新密码",
+                class: "input-field"
+              },
+              null,
+              512
+              /* NEED_PATCH */
+            ), [
+              [vue.vModelText, $data.newPassword]
+            ]),
+            vue.createElementVNode("button", {
+              onClick: _cache[3] || (_cache[3] = (...args) => $options.changePassword && $options.changePassword(...args)),
+              class: "action-button"
+            }, "修 改")
+          ],
+          2
+          /* CLASS */
+        )) : vue.createCommentVNode("v-if", true)
+      ]),
+      vue.createCommentVNode(" 邮箱修改 "),
+      vue.createElementVNode("view", { class: "setting-item" }, [
+        vue.createElementVNode("view", { class: "title-button-row" }, [
+          vue.createElementVNode("text", { class: "item-label" }, "邮箱修改"),
+          vue.createElementVNode(
+            "button",
+            {
+              onClick: _cache[4] || (_cache[4] = (...args) => $options.toggleEmailInput && $options.toggleEmailInput(...args)),
+              class: "seeting"
+            },
+            vue.toDisplayString($data.showEmailInput ? "取消" : "编辑"),
+            1
+            /* TEXT */
+          )
+        ]),
+        $data.showEmailInput ? (vue.openBlock(), vue.createElementBlock(
+          "view",
+          {
+            key: 0,
+            class: vue.normalizeClass(["input-container", { "fade-in": $data.showEmailInput, "fade-out": !$data.showEmailInput }])
+          },
+          [
+            vue.withDirectives(vue.createElementVNode(
+              "input",
+              {
+                "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.newEmail = $event),
+                placeholder: "请输入新邮箱",
+                class: "input-field"
+              },
+              null,
+              512
+              /* NEED_PATCH */
+            ), [
+              [vue.vModelText, $data.newEmail]
+            ]),
+            vue.createElementVNode("view", { class: "send" }, [
+              vue.withDirectives(vue.createElementVNode(
+                "input",
+                {
+                  "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $data.newEmail = $event),
+                  placeholder: "请输入验证码",
+                  class: "input-field"
+                },
+                null,
+                512
+                /* NEED_PATCH */
+              ), [
+                [vue.vModelText, $data.newEmail]
+              ]),
+              vue.createElementVNode("text", {
+                onClick: _cache[7] || (_cache[7] = (...args) => $options.sendVerificationCode && $options.sendVerificationCode(...args))
+              }, "发 送")
+            ]),
+            vue.createElementVNode("button", {
+              onClick: _cache[8] || (_cache[8] = (...args) => $options.changeEmail && $options.changeEmail(...args)),
+              class: "action-button"
+            }, "修 改")
+          ],
+          2
+          /* CLASS */
+        )) : vue.createCommentVNode("v-if", true)
+      ]),
+      vue.createCommentVNode(" 清除缓存 "),
+      vue.createElementVNode("view", { class: "setting-item" }, [
+        vue.createElementVNode("text", { class: "item-label" }, "清除缓存"),
+        vue.createElementVNode("button", {
+          onClick: _cache[9] || (_cache[9] = (...args) => $options.clearCache && $options.clearCache(...args)),
+          class: "action-button"
+        }, "清 除")
+      ]),
+      vue.createCommentVNode(" 账号注销 "),
+      vue.createElementVNode("view", { class: "setting-item" }, [
+        vue.createElementVNode("text", { class: "item-label" }, "账号注销"),
+        vue.createElementVNode("button", {
+          onClick: _cache[10] || (_cache[10] = (...args) => $options.deleteAccount && $options.deleteAccount(...args)),
+          class: "action-button danger-button"
+        }, "注销")
+      ]),
+      vue.createCommentVNode(" 版本展示 "),
+      vue.createElementVNode("view", { class: "setting-item version" }, [
+        vue.createElementVNode("text", { class: "item-label" }, "版本信息"),
+        vue.createElementVNode(
+          "text",
+          { class: "item-value" },
+          vue.toDisplayString($data.appVersion),
+          1
+          /* TEXT */
+        )
+      ])
+    ]);
+  }
+  const PagesMineSetting = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-0bb48146"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/setting.vue"]]);
+  const _sfc_main$3 = {
+    data() {
+      return {
+        articles: [
+          {
+            id: 1,
+            title: "第一篇文章标题",
+            summary: "这是第一篇文章的简要内容。",
+            publishTime: "2024-10-01"
+          },
+          {
+            id: 2,
+            title: "第二篇文章标题",
+            summary: "这是第二篇文章的简要内容。",
+            publishTime: "2024-10-02"
+          }
+        ]
+      };
+    },
+    methods: {
+      goToArticleDetail(articleId) {
+        uni.navigateTo({
+          url: `/pages/community/articleDetail?id=${articleId}`
+        });
+      }
+    }
+  };
+  function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
+      vue.createCommentVNode(" 文章列表 "),
+      vue.createElementVNode("view", { class: "article-list" }, [
+        (vue.openBlock(true), vue.createElementBlock(
+          vue.Fragment,
+          null,
+          vue.renderList($data.articles, (article) => {
+            return vue.openBlock(), vue.createElementBlock("view", {
+              class: "article-item",
+              key: article.id,
+              onClick: ($event) => $options.goToArticleDetail(article.id)
+            }, [
+              vue.createElementVNode(
+                "view",
+                { class: "article-title" },
+                vue.toDisplayString(article.title),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode(
+                "view",
+                { class: "article-summary" },
+                vue.toDisplayString(article.summary),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode(
+                "view",
+                { class: "article-time" },
+                vue.toDisplayString(article.publishTime),
+                1
+                /* TEXT */
+              )
+            ], 8, ["onClick"]);
+          }),
+          128
+          /* KEYED_FRAGMENT */
+        ))
+      ])
+    ]);
+  }
+  const PagesMineFavourite = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-8e4ff433"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/favourite.vue"]]);
+  const _sfc_main$2 = {
+    data() {
+      return {
+        articles: [
+          {
+            id: 1,
+            title: "第一篇文章标题",
+            summary: "这是第一篇文章的简要内容。",
+            publishTime: "2024-10-01"
+          },
+          {
+            id: 2,
+            title: "第二篇文章标题",
+            summary: "这是第二篇文章的简要内容。",
+            publishTime: "2024-10-02"
+          }
+        ],
+        showMenu: []
+      };
+    },
+    methods: {
+      goToArticleDetail(articleId) {
+        uni.navigateTo({
+          url: `/pages/community/articleDetail?id=${articleId}`
+        });
+      },
+      toggleMenu(index) {
+        this.showMenu[index] = !this.showMenu[index];
+        if (this.showMenu[index]) {
+          document.addEventListener("click", this.handleDocumentClick);
+        } else {
+          document.removeEventListener("click", this.handleDocumentClick);
+        }
+      },
+      handleDocumentClick(event) {
+        const moreBtns = document.querySelectorAll(".more-btn");
+        const actionMenus = document.querySelectorAll(".action-menu");
+        let isInsideMenuOrButton = false;
+        moreBtns.forEach((btn) => {
+          if (btn.contains(event.target)) {
+            isInsideMenuOrButton = true;
+          }
+        });
+        actionMenus.forEach((menu) => {
+          if (menu.contains(event.target)) {
+            isInsideMenuOrButton = true;
+          }
+        });
+        if (!isInsideMenuOrButton) {
+          this.showMenu = this.showMenu.map(() => false);
+          document.removeEventListener("click", this.handleDocumentClick);
+        }
+      },
+      deleteArticle(articleId, index) {
+        this.articles = this.articles.filter((article) => article.id !== articleId);
+        this.showMenu[index] = false;
+        document.removeEventListener("click", this.handleDocumentClick);
+      }
+    },
+    beforeDestroy() {
+      document.removeEventListener("click", this.handleDocumentClick);
+    }
+  };
+  function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
+      vue.createElementVNode("view", { class: "article-list" }, [
+        $data.articles.length > 0 ? (vue.openBlock(true), vue.createElementBlock(
+          vue.Fragment,
+          { key: 0 },
+          vue.renderList($data.articles, (article, index) => {
+            return vue.openBlock(), vue.createElementBlock("view", {
+              class: "article-item",
+              key: article.id,
+              onClick: ($event) => $options.goToArticleDetail(article.id)
+            }, [
+              vue.createElementVNode(
+                "view",
+                { class: "article-title" },
+                vue.toDisplayString(article.title),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode(
+                "view",
+                { class: "article-summary" },
+                vue.toDisplayString(article.summary),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode(
+                "view",
+                { class: "article-time" },
+                vue.toDisplayString(article.publishTime),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("view", {
+                class: "more-btn",
+                onClick: vue.withModifiers(($event) => $options.toggleMenu(index), ["stop"])
+              }, [
+                vue.createElementVNode("view", { class: "dot" }),
+                vue.createElementVNode("view", { class: "dot" }),
+                vue.createElementVNode("view", { class: "dot" })
+              ], 8, ["onClick"]),
+              vue.withDirectives(vue.createElementVNode(
+                "view",
+                { class: "action-menu" },
+                [
+                  vue.createElementVNode("view", {
+                    class: "menu-item",
+                    onClick: vue.withModifiers(($event) => $options.deleteArticle(article.id, index), ["stop"])
+                  }, "删除", 8, ["onClick"]),
+                  vue.createElementVNode("view", { class: "menu-item" }, "编辑")
+                ],
+                512
+                /* NEED_PATCH */
+              ), [
+                [vue.vShow, $data.showMenu[index]]
+              ])
+            ], 8, ["onClick"]);
+          }),
+          128
+          /* KEYED_FRAGMENT */
+        )) : (vue.openBlock(), vue.createElementBlock("view", {
+          key: 1,
+          class: "no-posts"
+        }, "暂无社区动态..."))
+      ])
+    ]);
+  }
+  const PagesMineCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__scopeId", "data-v-d05b716c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/community.vue"]]);
   const _sfc_main$1 = {
     data() {
       return {
@@ -7073,16 +6286,35 @@ if (uni.restoreGlobal) {
         minFrameSize: 100,
         maxFrameSize: 375,
         frameStartX: 0,
-        // 新增X轴起始点
         frameStartY: 0,
-        isMovingFrame: false
+        isMovingFrame: false,
+        showGuide: true,
+        // 显示引导提示
+        isProcessing: false
+        // 处理状态标记
       };
     },
     onLoad(options) {
       this.initScreenSize();
       this.canvasContext = uni.createCanvasContext("mainCanvas", this);
+      this.tempCanvasContext = uni.createCanvasContext("tempCanvas", this);
       if (options.imgPath) {
-        this.initCanvas(decodeURIComponent(options.imgPath));
+        uni.showLoading({
+          title: "加载图片..."
+        });
+        this.initCanvas(decodeURIComponent(options.imgPath)).then(() => {
+          uni.hideLoading();
+          setTimeout(() => {
+            this.showGuide = false;
+          }, 3e3);
+        }).catch((error) => {
+          uni.hideLoading();
+          uni.showToast({
+            title: "图片加载失败",
+            icon: "none"
+          });
+          formatAppLog("error", "at pages/mine/avatar.vue:88", "图片加载失败:", error);
+        });
       }
     },
     methods: {
@@ -7090,7 +6322,7 @@ if (uni.restoreGlobal) {
         const systemInfo = uni.getSystemInfoSync();
         this.canvasWidth = systemInfo.windowWidth;
         this.canvasHeight = systemInfo.windowHeight - 100;
-        this.maxFrameSize = this.canvasWidth;
+        this.maxFrameSize = Math.min(this.canvasWidth, this.canvasHeight * 0.7);
       },
       async initCanvas(imgPath) {
         this.sourcePath = imgPath;
@@ -7102,7 +6334,13 @@ if (uni.restoreGlobal) {
         this.scale = this.imageRatio > viewportRatio ? this.canvasWidth / width : this.canvasHeight / height;
         this.offsetX = (this.canvasWidth - width * this.scale) / 2;
         this.offsetY = (this.canvasHeight - height * this.scale) / 2;
-        this.frameSize = Math.min(this.maxFrameSize, this.canvasWidth * 0.8);
+        const scaledImgWidth = width * this.scale;
+        const scaledImgHeight = height * this.scale;
+        this.frameSize = Math.min(
+          this.maxFrameSize,
+          scaledImgWidth * 0.8,
+          scaledImgHeight * 0.8
+        );
         this.frameX = (this.canvasWidth - this.frameSize) / 2;
         this.frameY = (this.canvasHeight - this.frameSize) / 2;
         this.drawImage();
@@ -7181,32 +6419,87 @@ if (uni.restoreGlobal) {
           this.frameX
         ));
       },
+      handleTouchEnd() {
+        this.isMovingFrame = false;
+      },
       async handleConfirm() {
+        if (this.isProcessing)
+          return;
+        this.isProcessing = true;
+        uni.showLoading({
+          title: "处理中..."
+        });
         try {
+          const imgLeft = this.offsetX;
+          const imgTop = this.offsetY;
+          const imgWidth = this.imageWidth * this.scale;
+          const imgHeight = this.imageHeight * this.scale;
+          const frameRelativeX = (this.frameX - imgLeft) / imgWidth;
+          const frameRelativeY = (this.frameY - imgTop) / imgHeight;
+          const frameRelativeWidth = this.frameSize / imgWidth;
+          const frameRelativeHeight = this.frameSize / imgHeight;
+          const srcX = Math.max(0, Math.floor(frameRelativeX * this.imageWidth));
+          const srcY = Math.max(0, Math.floor(frameRelativeY * this.imageHeight));
+          const srcWidth = Math.min(
+            Math.floor(frameRelativeWidth * this.imageWidth),
+            this.imageWidth - srcX
+          );
+          const srcHeight = Math.min(
+            Math.floor(frameRelativeHeight * this.imageHeight),
+            this.imageHeight - srcY
+          );
+          formatAppLog("log", "at pages/mine/avatar.vue:253", "裁剪参数:", {
+            图像位置: { x: imgLeft, y: imgTop, w: imgWidth, h: imgHeight },
+            框位置: { x: this.frameX, y: this.frameY, size: this.frameSize },
+            原图裁剪: { x: srcX, y: srcY, w: srcWidth, h: srcHeight }
+          });
+          this.tempCanvasContext.clearRect(0, 0, this.frameSize, this.frameSize);
+          this.tempCanvasContext.drawImage(
+            this.sourcePath,
+            srcX,
+            srcY,
+            srcWidth,
+            srcHeight,
+            0,
+            0,
+            this.frameSize,
+            this.frameSize
+          );
+          await new Promise((resolve) => {
+            this.tempCanvasContext.draw(false, resolve);
+          });
+          await new Promise((resolve) => setTimeout(resolve, 100));
           const res = await new Promise((resolve, reject) => {
             uni.canvasToTempFilePath({
-              canvasId: "mainCanvas",
-              x: this.frameX - this.offsetX,
-              y: this.frameY - this.offsetY,
-              width: this.frameSize,
-              height: this.frameSize,
-              destWidth: 800,
-              destHeight: 800,
+              canvasId: "tempCanvas",
+              destWidth: 300,
+              destHeight: 300,
               fileType: "png",
-              quality: 0.9,
+              quality: 1,
               success: resolve,
               fail: reject
             }, this);
           });
+          uni.hideLoading();
           uni.$emit("avatarCropped", res.tempFilePath);
           uni.navigateBack();
         } catch (error) {
-          uni.showToast({ title: "裁剪失败", icon: "none" });
+          uni.hideLoading();
+          formatAppLog("error", "at pages/mine/avatar.vue:293", "裁剪失败:", error);
+          uni.showToast({
+            title: "裁剪失败，请重试",
+            icon: "none"
+          });
+          this.isProcessing = false;
         }
       },
       getImageInfo(path) {
-        return new Promise((resolve) => {
-          uni.getImageInfo({ src: path, success: resolve });
+        return new Promise((resolve, reject) => {
+          uni.getImageInfo({
+            src: path,
+            success: resolve,
+            fail: reject
+          });
         });
       }
     }
@@ -7221,7 +6514,7 @@ if (uni.restoreGlobal) {
             style: vue.normalizeStyle({ width: $data.canvasWidth + "px", height: $data.canvasHeight + "px" }),
             onTouchstart: _cache[0] || (_cache[0] = (...args) => $options.handleTouchStart && $options.handleTouchStart(...args)),
             onTouchmove: _cache[1] || (_cache[1] = (...args) => $options.handleTouchMove && $options.handleTouchMove(...args)),
-            onTouchend: _cache[2] || (_cache[2] = (...args) => _ctx.handleTouchEnd && _ctx.handleTouchEnd(...args))
+            onTouchend: _cache[2] || (_cache[2] = (...args) => $options.handleTouchEnd && $options.handleTouchEnd(...args))
           },
           null,
           36
@@ -7253,21 +6546,43 @@ if (uni.restoreGlobal) {
           ],
           32
           /* NEED_HYDRATION */
-        )
+        ),
+        vue.createCommentVNode(" 添加临时Canvas用于裁剪，设置为不可见 "),
+        vue.createElementVNode(
+          "canvas",
+          {
+            "canvas-id": "tempCanvas",
+            style: vue.normalizeStyle({ width: $data.frameSize + "px", height: $data.frameSize + "px", position: "absolute", opacity: 0 })
+          },
+          null,
+          4
+          /* STYLE */
+        ),
+        vue.createCommentVNode(" 添加引导提示 "),
+        $data.showGuide ? (vue.openBlock(), vue.createElementBlock("view", {
+          key: 0,
+          class: "guide-tip"
+        }, [
+          vue.createElementVNode("text", null, "拖动图片调整位置，拖动框调整区域")
+        ])) : vue.createCommentVNode("v-if", true)
       ]),
       vue.createElementVNode("view", { class: "controls" }, [
-        vue.createElementVNode("slider", {
-          value: $data.frameSize,
-          min: $data.minFrameSize,
-          max: $data.maxFrameSize,
-          onChanging: _cache[5] || (_cache[5] = (...args) => $options.handleSizeChange && $options.handleSizeChange(...args)),
-          activeColor: "#4CD964",
-          class: "size-slider"
-        }, null, 40, ["value", "min", "max"]),
+        vue.createElementVNode("view", { class: "slider-container" }, [
+          vue.createElementVNode("text", { class: "slider-label" }, "调整大小"),
+          vue.createElementVNode("slider", {
+            value: $data.frameSize,
+            min: $data.minFrameSize,
+            max: $data.maxFrameSize,
+            onChanging: _cache[5] || (_cache[5] = (...args) => $options.handleSizeChange && $options.handleSizeChange(...args)),
+            activeColor: "#4CD964",
+            class: "size-slider"
+          }, null, 40, ["value", "min", "max"])
+        ]),
         vue.createElementVNode("button", {
           class: "confirm-btn",
-          onClick: _cache[6] || (_cache[6] = (...args) => $options.handleConfirm && $options.handleConfirm(...args))
-        }, "完成裁剪")
+          onClick: _cache[6] || (_cache[6] = (...args) => $options.handleConfirm && $options.handleConfirm(...args)),
+          disabled: $data.isProcessing
+        }, vue.toDisplayString($data.isProcessing ? "处理中..." : "完成裁剪"), 9, ["disabled"])
       ])
     ]);
   }
@@ -7298,7 +6613,6 @@ if (uni.restoreGlobal) {
   __definePage("pages/mine/setting", PagesMineSetting);
   __definePage("pages/mine/favourite", PagesMineFavourite);
   __definePage("pages/mine/community", PagesMineCommunity);
-  __definePage("pages/community/12", PagesCommunity12);
   __definePage("pages/mine/avatar", PagesMineAvatar);
   const _sfc_main = {
     onLaunch: function() {
@@ -7314,6 +6628,8 @@ if (uni.restoreGlobal) {
   const App = /* @__PURE__ */ _export_sfc(_sfc_main, [["__file", "C:/Users/HP/Desktop/farmland/农田害虫/App.vue"]]);
   function createApp() {
     const app = vue.createVueApp(App);
+    const pinia = createPinia();
+    app.use(pinia);
     return {
       app
     };
