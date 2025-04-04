@@ -30,15 +30,23 @@
 .value[data-v-29744a94] {
   flex: 2;
   color: #666;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.value-text[data-v-29744a94] {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .clickable[data-v-29744a94] {
   cursor: pointer;
 }
 .edit-icon[data-v-29744a94] {
-  padding-right: 0.625rem;
   cursor: pointer;
   font-size: 18px;
   color: #9d9d99;
+  margin-left: 10px;
 }
 .input[data-v-29744a94],
 .textarea[data-v-29744a94] {
@@ -86,4 +94,10 @@ uni-button[data-v-29744a94]:active {
 }
 uni-picker[data-v-29744a94] {
   width: 75%;
+}
+/* 可以添加这些提高触控区域 */
+.value[data-v-29744a94],
+.edit-icon[data-v-29744a94] {
+  padding: 5px 0;
+  /* 增加上下padding提升可点击区域 */
 }

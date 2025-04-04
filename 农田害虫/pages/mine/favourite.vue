@@ -13,6 +13,7 @@
 </template>
 
 <script>
+import { getMyCollectList } from '@/api/mine.js';
 export default {
   data() {
     return {
@@ -31,6 +32,11 @@ export default {
         }
       ]
     };
+  },
+  async onLoad() {
+    const res = await getMyCollectList();
+    console.log(res);
+    console.log(1111111111111111111111111);
   },
   methods: {
     goToArticleDetail(articleId) {

@@ -28,16 +28,6 @@ export const getArticleList = async () => {
     });
 };
 
-// 我的文章
-export const getMyArticleList = async (userId) => {
-    return request.get(`/posts/posts/search/${userId}`);
-};
-
-// 我的收藏
-export const getMyCollectList = async (userId) => {
-    return request.get(`/posts/posts/collect/${userId}`);
-};
-
 // 收藏/点赞
 export const collectArticle = async (data) => {
     return request.put('/posts/posts/update', data);
