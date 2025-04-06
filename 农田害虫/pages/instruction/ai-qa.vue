@@ -11,7 +11,7 @@
 			<view v-if="chatHistory.length === 0" class="welcome-message">
 				<text>欢迎使用智能问答系统！在这里，您可以随时提出任何问题，我会尽力为您解答。</text>
 			</view>
-			<view v-else style="margin:0 15px">
+			<view v-else class="bottom1" style="margin:0 15px">
 				<view class="chat-message" :class="{ 'user-message': message.isUser, 'ai-message': !message.isUser }"
 					v-for="(message, index) in chatHistory" :key="index">
 					<view class="avatar">
@@ -62,9 +62,9 @@ export default {
 			userAvatar: '/static/1.png', // 用户头像地址
 			aiAvatar: '/static/logo.png', // AI 头像地址
 			chatHistoryHeight: 0,
-			scrollTop: 9999, // 初始化为一个大数值，确保首次显示在底部
-			textareaHeight: 40,
-			minTextareaHeight: 40,
+			scrollTop: 0,
+			textareaHeight: 30, // 默认高度
+			minTextareaHeight: 30,
 			maxTextareaHeight: 120,
 			lastQuestionTime: 0,
 			throttleDelay: 3000, // 3秒节流时间
@@ -105,6 +105,16 @@ export default {
 				})
 			},
 			deep: true
+		},
+		// 监听问题变化，自动调整高度
+		question(newVal) {
+			if (!newVal || newVal.trim() === '') {
+				// 如果输入框为空，重置为默认高度
+				this.textareaHeight = this.minTextareaHeight
+			} else {
+				// 否则调整高度
+				this.adjustTextareaHeight()
+			}
 		}
 	},
 	methods: {
@@ -112,7 +122,7 @@ export default {
 			// 使用uni-app API获取系统信息
 			const systemInfo = uni.getSystemInfoSync()
 			const inputContainerHeight = 70 // 输入区域的大致高度
-			const padding = 40 // 页面上下的总 padding
+			const padding = 30 // 页面上下的总 padding
 			this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding
 		},
 		async askAI() {
@@ -145,7 +155,8 @@ export default {
 
 			// 清空输入框
 			this.question = ''
-			this.adjustTextareaHeight()
+			// 重置输入框高度为默认值
+			this.textareaHeight = this.minTextareaHeight
 
 			try {
 				const data = { question: userQuestion }
@@ -176,6 +187,7 @@ export default {
 			} finally {
 				this.isLoading = false
 				this.lastQuestionTime = Date.now()
+				this.scrollToBottom()
 				this.saveLocalHistory()
 			}
 		},
@@ -219,32 +231,56 @@ export default {
 			}
 		},
 		scrollToBottom() {
-			// 使用一个很大的值来确保滚动到底部
-			this.scrollTop = 999999
-		},
-		adjustTextareaHeight() {
-			// 移动端适配：使用uni-app提供的方法
 			setTimeout(() => {
-				// 获取输入框元素
 				const query = uni.createSelectorQuery().in(this)
-				query.select('.input-textarea').boundingClientRect(rect => {
+				query.select('.chat-history').boundingClientRect((rect) => {
 					if (rect) {
-						// 计算适合的高度
-						const scrollHeight = rect.height
-						this.textareaHeight = Math.min(
-							Math.max(scrollHeight, this.minTextareaHeight),
-							this.maxTextareaHeight
-						)
+						this.scrollTop = rect.height + 1000 // 加大数值确保滚动到底部
 					}
 				}).exec()
-			}, 0)
+			}, 100)
+		},
+		adjustTextareaHeight() {
+			// 只有当有内容时才调整高度
+			if (!this.question || this.question.trim() === '') {
+				this.textareaHeight = this.minTextareaHeight
+				return
+			}
+
+			// 使用uni-app的方式获取元素
+			const query = uni.createSelectorQuery().in(this)
+			query.select('.input-textarea').boundingClientRect(res => {
+				if (res) {
+					// 创建一个隐藏的textarea来计算内容高度
+					const tempTextarea = document.createElement('textarea')
+					tempTextarea.style.position = 'absolute'
+					tempTextarea.style.top = '-9999px'
+					tempTextarea.style.left = '-9999px'
+					tempTextarea.style.width = res.width + 'px'
+					tempTextarea.style.fontSize = '28rpx' // 与输入框相同的字体大小
+					tempTextarea.style.lineHeight = '1.5'
+					tempTextarea.style.padding = '10px'
+					tempTextarea.value = this.question
+					document.body.appendChild(tempTextarea)
+
+					const scrollHeight = tempTextarea.scrollHeight
+					document.body.removeChild(tempTextarea)
+
+					// 设置高度在最小和最大值之间
+					this.textareaHeight = Math.min(
+						Math.max(scrollHeight, this.minTextareaHeight),
+						this.maxTextareaHeight
+					)
+				}
+			}).exec()
 		},
 		handleEnterPress(e) {
-			// 在移动端，Enter可能有不同的行为
-			if (e.key === 'Enter' && !e.shiftKey) {
-				e.preventDefault()
-				this.askAI()
+			if (e.shiftKey) {
+				// Shift + Enter 允许换行
+				return
 			}
+			e.preventDefault()
+			this.askAI()
 		},
 		async loadMoreHistory() {
 			if (this.isLoadingMore) return
@@ -308,9 +344,6 @@ export default {
 				const history = uni.getStorageSync('chatHistory')
 				if (history) {
 					this.chatHistory = JSON.parse(history)
-					this.$nextTick(() => {
-						this.scrollToBottom()
-					})
 				}
 			} catch (e) {
 				console.error('加载历史记录失败:', e)
@@ -365,7 +398,7 @@ export default {
 	.chat-history {
 		position: relative;
 		flex: 1;
-		overflow-y: auto;
+		// overflow-y: auto;
 		border: 1px solid #eee;
 		border-radius: 10px;
 		background-color: #fff;
@@ -374,6 +407,12 @@ export default {
 		box-sizing: border-box;
 		padding: 16px 0;
 
+		// 将内容定位到底部
+		.bottom1 {
+			position: absolute;
+			left: 0;
+			bottom: 0;
+		}
 
 		.chat-message {
 			display: flex;
@@ -505,7 +544,7 @@ export default {
 			background-color: #fafafa;
 			box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
 			resize: none;
-			min-height: 40px;
+			min-height: 20px;
 			max-height: 120px;
 
 			&::placeholder {
@@ -553,6 +592,7 @@ export default {
 	}
 }
 
+
 @keyframes bg {
 	0% {
 		background-size: 0% 100%;
@@ -580,5 +620,9 @@ export default {
 		opacity: 1;
 		transform: translateY(0);
 	}
+}
+
+.uni-scroll-view {
+	overflow: hidden !important;
 }
 </style>
