@@ -62,7 +62,7 @@ export default {
 			userAvatar: '/static/1.png', // 用户头像地址
 			aiAvatar: '/static/logo.png', // AI 头像地址
 			chatHistoryHeight: 0,
-			scrollTop: 0,
+			scrollTop: 9999, // 初始化为一个大数值，确保首次显示在底部
 			textareaHeight: 40,
 			minTextareaHeight: 40,
 			maxTextareaHeight: 120,
@@ -89,11 +89,30 @@ export default {
 	onResize() {
 		this.setChatHistoryHeight()
 	},
+	// 页面显示时重新计算高度
+	onShow() {
+		this.setChatHistoryHeight()
+		this.$nextTick(() => {
+			this.scrollToBottom()
+		})
+	},
+	// 监听键盘高度变化
+	watch: {
+		chatHistory: {
+			handler() {
+				this.$nextTick(() => {
+					this.scrollToBottom()
+				})
+			},
+			deep: true
+		}
+	},
 	methods: {
 		setChatHistoryHeight() {
+			// 使用uni-app API获取系统信息
 			const systemInfo = uni.getSystemInfoSync()
-			const inputContainerHeight = 70
-			const padding = 40
+			const inputContainerHeight = 70 // 输入区域的大致高度
+			const padding = 40 // 页面上下的总 padding
 			this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding
 		},
 		async askAI() {
@@ -157,7 +176,6 @@ export default {
 			} finally {
 				this.isLoading = false
 				this.lastQuestionTime = Date.now()
-				this.scrollToBottom()
 				this.saveLocalHistory()
 			}
 		},
@@ -201,33 +219,32 @@ export default {
 			}
 		},
 		scrollToBottom() {
-			setTimeout(() => {
-				const query = uni.createSelectorQuery().in(this)
-				query.select('.chat-history').boundingClientRect((rect) => {
-					if (rect) {
-						this.scrollTop = rect.height
-					}
-				}).exec()
-			}, 100)
+			// 使用一个很大的值来确保滚动到底部
+			this.scrollTop = 999999
 		},
 		adjustTextareaHeight() {
-			const textarea = document.querySelector('.input-textarea')
-			if (textarea) {
-				textarea.style.height = this.minTextareaHeight + 'px'
-				const scrollHeight = textarea.scrollHeight
-				this.textareaHeight = Math.min(
-					Math.max(scrollHeight, this.minTextareaHeight),
-					this.maxTextareaHeight
-				)
-			}
+			// 移动端适配：使用uni-app提供的方法
+			setTimeout(() => {
+				// 获取输入框元素
+				const query = uni.createSelectorQuery().in(this)
+				query.select('.input-textarea').boundingClientRect(rect => {
+					if (rect) {
+						// 计算适合的高度
+						const scrollHeight = rect.height
+						this.textareaHeight = Math.min(
+							Math.max(scrollHeight, this.minTextareaHeight),
+							this.maxTextareaHeight
+						)
+					}
+				}).exec()
+			}, 0)
 		},
 		handleEnterPress(e) {
-			if (e.shiftKey) {
-				// Shift + Enter 允许换行
-				return
+			// 在移动端，Enter可能有不同的行为
+			if (e.key === 'Enter' && !e.shiftKey) {
+				e.preventDefault()
+				this.askAI()
 			}
-			e.preventDefault()
-			this.askAI()
 		},
 		async loadMoreHistory() {
 			if (this.isLoadingMore) return
@@ -291,6 +308,9 @@ export default {
 				const history = uni.getStorageSync('chatHistory')
 				if (history) {
 					this.chatHistory = JSON.parse(history)
+					this.$nextTick(() => {
+						this.scrollToBottom()
+					})
 				}
 			} catch (e) {
 				console.error('加载历史记录失败:', e)

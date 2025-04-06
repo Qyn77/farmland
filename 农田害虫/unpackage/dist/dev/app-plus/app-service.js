@@ -79,7 +79,7 @@ if (uni.restoreGlobal) {
       console[type].apply(console, [...args, filename]);
     }
   }
-  const baseURL = "http://123.249.36.252:8081";
+  const baseURL = "http://123.249.36.252:8082";
   const pendingRequests = /* @__PURE__ */ new Map();
   const generateRequestKey = (config) => {
     const { url, method, data } = config;
@@ -335,7 +335,7 @@ if (uni.restoreGlobal) {
     }
     return supported;
   }
-  function now() {
+  function now$2() {
     return isPerformanceSupported() ? perf.now() : Date.now();
   }
   class ApiProxy {
@@ -372,7 +372,7 @@ if (uni.restoreGlobal) {
           currentSettings = value;
         },
         now() {
-          return now();
+          return now$2();
         }
       };
       if (hook) {
@@ -3753,33 +3753,275 @@ This will fail in production.`);
       // AI请求可能需要更长的超时时间
     });
   };
+  var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
+  function getDefaultExportFromCjs(x) {
+    return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
+  }
+  function isObject$2(value) {
+    var type = typeof value;
+    return value != null && (type == "object" || type == "function");
+  }
+  var isObject_1 = isObject$2;
+  var freeGlobal$1 = typeof commonjsGlobal == "object" && commonjsGlobal && commonjsGlobal.Object === Object && commonjsGlobal;
+  var _freeGlobal = freeGlobal$1;
+  var freeGlobal = _freeGlobal;
+  var freeSelf = typeof self == "object" && self && self.Object === Object && self;
+  var root$2 = freeGlobal || freeSelf || Function("return this")();
+  var _root = root$2;
+  var root$1 = _root;
+  var now$1 = function() {
+    return root$1.Date.now();
+  };
+  var now_1 = now$1;
+  var reWhitespace = /\s/;
+  function trimmedEndIndex$1(string) {
+    var index = string.length;
+    while (index-- && reWhitespace.test(string.charAt(index))) {
+    }
+    return index;
+  }
+  var _trimmedEndIndex = trimmedEndIndex$1;
+  var trimmedEndIndex = _trimmedEndIndex;
+  var reTrimStart = /^\s+/;
+  function baseTrim$1(string) {
+    return string ? string.slice(0, trimmedEndIndex(string) + 1).replace(reTrimStart, "") : string;
+  }
+  var _baseTrim = baseTrim$1;
+  var root = _root;
+  var Symbol$3 = root.Symbol;
+  var _Symbol = Symbol$3;
+  var Symbol$2 = _Symbol;
+  var objectProto$1 = Object.prototype;
+  var hasOwnProperty = objectProto$1.hasOwnProperty;
+  var nativeObjectToString$1 = objectProto$1.toString;
+  var symToStringTag$1 = Symbol$2 ? Symbol$2.toStringTag : void 0;
+  function getRawTag$1(value) {
+    var isOwn = hasOwnProperty.call(value, symToStringTag$1), tag = value[symToStringTag$1];
+    try {
+      value[symToStringTag$1] = void 0;
+      var unmasked = true;
+    } catch (e) {
+    }
+    var result = nativeObjectToString$1.call(value);
+    if (unmasked) {
+      if (isOwn) {
+        value[symToStringTag$1] = tag;
+      } else {
+        delete value[symToStringTag$1];
+      }
+    }
+    return result;
+  }
+  var _getRawTag = getRawTag$1;
+  var objectProto = Object.prototype;
+  var nativeObjectToString = objectProto.toString;
+  function objectToString$1(value) {
+    return nativeObjectToString.call(value);
+  }
+  var _objectToString = objectToString$1;
+  var Symbol$1 = _Symbol, getRawTag = _getRawTag, objectToString = _objectToString;
+  var nullTag = "[object Null]", undefinedTag = "[object Undefined]";
+  var symToStringTag = Symbol$1 ? Symbol$1.toStringTag : void 0;
+  function baseGetTag$1(value) {
+    if (value == null) {
+      return value === void 0 ? undefinedTag : nullTag;
+    }
+    return symToStringTag && symToStringTag in Object(value) ? getRawTag(value) : objectToString(value);
+  }
+  var _baseGetTag = baseGetTag$1;
+  function isObjectLike$1(value) {
+    return value != null && typeof value == "object";
+  }
+  var isObjectLike_1 = isObjectLike$1;
+  var baseGetTag = _baseGetTag, isObjectLike = isObjectLike_1;
+  var symbolTag = "[object Symbol]";
+  function isSymbol$1(value) {
+    return typeof value == "symbol" || isObjectLike(value) && baseGetTag(value) == symbolTag;
+  }
+  var isSymbol_1 = isSymbol$1;
+  var baseTrim = _baseTrim, isObject$1 = isObject_1, isSymbol = isSymbol_1;
+  var NAN = 0 / 0;
+  var reIsBadHex = /^[-+]0x[0-9a-f]+$/i;
+  var reIsBinary = /^0b[01]+$/i;
+  var reIsOctal = /^0o[0-7]+$/i;
+  var freeParseInt = parseInt;
+  function toNumber$1(value) {
+    if (typeof value == "number") {
+      return value;
+    }
+    if (isSymbol(value)) {
+      return NAN;
+    }
+    if (isObject$1(value)) {
+      var other = typeof value.valueOf == "function" ? value.valueOf() : value;
+      value = isObject$1(other) ? other + "" : other;
+    }
+    if (typeof value != "string") {
+      return value === 0 ? value : +value;
+    }
+    value = baseTrim(value);
+    var isBinary = reIsBinary.test(value);
+    return isBinary || reIsOctal.test(value) ? freeParseInt(value.slice(2), isBinary ? 2 : 8) : reIsBadHex.test(value) ? NAN : +value;
+  }
+  var toNumber_1 = toNumber$1;
+  var isObject = isObject_1, now = now_1, toNumber = toNumber_1;
+  var FUNC_ERROR_TEXT = "Expected a function";
+  var nativeMax = Math.max, nativeMin = Math.min;
+  function debounce(func, wait, options) {
+    var lastArgs, lastThis, maxWait, result, timerId, lastCallTime, lastInvokeTime = 0, leading = false, maxing = false, trailing = true;
+    if (typeof func != "function") {
+      throw new TypeError(FUNC_ERROR_TEXT);
+    }
+    wait = toNumber(wait) || 0;
+    if (isObject(options)) {
+      leading = !!options.leading;
+      maxing = "maxWait" in options;
+      maxWait = maxing ? nativeMax(toNumber(options.maxWait) || 0, wait) : maxWait;
+      trailing = "trailing" in options ? !!options.trailing : trailing;
+    }
+    function invokeFunc(time) {
+      var args = lastArgs, thisArg = lastThis;
+      lastArgs = lastThis = void 0;
+      lastInvokeTime = time;
+      result = func.apply(thisArg, args);
+      return result;
+    }
+    function leadingEdge(time) {
+      lastInvokeTime = time;
+      timerId = setTimeout(timerExpired, wait);
+      return leading ? invokeFunc(time) : result;
+    }
+    function remainingWait(time) {
+      var timeSinceLastCall = time - lastCallTime, timeSinceLastInvoke = time - lastInvokeTime, timeWaiting = wait - timeSinceLastCall;
+      return maxing ? nativeMin(timeWaiting, maxWait - timeSinceLastInvoke) : timeWaiting;
+    }
+    function shouldInvoke(time) {
+      var timeSinceLastCall = time - lastCallTime, timeSinceLastInvoke = time - lastInvokeTime;
+      return lastCallTime === void 0 || timeSinceLastCall >= wait || timeSinceLastCall < 0 || maxing && timeSinceLastInvoke >= maxWait;
+    }
+    function timerExpired() {
+      var time = now();
+      if (shouldInvoke(time)) {
+        return trailingEdge(time);
+      }
+      timerId = setTimeout(timerExpired, remainingWait(time));
+    }
+    function trailingEdge(time) {
+      timerId = void 0;
+      if (trailing && lastArgs) {
+        return invokeFunc(time);
+      }
+      lastArgs = lastThis = void 0;
+      return result;
+    }
+    function cancel() {
+      if (timerId !== void 0) {
+        clearTimeout(timerId);
+      }
+      lastInvokeTime = 0;
+      lastArgs = lastCallTime = lastThis = timerId = void 0;
+    }
+    function flush() {
+      return timerId === void 0 ? result : trailingEdge(now());
+    }
+    function debounced() {
+      var time = now(), isInvoking = shouldInvoke(time);
+      lastArgs = arguments;
+      lastThis = this;
+      lastCallTime = time;
+      if (isInvoking) {
+        if (timerId === void 0) {
+          return leadingEdge(lastCallTime);
+        }
+        if (maxing) {
+          clearTimeout(timerId);
+          timerId = setTimeout(timerExpired, wait);
+          return invokeFunc(lastCallTime);
+        }
+      }
+      if (timerId === void 0) {
+        timerId = setTimeout(timerExpired, wait);
+      }
+      return result;
+    }
+    debounced.cancel = cancel;
+    debounced.flush = flush;
+    return debounced;
+  }
+  var debounce_1 = debounce;
+  const debounce$1 = /* @__PURE__ */ getDefaultExportFromCjs(debounce_1);
   const _sfc_main$d = {
     data() {
       return {
         question: "",
         chatHistory: [],
         isLoading: false,
+        isLoadingMore: false,
         userAvatar: "/static/1.png",
         // 用户头像地址
         aiAvatar: "/static/logo.png",
         // AI 头像地址
-        chatHistoryHeight: 0
+        chatHistoryHeight: 0,
+        scrollTop: 9999,
+        // 初始化为一个大数值，确保首次显示在底部
+        textareaHeight: 40,
+        minTextareaHeight: 40,
+        maxTextareaHeight: 120,
+        lastQuestionTime: 0,
+        throttleDelay: 3e3,
+        // 3秒节流时间
+        page: 1,
+        pageSize: 20
       };
+    },
+    computed: {
+      canAskQuestion() {
+        return !this.isLoading && Date.now() - this.lastQuestionTime > this.throttleDelay;
+      }
+    },
+    created() {
+      this.loadLocalHistory();
     },
     onLoad() {
       this.setChatHistoryHeight();
+      this.debouncedAdjustHeight = debounce$1(this.adjustTextareaHeight, 100);
     },
     onResize() {
       this.setChatHistoryHeight();
     },
+    // 页面显示时重新计算高度
+    onShow() {
+      this.setChatHistoryHeight();
+      this.$nextTick(() => {
+        this.scrollToBottom();
+      });
+    },
+    // 监听键盘高度变化
+    watch: {
+      chatHistory: {
+        handler() {
+          this.$nextTick(() => {
+            this.scrollToBottom();
+          });
+        },
+        deep: true
+      }
+    },
     methods: {
-      ChasettHistoryHeight() {
+      setChatHistoryHeight() {
         const systemInfo = uni.getSystemInfoSync();
         const inputContainerHeight = 70;
         const padding = 40;
         this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding;
       },
       async askAI() {
+        if (!this.canAskQuestion) {
+          uni.showToast({
+            title: "请稍后再试",
+            icon: "none"
+          });
+          return;
+        }
         if (this.question.trim() === "") {
           uni.showToast({
             title: "请输入问题",
@@ -3789,62 +4031,130 @@ This will fail in production.`);
         }
         this.isLoading = true;
         const timestamp = (/* @__PURE__ */ new Date()).toLocaleString();
+        const userQuestion = this.question.trim();
         this.chatHistory.push({
-          text: this.question,
+          text: userQuestion,
           isUser: true,
           timestamp
         });
-        const data = {
-          question: this.question
-        };
-        const res = await getAi(data);
-        if (res.code === 200 && res.data) {
-          setTimeout(() => {
+        this.question = "";
+        this.adjustTextareaHeight();
+        try {
+          const data = { question: userQuestion };
+          const res = await getAi(data);
+          if (res.code === 200 && res.data) {
             const aiAnswer = res.data;
             this.chatHistory.push({
               text: aiAnswer,
               isUser: false,
               timestamp: (/* @__PURE__ */ new Date()).toLocaleString()
             });
-            this.isLoading = false;
-            this.scrollToBottom();
-          }, 1500);
-        } else {
-          setTimeout(() => {
-            const aiAnswer = "服务器繁忙，请稍后再试";
-            this.chatHistory.push({
-              text: aiAnswer,
+          } else {
+            throw new Error(res.msg || "服务器响应异常");
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:165", "AI回答出错:", error);
+          this.chatHistory.push({
+            text: "抱歉，我现在无法回答您的问题。请稍后再试。",
+            isUser: false,
+            timestamp: (/* @__PURE__ */ new Date()).toLocaleString()
+          });
+          uni.showToast({
+            title: error.message || "请求失败",
+            icon: "none"
+          });
+        } finally {
+          this.isLoading = false;
+          this.lastQuestionTime = Date.now();
+          this.saveLocalHistory();
+        }
+      },
+      async regenerateAnswer(index) {
+        if (!this.canAskQuestion) {
+          uni.showToast({
+            title: "请稍后再试",
+            icon: "none"
+          });
+          return;
+        }
+        const userMessage = this.chatHistory[index - 1];
+        if (!userMessage || userMessage.isUser === false)
+          return;
+        this.isLoading = true;
+        try {
+          const data = { question: userMessage.text };
+          const res = await getAi(data);
+          if (res.code === 200 && res.data) {
+            this.chatHistory.splice(index, 1, {
+              text: res.data,
               isUser: false,
               timestamp: (/* @__PURE__ */ new Date()).toLocaleString()
             });
-            this.isLoading = false;
-            this.scrollToBottom();
-          }, 1500);
+          } else {
+            throw new Error(res.msg || "服务器响应异常");
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:210", "重新生成回答出错:", error);
+          uni.showToast({
+            title: error.message || "重新生成失败",
+            icon: "none"
+          });
+        } finally {
+          this.isLoading = false;
+          this.lastQuestionTime = Date.now();
+          this.saveLocalHistory();
         }
       },
       scrollToBottom() {
+        this.scrollTop = 999999;
+      },
+      adjustTextareaHeight() {
         setTimeout(() => {
           const query = uni.createSelectorQuery().in(this);
-          query.select(".chat-history").boundingClientRect((rect) => {
+          query.select(".input-textarea").boundingClientRect((rect) => {
             if (rect) {
-              uni.pageScrollTo({
-                scrollTop: rect.height,
-                duration: 300
-              });
+              const scrollHeight = rect.height;
+              this.textareaHeight = Math.min(
+                Math.max(scrollHeight, this.minTextareaHeight),
+                this.maxTextareaHeight
+              );
             }
           }).exec();
-        }, 100);
+        }, 0);
+      },
+      handleEnterPress(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          this.askAI();
+        }
+      },
+      async loadMoreHistory() {
+        if (this.isLoadingMore)
+          return;
+        this.isLoadingMore = true;
+        try {
+          await new Promise((resolve) => setTimeout(resolve, 1e3));
+          const moreHistory = this.loadLocalHistoryPage(this.page + 1);
+          if (moreHistory.length > 0) {
+            this.chatHistory.unshift(...moreHistory);
+            this.page++;
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:263", "加载历史记录失败:", error);
+        } finally {
+          this.isLoadingMore = false;
+        }
       },
       copyToClipboard(text) {
         uni.setClipboardData({
           data: text,
-          success() {
+          success: () => {
             uni.showToast({
               title: "复制成功",
               icon: "success"
             });
           },
-          fail() {
+          fail: () => {
             uni.showToast({
               title: "复制失败",
               icon: "none"
@@ -3863,109 +4173,168 @@ This will fail in production.`);
         } else {
           return date.toLocaleDateString();
         }
+      },
+      // 保存聊天历史到本地存储
+      saveLocalHistory() {
+        try {
+          uni.setStorageSync("chatHistory", JSON.stringify(this.chatHistory));
+        } catch (e) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:302", "保存历史记录失败:", e);
+        }
+      },
+      // 从本地存储加载聊天历史
+      loadLocalHistory() {
+        try {
+          const history = uni.getStorageSync("chatHistory");
+          if (history) {
+            this.chatHistory = JSON.parse(history);
+            this.$nextTick(() => {
+              this.scrollToBottom();
+            });
+          }
+        } catch (e) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:316", "加载历史记录失败:", e);
+        }
+      },
+      // 分页加载本地历史记录
+      loadLocalHistoryPage(page) {
+        try {
+          const history = uni.getStorageSync("chatHistory");
+          if (history) {
+            const allHistory = JSON.parse(history);
+            const start = (page - 1) * this.pageSize;
+            return allHistory.slice(start, start + this.pageSize);
+          }
+        } catch (e) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:329", "加载历史记录页失败:", e);
+        }
+        return [];
       }
     }
   };
   function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "ai-qa-container" }, [
       vue.createCommentVNode(" 聊天历史区域 "),
-      vue.createElementVNode(
-        "scroll-view",
-        {
-          class: "chat-history",
-          "scroll-y": "true",
-          style: vue.normalizeStyle({ height: $data.chatHistoryHeight + "px" })
-        },
-        [
-          vue.createCommentVNode(" 欢迎信息 "),
-          $data.chatHistory.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+      vue.createElementVNode("scroll-view", {
+        class: "chat-history",
+        "scroll-y": "true",
+        "scroll-top": $data.scrollTop,
+        style: vue.normalizeStyle({ height: $data.chatHistoryHeight + "px" }),
+        onScrolltoupper: _cache[0] || (_cache[0] = (...args) => $options.loadMoreHistory && $options.loadMoreHistory(...args))
+      }, [
+        vue.createCommentVNode(" 加载更多 "),
+        $data.chatHistory.length > 0 ? (vue.openBlock(), vue.createElementBlock(
+          "view",
+          {
             key: 0,
-            class: "welcome-message"
-          }, [
-            vue.createElementVNode("text", null, "欢迎使用智能问答系统！在这里，您可以随时提出任何问题，我会尽力为您解答。")
-          ])) : (vue.openBlock(), vue.createElementBlock("view", {
-            key: 1,
-            style: { "margin": "0 15px" }
-          }, [
-            (vue.openBlock(true), vue.createElementBlock(
-              vue.Fragment,
+            class: vue.normalizeClass(["load-more", { loading: $data.isLoadingMore }])
+          },
+          [
+            vue.createElementVNode(
+              "text",
               null,
-              vue.renderList($data.chatHistory, (message, index) => {
-                return vue.openBlock(), vue.createElementBlock(
-                  "view",
-                  {
-                    class: vue.normalizeClass(["chat-message", { "user-message": message.isUser, "ai-message": !message.isUser }]),
-                    key: index
-                  },
-                  [
-                    vue.createElementVNode("view", { class: "avatar" }, [
-                      vue.createElementVNode("image", {
-                        src: message.isUser ? $data.userAvatar : $data.aiAvatar,
-                        mode: "aspectFit"
-                      }, null, 8, ["src"])
+              vue.toDisplayString($data.isLoadingMore ? "加载中..." : "下拉加载更多"),
+              1
+              /* TEXT */
+            )
+          ],
+          2
+          /* CLASS */
+        )) : vue.createCommentVNode("v-if", true),
+        vue.createCommentVNode(" 欢迎信息 "),
+        $data.chatHistory.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+          key: 1,
+          class: "welcome-message"
+        }, [
+          vue.createElementVNode("text", null, "欢迎使用智能问答系统！在这里，您可以随时提出任何问题，我会尽力为您解答。")
+        ])) : (vue.openBlock(), vue.createElementBlock("view", {
+          key: 2,
+          style: { "margin": "0 15px" }
+        }, [
+          (vue.openBlock(true), vue.createElementBlock(
+            vue.Fragment,
+            null,
+            vue.renderList($data.chatHistory, (message, index) => {
+              return vue.openBlock(), vue.createElementBlock(
+                "view",
+                {
+                  class: vue.normalizeClass(["chat-message", { "user-message": message.isUser, "ai-message": !message.isUser }]),
+                  key: index
+                },
+                [
+                  vue.createElementVNode("view", { class: "avatar" }, [
+                    vue.createElementVNode("image", {
+                      src: message.isUser ? $data.userAvatar : $data.aiAvatar,
+                      mode: "aspectFit"
+                    }, null, 8, ["src"])
+                  ]),
+                  vue.createElementVNode("view", { class: "message-content" }, [
+                    vue.createElementVNode("view", { class: "message-text" }, [
+                      vue.createElementVNode(
+                        "text",
+                        null,
+                        vue.toDisplayString(message.text),
+                        1
+                        /* TEXT */
+                      )
                     ]),
-                    vue.createElementVNode("view", { class: "message-content" }, [
-                      vue.createElementVNode("view", { class: "message-text" }, [
-                        vue.createElementVNode(
-                          "text",
-                          null,
-                          vue.toDisplayString(message.text),
-                          1
-                          /* TEXT */
-                        )
-                      ]),
-                      vue.createElementVNode("view", { class: "message-meta" }, [
-                        vue.createElementVNode(
-                          "text",
-                          { class: "timestamp" },
-                          vue.toDisplayString($options.formatTimestamp(message.timestamp)),
-                          1
-                          /* TEXT */
-                        ),
-                        !message.isUser ? (vue.openBlock(), vue.createElementBlock("button", {
-                          key: 0,
+                    vue.createElementVNode("view", { class: "message-meta" }, [
+                      vue.createElementVNode(
+                        "text",
+                        { class: "timestamp" },
+                        vue.toDisplayString($options.formatTimestamp(message.timestamp)),
+                        1
+                        /* TEXT */
+                      ),
+                      !message.isUser ? (vue.openBlock(), vue.createElementBlock("view", {
+                        key: 0,
+                        class: "action-buttons"
+                      }, [
+                        vue.createElementVNode("button", {
                           onClick: ($event) => $options.copyToClipboard(message.text),
-                          class: "copy-button"
-                        }, "复 制", 8, ["onClick"])) : vue.createCommentVNode("v-if", true)
-                      ])
+                          class: "action-button"
+                        }, "复制", 8, ["onClick"]),
+                        index === $data.chatHistory.length - 1 ? (vue.openBlock(), vue.createElementBlock("button", {
+                          key: 0,
+                          onClick: ($event) => $options.regenerateAnswer(index),
+                          class: "action-button"
+                        }, "重新生成", 8, ["onClick"])) : vue.createCommentVNode("v-if", true)
+                      ])) : vue.createCommentVNode("v-if", true)
                     ])
-                  ],
-                  2
-                  /* CLASS */
-                );
-              }),
-              128
-              /* KEYED_FRAGMENT */
-            ))
-          ]))
-        ],
-        4
-        /* STYLE */
-      ),
+                  ])
+                ],
+                2
+                /* CLASS */
+              );
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          ))
+        ]))
+      ], 44, ["scroll-top"]),
       vue.createCommentVNode(" 输入区域 "),
       vue.createElementVNode("view", { class: "input-container" }, [
-        vue.withDirectives(vue.createElementVNode(
-          "input",
-          {
-            "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.question = $event),
-            placeholder: "请输入你的问题"
-          },
-          null,
-          512
-          /* NEED_PATCH */
-        ), [
+        vue.withDirectives(vue.createElementVNode("textarea", {
+          "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.question = $event),
+          class: "input-textarea",
+          placeholder: "请输入你的问题",
+          disabled: $data.isLoading,
+          onKeypress: _cache[2] || (_cache[2] = vue.withKeys(vue.withModifiers((...args) => $options.handleEnterPress && $options.handleEnterPress(...args), ["prevent"]), ["enter"])),
+          style: vue.normalizeStyle({ height: $data.textareaHeight + "px" }),
+          onInput: _cache[3] || (_cache[3] = (...args) => $options.adjustTextareaHeight && $options.adjustTextareaHeight(...args))
+        }, null, 44, ["disabled"]), [
           [vue.vModelText, $data.question]
         ]),
         vue.createElementVNode("button", {
-          onClick: _cache[1] || (_cache[1] = (...args) => $options.askAI && $options.askAI(...args)),
-          class: "ask-button"
+          onClick: _cache[4] || (_cache[4] = (...args) => $options.askAI && $options.askAI(...args)),
+          class: "ask-button",
+          disabled: $data.isLoading || !$data.question.trim()
         }, [
-          !$data.isLoading ? (vue.openBlock(), vue.createElementBlock("text", { key: 0 }, "提问")) : vue.createCommentVNode("v-if", true),
-          $data.isLoading ? (vue.openBlock(), vue.createElementBlock("view", {
+          !$data.isLoading ? (vue.openBlock(), vue.createElementBlock("text", { key: 0 }, "提问")) : (vue.openBlock(), vue.createElementBlock("view", {
             key: 1,
             class: "loading-spinner"
-          })) : vue.createCommentVNode("v-if", true)
-        ])
+          }))
+        ], 8, ["disabled"])
       ])
     ]);
   }
@@ -4457,6 +4826,12 @@ This will fail in production.`);
       cache: true
     });
   };
+  const getArticleDetail = async (postId) => {
+    return request.get(`/posts/posts/${postId}`);
+  };
+  const getCommentList = async (postId) => {
+    return request.get(`/posts/posts/comments/${postId}`);
+  };
   const _sfc_main$9 = {
     components: {
       NavBar
@@ -4473,6 +4848,7 @@ This will fail in production.`);
       async fetchArticleList() {
         try {
           const res = await getArticleList();
+          formatAppLog("log", "at pages/community/community.vue:48", res);
           if (res.code === 200) {
             this.articles = res.rows.map((item) => ({
               id: item.id,
@@ -4481,8 +4857,10 @@ This will fail in production.`);
               publishTime: item.createTime || "2024-10-01",
               likes: item.likes || 0,
               comments: item.comments || 0,
-              collects: item.collects || 0
+              collects: item.collects || 0,
+              postId: item.postId
             }));
+            formatAppLog("log", "at pages/community/community.vue:60", this.articles);
           } else {
             uni.showToast({
               title: "获取文章列表失败",
@@ -4490,16 +4868,17 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/community.vue:65", "获取文章列表失败:", error);
+          formatAppLog("error", "at pages/community/community.vue:68", "获取文章列表失败:", error);
           uni.showToast({
             title: "获取文章列表失败",
             icon: "error"
           });
         }
       },
-      goToArticleDetail(articleId) {
+      goToArticleDetail(postId) {
+        formatAppLog("log", "at pages/community/community.vue:76", postId);
         uni.navigateTo({
-          url: `/pages/community/articleDetail?id=${articleId}`
+          url: `/pages/community/articleDetail?id=${postId}`
         });
       },
       goToPublishPage() {
@@ -4523,7 +4902,7 @@ This will fail in production.`);
               return vue.openBlock(), vue.createElementBlock("view", {
                 class: "article-item",
                 key: article.id,
-                onClick: ($event) => $options.goToArticleDetail(article.id)
+                onClick: ($event) => $options.goToArticleDetail(article.postId)
               }, [
                 vue.createElementVNode(
                   "view",
@@ -4588,6 +4967,7 @@ This will fail in production.`);
   const _sfc_main$8 = {
     data() {
       return {
+        postId: 0,
         article: {
           title: "示例文章标题",
           content: "这是一篇示例文章的内容，包含了一些关于农事的相关信息，例如如何种植农作物、如何防治病虫害等。",
@@ -4600,10 +4980,13 @@ This will fail in production.`);
         newComment: ""
       };
     },
-    onLoad(options) {
+    async onLoad(options) {
+      formatAppLog("log", "at pages/community/articleDetail.vue:72", options);
       if (options.id) {
-        this.articleId = options.id;
-        this.fetchArticleDetail();
+        this.postId = options.id;
+        const res = await getArticleDetail(this.postId);
+        formatAppLog("log", "at pages/community/articleDetail.vue:77", "我要获取信息了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:78", res);
       } else {
         uni.showToast({
           title: "文章ID不存在",
@@ -4620,8 +5003,12 @@ This will fail in production.`);
         }
         this.article.isLiked = !this.article.isLiked;
       },
-      showCommentInput() {
+      async showCommentInput() {
         this.showCommentBox = true;
+        formatAppLog("log", "at pages/community/articleDetail.vue:99", "我要获取评论了");
+        const res = await getCommentList(this.postId);
+        formatAppLog("log", "at pages/community/articleDetail.vue:101", "我要获取评论了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:102", res.data);
       },
       submitComment() {
         if (this.newComment.trim()) {
@@ -5857,6 +6244,12 @@ This will fail in production.`);
     ]);
   }
   const PagesMinePerson = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$4], ["__scopeId", "data-v-29744a94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/person.vue"]]);
+  const updatePassword = async (data) => {
+    return request.put("/system/user/profile/updatePwd", data);
+  };
+  const getMyCollectList = async (userId) => {
+    return request.get(`/blog/blog/collect/${userId}`);
+  };
   const _sfc_main$4 = {
     components: {},
     data() {
@@ -5876,7 +6269,7 @@ This will fail in production.`);
     },
     methods: {
       changeEmail() {
-        formatAppLog("log", "at pages/mine/setting.vue:71", "修改邮箱为:", this.newEmail);
+        formatAppLog("log", "at pages/mine/setting.vue:72", "修改邮箱为:", this.newEmail);
         uni.showToast({
           title: "邮箱修改成功",
           icon: "success"
@@ -5884,8 +6277,14 @@ This will fail in production.`);
         this.newEmail = "";
         this.showEmailInput = false;
       },
-      changePassword() {
-        formatAppLog("log", "at pages/mine/setting.vue:81", "旧密码:", this.oldPassword, "新密码:", this.newPassword);
+      async changePassword() {
+        formatAppLog("log", "at pages/mine/setting.vue:82", "旧密码:", this.oldPassword, "新密码:", this.newPassword);
+        const data = {
+          oldPassword: this.oldPassword,
+          newPassword: this.newPassword
+        };
+        const res = await updatePassword(data);
+        formatAppLog("log", "at pages/mine/setting.vue:88", res);
         uni.showToast({
           title: "密码修改成功",
           icon: "success"
@@ -5907,7 +6306,7 @@ This will fail in production.`);
           content: "确定要注销账号吗？此操作不可逆！",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/setting.vue:105", "用户点击确定，执行账号注销操作");
+              formatAppLog("log", "at pages/mine/setting.vue:112", "用户点击确定，执行账号注销操作");
               uni.showToast({
                 title: "账号注销成功",
                 icon: "success"
@@ -5916,13 +6315,13 @@ This will fail in production.`);
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/setting.vue:115", "用户点击取消");
+              formatAppLog("log", "at pages/mine/setting.vue:122", "用户点击取消");
             }
           }
         });
       },
       toggleMessageNotification() {
-        formatAppLog("log", "at pages/mine/setting.vue:121", "消息通知状态:", this.messageNotification);
+        formatAppLog("log", "at pages/mine/setting.vue:128", "消息通知状态:", this.messageNotification);
         uni.showToast({
           title: this.messageNotification ? "消息通知已开启" : "消息通知已关闭",
           icon: "success"
@@ -5935,7 +6334,7 @@ This will fail in production.`);
         this.showEmailInput = !this.showEmailInput;
       },
       sendVerificationCode() {
-        formatAppLog("log", "at pages/mine/setting.vue:135", "发送验证码到邮箱:", this.newEmail);
+        formatAppLog("log", "at pages/mine/setting.vue:142", "发送验证码到邮箱:", this.newEmail);
         uni.showToast({
           title: "验证码已发送",
           icon: "success"
@@ -6096,9 +6495,6 @@ This will fail in production.`);
     ]);
   }
   const PagesMineSetting = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-0bb48146"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/setting.vue"]]);
-  const getMyCollectList = async (userId) => {
-    return request.get(`/blog/blog/collect/${userId}`);
-  };
   const _sfc_main$3 = {
     data() {
       return {
@@ -6191,53 +6587,84 @@ This will fail in production.`);
             publishTime: "2024-10-02"
           }
         ],
-        showMenu: []
+        showMenu: [false, false],
+        deleteArticleId: null,
+        deleteArticleIndex: null
       };
     },
+    created() {
+      this.initMenuState();
+    },
     methods: {
+      initMenuState() {
+        this.showMenu = this.articles.map(() => false);
+      },
       goToArticleDetail(articleId) {
         uni.navigateTo({
           url: `/pages/community/articleDetail?id=${articleId}`
         });
       },
       toggleMenu(index) {
-        this.showMenu[index] = !this.showMenu[index];
+        formatAppLog("log", "at pages/mine/community.vue:71", index);
+        const newMenuState = this.articles.map((_, i) => false);
+        newMenuState[index] = !this.showMenu[index];
+        this.showMenu = newMenuState;
+        formatAppLog("log", "at pages/mine/community.vue:75", "菜单状态：", this.showMenu);
         if (this.showMenu[index]) {
-          document.addEventListener("click", this.handleDocumentClick);
+          this.autoCloseTimer = setTimeout(() => {
+            this.showMenu[index] = false;
+          }, 5e3);
         } else {
-          document.removeEventListener("click", this.handleDocumentClick);
+          clearTimeout(this.autoCloseTimer);
         }
       },
-      handleDocumentClick(event) {
-        const moreBtns = document.querySelectorAll(".more-btn");
-        const actionMenus = document.querySelectorAll(".action-menu");
-        let isInsideMenuOrButton = false;
-        moreBtns.forEach((btn) => {
-          if (btn.contains(event.target)) {
-            isInsideMenuOrButton = true;
-          }
-        });
-        actionMenus.forEach((menu) => {
-          if (menu.contains(event.target)) {
-            isInsideMenuOrButton = true;
-          }
-        });
-        if (!isInsideMenuOrButton) {
-          this.showMenu = this.showMenu.map(() => false);
-          document.removeEventListener("click", this.handleDocumentClick);
-        }
+      closeAllMenus() {
+        this.showMenu = this.showMenu.map(() => false);
+        clearTimeout(this.autoCloseTimer);
       },
-      deleteArticle(articleId, index) {
-        this.articles = this.articles.filter((article) => article.id !== articleId);
+      showDeleteConfirm(articleId, index) {
+        this.deleteArticleId = articleId;
+        this.deleteArticleIndex = index;
         this.showMenu[index] = false;
-        document.removeEventListener("click", this.handleDocumentClick);
+        this.$refs.deletePopup.open();
+      },
+      confirmDelete() {
+        try {
+          setTimeout(() => {
+            this.articles = this.articles.filter((article) => article.id !== this.deleteArticleId);
+            uni.showToast({
+              title: "删除成功",
+              icon: "success"
+            });
+          }, 500);
+        } catch (error) {
+          uni.showToast({
+            title: "删除失败",
+            icon: "none"
+          });
+        }
+      },
+      cancelDelete() {
+        this.deleteArticleId = null;
+        this.deleteArticleIndex = null;
+      },
+      editArticle(articleId) {
+        uni.navigateTo({
+          url: `/pages/community/editArticle?id=${articleId}`
+        });
+        this.closeAllMenus();
+      },
+      testToggle() {
+        this.toggleMenu(0);
       }
     },
     beforeDestroy() {
-      document.removeEventListener("click", this.handleDocumentClick);
+      clearTimeout(this.autoCloseTimer);
     }
   };
   function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_uni_popup_dialog = vue.resolveComponent("uni-popup-dialog");
+    const _component_uni_popup = vue.resolveComponent("uni-popup");
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createElementVNode("view", { class: "article-list" }, [
         $data.articles.length > 0 ? (vue.openBlock(true), vue.createElementBlock(
@@ -6274,25 +6701,21 @@ This will fail in production.`);
                 class: "more-btn",
                 onClick: vue.withModifiers(($event) => $options.toggleMenu(index), ["stop"])
               }, [
-                vue.createElementVNode("view", { class: "dot" }),
-                vue.createElementVNode("view", { class: "dot" }),
-                vue.createElementVNode("view", { class: "dot" })
+                vue.createElementVNode("text", null, "...")
               ], 8, ["onClick"]),
-              vue.withDirectives(vue.createElementVNode(
-                "view",
-                { class: "action-menu" },
-                [
-                  vue.createElementVNode("view", {
-                    class: "menu-item",
-                    onClick: vue.withModifiers(($event) => $options.deleteArticle(article.id, index), ["stop"])
-                  }, "删除", 8, ["onClick"]),
-                  vue.createElementVNode("view", { class: "menu-item" }, "编辑")
-                ],
-                512
-                /* NEED_PATCH */
-              ), [
-                [vue.vShow, $data.showMenu[index]]
-              ])
+              $data.showMenu[index] ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "action-menu"
+              }, [
+                vue.createElementVNode("view", {
+                  class: "menu-item",
+                  onClick: vue.withModifiers(($event) => $options.showDeleteConfirm(article.id, index), ["stop"])
+                }, "删除", 8, ["onClick"]),
+                vue.createElementVNode("view", {
+                  class: "menu-item",
+                  onClick: vue.withModifiers(($event) => $options.editArticle(article.id), ["stop"])
+                }, "编辑", 8, ["onClick"])
+              ])) : vue.createCommentVNode("v-if", true)
             ], 8, ["onClick"]);
           }),
           128
@@ -6301,7 +6724,31 @@ This will fail in production.`);
           key: 1,
           class: "no-posts"
         }, "暂无社区动态..."))
-      ])
+      ]),
+      vue.createCommentVNode(" 删除确认弹窗 "),
+      vue.createVNode(
+        _component_uni_popup,
+        {
+          ref: "deletePopup",
+          type: "dialog"
+        },
+        {
+          default: vue.withCtx(() => [
+            vue.createVNode(_component_uni_popup_dialog, {
+              mode: "base",
+              title: "删除文章",
+              content: "确定要删除这篇文章吗？",
+              "before-close": true,
+              onConfirm: $options.confirmDelete,
+              onClose: $options.cancelDelete
+            }, null, 8, ["onConfirm", "onClose"])
+          ]),
+          _: 1
+          /* STABLE */
+        },
+        512
+        /* NEED_PATCH */
+      )
     ]);
   }
   const PagesMineCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__scopeId", "data-v-d05b716c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/community.vue"]]);
