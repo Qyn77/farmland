@@ -6,6 +6,7 @@
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^1.0.2",
     "axios": "^1.7.9",
+    "lodash": "^4.17.21",
     "pinia": "^3.0.1"
   }
 }

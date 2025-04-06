@@ -1,5 +1,5 @@
 // 获取 baseURL，这里可以根据实际情况修改
-const baseURL = 'http://123.249.36.252:8081';
+const baseURL = 'http://123.249.36.252:8082';
 
 // 请求队列，用于管理请求
 const pendingRequests = new Map();

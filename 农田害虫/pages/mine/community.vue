@@ -2,18 +2,17 @@
   <view class="container">
     <view class="article-list">
       <template v-if="articles.length > 0">
-        <view class="article-item" v-for="(article, index) in articles" :key="article.id" @click="goToArticleDetail(article.id)">
+        <view class="article-item" v-for="(article, index) in articles" :key="article.id"
+          @tap="goToArticleDetail(article.id)">
           <view class="article-title">{{ article.title }}</view>
           <view class="article-summary">{{ article.summary }}</view>
           <view class="article-time">{{ article.publishTime }}</view>
-          <view class="more-btn" @click.stop="toggleMenu(index)">
-            <view class="dot"></view>
-            <view class="dot"></view>
-            <view class="dot"></view>
+          <view class="more-btn" @tap.stop="toggleMenu(index)">
+            <text>...</text>
           </view>
-          <view v-show="showMenu[index]" class="action-menu">
-            <view class="menu-item" @click.stop="deleteArticle(article.id, index)">删除</view>
-			<view class="menu-item">编辑</view>
+          <view v-if="showMenu[index]" class="action-menu">
+            <view class="menu-item" @tap.stop="showDeleteConfirm(article.id, index)">删除</view>
+            <view class="menu-item" @tap.stop="editArticle(article.id)">编辑</view>
           </view>
         </view>
       </template>
@@ -21,6 +20,13 @@
         <view class="no-posts">暂无社区动态...</view>
       </template>
     </view>
+
+    <!-- 删除确认弹窗 -->
+    <uni-popup ref="deletePopup" type="dialog">
+      <uni-popup-dialog mode="base" title="删除文章" content="确定要删除这篇文章吗？" :before-close="true" @confirm="confirmDelete"
+        @close="cancelDelete">
+      </uni-popup-dialog>
+    </uni-popup>
   </view>
 </template>
 
@@ -44,51 +50,80 @@ export default {
           publishTime: "2024-10-02"
         }
       ],
-      showMenu: []
+      showMenu: [false, false],
+      deleteArticleId: null,
+      deleteArticleIndex: null
     };
   },
+  created() {
+    this.initMenuState();
+  },
   methods: {
+    initMenuState() {
+      this.showMenu = this.articles.map(() => false);
+    },
     goToArticleDetail(articleId) {
       uni.navigateTo({
         url: `/pages/community/articleDetail?id=${articleId}`
       });
     },
     toggleMenu(index) {
-      this.showMenu[index] = !this.showMenu[index];
-      // 当显示菜单时，监听 document 的点击事件
+      console.log(index);
+      const newMenuState = this.articles.map((_, i) => false);
+      newMenuState[index] = !this.showMenu[index];
+      this.showMenu = newMenuState;
+      console.log('菜单状态：', this.showMenu);
+
       if (this.showMenu[index]) {
-        document.addEventListener('click', this.handleDocumentClick);
+        this.autoCloseTimer = setTimeout(() => {
+          this.showMenu[index] = false;
+        }, 5000);
       } else {
-        document.removeEventListener('click', this.handleDocumentClick);
+        clearTimeout(this.autoCloseTimer);
       }
     },
-    handleDocumentClick(event) {
-      const moreBtns = document.querySelectorAll('.more-btn');
-      const actionMenus = document.querySelectorAll('.action-menu');
-      let isInsideMenuOrButton = false;
-      moreBtns.forEach((btn) => {
-        if (btn.contains(event.target)) {
-          isInsideMenuOrButton = true;
-        }
-      });
-      actionMenus.forEach((menu) => {
-        if (menu.contains(event.target)) {
-          isInsideMenuOrButton = true;
-        }
-      });
-      if (!isInsideMenuOrButton) {
-        this.showMenu = this.showMenu.map(() => false);
-        document.removeEventListener('click', this.handleDocumentClick);
-      }
+    closeAllMenus() {
+      this.showMenu = this.showMenu.map(() => false);
+      clearTimeout(this.autoCloseTimer);
     },
-    deleteArticle(articleId, index) {
-      this.articles = this.articles.filter(article => article.id !== articleId);
+    showDeleteConfirm(articleId, index) {
+      this.deleteArticleId = articleId;
+      this.deleteArticleIndex = index;
       this.showMenu[index] = false;
-      document.removeEventListener('click', this.handleDocumentClick);
+      this.$refs.deletePopup.open();
+    },
+    confirmDelete() {
+      try {
+        setTimeout(() => {
+          this.articles = this.articles.filter(article => article.id !== this.deleteArticleId);
+          uni.showToast({
+            title: '删除成功',
+            icon: 'success'
+          });
+        }, 500);
+      } catch (error) {
+        uni.showToast({
+          title: '删除失败',
+          icon: 'none'
+        });
+      }
+    },
+    cancelDelete() {
+      this.deleteArticleId = null;
+      this.deleteArticleIndex = null;
+    },
+    editArticle(articleId) {
+      uni.navigateTo({
+        url: `/pages/community/editArticle?id=${articleId}`
+      });
+      this.closeAllMenus();
+    },
+    testToggle() {
+      this.toggleMenu(0);
     }
   },
   beforeDestroy() {
-    document.removeEventListener('click', this.handleDocumentClick);
+    clearTimeout(this.autoCloseTimer);
   }
 };
 </script>
@@ -96,21 +131,18 @@ export default {
 <style lang="less" scoped>
 .container {
   padding: 20px;
+
   .article-list {
     .article-item {
       border: 1px solid #eee;
       border-radius: 10px;
       padding: 20px;
       margin-bottom: 20px;
-      cursor: pointer;
-      background-color: #fff;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      transition: background-color 0.2s;
       position: relative;
 
-      &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      &:active {
+        background-color: #f5f5f5;
       }
 
       .article-title {
@@ -133,44 +165,56 @@ export default {
       }
 
       .more-btn {
+        width: 40px;
+        height: 40px;
         position: absolute;
-        bottom: 10px;
-        right: 10px;
+        right: 0;
+        bottom: 26rpx;
         display: flex;
-        flex-direction: row; 
-        gap: 3px;
-        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #666;
       }
 
-      .dot {
-        width: 3px;
-        height: 3px;
-        background-color: #999;
-        border-radius: 50%;
+      .iconfont {
+        font-size: 24px;
+        color: #666;
       }
 
       .action-menu {
         position: absolute;
-        bottom: 20px;
-        right: 5px;
+        bottom: 80rpx;
+        right: 10px;
         background-color: #fff;
         border: 1px solid #eee;
         border-radius: 6px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+        min-width: 80px;
+
         .menu-item {
-          padding: 8px 16px;
+          padding: 12px 20px;
           color: #333;
           font-size: 14px;
-          &:hover {
-            background-color: #f5f5f5;
+          border-bottom: 1px solid #eee;
+
+          &:active {
+            background-color: #f0f0f0;
+          }
+
+          &:last-child {
+            border-bottom: none;
           }
         }
       }
     }
+
     .no-posts {
       text-align: center;
       color: #999;
       font-size: 16px;
+      padding: 40px 0;
     }
   }
 
@@ -187,11 +231,10 @@ export default {
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    transition: opacity 0.2s;
 
-    &:hover {
-      transform: scale(1.05);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    &:active {
+      opacity: 0.8;
     }
   }
 }

@@ -5540,7 +5540,7 @@ This will fail in production.`);
             if (typeof uni !== "undefined" && uni.showKeyboard) {
               uni.showKeyboard({
                 defaultValue: this.userInfo[field] || "",
-                success: () => formatAppLog("log", "at pages/mine/person.vue:158", "键盘已显示")
+                success: () => formatAppLog("log", "at pages/mine/person.vue:165", "键盘已显示")
               });
             }
           }
@@ -5551,284 +5551,307 @@ This will fail in production.`);
       },
       saveEditing(field) {
         this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = false;
-        formatAppLog("log", "at pages/mine/person.vue:176", `保存 ${field}:`, this.userInfo[field]);
+        formatAppLog("log", "at pages/mine/person.vue:183", `保存 ${field}:`, this.userInfo[field]);
       },
       handleGenderChange(event) {
         this.userInfo.gender = this.genderOptions[event.detail.value];
-        formatAppLog("log", "at pages/mine/person.vue:181", "选择的性别:", this.userInfo.gender);
+        formatAppLog("log", "at pages/mine/person.vue:188", "选择的性别:", this.userInfo.gender);
         this.isEditingGender = false;
       },
       handleBirthdateChange(event) {
         this.userInfo.birthdate = event.detail.value;
-        formatAppLog("log", "at pages/mine/person.vue:187", "选择的出生日期:", this.userInfo.birthdate);
+        formatAppLog("log", "at pages/mine/person.vue:194", "选择的出生日期:", this.userInfo.birthdate);
         this.isEditingBirthdate = false;
+      },
+      goBack() {
+        uni.navigateBack();
+      },
+      saveAllChanges() {
+        uni.showLoading({
+          title: "保存中..."
+        });
+        setTimeout(() => {
+          uni.hideLoading();
+          uni.showToast({
+            title: "保存成功",
+            icon: "success"
+          });
+        }, 1e3);
       }
     }
   };
   function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "personal-info-container" }, [
-      vue.createElementVNode("view", { class: "info-section" }, [
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "用户名"),
-          !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value",
-            onClick: _cache[0] || (_cache[0] = vue.withModifiers(($event) => $options.startEditing("username"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.username || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-container" }, [
+      vue.createElementVNode("view", { class: "personal-info-container" }, [
+        vue.createElementVNode("view", { class: "info-section" }, [
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "用户名"),
+            !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value",
+              onClick: _cache[0] || (_cache[0] = vue.withModifiers(($event) => $options.startEditing("username"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.username || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+              "input",
+              {
+                key: 1,
+                ref: "usernameInput",
+                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.username = $event),
+                class: "input",
+                placeholder: "请输入用户名",
+                onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username")),
+                "auto-focus": ""
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            )), [
+              [vue.vModelText, $data.userInfo.username]
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "账号"),
+            !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value",
+              onClick: _cache[3] || (_cache[3] = vue.withModifiers(($event) => $options.startEditing("account"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.account || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+              "input",
+              {
+                key: 1,
+                ref: "accountInput",
+                "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $data.userInfo.account = $event),
+                class: "input",
+                placeholder: "请输入账号",
+                onBlur: _cache[5] || (_cache[5] = ($event) => $options.saveEditing("account")),
+                "auto-focus": ""
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            )), [
+              [vue.vModelText, $data.userInfo.account]
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "性别"),
+            !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value",
+              onClick: _cache[6] || (_cache[6] = vue.withModifiers(($event) => $options.startEditing("gender"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.gender || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : (vue.openBlock(), vue.createElementBlock("picker", {
               key: 1,
-              ref: "usernameInput",
-              "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.username = $event),
-              class: "input",
-              placeholder: "请输入用户名",
-              onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username")),
-              "auto-focus": ""
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.username]
+              value: $data.genderOptions.indexOf($data.userInfo.gender),
+              range: $data.genderOptions,
+              onChange: _cache[7] || (_cache[7] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
+              onBlur: _cache[8] || (_cache[8] = ($event) => $options.saveEditing("gender"))
+            }, [
+              vue.createElementVNode(
+                "view",
+                { class: "picker" },
+                vue.toDisplayString($data.userInfo.gender || "请选择性别"),
+                1
+                /* TEXT */
+              )
+            ], 40, ["value", "range"]))
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "电话"),
+            !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value",
+              onClick: _cache[9] || (_cache[9] = vue.withModifiers(($event) => $options.startEditing("phone"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.phone || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+              "input",
+              {
+                key: 1,
+                ref: "phoneInput",
+                "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $data.userInfo.phone = $event),
+                class: "input",
+                placeholder: "请输入电话",
+                onBlur: _cache[11] || (_cache[11] = ($event) => $options.saveEditing("phone")),
+                "auto-focus": ""
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            )), [
+              [vue.vModelText, $data.userInfo.phone]
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "邮箱"),
+            !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value",
+              onClick: _cache[12] || (_cache[12] = vue.withModifiers(($event) => $options.startEditing("email"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.email || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+              "input",
+              {
+                key: 1,
+                ref: "emailInput",
+                "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.email = $event),
+                class: "input",
+                placeholder: "请输入邮箱",
+                onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("email")),
+                "auto-focus": ""
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            )), [
+              [vue.vModelText, $data.userInfo.email]
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "个人简介"),
+            !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value break-word",
+              onClick: _cache[15] || (_cache[15] = vue.withModifiers(($event) => $options.startEditing("introduction"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.introduction || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+              "textarea",
+              {
+                key: 1,
+                ref: "introductionTextarea",
+                "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $data.userInfo.introduction = $event),
+                class: "textarea break-word",
+                placeholder: "请输入个人简介",
+                onBlur: _cache[17] || (_cache[17] = ($event) => $options.saveEditing("introduction")),
+                "auto-focus": ""
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            )), [
+              [vue.vModelText, $data.userInfo.introduction]
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "个性签名"),
+            !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value break-word",
+              onClick: _cache[18] || (_cache[18] = vue.withModifiers(($event) => $options.startEditing("signature"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.signature || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
+              "textarea",
+              {
+                key: 1,
+                ref: "signatureTextarea",
+                "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => $data.userInfo.signature = $event),
+                class: "textarea break-word",
+                placeholder: "请输入个性签名",
+                onBlur: _cache[20] || (_cache[20] = ($event) => $options.saveEditing("signature")),
+                "auto-focus": ""
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            )), [
+              [vue.vModelText, $data.userInfo.signature]
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "出生日期"),
+            !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "value",
+              onClick: _cache[21] || (_cache[21] = vue.withModifiers(($event) => $options.startEditing("birthdate"), ["stop"]))
+            }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.birthdate || "未填写"),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("text", { class: "edit-icon" }, ">")
+            ])) : (vue.openBlock(), vue.createElementBlock("picker", {
+              key: 1,
+              mode: "date",
+              value: $data.userInfo.birthdate,
+              start: "1900-01-01",
+              end: "2100-12-31",
+              onChange: _cache[22] || (_cache[22] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
+              onBlur: _cache[23] || (_cache[23] = ($event) => $options.saveEditing("birthdate"))
+            }, [
+              vue.createElementVNode(
+                "view",
+                { class: "picker" },
+                vue.toDisplayString($data.userInfo.birthdate || "请选择出生日期"),
+                1
+                /* TEXT */
+              )
+            ], 40, ["value"]))
           ])
         ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "账号"),
-          !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value",
-            onClick: _cache[3] || (_cache[3] = vue.withModifiers(($event) => $options.startEditing("account"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.account || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "accountInput",
-              "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $data.userInfo.account = $event),
-              class: "input",
-              placeholder: "请输入账号",
-              onBlur: _cache[5] || (_cache[5] = ($event) => $options.saveEditing("account")),
-              "auto-focus": ""
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.account]
-          ])
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "性别"),
-          !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value",
-            onClick: _cache[6] || (_cache[6] = vue.withModifiers(($event) => $options.startEditing("gender"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.gender || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : (vue.openBlock(), vue.createElementBlock("picker", {
-            key: 1,
-            value: $data.genderOptions.indexOf($data.userInfo.gender),
-            range: $data.genderOptions,
-            onChange: _cache[7] || (_cache[7] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
-            onBlur: _cache[8] || (_cache[8] = ($event) => $options.saveEditing("gender"))
-          }, [
-            vue.createElementVNode(
-              "view",
-              { class: "picker" },
-              vue.toDisplayString($data.userInfo.gender || "请选择性别"),
-              1
-              /* TEXT */
-            )
-          ], 40, ["value", "range"]))
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "电话"),
-          !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value",
-            onClick: _cache[9] || (_cache[9] = vue.withModifiers(($event) => $options.startEditing("phone"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.phone || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "phoneInput",
-              "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $data.userInfo.phone = $event),
-              class: "input",
-              placeholder: "请输入电话",
-              onBlur: _cache[11] || (_cache[11] = ($event) => $options.saveEditing("phone")),
-              "auto-focus": ""
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.phone]
-          ])
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "邮箱"),
-          !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value",
-            onClick: _cache[12] || (_cache[12] = vue.withModifiers(($event) => $options.startEditing("email"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.email || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "input",
-            {
-              key: 1,
-              ref: "emailInput",
-              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.email = $event),
-              class: "input",
-              placeholder: "请输入邮箱",
-              onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("email")),
-              "auto-focus": ""
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.email]
-          ])
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "个人简介"),
-          !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value break-word",
-            onClick: _cache[15] || (_cache[15] = vue.withModifiers(($event) => $options.startEditing("introduction"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.introduction || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "textarea",
-            {
-              key: 1,
-              ref: "introductionTextarea",
-              "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $data.userInfo.introduction = $event),
-              class: "textarea break-word",
-              placeholder: "请输入个人简介",
-              onBlur: _cache[17] || (_cache[17] = ($event) => $options.saveEditing("introduction")),
-              "auto-focus": ""
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.introduction]
-          ])
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "个性签名"),
-          !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value break-word",
-            onClick: _cache[18] || (_cache[18] = vue.withModifiers(($event) => $options.startEditing("signature"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.signature || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-            "textarea",
-            {
-              key: 1,
-              ref: "signatureTextarea",
-              "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => $data.userInfo.signature = $event),
-              class: "textarea break-word",
-              placeholder: "请输入个性签名",
-              onBlur: _cache[20] || (_cache[20] = ($event) => $options.saveEditing("signature")),
-              "auto-focus": ""
-            },
-            null,
-            544
-            /* NEED_HYDRATION, NEED_PATCH */
-          )), [
-            [vue.vModelText, $data.userInfo.signature]
-          ])
-        ]),
-        vue.createElementVNode("view", { class: "info-item" }, [
-          vue.createElementVNode("text", { class: "label" }, "出生日期"),
-          !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("view", {
-            key: 0,
-            class: "value",
-            onClick: _cache[21] || (_cache[21] = vue.withModifiers(($event) => $options.startEditing("birthdate"), ["stop"]))
-          }, [
-            vue.createElementVNode(
-              "text",
-              { class: "value-text" },
-              vue.toDisplayString($data.userInfo.birthdate || "未填写"),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("text", { class: "edit-icon" }, ">")
-          ])) : (vue.openBlock(), vue.createElementBlock("picker", {
-            key: 1,
-            mode: "date",
-            value: $data.userInfo.birthdate,
-            start: "1900-01-01",
-            end: "2100-12-31",
-            onChange: _cache[22] || (_cache[22] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
-            onBlur: _cache[23] || (_cache[23] = ($event) => $options.saveEditing("birthdate"))
-          }, [
-            vue.createElementVNode(
-              "view",
-              { class: "picker" },
-              vue.toDisplayString($data.userInfo.birthdate || "请选择出生日期"),
-              1
-              /* TEXT */
-            )
-          ], 40, ["value"]))
+        vue.createElementVNode("view", { class: "action-buttons" }, [
+          vue.createElementVNode("button", {
+            class: "save-btn",
+            onClick: _cache[24] || (_cache[24] = (...args) => $options.saveAllChanges && $options.saveAllChanges(...args))
+          }, "保存个人信息")
         ])
       ])
     ]);

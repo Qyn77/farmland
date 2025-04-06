@@ -4,7 +4,7 @@
     <view class="container">
       <!-- 文章列表 -->
       <view class="article-list">
-        <view class="article-item" v-for="article in articles" :key="article.id" @click="goToArticleDetail(article.id)">
+        <view class="article-item" v-for="article in articles" :key="article.id" @click="goToArticleDetail(article.postId)">
           <view class="article-title">{{ article.title }}</view>
           <view class="article-summary">{{ article.summary }}</view>
           <view class="article-time">
@@ -45,6 +45,7 @@ export default {
     async fetchArticleList() {
       try {
         const res = await getArticleList();
+        console.log(res);
         if (res.code === 200) {
           this.articles = res.rows.map(item => ({
             id: item.id,
@@ -53,8 +54,10 @@ export default {
             publishTime: item.createTime || "2024-10-01",
             likes: item.likes || 0,
             comments: item.comments || 0,
-            collects: item.collects || 0
+            collects: item.collects || 0,
+            postId: item.postId
           }));
+          console.log(this.articles);
         } else {
           uni.showToast({
             title: '获取文章列表失败',
@@ -69,9 +72,10 @@ export default {
         });
       }
     },
-    goToArticleDetail(articleId) {
+    goToArticleDetail(postId) {
+      console.log(postId);
       uni.navigateTo({
-        url: `/pages/community/articleDetail?id=${articleId}`
+        url: `/pages/community/articleDetail?id=${postId}`
       });
     },
     goToPublishPage() {

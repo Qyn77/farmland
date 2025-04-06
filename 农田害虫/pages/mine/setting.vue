@@ -52,6 +52,7 @@
 </template>
 
 <script>
+import { updatePassword } from '@/api/mine';
 	export default {
 		components: {},
 		data() {
@@ -76,9 +77,15 @@
 				this.newEmail = '';
 				this.showEmailInput = false;
 			},
-			changePassword() {
+			async changePassword() {
 				// 这里可以添加调用后端接口修改密码的逻辑
 				console.log('旧密码:', this.oldPassword, '新密码:', this.newPassword);
+				const data = {
+					oldPassword: this.oldPassword,
+					newPassword: this.newPassword
+				};
+				const res = await updatePassword(data);
+				console.log(res);
 				uni.showToast({
 					title: '密码修改成功',
 					icon: 'success'

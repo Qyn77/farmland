@@ -51,9 +51,11 @@
 </template>
 
 <script>
+import { getArticleDetail, getCommentList } from '@/api/community.js';
 export default {
 	data() {
 		return {
+			postId: 0,
 			article: {
 				title: '示例文章标题',
 				content: '这是一篇示例文章的内容，包含了一些关于农事的相关信息，例如如何种植农作物、如何防治病虫害等。',
@@ -66,11 +68,14 @@ export default {
 			newComment: ''
 		};
 	},
-	onLoad(options) {
+	async onLoad(options) {
+		console.log(options);
 		if (options.id) {
-			this.articleId = options.id;
-			// 调用方法获取文章详情
-			this.fetchArticleDetail();
+			this.postId = options.id;
+			// 获取文章详情
+			const res = await getArticleDetail(this.postId);
+			console.log("我要获取信息了");
+			console.log(res);
 		} else {
 			uni.showToast({
 				title: '文章ID不存在',
@@ -88,8 +93,13 @@ export default {
 			}
 			this.article.isLiked = !this.article.isLiked;
 		},
-		showCommentInput() {
+		async showCommentInput() {
 			this.showCommentBox = true;
+			// 获取评论
+			console.log("我要获取评论了");
+			const res = await getCommentList(this.postId);
+			console.log("我要获取评论了");
+			console.log(res.data);
 		},
 		submitComment() {
 			if (this.newComment.trim()) {

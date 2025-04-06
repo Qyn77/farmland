@@ -8,7 +8,6 @@ import Experiment from './views/experiment/index.jsx';
 import Effect from './views/effect/index.jsx';
 import Welcome from './components/welcome';
 import { useTransition, animated } from '@react-spring/web';
-import PlayButton from './components/music';
 
 
 
@@ -85,9 +84,6 @@ function App() {
   return (
     <Router>
       <AnimatedRoutes />
-      <div class="music">
-        <PlayButton />
-      </div>
     </Router>
   );
 }

@@ -28,6 +28,11 @@ export const getArticleList = async () => {
     });
 };
 
+// 获取文章详情
+export const getArticleDetail = async (postId) => {
+    return request.get(`/posts/posts/${postId}`);
+};
+
 // 收藏/点赞
 export const collectArticle = async (data) => {
     return request.put('/posts/posts/update', data);

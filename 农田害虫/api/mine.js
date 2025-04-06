@@ -4,6 +4,11 @@ export const updateUserInfo = async (data) => {
   return request.put('/system/user/profile', data);
 };
 
+// 修改密码
+export const updatePassword = async (data) => {
+  return request.put('/system/user/profile/updatePwd', data);
+};
+
 // 我的文章
 export const getMyArticleList = async (userId) => {
     return request.get(`/posts/posts/search/${userId}`);
