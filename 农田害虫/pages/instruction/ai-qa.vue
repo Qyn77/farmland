@@ -1,22 +1,31 @@
 <template>
 	<view class="ai-qa-container">
 		<!-- 聊天历史区域 -->
-		<scroll-view class="chat-history" scroll-y="true" :scroll-top="scrollTop"
-			:style="{ height: chatHistoryHeight + 'px' }" @scrolltoupper="loadMoreHistory">
-			<!-- 加载更多 -->
-			<view v-if="chatHistory.length > 0" class="load-more" :class="{ loading: isLoadingMore }">
-				<text>{{ isLoadingMore ? '加载中...' : '下拉加载更多' }}</text>
-			</view>
+		<scroll-view class="chat-history" scroll-y="true" :scroll-top="scrollTop" :scroll-into-view="scrollToView"
+			:style="{ height: chatHistoryHeight + 'px' }" @scroll="handleScroll" @scrolltoupper="loadMoreHistory">
+
 			<!-- 欢迎信息 -->
 			<view v-if="chatHistory.length === 0" class="welcome-message">
 				<text>欢迎使用智能问答系统！在这里，您可以随时提出任何问题，我会尽力为您解答。</text>
 			</view>
-			<view v-else class="bottom1" style="margin:0 15px">
-				<view class="chat-message" :class="{ 'user-message': message.isUser, 'ai-message': !message.isUser }"
-					v-for="(message, index) in chatHistory" :key="index">
+
+			<!-- 消息列表 -->
+			<view v-else class="message-container">
+				<!-- 加载更多提示 -->
+				<view v-if="chatHistory.length > 0" class="load-more-tip">
+					<text>{{ isLoadingMore ? '加载中...' : '下拉加载更多' }}</text>
+				</view>
+
+				<!-- 消息列表 -->
+				<view v-for="(message, index) in chatHistory" :key="index" :id="'msg-' + index" class="chat-message"
+					:class="{ 'user-message': message.isUser, 'ai-message': !message.isUser }">
+
+					<!-- 头像 -->
 					<view class="avatar">
 						<image :src="message.isUser ? userAvatar : aiAvatar" mode="aspectFit"></image>
 					</view>
+
+					<!-- 消息内容 -->
 					<view class="message-content">
 						<view class="message-text">
 							<text>{{ message.text }}</text>
@@ -31,8 +40,12 @@
 						</view>
 					</view>
 				</view>
+
+				<!-- 底部占位，确保滚动空间充足 -->
+				<view class="bottom-spacer" id="message-end"></view>
 			</view>
 		</scroll-view>
+
 		<!-- 输入区域 -->
 		<view class="input-container">
 			<textarea v-model="question" class="input-textarea" placeholder="请输入你的问题" :disabled="isLoading"
@@ -63,13 +76,23 @@ export default {
 			aiAvatar: '/static/logo.png', // AI 头像地址
 			chatHistoryHeight: 0,
 			scrollTop: 0,
+			scrollToView: '', // 使用scrollIntoView来定位到特定元素
 			textareaHeight: 30, // 默认高度
 			minTextareaHeight: 30,
 			maxTextareaHeight: 120,
 			lastQuestionTime: 0,
 			throttleDelay: 3000, // 3秒节流时间
 			page: 1,
-			pageSize: 20
+			pageSize: 20,
+			chatBottom: 0, // 聊天内容底部位置
+			isUserScrolling: false, // 用户是否正在滚动
+			forceScroll: false, // 是否强制滚动到底部
+			scrollTimer: null, // 用于处理滚动状态
+			lastScrollTop: 0, // 用于判断滚动方向
+			isScrolling: false, // 新增滚动状态
+			isAdjustingHeight: false, // 新增高度调整状态
+			debouncedScroll: null, // 新增防抖函数
+			newMessageAdded: false // 新增消息添加标志
 		};
 	},
 	computed: {
@@ -82,27 +105,56 @@ export default {
 		this.loadLocalHistory()
 	},
 	onLoad() {
-		this.setChatHistoryHeight()
+		// 先设置初始高度
+		this.setChatHistoryHeight();
+
+		// 强制第一次加载时自动滚动到底部
+		this.$nextTick(() => {
+			// 确保DOM已更新
+			setTimeout(() => {
+				this.forceScroll = true;
+				this.scrollToBottom();
+			}, 500); // 给足够的延迟确保布局完成
+		});
+
 		// 防抖处理输入框高度调整
-		this.debouncedAdjustHeight = debounce(this.adjustTextareaHeight, 100)
+		this.debouncedAdjustHeight = debounce(this.adjustTextareaHeight, 100);
 	},
 	onResize() {
 		this.setChatHistoryHeight()
 	},
 	// 页面显示时重新计算高度
 	onShow() {
-		this.setChatHistoryHeight()
+		this.setChatHistoryHeight();
+
+		// 页面重新显示时，强制滚动到底部
 		this.$nextTick(() => {
-			this.scrollToBottom()
-		})
+			setTimeout(() => {
+				this.forceScroll = true;
+				this.scrollToBottom();
+			}, 300);
+		});
 	},
-	// 监听键盘高度变化
+	// 修改监听逻辑，避免多次触发滚动
 	watch: {
 		chatHistory: {
-			handler() {
-				this.$nextTick(() => {
-					this.scrollToBottom()
-				})
+			handler(newVal, oldVal) {
+				// 只在消息数量变化时触发滚动
+				if (!oldVal || newVal.length !== oldVal.length) {
+					console.log('聊天历史变化，消息数量:', newVal.length);
+
+					// 使用防抖函数延迟执行滚动
+					if (!this.debouncedScroll) {
+						this.debouncedScroll = debounce(() => {
+							if (!this.isUserScrolling) {
+								this.forceScroll = true;
+								this.scrollToBottom();
+							}
+						}, 200);
+					}
+
+					this.debouncedScroll();
+				}
 			},
 			deep: true
 		},
@@ -110,20 +162,57 @@ export default {
 		question(newVal) {
 			if (!newVal || newVal.trim() === '') {
 				// 如果输入框为空，重置为默认高度
-				this.textareaHeight = this.minTextareaHeight
+				this.textareaHeight = this.minTextareaHeight;
 			} else {
 				// 否则调整高度
-				this.adjustTextareaHeight()
+				this.adjustTextareaHeight();
 			}
 		}
 	},
 	methods: {
 		setChatHistoryHeight() {
-			// 使用uni-app API获取系统信息
-			const systemInfo = uni.getSystemInfoSync()
-			const inputContainerHeight = 70 // 输入区域的大致高度
-			const padding = 30 // 页面上下的总 padding
-			this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding
+			try {
+				// 使用uni-app API获取系统信息
+				const systemInfo = uni.getSystemInfoSync();
+				console.log('系统信息:', systemInfo);
+
+				// 获取输入容器的高度
+				const query = uni.createSelectorQuery().in(this);
+				query.select('.input-container').boundingClientRect(inputRect => {
+					if (inputRect) {
+						console.log('输入容器高度:', inputRect.height);
+
+						// 计算可用高度 = 屏幕高度 - 输入容器高度 - 上下padding - 额外安全边距
+						const inputContainerHeight = inputRect.height || 70; // 如果获取失败，使用默认值
+						const padding = 40; // 页面上下的总padding
+						const safetyMargin = 20; // 额外安全边距
+
+						// 设置聊天区域高度
+						this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding - safetyMargin;
+						console.log('计算的聊天区域高度:', this.chatHistoryHeight);
+
+						// 在高度设置后，触发一次滚动
+						this.$nextTick(() => {
+							setTimeout(() => {
+								if (this.chatHistory.length > 0) {
+									this.forceScroll = true;
+									this.scrollToBottom();
+								}
+							}, 100);
+						});
+					} else {
+						// 如果获取失败，使用默认计算方式
+						const inputContainerHeight = 70;
+						const padding = 30;
+						this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding;
+						console.log('使用默认计算的聊天区域高度:', this.chatHistoryHeight);
+					}
+				}).exec();
+			} catch (e) {
+				console.error('计算聊天区域高度出错:', e);
+				// 发生错误时使用默认值
+				this.chatHistoryHeight = 500;
+			}
 		},
 		async askAI() {
 			if (!this.canAskQuestion) {
@@ -153,6 +242,13 @@ export default {
 				timestamp
 			})
 
+			// 标记新消息添加
+			this.newMessageAdded = true;
+
+			// 始终强制滚动到底部，无论用户是否在滚动
+			this.forceScroll = true;
+			this.scrollToBottom();
+
 			// 清空输入框
 			this.question = ''
 			// 重置输入框高度为默认值
@@ -169,6 +265,12 @@ export default {
 						isUser: false,
 						timestamp: new Date().toLocaleString()
 					})
+					// 标记新消息添加
+					this.newMessageAdded = true;
+					// 标记为强制滚动，确保新消息添加后一定会滚动到底部
+					this.forceScroll = true;
+					// 再次调用滚动，确保AI回答显示在可见区域
+					this.scrollToBottom();
 				} else {
 					throw new Error(res.msg || '服务器响应异常')
 				}
@@ -179,16 +281,70 @@ export default {
 					isUser: false,
 					timestamp: new Date().toLocaleString()
 				})
+				// 标记新消息添加
+				this.newMessageAdded = true;
 
 				uni.showToast({
 					title: error.message || '请求失败',
 					icon: 'none'
 				})
+				// 错误信息也需要滚动到底部
+				this.forceScroll = true;
+				this.scrollToBottom();
 			} finally {
 				this.isLoading = false
 				this.lastQuestionTime = Date.now()
-				this.scrollToBottom()
+				// 不再需要这里调用滚动，因为已经在各个分支调用了
+				// this.scrollToBottom()
 				this.saveLocalHistory()
+			}
+		},
+		scrollToBottom() {
+			console.log('执行scrollToBottom');
+
+			// 防止短时间内多次触发
+			if (this.isScrolling) {
+				console.log('滚动操作正在进行中，忽略重复调用');
+				return;
+			}
+
+			this.isScrolling = true;
+
+			// 不再检查用户是否在滚动，强制标志为true时总是滚动
+			if (this.forceScroll) {
+				// 重置强制滚动标志
+				this.forceScroll = false;
+
+				// 确保用户不再被标记为正在滚动
+				this.isUserScrolling = false;
+
+				// 延迟执行滚动，等待DOM和布局完全更新
+				setTimeout(() => {
+					// 确保所有可能引起高度变化的操作已经完成
+					this.$nextTick(() => {
+						// 使用scrollIntoView方式
+						this.scrollToView = '';  // 先清空
+
+						setTimeout(() => {
+							this.scrollToView = 'message-end';
+
+							// 延迟后再设置scrollTop
+							setTimeout(() => {
+								// 使用一个很大的数值确保滚到底部
+								this.scrollTop = 9999999;
+								console.log('设置scrollTop为最大值:', this.scrollTop);
+
+								// 滚动完成后，重置标志
+								setTimeout(() => {
+									this.isScrolling = false;
+								}, 300);
+							}, 300);  // 延迟时间加长
+						}, 100);
+					});
+				}, 200);  // 给足够时间等待布局变化
+			} else {
+				this.isScrolling = false;
+				console.log('非强制滚动，用户可能正在浏览历史消息');
 			}
 		},
 		async regenerateAnswer(index) {
@@ -215,6 +371,9 @@ export default {
 						isUser: false,
 						timestamp: new Date().toLocaleString()
 					})
+					// 强制滚动到底部查看重新生成的回答
+					this.forceScroll = true;
+					this.scrollToBottom();
 				} else {
 					throw new Error(res.msg || '服务器响应异常')
 				}
@@ -230,49 +389,60 @@ export default {
 				this.saveLocalHistory()
 			}
 		},
-		scrollToBottom() {
-			setTimeout(() => {
-				const query = uni.createSelectorQuery().in(this)
-				query.select('.chat-history').boundingClientRect((rect) => {
-					if (rect) {
-						this.scrollTop = rect.height + 1000 // 加大数值确保滚动到底部
-					}
-				}).exec()
-			}, 100)
-		},
 		adjustTextareaHeight() {
+			// 如果正在调整输入框高度，可能会影响滚动，先标记
+			this.isAdjustingHeight = true;
+
 			// 只有当有内容时才调整高度
 			if (!this.question || this.question.trim() === '') {
-				this.textareaHeight = this.minTextareaHeight
-				return
+				this.textareaHeight = this.minTextareaHeight;
+				this.isAdjustingHeight = false;
+				return;
 			}
 
 			// 使用uni-app的方式获取元素
-			const query = uni.createSelectorQuery().in(this)
+			const query = uni.createSelectorQuery().in(this);
 			query.select('.input-textarea').boundingClientRect(res => {
 				if (res) {
 					// 创建一个隐藏的textarea来计算内容高度
-					const tempTextarea = document.createElement('textarea')
-					tempTextarea.style.position = 'absolute'
-					tempTextarea.style.top = '-9999px'
-					tempTextarea.style.left = '-9999px'
-					tempTextarea.style.width = res.width + 'px'
-					tempTextarea.style.fontSize = '28rpx' // 与输入框相同的字体大小
-					tempTextarea.style.lineHeight = '1.5'
-					tempTextarea.style.padding = '10px'
-					tempTextarea.value = this.question
-					document.body.appendChild(tempTextarea)
+					const tempTextarea = document.createElement('textarea');
+					tempTextarea.style.position = 'absolute';
+					tempTextarea.style.top = '-9999px';
+					tempTextarea.style.left = '-9999px';
+					tempTextarea.style.width = res.width + 'px';
+					tempTextarea.style.fontSize = '28rpx';
+					tempTextarea.style.lineHeight = '1.5';
+					tempTextarea.style.padding = '10px';
+					tempTextarea.value = this.question;
+					document.body.appendChild(tempTextarea);
 
-					const scrollHeight = tempTextarea.scrollHeight
-					document.body.removeChild(tempTextarea)
+					const scrollHeight = tempTextarea.scrollHeight;
+					document.body.removeChild(tempTextarea);
+
+					// 记录旧高度
+					const oldHeight = this.textareaHeight;
 
 					// 设置高度在最小和最大值之间
 					this.textareaHeight = Math.min(
 						Math.max(scrollHeight, this.minTextareaHeight),
 						this.maxTextareaHeight
-					)
+					);
+
+					// 如果高度发生变化且正在显示底部消息，需要重新滚动
+					if (oldHeight !== this.textareaHeight && !this.isUserScrolling) {
+						// 等待高度变化应用到DOM
+						this.$nextTick(() => {
+							setTimeout(() => {
+								// 重新滚动到底部
+								this.forceScroll = true;
+								this.scrollToBottom();
+							}, 100);
+						});
+					}
+
+					this.isAdjustingHeight = false;
 				}
-			}).exec()
+			}).exec();
 		},
 		handleEnterPress(e) {
 			if (e.shiftKey) {
@@ -362,21 +532,75 @@ export default {
 				console.error('加载历史记录页失败:', e)
 			}
 			return []
+		},
+		handleScroll(e) {
+			// 如果正在强制滚动，忽略用户滚动
+			if (this.isScrolling) {
+				return;
+			}
+
+			// 获取滚动位置
+			const scrollTop = e.detail.scrollTop;
+
+			// 尝试获取滚动区域总高度和可见区域高度
+			let scrollHeight = 9999; // 默认很大
+			let clientHeight = 500; // 默认值
+
+			try {
+				scrollHeight = e.detail.scrollHeight || 9999;
+				clientHeight = e.detail.scrollHeight - e.detail.deltaY || 500;
+			} catch (err) {
+				console.log('获取滚动区域尺寸失败:', err);
+			}
+
+			// 记录当前滚动位置，用于判断滚动方向
+			const lastScrollTop = this.lastScrollTop || 0;
+			this.lastScrollTop = scrollTop;
+
+			// 滚动方向 (向上/向下)
+			const isScrollingDown = scrollTop > lastScrollTop;
+			// 标记用户正在滚动
+			this.isUserScrolling = true;
+
+			// 清除之前的定时器
+			if (this.scrollTimer) clearTimeout(this.scrollTimer);
+
+			// 设置定时器，短时间内没有滚动则认为滚动结束
+			this.scrollTimer = setTimeout(() => {
+				// 检测是否已经滚动到底部或接近底部
+				const isAtBottom = scrollTop + clientHeight >= scrollHeight - 20;
+
+				if (isAtBottom) {
+					console.log('滚动到底部，允许自动滚动');
+					this.isUserScrolling = false;
+
+					// 滚动到底部且有新消息时，允许自动滚动
+					if (this.chatHistory.length > 0 && this.newMessageAdded) {
+						this.newMessageAdded = false;
+						this.forceScroll = true;
+						this.scrollToBottom();
+					}
+				} else {
+					this.isUserScrolling = true; // 保持用户滚动状态
+				}
+			}, 300);
 		}
 	}
 };
 </script>
 
 <style lang="less" scoped>
+
 .ai-qa-container {
 	display: flex;
 	flex-direction: column;
+	height: 100vh;
 	min-height: 100%;
 	box-sizing: border-box;
-	/* 减去导航栏和标签栏的高度 */
 	background-color: #f9f9f9;
-	padding: 10px 0 5px 0;
+	padding: 10px 0 40px 0; // 底部增加足够空间避免输入框遮挡
 	position: relative;
+	overflow: hidden;
 
 	.welcome-message {
 		position: fixed;
@@ -392,159 +616,176 @@ export default {
 		color: #3f3f3f;
 		width: 80%;
 		max-width: 500px;
-		z-index: 9999999;
+		z-index: 10;
 	}
 
 	.chat-history {
-		position: relative;
 		flex: 1;
-		// overflow-y: auto;
+		width: 100%;
 		border: 1px solid #eee;
 		border-radius: 10px;
 		background-color: #fff;
 		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-		margin-bottom: 8px;
 		box-sizing: border-box;
-		padding: 16px 0;
+		padding: 10px 0;
 
-		// 将内容定位到底部
-		.bottom1 {
-			position: absolute;
-			left: 0;
-			bottom: 0;
+		// 优化滚动视图
+		&::-webkit-scrollbar {
+			display: none;
+			width: 0;
+			height: 0;
+			background: transparent;
 		}
+	}
 
-		.chat-message {
-			display: flex;
-			margin-bottom: 20px;
-			animation: fadeIn 0.3s ease-in-out;
-			z-index: 1;
+	.message-container {
+		padding: 10px 15px;
+		display: flex;
+		flex-direction: column;
+		// 增加底部空间，确保滚动到底部时有足够空间
+	}
 
-			&.user-message {
-				flex-direction: row-reverse;
+	.load-more-tip {
+		text-align: center;
+		padding: 10px 0;
+		color: #999;
+		font-size: 28rpx;
+	}
 
-				.avatar {
-					margin-left: 15px;
-				}
-			}
+	.chat-message {
+		display: flex;
+		margin-bottom: 20px;
+		animation: fadeIn 0.3s ease-in-out;
+		max-width: 100%;
 
-			&.ai-message {
-				.avatar {
-					margin-right: 15px;
-				}
-			}
+		&.user-message {
+			flex-direction: row-reverse;
 
 			.avatar {
-				width: 100rpx;
-				height: 100rpx;
-				border-radius: 50%;
-				overflow: hidden;
-				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-				image {
-					width: 100%;
-					height: 100%;
-				}
+				margin-left: 15px;
 			}
 
 			.message-content {
-				max-width: 70%;
-				padding-top: 8px;
-				border-radius: 12px;
-				position: relative;
-				font-size: 16px;
+				background-color: #d4f1ff;
 
-				&.user-message {
-					background-color: #d4f1ff;
-					box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+				&::before {
+					content: '';
+					position: absolute;
+					top: 20px;
+					right: -10px;
+					border-style: solid;
+					border-width: 10px 0 10px 10px;
+					border-color: transparent transparent transparent #d4f1ff;
+				}
+			}
+		}
 
-					&::before {
-						content: '';
-						position: absolute;
-						top: 50%;
-						transform: translateY(-50%);
-						border-style: solid;
-						border-width: 12px 0 12px 12px;
-						border-color: transparent #d4f1ff transparent transparent;
-						right: -12px;
-					}
+		&.ai-message {
+			.avatar {
+				margin-right: 15px;
+			}
+
+			.message-content {
+				background-color: #e8f5e9;
+
+				&::before {
+					content: '';
+					position: absolute;
+					top: 20px;
+					left: -10px;
+					border-style: solid;
+					border-width: 10px 10px 10px 0;
+					border-color: transparent #e8f5e9 transparent transparent;
+				}
+			}
+		}
+
+		.avatar {
+			width: 80rpx;
+			height: 80rpx;
+			border-radius: 50%;
+			overflow: hidden;
+			flex-shrink: 0;
+
+			image {
+				width: 100%;
+				height: 100%;
+			}
+		}
+
+		.message-content {
+			max-width: 70%;
+			padding: 15px;
+			border-radius: 12px;
+			position: relative;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+			.message-text {
+				white-space: pre-wrap;
+				word-break: break-word;
+				font-size: 30rpx;
+				line-height: 1.5;
+			}
+
+			.message-meta {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-top: 10px;
+
+				.timestamp {
+					font-size: 24rpx;
+					color: #999;
 				}
 
-				&.ai-message {
-					background-color: #e8f5e9;
-					box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-					&::before {
-						content: '';
-						position: absolute;
-						top: 50%;
-						transform: translateY(-50%);
-						border-style: solid;
-						border-width: 12px 12px 12px 0;
-						border-color: transparent transparent transparent #e8f5e9;
-						left: -12px;
-					}
-				}
-
-				.message-text {
-					white-space: pre-wrap;
-					word-break: break-word;
-					font-size: 30rpx;
-				}
-
-				.message-meta {
+				.action-buttons {
 					display: flex;
-					justify-content: space-between;
-					align-items: center;
-					margin-top: 5px;
+					gap: 8px;
 
-					.timestamp {
-						font-size: 26rpx;
-						color: #999;
-					}
-
-					.action-buttons {
-						display: flex;
-						gap: 8px;
-
-						.action-button {
-							margin: 0;
-							padding: 0 10px;
-							height: 24px;
-							line-height: 24px;
-							font-size: 12px;
-							background-color: #07a24d;
-							color: white;
-							border: none;
-							border-radius: 4px;
-							cursor: pointer;
-						}
+					.action-button {
+						margin: 0;
+						padding: 0 10px;
+						height: 24px;
+						line-height: 24px;
+						font-size: 12px;
+						background-color: #07a24d;
+						color: white;
+						border: none;
+						border-radius: 4px;
+						cursor: pointer;
 					}
 				}
 			}
 		}
 	}
 
+	.bottom-spacer {
+		height: 50px; // 增加底部空间
+		width: 100%;
+	}
+
 	.input-container {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
 		display: flex;
 		align-items: center;
-		margin: 0 5px;
-		padding: 8px;
+		padding: 10px 15px;
 		background-color: #fff;
-		border-radius: 10px;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+		z-index: 20;
 
 		.input-textarea {
 			flex: 1;
-			padding: 10px;
+			padding: 12px;
 			border: 1px solid #ddd;
 			border-radius: 8px;
 			margin-right: 10px;
-			font-size: 16px;
+			font-size: 28rpx;
 			background-color: #fafafa;
-			box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
 			resize: none;
-			min-height: 20px;
+			min-height: 40px;
 			max-height: 120px;
 
 			&::placeholder {
@@ -553,55 +794,28 @@ export default {
 		}
 
 		.ask-button {
-			padding: 0 20px;
+			padding: 0 25px;
+			height: 80rpx;
+			line-height: 80rpx;
 			background-color: #07a24d;
 			color: white;
 			border: none;
 			border-radius: 8px;
-			cursor: pointer;
-			position: relative;
+			font-size: 30rpx;
 			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-			font-size: 15px;
+			white-space: nowrap;
 
 			.loading-spinner {
 				display: inline-block;
-				margin-top: 4px;
 				width: 40rpx;
 				height: 40rpx;
 				border: 3px solid rgba(255, 255, 255, 0.3);
 				border-top-color: white;
 				border-radius: 50%;
 				animation: spin 1s ease-in-out infinite;
-				position: relative;
-				top: 3px;
-				box-sizing: border-box;
-
 			}
 		}
 	}
-
-	.load-more {
-		text-align: center;
-		padding: 10px 0;
-		color: #999;
-		font-size: 14px;
-
-		&.loading {
-			color: #07a24d;
-		}
-	}
-}
-
-
-@keyframes bg {
-	0% {
-		background-size: 0% 100%;
-	}
-
-	100% {
-		background-size: 100% 100%;
-	}
-
 }
 
 @keyframes spin {
@@ -622,7 +836,11 @@ export default {
 	}
 }
 
-.uni-scroll-view {
-	overflow: hidden !important;
+/* 屏蔽所有滚动条 */
+::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
+	background: transparent;
 }
 </style>

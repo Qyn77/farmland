@@ -1,27 +1,29 @@
 
 .back[data-v-d08ef7d4] {
-		width:100vw;
-		height: 100vh;
-		background: url(../../static/video.gif);
-		/* background: url(../static/1.png); */
-		background-size: cover;
-		background-repeat: no-repeat;
-		background-position: center;
+	width: 100vw;
+	height: 100vh;
+	background: url(../../static/video.gif);
+	/* background: url(../static/1.png); */
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
 }
 .back_on[data-v-d08ef7d4] {
-		width: 100vw;
-		height: 100vh;
-		background-color: rgba(0,0,0,.3);
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, .3);
 }
-.login[data-v-d08ef7d4]{
-		position: absolute;
-		bottom: 15%;
-		display: flex;
-		justify-content: center;
-		width: 100vw;
+.login[data-v-d08ef7d4] {
+	position: absolute;
+	bottom: 15%;
+	display: flex;
+	justify-content: center;
+	width: 100vw;
 }
-.login uni-button[data-v-d08ef7d4]{
-		width: 40%;
-		background-color: #fff;
-		opacity: 0.8;
-};
+.login uni-button[data-v-d08ef7d4] {
+	width: 40%;
+	background-color: #fff;
+	opacity: 0.8;
+}
+
+;

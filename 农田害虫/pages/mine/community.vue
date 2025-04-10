@@ -59,20 +59,32 @@ export default {
     this.initMenuState();
   },
   methods: {
+    /**
+     * 初始化菜单状态数组
+     * 根据文章数量创建对应长度的数组，初始值都为false
+     */
     initMenuState() {
       this.showMenu = this.articles.map(() => false);
     },
+
+    /**
+     * 跳转到文章详情页
+     * @param {number} articleId - 文章ID
+     */
     goToArticleDetail(articleId) {
       uni.navigateTo({
         url: `/pages/community/articleDetail?id=${articleId}`
       });
     },
+
+    /**
+     * 切换指定文章的菜单显示状态
+     * @param {number} index - 文章在数组中的索引
+     */
     toggleMenu(index) {
-      console.log(index);
       const newMenuState = this.articles.map((_, i) => false);
       newMenuState[index] = !this.showMenu[index];
       this.showMenu = newMenuState;
-      console.log('菜单状态：', this.showMenu);
 
       if (this.showMenu[index]) {
         this.autoCloseTimer = setTimeout(() => {
@@ -82,42 +94,78 @@ export default {
         clearTimeout(this.autoCloseTimer);
       }
     },
+
+    /**
+     * 关闭所有文章的菜单
+     */
     closeAllMenus() {
       this.showMenu = this.showMenu.map(() => false);
       clearTimeout(this.autoCloseTimer);
     },
+
+    /**
+     * 显示删除确认弹窗
+     * @param {number} articleId - 要删除的文章ID
+     * @param {number} index - 文章在数组中的索引
+     */
     showDeleteConfirm(articleId, index) {
       this.deleteArticleId = articleId;
       this.deleteArticleIndex = index;
-      this.showMenu[index] = false;
+      this.closeAllMenus();
       this.$refs.deletePopup.open();
     },
-    confirmDelete() {
+
+    /**
+     * 确认删除文章
+     * 调用删除API，根据返回结果处理删除逻辑
+     */
+    async confirmDelete() {
       try {
-        setTimeout(() => {
+        const res = await deleteArticle(this.deleteArticleId);
+        if (res.code === 200) {
           this.articles = this.articles.filter(article => article.id !== this.deleteArticleId);
           uni.showToast({
             title: '删除成功',
             icon: 'success'
           });
-        }, 500);
+        } else {
+          uni.showToast({
+            title: res.msg || '删除失败',
+            icon: 'none'
+          });
+        }
       } catch (error) {
+        console.error('删除失败:', error);
         uni.showToast({
-          title: '删除失败',
+          title: error.msg || '删除失败',
           icon: 'none'
         });
       }
     },
+
+    /**
+     * 取消删除操作
+     * 重置删除相关的状态
+     */
     cancelDelete() {
       this.deleteArticleId = null;
       this.deleteArticleIndex = null;
     },
+
+    /**
+     * 编辑文章
+     * @param {number} articleId - 要编辑的文章ID
+     */
     editArticle(articleId) {
       uni.navigateTo({
         url: `/pages/community/editArticle?id=${articleId}`
       });
       this.closeAllMenus();
     },
+
+    /**
+     * 测试菜单切换功能
+     */
     testToggle() {
       this.toggleMenu(0);
     }

@@ -200,3 +200,9 @@ uni-button[data-v-05b0641b]::after {
   display: none !important;
   /* 禁用所有按钮的after效果 */
 }
+.edit-btn[data-v-05b0641b] {
+  color: #409eff;
+}
+.edit-btn[data-v-05b0641b]:active {
+  transform: scale(1.2);
+}

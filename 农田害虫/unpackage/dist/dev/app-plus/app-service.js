@@ -283,7 +283,7 @@ if (uni.restoreGlobal) {
     });
   };
   const resetPassword = async (data) => {
-    return request.put("/system/user/profile/updatePwd", data);
+    return request.post("/system/forget/resetPwd", data);
   };
   const sendCodeRegister = async (data) => {
     return request.post("/captchaImage", data);
@@ -1817,7 +1817,7 @@ This will fail in production.`);
         } catch (error) {
           formatAppLog("error", "at pages/login/login.vue:108", "登录失败:", error);
           uni.showToast({
-            title: "登录失败，请检查网络",
+            title: error.msg,
             icon: "none"
           });
         } finally {
@@ -1900,6 +1900,7 @@ This will fail in production.`);
         email: "",
         verificationCode: "",
         isSendingCode: false,
+        isSending: false,
         countdown: 60,
         timer: null,
         uuid: ""
@@ -1916,32 +1917,46 @@ This will fail in production.`);
         if (!this.isEmailValid) {
           uni.showToast({
             title: "请输入正确的邮箱格式",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.emailInput.focus();
           return;
         }
-        const res = await sendCodeRegister({ email: this.email });
-        if (res.code === 200) {
-          this.isSendingCode = true;
-          this.timer = setInterval(() => {
-            if (this.countdown > 0) {
-              this.countdown--;
-            } else {
-              clearInterval(this.timer);
-              this.isSendingCode = false;
-              this.countdown = 60;
-            }
-          }, 1e3);
-          this.uuid = res.uuid;
+        try {
+          this.isSending = true;
+          const res = await sendCodeRegister({ email: this.email });
+          this.isSending = false;
+          if (res.code === 200) {
+            this.isSendingCode = true;
+            this.timer = setInterval(() => {
+              if (this.countdown > 0) {
+                this.countdown--;
+              } else {
+                clearInterval(this.timer);
+                this.isSendingCode = false;
+                this.countdown = 60;
+              }
+            }, 1e3);
+            this.uuid = res.uuid;
+            uni.showToast({
+              title: "验证码已发送到您的邮箱",
+              icon: "success",
+              duration: 2e3
+            });
+          } else {
+            uni.showToast({
+              title: res.msg || "发送验证码失败",
+              icon: "none",
+              duration: 2e3
+            });
+          }
+        } catch (error) {
+          this.isSending = false;
           uni.showToast({
-            title: "发送验证码成功",
-            icon: "success"
-          });
-        } else {
-          uni.showToast({
-            title: res.msg,
-            icon: "none"
+            title: error.msg,
+            icon: "none",
+            duration: 2e3
           });
         }
       },
@@ -1950,7 +1965,8 @@ This will fail in production.`);
         if (this.account.trim() === "") {
           uni.showToast({
             title: "请输入账号",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.accountInput.focus();
           return;
@@ -1958,7 +1974,17 @@ This will fail in production.`);
         if (this.password.trim() === "") {
           uni.showToast({
             title: "请输入密码",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
+          });
+          this.$refs.passwordInput.focus();
+          return;
+        }
+        if (this.password.length < 5 || this.password.length > 12) {
+          uni.showToast({
+            title: "密码长度必须在5-12位之间",
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.passwordInput.focus();
           return;
@@ -1966,7 +1992,8 @@ This will fail in production.`);
         if (this.confirmPassword.trim() === "") {
           uni.showToast({
             title: "请再次输入密码",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.confirmPasswordInput.focus();
           return;
@@ -1974,7 +2001,8 @@ This will fail in production.`);
         if (this.password !== this.confirmPassword) {
           uni.showToast({
             title: "两次输入的密码不一致",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.confirmPasswordInput.focus();
           return;
@@ -1982,7 +2010,8 @@ This will fail in production.`);
         if (!emailRegex.test(this.email)) {
           uni.showToast({
             title: "请输入正确的邮箱格式",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.emailInput.focus();
           return;
@@ -1990,7 +2019,8 @@ This will fail in production.`);
         if (this.verificationCode.trim() === "") {
           uni.showToast({
             title: "请输入验证码",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.verificationCodeInput.focus();
           return;
@@ -2005,32 +2035,45 @@ This will fail in production.`);
           code: this.verificationCode,
           uuid: this.uuid
         };
-        const resCode = await verifyCaptcha(codeData);
-        if (resCode.code === 200) {
-          const res = await registerUser(data);
-          if (res.code === 200) {
-            uni.showToast({
-              title: "注册成功",
-              icon: "success"
-            });
-            this.account = "";
-            this.newPassword = "";
-            this.confirmPassword = "";
-            this.email = "";
-            this.verificationCode = "";
-            uni.navigateTo({
-              url: "/pages/login/login"
-            });
+        try {
+          const resCode = await verifyCaptcha(codeData);
+          if (resCode.code === 200) {
+            const res = await registerUser(data);
+            if (res.code === 200) {
+              uni.showToast({
+                title: "注册成功",
+                icon: "success",
+                duration: 2e3
+              });
+              this.account = "";
+              this.password = "";
+              this.confirmPassword = "";
+              this.email = "";
+              this.verificationCode = "";
+              setTimeout(() => {
+                uni.navigateTo({
+                  url: "/pages/login/login"
+                });
+              }, 1500);
+            } else {
+              uni.showToast({
+                title: res.msg || "注册失败，请重试",
+                icon: "none",
+                duration: 2e3
+              });
+            }
           } else {
             uni.showToast({
-              title: res.msg,
-              icon: "none"
+              title: resCode.msg || "验证码错误",
+              icon: "none",
+              duration: 2e3
             });
           }
-        } else {
+        } catch (error) {
           uni.showToast({
-            title: "验证码错误",
-            icon: "none"
+            title: error.msg,
+            icon: "none",
+            duration: 2e3
           });
         }
       }
@@ -2151,12 +2194,12 @@ This will fail in production.`);
             vue.createElementVNode(
               "text",
               {
-                class: "send",
-                onClick: _cache[5] || (_cache[5] = (...args) => $options.sendVerificationCode && $options.sendVerificationCode(...args))
+                class: vue.normalizeClass(["send", { "disabled": $data.isSendingCode || $data.isSending }]),
+                onClick: _cache[5] || (_cache[5] = ($event) => !$data.isSendingCode && !$data.isSending && $options.sendVerificationCode())
               },
-              vue.toDisplayString($data.isSendingCode ? `${$data.countdown}s 后重试` : "发 送"),
-              1
-              /* TEXT */
+              vue.toDisplayString($data.isSending ? "发送中..." : $data.isSendingCode ? `${$data.countdown}s` : "发 送"),
+              3
+              /* TEXT, CLASS */
             )
           ])
         ]),
@@ -2177,8 +2220,10 @@ This will fail in production.`);
         email: "",
         verificationCode: "",
         isSendingCode: false,
+        isSending: false,
         countdown: 60,
-        timer: null
+        timer: null,
+        uuid: ""
       };
     },
     computed: {
@@ -2193,31 +2238,46 @@ This will fail in production.`);
         if (!this.isEmailValid) {
           uni.showToast({
             title: "请输入正确的邮箱格式",
-            icon: "none"
+            icon: "none",
+            duration: 2e3
           });
           this.$refs.emailInput.focus();
           return;
         }
-        const res = await sendCodeRegister(this.email);
-        if (res.code === 200 && res.data) {
-          this.isSendingCode = true;
-          this.timer = setInterval(() => {
-            if (this.countdown > 0) {
-              this.countdown--;
-            } else {
-              clearInterval(this.timer);
-              this.isSendingCode = false;
-              this.countdown = 60;
-            }
-          }, 1e3);
+        try {
+          this.isSending = true;
+          const res = await sendCodeRegister({ email: this.email });
+          this.isSending = false;
+          if (res.code === 200) {
+            this.uuid = res.uuid;
+            this.isSendingCode = true;
+            this.timer = setInterval(() => {
+              if (this.countdown > 0) {
+                this.countdown--;
+              } else {
+                clearInterval(this.timer);
+                this.isSendingCode = false;
+                this.countdown = 60;
+              }
+            }, 1e3);
+            uni.showToast({
+              title: "验证码已发送到您的邮箱",
+              icon: "success",
+              duration: 2e3
+            });
+          } else {
+            uni.showToast({
+              title: res.msg || "发送验证码失败",
+              icon: "none",
+              duration: 2e3
+            });
+          }
+        } catch (error) {
+          this.isSending = false;
           uni.showToast({
-            title: "发送验证码成功",
-            icon: "success"
-          });
-        } else {
-          uni.showToast({
-            title: res.msg,
-            icon: "none"
+            title: error.msg,
+            icon: "none",
+            duration: 2e3
           });
         }
       },
@@ -2274,28 +2334,41 @@ This will fail in production.`);
         }
         const data = {
           username: this.account,
-          password: this.newPassword,
+          newPassword: this.newPassword,
           email: this.email,
-          code: this.verificationCode
+          code: this.verificationCode,
+          uuid: this.uuid
         };
-        const res = resetPassword(data);
-        if (res.code === 200 && res.data) {
+        try {
+          const res = await resetPassword(data);
+          if (res.code === 200) {
+            uni.showToast({
+              title: "重置密码成功",
+              icon: "success",
+              duration: 2e3
+            });
+            this.account = "";
+            this.newPassword = "";
+            this.confirmPassword = "";
+            this.email = "";
+            this.verificationCode = "";
+            setTimeout(() => {
+              uni.navigateTo({
+                url: "/pages/login/login"
+              });
+            }, 2e3);
+          } else {
+            uni.showToast({
+              title: res.msg || "重置密码失败，请重试",
+              icon: "none",
+              duration: 2e3
+            });
+          }
+        } catch (error) {
           uni.showToast({
-            title: "重置密码成功",
-            icon: "success"
-          });
-          this.account = "";
-          this.newPassword = "";
-          this.confirmPassword = "";
-          this.email = "";
-          this.verificationCode = "";
-          uni.switchTab({
-            url: "/pages/login/login"
-          });
-        } else {
-          uni.showToast({
-            title: res.msg,
-            icon: "none"
+            title: error.msg,
+            icon: "none",
+            duration: 2e3
           });
         }
       }
@@ -2413,12 +2486,12 @@ This will fail in production.`);
             vue.createElementVNode(
               "text",
               {
-                class: "send",
-                onClick: _cache[5] || (_cache[5] = (...args) => $options.sendVerificationCode && $options.sendVerificationCode(...args))
+                class: vue.normalizeClass(["send", { "disabled": $data.isSendingCode || $data.isSending }]),
+                onClick: _cache[5] || (_cache[5] = ($event) => !$data.isSendingCode && !$data.isSending && $options.sendVerificationCode())
               },
-              vue.toDisplayString($data.isSendingCode ? `${$data.countdown}s 后重试` : "发 送"),
-              1
-              /* TEXT */
+              vue.toDisplayString($data.isSending ? "发送中..." : $data.isSendingCode ? `${$data.countdown}s` : "发 送"),
+              3
+              /* TEXT, CLASS */
             )
           ])
         ]),
@@ -3962,16 +4035,36 @@ This will fail in production.`);
         aiAvatar: "/static/logo.png",
         // AI 头像地址
         chatHistoryHeight: 0,
-        scrollTop: 9999,
-        // 初始化为一个大数值，确保首次显示在底部
-        textareaHeight: 40,
-        minTextareaHeight: 40,
+        scrollTop: 0,
+        scrollToView: "",
+        // 使用scrollIntoView来定位到特定元素
+        textareaHeight: 30,
+        // 默认高度
+        minTextareaHeight: 30,
         maxTextareaHeight: 120,
         lastQuestionTime: 0,
         throttleDelay: 3e3,
         // 3秒节流时间
         page: 1,
-        pageSize: 20
+        pageSize: 20,
+        chatBottom: 0,
+        // 聊天内容底部位置
+        isUserScrolling: false,
+        // 用户是否正在滚动
+        forceScroll: false,
+        // 是否强制滚动到底部
+        scrollTimer: null,
+        // 用于处理滚动状态
+        lastScrollTop: 0,
+        // 用于判断滚动方向
+        isScrolling: false,
+        // 新增滚动状态
+        isAdjustingHeight: false,
+        // 新增高度调整状态
+        debouncedScroll: null,
+        // 新增防抖函数
+        newMessageAdded: false
+        // 新增消息添加标志
       };
     },
     computed: {
@@ -3984,6 +4077,12 @@ This will fail in production.`);
     },
     onLoad() {
       this.setChatHistoryHeight();
+      this.$nextTick(() => {
+        setTimeout(() => {
+          this.forceScroll = true;
+          this.scrollToBottom();
+        }, 500);
+      });
       this.debouncedAdjustHeight = debounce$1(this.adjustTextareaHeight, 100);
     },
     onResize() {
@@ -3993,26 +4092,73 @@ This will fail in production.`);
     onShow() {
       this.setChatHistoryHeight();
       this.$nextTick(() => {
-        this.scrollToBottom();
+        setTimeout(() => {
+          this.forceScroll = true;
+          this.scrollToBottom();
+        }, 300);
       });
     },
-    // 监听键盘高度变化
+    // 修改监听逻辑，避免多次触发滚动
     watch: {
       chatHistory: {
-        handler() {
-          this.$nextTick(() => {
-            this.scrollToBottom();
-          });
+        handler(newVal, oldVal) {
+          if (!oldVal || newVal.length !== oldVal.length) {
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:144", "聊天历史变化，消息数量:", newVal.length);
+            if (!this.debouncedScroll) {
+              this.debouncedScroll = debounce$1(() => {
+                if (!this.isUserScrolling) {
+                  this.forceScroll = true;
+                  this.scrollToBottom();
+                }
+              }, 200);
+            }
+            this.debouncedScroll();
+          }
         },
         deep: true
+      },
+      // 监听问题变化，自动调整高度
+      question(newVal) {
+        if (!newVal || newVal.trim() === "") {
+          this.textareaHeight = this.minTextareaHeight;
+        } else {
+          this.adjustTextareaHeight();
+        }
       }
     },
     methods: {
       setChatHistoryHeight() {
-        const systemInfo = uni.getSystemInfoSync();
-        const inputContainerHeight = 70;
-        const padding = 40;
-        this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding;
+        try {
+          const systemInfo = uni.getSystemInfoSync();
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:177", "系统信息:", systemInfo);
+          const query = uni.createSelectorQuery().in(this);
+          query.select(".input-container").boundingClientRect((inputRect) => {
+            if (inputRect) {
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:183", "输入容器高度:", inputRect.height);
+              const inputContainerHeight = inputRect.height || 70;
+              const padding = 40;
+              const safetyMargin = 20;
+              this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding - safetyMargin;
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:192", "计算的聊天区域高度:", this.chatHistoryHeight);
+              this.$nextTick(() => {
+                setTimeout(() => {
+                  if (this.chatHistory.length > 0) {
+                    this.forceScroll = true;
+                    this.scrollToBottom();
+                  }
+                }, 100);
+              });
+            } else {
+              const inputContainerHeight = 70;
+              const padding = 30;
+              this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding;
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:208", "使用默认计算的聊天区域高度:", this.chatHistoryHeight);
+            }
+          }).exec();
+        } catch (e) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:212", "计算聊天区域高度出错:", e);
+          this.chatHistoryHeight = 500;
+        }
       },
       async askAI() {
         if (!this.canAskQuestion) {
@@ -4037,8 +4183,11 @@ This will fail in production.`);
           isUser: true,
           timestamp
         });
+        this.newMessageAdded = true;
+        this.forceScroll = true;
+        this.scrollToBottom();
         this.question = "";
-        this.adjustTextareaHeight();
+        this.textareaHeight = this.minTextareaHeight;
         try {
           const data = { question: userQuestion };
           const res = await getAi(data);
@@ -4049,24 +4198,60 @@ This will fail in production.`);
               isUser: false,
               timestamp: (/* @__PURE__ */ new Date()).toLocaleString()
             });
+            this.newMessageAdded = true;
+            this.forceScroll = true;
+            this.scrollToBottom();
           } else {
             throw new Error(res.msg || "服务器响应异常");
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:165", "AI回答出错:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:278", "AI回答出错:", error);
           this.chatHistory.push({
             text: "抱歉，我现在无法回答您的问题。请稍后再试。",
             isUser: false,
             timestamp: (/* @__PURE__ */ new Date()).toLocaleString()
           });
+          this.newMessageAdded = true;
           uni.showToast({
             title: error.message || "请求失败",
             icon: "none"
           });
+          this.forceScroll = true;
+          this.scrollToBottom();
         } finally {
           this.isLoading = false;
           this.lastQuestionTime = Date.now();
           this.saveLocalHistory();
+        }
+      },
+      scrollToBottom() {
+        formatAppLog("log", "at pages/instruction/ai-qa.vue:303", "执行scrollToBottom");
+        if (this.isScrolling) {
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:307", "滚动操作正在进行中，忽略重复调用");
+          return;
+        }
+        this.isScrolling = true;
+        if (this.forceScroll) {
+          this.forceScroll = false;
+          this.isUserScrolling = false;
+          setTimeout(() => {
+            this.$nextTick(() => {
+              this.scrollToView = "";
+              setTimeout(() => {
+                this.scrollToView = "message-end";
+                setTimeout(() => {
+                  this.scrollTop = 9999999;
+                  formatAppLog("log", "at pages/instruction/ai-qa.vue:335", "设置scrollTop为最大值:", this.scrollTop);
+                  setTimeout(() => {
+                    this.isScrolling = false;
+                  }, 300);
+                }, 300);
+              }, 100);
+            });
+          }, 200);
+        } else {
+          this.isScrolling = false;
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:347", "非强制滚动，用户可能正在浏览历史消息");
         }
       },
       async regenerateAnswer(index) {
@@ -4090,11 +4275,13 @@ This will fail in production.`);
               isUser: false,
               timestamp: (/* @__PURE__ */ new Date()).toLocaleString()
             });
+            this.forceScroll = true;
+            this.scrollToBottom();
           } else {
             throw new Error(res.msg || "服务器响应异常");
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:210", "重新生成回答出错:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:381", "重新生成回答出错:", error);
           uni.showToast({
             title: error.message || "重新生成失败",
             icon: "none"
@@ -4105,28 +4292,51 @@ This will fail in production.`);
           this.saveLocalHistory();
         }
       },
-      scrollToBottom() {
-        this.scrollTop = 999999;
-      },
       adjustTextareaHeight() {
-        setTimeout(() => {
-          const query = uni.createSelectorQuery().in(this);
-          query.select(".input-textarea").boundingClientRect((rect) => {
-            if (rect) {
-              const scrollHeight = rect.height;
-              this.textareaHeight = Math.min(
-                Math.max(scrollHeight, this.minTextareaHeight),
-                this.maxTextareaHeight
-              );
+        this.isAdjustingHeight = true;
+        if (!this.question || this.question.trim() === "") {
+          this.textareaHeight = this.minTextareaHeight;
+          this.isAdjustingHeight = false;
+          return;
+        }
+        const query = uni.createSelectorQuery().in(this);
+        query.select(".input-textarea").boundingClientRect((res) => {
+          if (res) {
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.style.position = "absolute";
+            tempTextarea.style.top = "-9999px";
+            tempTextarea.style.left = "-9999px";
+            tempTextarea.style.width = res.width + "px";
+            tempTextarea.style.fontSize = "28rpx";
+            tempTextarea.style.lineHeight = "1.5";
+            tempTextarea.style.padding = "10px";
+            tempTextarea.value = this.question;
+            document.body.appendChild(tempTextarea);
+            const scrollHeight = tempTextarea.scrollHeight;
+            document.body.removeChild(tempTextarea);
+            const oldHeight = this.textareaHeight;
+            this.textareaHeight = Math.min(
+              Math.max(scrollHeight, this.minTextareaHeight),
+              this.maxTextareaHeight
+            );
+            if (oldHeight !== this.textareaHeight && !this.isUserScrolling) {
+              this.$nextTick(() => {
+                setTimeout(() => {
+                  this.forceScroll = true;
+                  this.scrollToBottom();
+                }, 100);
+              });
             }
-          }).exec();
-        }, 0);
+            this.isAdjustingHeight = false;
+          }
+        }).exec();
       },
       handleEnterPress(e) {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          this.askAI();
+        if (e.shiftKey) {
+          return;
         }
+        e.preventDefault();
+        this.askAI();
       },
       async loadMoreHistory() {
         if (this.isLoadingMore)
@@ -4140,7 +4350,7 @@ This will fail in production.`);
             this.page++;
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:263", "加载历史记录失败:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:469", "加载历史记录失败:", error);
         } finally {
           this.isLoadingMore = false;
         }
@@ -4179,7 +4389,7 @@ This will fail in production.`);
         try {
           uni.setStorageSync("chatHistory", JSON.stringify(this.chatHistory));
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:302", "保存历史记录失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:508", "保存历史记录失败:", e);
         }
       },
       // 从本地存储加载聊天历史
@@ -4188,12 +4398,9 @@ This will fail in production.`);
           const history = uni.getStorageSync("chatHistory");
           if (history) {
             this.chatHistory = JSON.parse(history);
-            this.$nextTick(() => {
-              this.scrollToBottom();
-            });
           }
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:316", "加载历史记录失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:519", "加载历史记录失败:", e);
         }
       },
       // 分页加载本地历史记录
@@ -4206,9 +4413,42 @@ This will fail in production.`);
             return allHistory.slice(start, start + this.pageSize);
           }
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:329", "加载历史记录页失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:532", "加载历史记录页失败:", e);
         }
         return [];
+      },
+      handleScroll(e) {
+        if (this.isScrolling) {
+          return;
+        }
+        const scrollTop = e.detail.scrollTop;
+        let scrollHeight = 9999;
+        let clientHeight = 500;
+        try {
+          scrollHeight = e.detail.scrollHeight || 9999;
+          clientHeight = e.detail.scrollHeight - e.detail.deltaY || 500;
+        } catch (err) {
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:553", "获取滚动区域尺寸失败:", err);
+        }
+        this.lastScrollTop || 0;
+        this.lastScrollTop = scrollTop;
+        this.isUserScrolling = true;
+        if (this.scrollTimer)
+          clearTimeout(this.scrollTimer);
+        this.scrollTimer = setTimeout(() => {
+          const isAtBottom = scrollTop + clientHeight >= scrollHeight - 20;
+          if (isAtBottom) {
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:574", "滚动到底部，允许自动滚动");
+            this.isUserScrolling = false;
+            if (this.chatHistory.length > 0 && this.newMessageAdded) {
+              this.newMessageAdded = false;
+              this.forceScroll = true;
+              this.scrollToBottom();
+            }
+          } else {
+            this.isUserScrolling = true;
+          }
+        }, 300);
       }
     }
   };
@@ -4219,114 +4459,119 @@ This will fail in production.`);
         class: "chat-history",
         "scroll-y": "true",
         "scroll-top": $data.scrollTop,
+        "scroll-into-view": $data.scrollToView,
         style: vue.normalizeStyle({ height: $data.chatHistoryHeight + "px" }),
-        onScrolltoupper: _cache[0] || (_cache[0] = (...args) => $options.loadMoreHistory && $options.loadMoreHistory(...args))
+        onScroll: _cache[0] || (_cache[0] = (...args) => $options.handleScroll && $options.handleScroll(...args)),
+        onScrolltoupper: _cache[1] || (_cache[1] = (...args) => $options.loadMoreHistory && $options.loadMoreHistory(...args))
       }, [
-        vue.createCommentVNode(" 加载更多 "),
-        $data.chatHistory.length > 0 ? (vue.openBlock(), vue.createElementBlock(
-          "view",
-          {
-            key: 0,
-            class: vue.normalizeClass(["load-more", { loading: $data.isLoadingMore }])
-          },
-          [
-            vue.createElementVNode(
-              "text",
-              null,
-              vue.toDisplayString($data.isLoadingMore ? "加载中..." : "下拉加载更多"),
-              1
-              /* TEXT */
-            )
-          ],
-          2
-          /* CLASS */
-        )) : vue.createCommentVNode("v-if", true),
         vue.createCommentVNode(" 欢迎信息 "),
         $data.chatHistory.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
-          key: 1,
+          key: 0,
           class: "welcome-message"
         }, [
           vue.createElementVNode("text", null, "欢迎使用智能问答系统！在这里，您可以随时提出任何问题，我会尽力为您解答。")
-        ])) : (vue.openBlock(), vue.createElementBlock("view", {
-          key: 2,
-          style: { "margin": "0 15px" }
-        }, [
-          (vue.openBlock(true), vue.createElementBlock(
-            vue.Fragment,
-            null,
-            vue.renderList($data.chatHistory, (message, index) => {
-              return vue.openBlock(), vue.createElementBlock(
-                "view",
-                {
-                  class: vue.normalizeClass(["chat-message", { "user-message": message.isUser, "ai-message": !message.isUser }]),
-                  key: index
-                },
-                [
-                  vue.createElementVNode("view", { class: "avatar" }, [
-                    vue.createElementVNode("image", {
-                      src: message.isUser ? $data.userAvatar : $data.aiAvatar,
-                      mode: "aspectFit"
-                    }, null, 8, ["src"])
-                  ]),
-                  vue.createElementVNode("view", { class: "message-content" }, [
-                    vue.createElementVNode("view", { class: "message-text" }, [
-                      vue.createElementVNode(
-                        "text",
-                        null,
-                        vue.toDisplayString(message.text),
-                        1
-                        /* TEXT */
-                      )
+        ])) : (vue.openBlock(), vue.createElementBlock(
+          vue.Fragment,
+          { key: 1 },
+          [
+            vue.createCommentVNode(" 消息列表 "),
+            vue.createElementVNode("view", { class: "message-container" }, [
+              vue.createCommentVNode(" 加载更多提示 "),
+              $data.chatHistory.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "load-more-tip"
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  null,
+                  vue.toDisplayString($data.isLoadingMore ? "加载中..." : "下拉加载更多"),
+                  1
+                  /* TEXT */
+                )
+              ])) : vue.createCommentVNode("v-if", true),
+              vue.createCommentVNode(" 消息列表 "),
+              (vue.openBlock(true), vue.createElementBlock(
+                vue.Fragment,
+                null,
+                vue.renderList($data.chatHistory, (message, index) => {
+                  return vue.openBlock(), vue.createElementBlock("view", {
+                    key: index,
+                    id: "msg-" + index,
+                    class: vue.normalizeClass(["chat-message", { "user-message": message.isUser, "ai-message": !message.isUser }])
+                  }, [
+                    vue.createCommentVNode(" 头像 "),
+                    vue.createElementVNode("view", { class: "avatar" }, [
+                      vue.createElementVNode("image", {
+                        src: message.isUser ? $data.userAvatar : $data.aiAvatar,
+                        mode: "aspectFit"
+                      }, null, 8, ["src"])
                     ]),
-                    vue.createElementVNode("view", { class: "message-meta" }, [
-                      vue.createElementVNode(
-                        "text",
-                        { class: "timestamp" },
-                        vue.toDisplayString($options.formatTimestamp(message.timestamp)),
-                        1
-                        /* TEXT */
-                      ),
-                      !message.isUser ? (vue.openBlock(), vue.createElementBlock("view", {
-                        key: 0,
-                        class: "action-buttons"
-                      }, [
-                        vue.createElementVNode("button", {
-                          onClick: ($event) => $options.copyToClipboard(message.text),
-                          class: "action-button"
-                        }, "复制", 8, ["onClick"]),
-                        index === $data.chatHistory.length - 1 ? (vue.openBlock(), vue.createElementBlock("button", {
+                    vue.createCommentVNode(" 消息内容 "),
+                    vue.createElementVNode("view", { class: "message-content" }, [
+                      vue.createElementVNode("view", { class: "message-text" }, [
+                        vue.createElementVNode(
+                          "text",
+                          null,
+                          vue.toDisplayString(message.text),
+                          1
+                          /* TEXT */
+                        )
+                      ]),
+                      vue.createElementVNode("view", { class: "message-meta" }, [
+                        vue.createElementVNode(
+                          "text",
+                          { class: "timestamp" },
+                          vue.toDisplayString($options.formatTimestamp(message.timestamp)),
+                          1
+                          /* TEXT */
+                        ),
+                        !message.isUser ? (vue.openBlock(), vue.createElementBlock("view", {
                           key: 0,
-                          onClick: ($event) => $options.regenerateAnswer(index),
-                          class: "action-button"
-                        }, "重新生成", 8, ["onClick"])) : vue.createCommentVNode("v-if", true)
-                      ])) : vue.createCommentVNode("v-if", true)
+                          class: "action-buttons"
+                        }, [
+                          vue.createElementVNode("button", {
+                            onClick: ($event) => $options.copyToClipboard(message.text),
+                            class: "action-button"
+                          }, "复制", 8, ["onClick"]),
+                          index === $data.chatHistory.length - 1 ? (vue.openBlock(), vue.createElementBlock("button", {
+                            key: 0,
+                            onClick: ($event) => $options.regenerateAnswer(index),
+                            class: "action-button"
+                          }, "重新生成", 8, ["onClick"])) : vue.createCommentVNode("v-if", true)
+                        ])) : vue.createCommentVNode("v-if", true)
+                      ])
                     ])
-                  ])
-                ],
-                2
-                /* CLASS */
-              );
-            }),
-            128
-            /* KEYED_FRAGMENT */
-          ))
-        ]))
-      ], 44, ["scroll-top"]),
+                  ], 10, ["id"]);
+                }),
+                128
+                /* KEYED_FRAGMENT */
+              )),
+              vue.createCommentVNode(" 底部占位，确保滚动空间充足 "),
+              vue.createElementVNode("view", {
+                class: "bottom-spacer",
+                id: "message-end"
+              })
+            ])
+          ],
+          2112
+          /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
+        ))
+      ], 44, ["scroll-top", "scroll-into-view"]),
       vue.createCommentVNode(" 输入区域 "),
       vue.createElementVNode("view", { class: "input-container" }, [
         vue.withDirectives(vue.createElementVNode("textarea", {
-          "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.question = $event),
+          "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.question = $event),
           class: "input-textarea",
           placeholder: "请输入你的问题",
           disabled: $data.isLoading,
-          onKeypress: _cache[2] || (_cache[2] = vue.withKeys(vue.withModifiers((...args) => $options.handleEnterPress && $options.handleEnterPress(...args), ["prevent"]), ["enter"])),
+          onKeypress: _cache[3] || (_cache[3] = vue.withKeys(vue.withModifiers((...args) => $options.handleEnterPress && $options.handleEnterPress(...args), ["prevent"]), ["enter"])),
           style: vue.normalizeStyle({ height: $data.textareaHeight + "px" }),
-          onInput: _cache[3] || (_cache[3] = (...args) => $options.adjustTextareaHeight && $options.adjustTextareaHeight(...args))
+          onInput: _cache[4] || (_cache[4] = (...args) => $options.adjustTextareaHeight && $options.adjustTextareaHeight(...args))
         }, null, 44, ["disabled"]), [
           [vue.vModelText, $data.question]
         ]),
         vue.createElementVNode("button", {
-          onClick: _cache[4] || (_cache[4] = (...args) => $options.askAI && $options.askAI(...args)),
+          onClick: _cache[5] || (_cache[5] = (...args) => $options.askAI && $options.askAI(...args)),
           class: "ask-button",
           disabled: $data.isLoading || !$data.question.trim()
         }, [
@@ -4816,15 +5061,16 @@ This will fail in production.`);
   }
   const PagesInstructionArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$9], ["__scopeId", "data-v-103a729d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/article_detail.vue"]]);
   const addArticle = async (data) => {
-    return request.post("/posts/posts", data, {
+    return request.post("/blog/blog", data, {
       showLoading: true,
       loadingText: "发布中..."
     });
   };
+  const deleteArticle = async (postId) => {
+    return request.delete(`/posts/posts/${postId}`);
+  };
   const getArticleList = async () => {
-    return request.get("/posts/posts/list", null, {
-      cache: true
-    });
+    return request.get("/posts/posts/list");
   };
   const getArticleDetail = async (postId) => {
     return request.get(`/posts/posts/${postId}`);
@@ -4838,17 +5084,23 @@ This will fail in production.`);
     },
     data() {
       return {
-        articles: []
+        articles: [],
+        isRefreshing: false
       };
     },
     async onLoad() {
       await this.fetchArticleList();
     },
     methods: {
+      async onRefresh() {
+        this.isRefreshing = true;
+        await this.fetchArticleList();
+        this.isRefreshing = false;
+      },
       async fetchArticleList() {
         try {
           const res = await getArticleList();
-          formatAppLog("log", "at pages/community/community.vue:48", res);
+          formatAppLog("log", "at pages/community/community.vue:56", res);
           if (res.code === 200) {
             this.articles = res.rows.map((item) => ({
               id: item.id,
@@ -4860,7 +5112,7 @@ This will fail in production.`);
               collects: item.collects || 0,
               postId: item.postId
             }));
-            formatAppLog("log", "at pages/community/community.vue:60", this.articles);
+            formatAppLog("log", "at pages/community/community.vue:68", this.articles);
           } else {
             uni.showToast({
               title: "获取文章列表失败",
@@ -4868,7 +5120,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/community.vue:68", "获取文章列表失败:", error);
+          formatAppLog("error", "at pages/community/community.vue:76", "获取文章列表失败:", error);
           uni.showToast({
             title: "获取文章列表失败",
             icon: "error"
@@ -4876,7 +5128,7 @@ This will fail in production.`);
         }
       },
       goToArticleDetail(postId) {
-        formatAppLog("log", "at pages/community/community.vue:76", postId);
+        formatAppLog("log", "at pages/community/community.vue:84", postId);
         uni.navigateTo({
           url: `/pages/community/articleDetail?id=${postId}`
         });
@@ -4892,7 +5144,13 @@ This will fail in production.`);
     const _component_NavBar = vue.resolveComponent("NavBar");
     return vue.openBlock(), vue.createElementBlock("view", null, [
       vue.createVNode(_component_NavBar, { "nav-title": "社区" }),
-      vue.createElementVNode("view", { class: "container" }, [
+      vue.createElementVNode("scroll-view", {
+        class: "container",
+        "scroll-y": "true",
+        "refresher-enabled": "true",
+        "refresher-triggered": $data.isRefreshing,
+        onRefresherrefresh: _cache[1] || (_cache[1] = (...args) => $options.onRefresh && $options.onRefresh(...args))
+      }, [
         vue.createCommentVNode(" 文章列表 "),
         vue.createElementVNode("view", { class: "article-list" }, [
           (vue.openBlock(true), vue.createElementBlock(
@@ -4960,7 +5218,7 @@ This will fail in production.`);
         }, [
           vue.createElementVNode("i", { class: "iconfont icon-yongyan" })
         ])
-      ])
+      ], 40, ["refresher-triggered"])
     ]);
   }
   const PagesCommunityCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-a6ef5318"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/community.vue"]]);
@@ -4977,16 +5235,18 @@ This will fail in production.`);
           comments: []
         },
         showCommentBox: false,
-        newComment: ""
+        newComment: "",
+        isEditing: false,
+        editorCtx: null
       };
     },
     async onLoad(options) {
-      formatAppLog("log", "at pages/community/articleDetail.vue:72", options);
+      formatAppLog("log", "at pages/community/articleDetail.vue:79", options);
       if (options.id) {
         this.postId = options.id;
         const res = await getArticleDetail(this.postId);
-        formatAppLog("log", "at pages/community/articleDetail.vue:77", "我要获取信息了");
-        formatAppLog("log", "at pages/community/articleDetail.vue:78", res);
+        formatAppLog("log", "at pages/community/articleDetail.vue:84", "我要获取信息了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:85", res);
       } else {
         uni.showToast({
           title: "文章ID不存在",
@@ -5005,10 +5265,10 @@ This will fail in production.`);
       },
       async showCommentInput() {
         this.showCommentBox = true;
-        formatAppLog("log", "at pages/community/articleDetail.vue:99", "我要获取评论了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:106", "我要获取评论了");
         const res = await getCommentList(this.postId);
-        formatAppLog("log", "at pages/community/articleDetail.vue:101", "我要获取评论了");
-        formatAppLog("log", "at pages/community/articleDetail.vue:102", res.data);
+        formatAppLog("log", "at pages/community/articleDetail.vue:108", "我要获取评论了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:109", res.data);
       },
       submitComment() {
         if (this.newComment.trim()) {
@@ -5019,6 +5279,12 @@ This will fail in production.`);
       },
       toggleCollect() {
         this.article.isCollected = !this.article.isCollected;
+      },
+      // 编辑文章
+      editArticle() {
+        uni.navigateTo({
+          url: `/pages/community/articlePublish?id=${this.postId}&mode=edit`
+        });
       }
     }
   };
@@ -5037,13 +5303,10 @@ This will fail in production.`);
           vue.createElementVNode("text", { class: "read-count" }, "阅读 1.2k"),
           vue.createElementVNode("text", { class: "publish-time" }, "2023-08-18")
         ]),
-        vue.createElementVNode(
-          "view",
-          { class: "article-body" },
-          vue.toDisplayString($data.article.content),
-          1
-          /* TEXT */
-        ),
+        vue.createElementVNode("div", {
+          class: "article-body",
+          innerHTML: $data.article.content
+        }, null, 8, ["innerHTML"]),
         vue.createCommentVNode(" 互动按钮组 "),
         vue.createElementVNode("view", { class: "interaction-buttons" }, [
           vue.createElementVNode(
@@ -5087,7 +5350,14 @@ This will fail in production.`);
             ],
             6
             /* CLASS, STYLE */
-          )
+          ),
+          vue.createCommentVNode(" 编辑按钮 "),
+          vue.createElementVNode("button", {
+            class: "action-btn edit-btn",
+            onClick: _cache[3] || (_cache[3] = (...args) => $options.editArticle && $options.editArticle(...args))
+          }, [
+            vue.createElementVNode("i", { class: "iconfont icon-bianji" })
+          ])
         ])
       ]),
       vue.createCommentVNode(" 评论输入 "),
@@ -5098,7 +5368,7 @@ This will fail in production.`);
         vue.withDirectives(vue.createElementVNode(
           "input",
           {
-            "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newComment = $event),
+            "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $data.newComment = $event),
             placeholder: "留下你的宝贵评论...",
             class: "comment-input",
             "placeholder-class": "input-placeholder"
@@ -5111,7 +5381,7 @@ This will fail in production.`);
         ]),
         vue.createElementVNode("text", {
           class: "submit-btn",
-          onClick: _cache[4] || (_cache[4] = (...args) => $options.submitComment && $options.submitComment(...args))
+          onClick: _cache[5] || (_cache[5] = (...args) => $options.submitComment && $options.submitComment(...args))
         }, "发布")
       ])) : vue.createCommentVNode("v-if", true),
       vue.createCommentVNode(" 评论列表 "),
@@ -5166,6 +5436,54 @@ This will fail in production.`);
     ]);
   }
   const PagesCommunityArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-05b0641b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articleDetail.vue"]]);
+  const uploadImage = (file) => {
+    return new Promise((resolve, reject) => {
+      const token = uni.getStorageSync("token");
+      uni.uploadFile({
+        url: "http://123.249.36.252:8082/common/upload",
+        filePath: file.path,
+        name: "file",
+        header: {
+          "Authorization": token
+        },
+        success: (uploadFileRes) => {
+          const result = JSON.parse(uploadFileRes.data);
+          resolve(result);
+        },
+        fail: (error) => {
+          reject(error);
+        }
+      });
+    });
+  };
+  const uploadAvatar = (file) => {
+    return new Promise((resolve, reject) => {
+      const token = uni.getStorageSync("token");
+      formatAppLog("log", "at api/commen.js:29", "准备上传文件:", file);
+      uni.uploadFile({
+        url: "http://123.249.36.252:8082/system/user/profile/avatar",
+        filePath: file.path,
+        name: "avatarfile",
+        header: {
+          "Authorization": token
+        },
+        success: (uploadFileRes) => {
+          try {
+            formatAppLog("log", "at api/commen.js:74", "上传响应:", uploadFileRes);
+            const result = JSON.parse(uploadFileRes.data);
+            resolve(result);
+          } catch (e) {
+            formatAppLog("error", "at api/commen.js:78", "解析上传响应失败:", e);
+            reject(e);
+          }
+        },
+        fail: (error) => {
+          formatAppLog("error", "at api/commen.js:83", "上传请求失败:", error);
+          reject(error);
+        }
+      });
+    });
+  };
   const _sfc_main$7 = {
     data() {
       return {
@@ -5225,7 +5543,7 @@ This will fail in production.`);
       insertDivider() {
         this.editorCtx.insertDivider({
           success: function() {
-            formatAppLog("log", "at pages/community/articlePublish.vue:216", "insert divider success");
+            formatAppLog("log", "at pages/community/articlePublish.vue:217", "insert divider success");
           }
         });
       },
@@ -5238,7 +5556,7 @@ This will fail in production.`);
             if (res.confirm) {
               this.editorCtx.clear({
                 success: function(res2) {
-                  formatAppLog("log", "at pages/community/articlePublish.vue:229", "clear success");
+                  formatAppLog("log", "at pages/community/articlePublish.vue:230", "clear success");
                 }
               });
             }
@@ -5258,16 +5576,57 @@ This will fail in production.`);
         });
       },
       // 选择并插入图片到编辑器
-      insertImage() {
+      async insertImage() {
         uni.chooseImage({
           count: 1,
-          success: (res) => {
-            this.editorCtx.insertImage({
-              src: res.tempFilePaths[0],
-              alt: "图像",
-              success: function() {
-                formatAppLog("log", "at pages/community/articlePublish.vue:257", "insert image success");
+          success: async (res) => {
+            formatAppLog("log", "at pages/community/articlePublish.vue:254", "选择的图片:", res);
+            uni.showLoading({
+              title: "图片上传中...",
+              mask: true
+            });
+            try {
+              const uploadRes = await uploadImage(res.tempFiles[0]);
+              formatAppLog("log", "at pages/community/articlePublish.vue:265", "上传结果:", uploadRes);
+              if (uploadRes.code === 200) {
+                this.editorCtx.insertImage({
+                  src: uploadRes.url,
+                  // 注意这里使用 uploadRes.data 而不是 uploadRes.url
+                  alt: "图像",
+                  success: () => {
+                    formatAppLog("log", "at pages/community/articlePublish.vue:273", "图片插入成功");
+                    uni.hideLoading();
+                    uni.showToast({
+                      title: "图片上传成功",
+                      icon: "success"
+                    });
+                  },
+                  fail: (err) => {
+                    formatAppLog("error", "at pages/community/articlePublish.vue:281", "图片插入失败:", err);
+                    uni.hideLoading();
+                    uni.showToast({
+                      title: "图片插入失败",
+                      icon: "none"
+                    });
+                  }
+                });
+              } else {
+                throw new Error(uploadRes.msg || "上传失败");
               }
+            } catch (error) {
+              formatAppLog("error", "at pages/community/articlePublish.vue:293", "上传图片失败:", error);
+              uni.hideLoading();
+              uni.showToast({
+                title: error.message || "图片上传失败",
+                icon: "none"
+              });
+            }
+          },
+          fail: (err) => {
+            formatAppLog("error", "at pages/community/articlePublish.vue:302", "选择图片失败:", err);
+            uni.showToast({
+              title: "选择图片失败",
+              icon: "none"
             });
           }
         });
@@ -5276,7 +5635,7 @@ This will fail in production.`);
       async handleSubmit() {
         this.editorCtx.getContents({
           success: async (res) => {
-            formatAppLog("log", "at pages/community/articlePublish.vue:268", "提交内容:", res.html);
+            formatAppLog("log", "at pages/community/articlePublish.vue:315", "提交内容:", res.html);
             this.content = res.html;
             const data = {
               collect: "",
@@ -5287,8 +5646,8 @@ This will fail in production.`);
               collects: 0,
               categoryId: 0
             };
-            formatAppLog("log", "at pages/community/articlePublish.vue:280", data);
-            formatAppLog("log", "at pages/community/articlePublish.vue:281", typeof data.content);
+            formatAppLog("log", "at pages/community/articlePublish.vue:327", data);
+            formatAppLog("log", "at pages/community/articlePublish.vue:328", typeof data.content);
             const resApi = await addArticle(data);
             if (resApi.code === 200) {
               uni.showToast({
@@ -5296,7 +5655,7 @@ This will fail in production.`);
                 icon: "success"
               });
               setTimeout(() => {
-                uni.redirectTo({
+                uni.switchTab({
                   url: "/pages/community/community"
                 });
               }, 1500);
@@ -5703,20 +6062,52 @@ This will fail in production.`);
     ]);
   }
   const PagesCommunityArticlePublish = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6], ["__scopeId", "data-v-bea5ef3b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articlePublish.vue"]]);
+  const getUserInfo = async () => {
+    return request.get("/system/user/profile");
+  };
+  const updatePassword = async (data) => {
+    return request.put("/system/user/profile/updatePwd", data);
+  };
+  const getMyCollectList = async (userId) => {
+    return request.get(`/blog/blog/collect/${userId}`);
+  };
   const _sfc_main$6 = {
     components: {
       NavBar
     },
     created() {
+      this.isUploading = false;
+      this.lastAvatarTimestamp = 0;
       this.avatarCroppedHandler = (url) => {
-        formatAppLog("log", "at pages/mine/mine.vue:45", "收到裁剪后的头像:", url);
+        const currentTimestamp = Date.now();
+        const lastStoredTimestamp = uni.getStorageSync("avatar_crop_timestamp") || 0;
+        if (currentTimestamp - this.lastAvatarTimestamp < 1e3 || currentTimestamp - lastStoredTimestamp < 1e3) {
+          formatAppLog(
+            "log",
+            "at pages/mine/mine.vue:59",
+            "事件太频繁，忽略此次调用",
+            currentTimestamp - this.lastAvatarTimestamp,
+            currentTimestamp - lastStoredTimestamp
+          );
+          return;
+        }
+        this.lastAvatarTimestamp = currentTimestamp;
+        if (this.isUploading) {
+          formatAppLog("log", "at pages/mine/mine.vue:69", "上传已在进行中，忽略重复请求");
+          return;
+        }
         this.avatarUrl = url;
-        uni.showToast({
-          title: "头像更新成功",
-          icon: "success"
-        });
+        this.uploadAvatarToServer(url);
       };
       uni.$on("avatarCropped", this.avatarCroppedHandler);
+    },
+    // 获取个人信息
+    async onLoad() {
+      const res = await getUserInfo();
+      formatAppLog("log", "at pages/mine/mine.vue:85", res);
+      this.username = res.data.nickName;
+      this.email = res.data.email;
+      this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar || "/static/1.png";
     },
     beforeDestroy() {
       uni.$off("avatarCropped", this.avatarCroppedHandler);
@@ -5724,12 +6115,14 @@ This will fail in production.`);
     data() {
       return {
         // 可以在这里存储用户信息，后续可以从接口获取
-        userInfo: {
-          username: "张三",
-          email: "zhangsan@example.com"
-        },
-        avatarUrl: "/static/1.png"
+        username: "张三",
+        email: "zhangsan@example.com",
+        avatarUrl: "/static/1.png",
         // 存储头像的 URL
+        isUploading: false,
+        // 上传状态标记
+        lastAvatarTimestamp: 0
+        // 上次头像更新时间戳
       };
     },
     methods: {
@@ -5745,7 +6138,7 @@ This will fail in production.`);
             }
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:81", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:116", res.errMsg);
           }
         });
       },
@@ -5755,27 +6148,156 @@ This will fail in production.`);
           urls: [this.avatarUrl]
         });
       },
+      // base64转换为类似uni.chooseImage返回的tempFile对象
+      async base64ToTempFileObject(base64Data) {
+        try {
+          uni.showLoading({
+            title: "处理中...",
+            mask: true
+          });
+          try {
+            const tempFilePath = `${uni.env.USER_DATA_PATH}/temp_${Date.now()}.png`;
+            const base64Content = base64Data.split(",")[1];
+            await new Promise((resolve, reject) => {
+              uni.getFileSystemManager().writeFile({
+                filePath: tempFilePath,
+                data: base64Content,
+                encoding: "base64",
+                success: resolve,
+                fail: reject
+              });
+            });
+            const fileInfo = await new Promise((resolve, reject) => {
+              uni.getFileInfo({
+                filePath: tempFilePath,
+                success: resolve,
+                fail: reject
+              });
+            });
+            const tempFile = {
+              path: tempFilePath,
+              size: fileInfo.size,
+              type: "image/png",
+              name: tempFilePath.split("/").pop()
+            };
+            uni.hideLoading();
+            return tempFile;
+          } catch (error) {
+            uni.hideLoading();
+            throw new Error("小程序/App环境处理base64失败: " + error.message);
+          }
+          uni.hideLoading();
+          throw new Error("不支持的平台");
+        } catch (error) {
+          uni.hideLoading();
+          formatAppLog("error", "at pages/mine/mine.vue:220", "base64转换失败:", error);
+          throw error;
+        }
+      },
+      // 上传头像到服务器
+      async uploadAvatarToServer(avatarUrl) {
+        if (this.isUploading) {
+          formatAppLog("log", "at pages/mine/mine.vue:229", "上传已在进行中，忽略重复请求");
+          return;
+        }
+        this.isUploading = true;
+        let loadingShown = false;
+        try {
+          uni.showLoading({
+            title: "处理中...",
+            mask: true
+          });
+          loadingShown = true;
+          let tempFile;
+          if (typeof avatarUrl === "string" && avatarUrl.startsWith("data:image")) {
+            tempFile = await this.base64ToTempFileObject(avatarUrl);
+          } else {
+            tempFile = {
+              path: avatarUrl,
+              size: 0,
+              type: "image/png",
+              name: avatarUrl.split("/").pop()
+            };
+          }
+          formatAppLog("log", "at pages/mine/mine.vue:258", "处理后的tempFile:", tempFile);
+          const result = await uploadAvatar(tempFile);
+          if (loadingShown) {
+            uni.hideLoading();
+            loadingShown = false;
+          }
+          if (result.code === 200) {
+            let newAvatarUrl = "";
+            formatAppLog("log", "at pages/mine/mine.vue:271", "上传结果:", result);
+            if (result.data) {
+              if (typeof result.data === "string") {
+                newAvatarUrl = result.data;
+              } else if (result.data.url) {
+                newAvatarUrl = result.data.url;
+              } else if (result.data.fileName) {
+                newAvatarUrl = "http://123.249.36.252:8082" + result.data.fileName;
+              }
+            } else if (result.imgUrl) {
+              newAvatarUrl = "http://123.249.36.252:8082" + result.imgUrl;
+            } else if (result.url) {
+              newAvatarUrl = result.url;
+            }
+            if (!newAvatarUrl) {
+              newAvatarUrl = this.avatarUrl;
+            }
+            this.avatarUrl = newAvatarUrl;
+            uni.showToast({
+              title: "头像上传成功",
+              icon: "success"
+            });
+          } else {
+            throw new Error(result.msg || "上传失败");
+          }
+        } catch (error) {
+          if (loadingShown) {
+            try {
+              uni.hideLoading();
+            } catch (e) {
+            }
+            loadingShown = false;
+          }
+          formatAppLog("error", "at pages/mine/mine.vue:316", "上传错误:", error);
+          uni.showToast({
+            title: error.message || "头像上传失败",
+            icon: "none"
+          });
+        } finally {
+          this.isUploading = false;
+          if (loadingShown) {
+            try {
+              uni.hideLoading();
+            } catch (e) {
+            }
+          }
+        }
+      },
       // 更换头像
       changeAvatar() {
         uni.chooseImage({
           count: 1,
-          // success: (res) => {
-          //     this.avatarUrl = res.tempFilePaths[0];
-          //     // 这里可以添加上传头像到服务器的逻辑
-          // },
           success: (res) => {
+            const tempFilePath = res.tempFilePaths[0];
             uni.navigateTo({
-              url: `/pages/mine/avatar?imgPath=${encodeURIComponent(res.tempFilePaths[0])}`
+              url: `/pages/mine/avatar?imgPath=${encodeURIComponent(tempFilePath)}`
             });
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:105", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:348", res.errMsg);
+            uni.showToast({
+              title: "选择图片失败",
+              icon: "none",
+              duration: 2e3
+            });
           }
         });
       },
       // 处理功能项点击事件
       handleFunctionClick(functionName) {
-        formatAppLog("log", "at pages/mine/mine.vue:111", `点击了 ${functionName}`);
+        formatAppLog("log", "at pages/mine/mine.vue:359", `点击了 ${functionName}`);
         if (functionName === "setting") {
           uni.navigateTo({
             url: "/pages/mine/setting"
@@ -5805,13 +6327,13 @@ This will fail in production.`);
           content: "确定要退出登录吗？",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/mine.vue:137", "用户点击确定");
+              formatAppLog("log", "at pages/mine/mine.vue:385", "用户点击确定");
               uni.clearStorageSync();
               uni.reLaunch({
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/mine.vue:144", "用户点击取消");
+              formatAppLog("log", "at pages/mine/mine.vue:392", "用户点击取消");
             }
           }
         });
@@ -5831,8 +6353,20 @@ This will fail in production.`);
           onClick: _cache[0] || (_cache[0] = (...args) => $options.handleAvatarClick && $options.handleAvatarClick(...args))
         }, null, 8, ["src"]),
         vue.createElementVNode("view", { class: "user-details" }, [
-          vue.createElementVNode("text", { class: "username" }, "张三"),
-          vue.createElementVNode("text", { class: "user-email" }, "zhangsan@example.com")
+          vue.createElementVNode(
+            "text",
+            { class: "username" },
+            vue.toDisplayString($data.username),
+            1
+            /* TEXT */
+          ),
+          vue.createElementVNode(
+            "text",
+            { class: "user-email" },
+            vue.toDisplayString($data.email),
+            1
+            /* TEXT */
+          )
         ])
       ]),
       vue.createCommentVNode(" 功能列表 "),
@@ -6244,54 +6778,82 @@ This will fail in production.`);
     ]);
   }
   const PagesMinePerson = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$4], ["__scopeId", "data-v-29744a94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/person.vue"]]);
-  const updatePassword = async (data) => {
-    return request.put("/system/user/profile/updatePwd", data);
-  };
-  const getMyCollectList = async (userId) => {
-    return request.get(`/blog/blog/collect/${userId}`);
-  };
   const _sfc_main$4 = {
     components: {},
     data() {
       return {
-        newEmail: "",
+        email: "",
         oldPassword: "",
         newPassword: "",
         appVersion: "1.0.0",
         // 假设应用版本为 1.0.0
         messageNotification: true,
         // 消息通知默认开启
-        showPasswordInput: false,
+        showPasswordInput: false
         // 控制密码输入框显示状态
-        showEmailInput: false
-        // 控制邮箱输入框显示状态
       };
     },
     methods: {
-      changeEmail() {
-        formatAppLog("log", "at pages/mine/setting.vue:72", "修改邮箱为:", this.newEmail);
-        uni.showToast({
-          title: "邮箱修改成功",
-          icon: "success"
-        });
-        this.newEmail = "";
-        this.showEmailInput = false;
-      },
       async changePassword() {
-        formatAppLog("log", "at pages/mine/setting.vue:82", "旧密码:", this.oldPassword, "新密码:", this.newPassword);
-        const data = {
-          oldPassword: this.oldPassword,
-          newPassword: this.newPassword
-        };
-        const res = await updatePassword(data);
-        formatAppLog("log", "at pages/mine/setting.vue:88", res);
-        uni.showToast({
-          title: "密码修改成功",
-          icon: "success"
+        formatAppLog("log", "at pages/mine/setting.vue:54", "邮箱:", this.email, "旧密码:", this.oldPassword, "新密码:", this.newPassword);
+        if (this.email === "" || this.oldPassword === "" || this.newPassword === "") {
+          uni.showToast({
+            title: "请输入完整信息",
+            icon: "none"
+          });
+          return;
+        }
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailRegex.test(this.email)) {
+          uni.showToast({
+            title: "请输入正确的邮箱格式",
+            icon: "none"
+          });
+          return;
+        }
+        if (this.newPassword.length < 6) {
+          uni.showToast({
+            title: "新密码不能少于6位",
+            icon: "none"
+          });
+          return;
+        }
+        uni.showLoading({
+          title: "修改中...",
+          mask: true
         });
-        this.oldPassword = "";
-        this.newPassword = "";
-        this.showPasswordInput = false;
+        try {
+          const data = {
+            email: this.email,
+            oldPassword: this.oldPassword,
+            newPassword: this.newPassword
+          };
+          const res = await updatePassword(data);
+          if (res.code === 200) {
+            uni.showToast({
+              title: "密码修改成功",
+              icon: "success"
+            });
+            this.email = "";
+            this.oldPassword = "";
+            this.newPassword = "";
+            this.showPasswordInput = false;
+          } else {
+            uni.showToast({
+              title: res.msg || "修改失败，请重试",
+              icon: "none",
+              duration: 2e3
+            });
+          }
+        } catch (error) {
+          uni.showToast({
+            title: error.msg || "修改失败，请重试",
+            icon: "none",
+            duration: 2e3
+          });
+        } finally {
+          uni.hideLoading();
+        }
       },
       clearCache() {
         uni.clearStorageSync();
@@ -6306,7 +6868,7 @@ This will fail in production.`);
           content: "确定要注销账号吗？此操作不可逆！",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/setting.vue:112", "用户点击确定，执行账号注销操作");
+              formatAppLog("log", "at pages/mine/setting.vue:136", "用户点击确定，执行账号注销操作");
               uni.showToast({
                 title: "账号注销成功",
                 icon: "success"
@@ -6315,30 +6877,16 @@ This will fail in production.`);
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/setting.vue:122", "用户点击取消");
+              formatAppLog("log", "at pages/mine/setting.vue:146", "用户点击取消");
             }
           }
         });
       },
-      toggleMessageNotification() {
-        formatAppLog("log", "at pages/mine/setting.vue:128", "消息通知状态:", this.messageNotification);
-        uni.showToast({
-          title: this.messageNotification ? "消息通知已开启" : "消息通知已关闭",
-          icon: "success"
-        });
-      },
       togglePasswordInput() {
         this.showPasswordInput = !this.showPasswordInput;
-      },
-      toggleEmailInput() {
-        this.showEmailInput = !this.showEmailInput;
-      },
-      sendVerificationCode() {
-        formatAppLog("log", "at pages/mine/setting.vue:142", "发送验证码到邮箱:", this.newEmail);
-        uni.showToast({
-          title: "验证码已发送",
-          icon: "success"
-        });
+        this.email = "";
+        this.oldPassword = "";
+        this.newPassword = "";
       }
     }
   };
@@ -6369,7 +6917,21 @@ This will fail in production.`);
             vue.withDirectives(vue.createElementVNode(
               "input",
               {
-                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.oldPassword = $event),
+                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.email = $event),
+                type: "text",
+                placeholder: "请输入邮箱",
+                class: "input-field"
+              },
+              null,
+              512
+              /* NEED_PATCH */
+            ), [
+              [vue.vModelText, $data.email]
+            ]),
+            vue.withDirectives(vue.createElementVNode(
+              "input",
+              {
+                "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.oldPassword = $event),
                 type: "password",
                 placeholder: "请输入旧密码",
                 class: "input-field"
@@ -6383,7 +6945,7 @@ This will fail in production.`);
             vue.withDirectives(vue.createElementVNode(
               "input",
               {
-                "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.newPassword = $event),
+                "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newPassword = $event),
                 type: "password",
                 placeholder: "请输入新密码",
                 class: "input-field"
@@ -6395,69 +6957,7 @@ This will fail in production.`);
               [vue.vModelText, $data.newPassword]
             ]),
             vue.createElementVNode("button", {
-              onClick: _cache[3] || (_cache[3] = (...args) => $options.changePassword && $options.changePassword(...args)),
-              class: "action-button"
-            }, "修 改")
-          ],
-          2
-          /* CLASS */
-        )) : vue.createCommentVNode("v-if", true)
-      ]),
-      vue.createCommentVNode(" 邮箱修改 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("view", { class: "title-button-row" }, [
-          vue.createElementVNode("text", { class: "item-label" }, "邮箱修改"),
-          vue.createElementVNode(
-            "button",
-            {
-              onClick: _cache[4] || (_cache[4] = (...args) => $options.toggleEmailInput && $options.toggleEmailInput(...args)),
-              class: "seeting"
-            },
-            vue.toDisplayString($data.showEmailInput ? "取消" : "编辑"),
-            1
-            /* TEXT */
-          )
-        ]),
-        $data.showEmailInput ? (vue.openBlock(), vue.createElementBlock(
-          "view",
-          {
-            key: 0,
-            class: vue.normalizeClass(["input-container", { "fade-in": $data.showEmailInput, "fade-out": !$data.showEmailInput }])
-          },
-          [
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.newEmail = $event),
-                placeholder: "请输入新邮箱",
-                class: "input-field"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.newEmail]
-            ]),
-            vue.createElementVNode("view", { class: "send" }, [
-              vue.withDirectives(vue.createElementVNode(
-                "input",
-                {
-                  "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $data.newEmail = $event),
-                  placeholder: "请输入验证码",
-                  class: "input-field"
-                },
-                null,
-                512
-                /* NEED_PATCH */
-              ), [
-                [vue.vModelText, $data.newEmail]
-              ]),
-              vue.createElementVNode("text", {
-                onClick: _cache[7] || (_cache[7] = (...args) => $options.sendVerificationCode && $options.sendVerificationCode(...args))
-              }, "发 送")
-            ]),
-            vue.createElementVNode("button", {
-              onClick: _cache[8] || (_cache[8] = (...args) => $options.changeEmail && $options.changeEmail(...args)),
+              onClick: _cache[4] || (_cache[4] = (...args) => $options.changePassword && $options.changePassword(...args)),
               class: "action-button"
             }, "修 改")
           ],
@@ -6469,7 +6969,7 @@ This will fail in production.`);
       vue.createElementVNode("view", { class: "setting-item" }, [
         vue.createElementVNode("text", { class: "item-label" }, "清除缓存"),
         vue.createElementVNode("button", {
-          onClick: _cache[9] || (_cache[9] = (...args) => $options.clearCache && $options.clearCache(...args)),
+          onClick: _cache[5] || (_cache[5] = (...args) => $options.clearCache && $options.clearCache(...args)),
           class: "action-button"
         }, "清 除")
       ]),
@@ -6477,7 +6977,7 @@ This will fail in production.`);
       vue.createElementVNode("view", { class: "setting-item" }, [
         vue.createElementVNode("text", { class: "item-label" }, "账号注销"),
         vue.createElementVNode("button", {
-          onClick: _cache[10] || (_cache[10] = (...args) => $options.deleteAccount && $options.deleteAccount(...args)),
+          onClick: _cache[6] || (_cache[6] = (...args) => $options.deleteAccount && $options.deleteAccount(...args)),
           class: "action-button danger-button"
         }, "注销")
       ]),
@@ -6596,20 +7096,30 @@ This will fail in production.`);
       this.initMenuState();
     },
     methods: {
+      /**
+       * 初始化菜单状态数组
+       * 根据文章数量创建对应长度的数组，初始值都为false
+       */
       initMenuState() {
         this.showMenu = this.articles.map(() => false);
       },
+      /**
+       * 跳转到文章详情页
+       * @param {number} articleId - 文章ID
+       */
       goToArticleDetail(articleId) {
         uni.navigateTo({
           url: `/pages/community/articleDetail?id=${articleId}`
         });
       },
+      /**
+       * 切换指定文章的菜单显示状态
+       * @param {number} index - 文章在数组中的索引
+       */
       toggleMenu(index) {
-        formatAppLog("log", "at pages/mine/community.vue:71", index);
         const newMenuState = this.articles.map((_, i) => false);
         newMenuState[index] = !this.showMenu[index];
         this.showMenu = newMenuState;
-        formatAppLog("log", "at pages/mine/community.vue:75", "菜单状态：", this.showMenu);
         if (this.showMenu[index]) {
           this.autoCloseTimer = setTimeout(() => {
             this.showMenu[index] = false;
@@ -6618,42 +7128,72 @@ This will fail in production.`);
           clearTimeout(this.autoCloseTimer);
         }
       },
+      /**
+       * 关闭所有文章的菜单
+       */
       closeAllMenus() {
         this.showMenu = this.showMenu.map(() => false);
         clearTimeout(this.autoCloseTimer);
       },
+      /**
+       * 显示删除确认弹窗
+       * @param {number} articleId - 要删除的文章ID
+       * @param {number} index - 文章在数组中的索引
+       */
       showDeleteConfirm(articleId, index) {
         this.deleteArticleId = articleId;
         this.deleteArticleIndex = index;
-        this.showMenu[index] = false;
+        this.closeAllMenus();
         this.$refs.deletePopup.open();
       },
-      confirmDelete() {
+      /**
+       * 确认删除文章
+       * 调用删除API，根据返回结果处理删除逻辑
+       */
+      async confirmDelete() {
         try {
-          setTimeout(() => {
+          const res = await deleteArticle(this.deleteArticleId);
+          if (res.code === 200) {
             this.articles = this.articles.filter((article) => article.id !== this.deleteArticleId);
             uni.showToast({
               title: "删除成功",
               icon: "success"
             });
-          }, 500);
+          } else {
+            uni.showToast({
+              title: res.msg || "删除失败",
+              icon: "none"
+            });
+          }
         } catch (error) {
+          formatAppLog("error", "at pages/mine/community.vue:138", "删除失败:", error);
           uni.showToast({
-            title: "删除失败",
+            title: error.msg || "删除失败",
             icon: "none"
           });
         }
       },
+      /**
+       * 取消删除操作
+       * 重置删除相关的状态
+       */
       cancelDelete() {
         this.deleteArticleId = null;
         this.deleteArticleIndex = null;
       },
+      /**
+       * 编辑文章
+       * @param {number} articleId - 要编辑的文章ID
+       */
       editArticle(articleId) {
         uni.navigateTo({
           url: `/pages/community/editArticle?id=${articleId}`
         });
         this.closeAllMenus();
       },
+      /**
+       * 测试菜单切换功能
+       */
       testToggle() {
         this.toggleMenu(0);
       }
@@ -6965,11 +7505,19 @@ This will fail in production.`);
             }, this);
           });
           uni.hideLoading();
-          uni.$emit("avatarCropped", res.tempFilePath);
-          uni.navigateBack();
+          if (res.tempFilePath) {
+            uni.$emit("avatarCropped", res.tempFilePath);
+            const timestamp = Date.now();
+            uni.setStorageSync("avatar_crop_timestamp", timestamp);
+            setTimeout(() => {
+              uni.navigateBack();
+            }, 100);
+          } else {
+            throw new Error("生成图片失败");
+          }
         } catch (error) {
           uni.hideLoading();
-          formatAppLog("error", "at pages/mine/avatar.vue:293", "裁剪失败:", error);
+          formatAppLog("error", "at pages/mine/avatar.vue:307", "裁剪失败:", error);
           uni.showToast({
             title: "裁剪失败，请重试",
             icon: "none"

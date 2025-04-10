@@ -132,6 +132,15 @@ export default {
 				this.$refs.passwordInput.focus();
 				return;
 			}
+			if (this.password.length < 5 || this.password.length > 12) {
+				uni.showToast({
+					title: '密码长度必须在5-12位之间',
+					icon: 'none',
+					duration: 2000
+				});
+				this.$refs.passwordInput.focus();
+				return;
+			}
 			if (this.confirmPassword.trim() === '') {
 				uni.showToast({
 					title: '请再次输入密码',

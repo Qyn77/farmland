@@ -1,10 +1,12 @@
 <template>
   <view>
     <NavBar nav-title="社区" />
-    <view class="container">
+    <scroll-view class="container" scroll-y="true" refresher-enabled="true" :refresher-triggered="isRefreshing"
+      @refresherrefresh="onRefresh">
       <!-- 文章列表 -->
       <view class="article-list">
-        <view class="article-item" v-for="article in articles" :key="article.id" @click="goToArticleDetail(article.postId)">
+        <view class="article-item" v-for="article in articles" :key="article.id"
+          @click="goToArticleDetail(article.postId)">
           <view class="article-title">{{ article.title }}</view>
           <view class="article-summary">{{ article.summary }}</view>
           <view class="article-time">
@@ -21,7 +23,7 @@
       <button class="publish-button" @click="goToPublishPage">
         <i class="iconfont icon-yongyan"></i>
       </button>
-    </view>
+    </scroll-view>
   </view>
 </template>
 
@@ -35,13 +37,19 @@ export default {
   },
   data() {
     return {
-      articles: []
+      articles: [],
+      isRefreshing: false
     };
   },
   async onLoad() {
     await this.fetchArticleList();
   },
   methods: {
+    async onRefresh() {
+      this.isRefreshing = true;
+      await this.fetchArticleList();
+      this.isRefreshing = false;
+    },
     async fetchArticleList() {
       try {
         const res = await getArticleList();
@@ -104,9 +112,11 @@ export default {
 
 .container {
   padding: 20px;
+
   .article-list {
-    height: calc(100vh - 100px); 
+    height: calc(100vh - 100px);
     overflow-y: auto;
+
     .article-item {
       border: 1px solid #eee;
       border-radius: 10px;
@@ -141,7 +151,7 @@ export default {
         color: #999;
         font-size: 12px;
         margin-top: 10px;
-        
+
         .iconfont {
           font-size: 12px;
           margin-left: 2px;

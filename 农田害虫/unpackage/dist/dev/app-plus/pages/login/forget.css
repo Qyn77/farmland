@@ -86,8 +86,9 @@
   text-align: center;
   cursor: pointer;
 }
-.back .from .email .send[data-v-79044ba6]:disabled {
+.back .from .email .send.disabled[data-v-79044ba6] {
   opacity: 0.5;
+  color: #999;
   cursor: not-allowed;
 }
 .back .from .btn[data-v-79044ba6] {
