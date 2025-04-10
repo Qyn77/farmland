@@ -6,7 +6,7 @@
 				<text class="read-count">阅读 1.2k</text>
 				<text class="publish-time">2023-08-18</text>
 			</view>
-			<view class="article-body">{{ article.content }}</view>
+			<div class="article-body" v-html="article.content"></div>
 			<!-- 互动按钮组 -->
 			<view class="interaction-buttons">
 				<button @click="likeArticle" :class="['action-btn', { 'liked': article.isLiked }]"
@@ -23,6 +23,11 @@
 					:style="{ animation: article.isCollected ? 'collectAnimation 0.3s' : '' }">
 					<i class="iconfont icon-shoucang"></i>
 					<!-- <span>{{ article.isCollected ? '已收藏' : '收藏' }}</span> -->
+				</button>
+				
+				<!-- 编辑按钮 -->
+				<button class="action-btn edit-btn" @click="editArticle">
+					<i class="iconfont icon-bianji"></i>
 				</button>
 			</view>
 		</view>
@@ -51,7 +56,7 @@
 </template>
 
 <script>
-import { getArticleDetail, getCommentList } from '@/api/community.js';
+import { getArticleDetail, getCommentList, updateArticle } from '@/api/community.js';
 export default {
 	data() {
 		return {
@@ -65,7 +70,9 @@ export default {
 				comments: []
 			},
 			showCommentBox: false,
-			newComment: ''
+			newComment: '',
+			isEditing: false,
+			editorCtx: null
 		};
 	},
 	async onLoad(options) {
@@ -110,6 +117,13 @@ export default {
 		},
 		toggleCollect() {
 			this.article.isCollected = !this.article.isCollected;
+		},
+		// 编辑文章
+		editArticle() {
+			// 跳转到文章编辑页面
+			uni.navigateTo({
+				url: `/pages/community/articlePublish?id=${this.postId}&mode=edit`
+			});
 		}
 	}
 };
@@ -329,5 +343,13 @@ export default {
 button::after {
 	display: none !important;
 	/* 禁用所有按钮的after效果 */
+}
+
+.edit-btn {
+	color: #409eff;
+	
+	&:active {
+		transform: scale(1.2);
+	}
 }
 </style>

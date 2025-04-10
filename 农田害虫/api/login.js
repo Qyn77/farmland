@@ -15,7 +15,7 @@ export const loginUser = async (data) => {
 
 // 忘记密码
 export const resetPassword = async (data) => {
-  return request.put('/system/user/profile/updatePwd', data);
+  return request.post('/system/forget/resetPwd', data);
 };
 
 // 发送验证码

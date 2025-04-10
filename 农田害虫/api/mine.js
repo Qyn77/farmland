@@ -1,4 +1,10 @@
 import request from '@/utils/request';
+
+// 获取个人信息
+export const getUserInfo = async () => {
+  return request.get('/system/user/profile');
+};
+
 // 修改个人信息
 export const updateUserInfo = async (data) => {
   return request.put('/system/user/profile', data);
@@ -11,7 +17,7 @@ export const updatePassword = async (data) => {
 
 // 我的文章
 export const getMyArticleList = async (userId) => {
-    return request.get(`/posts/posts/search/${userId}`);
+  return request.get(`/posts/posts/search/${userId}`);
 };
 
 // 我的收藏

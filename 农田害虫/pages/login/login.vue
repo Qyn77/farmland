@@ -107,7 +107,7 @@ export default {
 			} catch (error) {
 				console.error('登录失败:', error);
 				uni.showToast({
-					title: '登录失败，请检查网络',
+					title: error.msg,
 					icon: 'none'
 				});
 			} finally {

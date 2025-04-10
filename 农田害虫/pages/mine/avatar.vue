@@ -286,8 +286,22 @@ export default {
         })
 
         uni.hideLoading()
-        uni.$emit('avatarCropped', res.tempFilePath)
-        uni.navigateBack()
+        
+        // 确保只触发一次事件，并立即返回
+        if (res.tempFilePath) {
+          uni.$emit('avatarCropped', res.tempFilePath)
+          
+          // 设置标记避免重复触发
+          const timestamp = Date.now();
+          uni.setStorageSync('avatar_crop_timestamp', timestamp);
+          
+          // 延迟返回，确保事件处理完成
+          setTimeout(() => {
+            uni.navigateBack();
+          }, 100);
+        } else {
+          throw new Error('生成图片失败');
+        }
       } catch (error) {
         uni.hideLoading()
         console.error('裁剪失败:', error)

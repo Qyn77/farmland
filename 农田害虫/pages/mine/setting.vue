@@ -10,27 +10,10 @@
 			</view>
 			<view class="input-container" :class="{ 'fade-in': showPasswordInput, 'fade-out':!showPasswordInput }"
 				v-if="showPasswordInput">
+				<input v-model="email" type="text" placeholder="请输入邮箱" class="input-field" />
 				<input v-model="oldPassword" type="password" placeholder="请输入旧密码" class="input-field" />
 				<input v-model="newPassword" type="password" placeholder="请输入新密码" class="input-field" />
 				<button @click="changePassword" class="action-button">修 改</button>
-			</view>
-		</view>
-		<!-- 邮箱修改 -->
-		<view class="setting-item">
-			<view class="title-button-row">
-				<text class="item-label">邮箱修改</text>
-				<button @click="toggleEmailInput" class="seeting">
-					{{ showEmailInput ? '取消' : '编辑' }}
-				</button>
-			</view>
-			<view class="input-container" :class="{ 'fade-in': showEmailInput, 'fade-out':!showEmailInput }"
-				v-if="showEmailInput">
-				<input v-model="newEmail" placeholder="请输入新邮箱" class="input-field" />
-				<view class="send">
-					<input v-model="newEmail" placeholder="请输入验证码" class="input-field" />
-					<text @click="sendVerificationCode">发 送</text>
-				</view>
-				<button @click="changeEmail" class="action-button">修 改</button>
 			</view>
 		</view>
 		<!-- 清除缓存 -->
@@ -57,30 +40,20 @@ import { updatePassword } from '@/api/mine';
 		components: {},
 		data() {
 			return {
-				newEmail: '',
+				email: '',
 				oldPassword: '',
 				newPassword: '',
 				appVersion: '1.0.0', // 假设应用版本为 1.0.0
 				messageNotification: true, // 消息通知默认开启
-				showPasswordInput: false, // 控制密码输入框显示状态
-				showEmailInput: false // 控制邮箱输入框显示状态
+				showPasswordInput: false // 控制密码输入框显示状态
 			};
 		},
 		methods: {
-			changeEmail() {
-				// 这里可以添加调用后端接口修改邮箱的逻辑
-				console.log('修改邮箱为:', this.newEmail);
-				uni.showToast({
-					title: '邮箱修改成功',
-					icon: 'success'
-				});
-				this.newEmail = '';
-				this.showEmailInput = false;
-			},
 			async changePassword() {
 				// 这里可以添加调用后端接口修改密码的逻辑
-				console.log('旧密码:', this.oldPassword, '新密码:', this.newPassword);
+				console.log('邮箱:', this.email, '旧密码:', this.oldPassword, '新密码:', this.newPassword);
 				const data = {
+					email: this.email,
 					oldPassword: this.oldPassword,
 					newPassword: this.newPassword
 				};
@@ -90,6 +63,7 @@ import { updatePassword } from '@/api/mine';
 					title: '密码修改成功',
 					icon: 'success'
 				});
+				this.email = '';
 				this.oldPassword = '';
 				this.newPassword = '';
 				this.showPasswordInput = false;
@@ -124,26 +98,8 @@ import { updatePassword } from '@/api/mine';
 					}
 				});
 			},
-			toggleMessageNotification() {
-				console.log('消息通知状态:', this.messageNotification);
-				uni.showToast({
-					title: this.messageNotification ? '消息通知已开启' : '消息通知已关闭',
-					icon: 'success'
-				});
-			},
 			togglePasswordInput() {
 				this.showPasswordInput = !this.showPasswordInput;
-			},
-			toggleEmailInput() {
-				this.showEmailInput = !this.showEmailInput;
-			},
-			sendVerificationCode() {
-				// 这里可以添加发送验证码的逻辑
-				console.log('发送验证码到邮箱:', this.newEmail);
-				uni.showToast({
-					title: '验证码已发送',
-					icon: 'success'
-				});
 			}
 		}
 	};
@@ -219,31 +175,6 @@ import { updatePassword } from '@/api/mine';
 		&:focus {
 			border-color: #4CAF50;
 			box-shadow: 0 0 8rpx rgba(76, 175, 80, 0.2);
-		}
-	}
-
-	.send {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		margin-top: 0;
-		margin-bottom: 40rpx;
-		height: 80rpx;
-
-		.input-field {
-			width: 72%;
-		}
-
-		text {
-			display: block;
-			width: 25%;
-			height: 80rpx;
-			line-height: 80rpx;
-			text-align: center;
-			color: #fff;
-			border-radius: 12rpx;
-			font-size: 28rpx;
-			background-color: #4CAF50;
 		}
 	}
 

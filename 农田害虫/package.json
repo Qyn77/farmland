@@ -1,5 +1,10 @@
 {
   "description": "",
+  "scripts": {
+    "dev:h5": "uni -p h5",
+    "build:h5": "uni build -p h5",
+    "serve": "npm run dev:h5"
+  },
   "dependencies": {
     "@pinia/nuxt": "^0.10.1",
     "@textbus/xnote": "^0.3.3",

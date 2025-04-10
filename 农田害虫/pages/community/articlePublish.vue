@@ -146,6 +146,7 @@
 <script>
 import { useAccountStore } from '@/stores/account'
 import { addArticle } from "@/api/community.js"
+import { uploadImage } from "@/api/commen.js"
 export default {
 	data() {
 		return {
@@ -246,16 +247,62 @@ export default {
 			})
 		},
 		// 选择并插入图片到编辑器
-		insertImage() {
+		async insertImage() {
 			uni.chooseImage({
 				count: 1,
-				success: (res) => {
-					this.editorCtx.insertImage({
-						src: res.tempFilePaths[0],
-						alt: '图像',
-						success: function () {
-							console.log('insert image success')
+				success: async (res) => {
+					console.log('选择的图片:', res)
+					
+					// 显示上传中提示
+					uni.showLoading({
+						title: '图片上传中...',
+						mask: true
+					})
+					
+					try {
+						// 上传图片到服务器
+						const uploadRes = await uploadImage(res.tempFiles[0])
+						console.log('上传结果:', uploadRes)
+						
+						if (uploadRes.code === 200) {
+							// 使用服务器返回的URL插入图片
+							this.editorCtx.insertImage({
+								src: uploadRes.url, // 注意这里使用 uploadRes.data 而不是 uploadRes.url
+								alt: '图像',
+								success: () => {
+									console.log('图片插入成功')
+									uni.hideLoading()
+									uni.showToast({
+										title: '图片上传成功',
+										icon: 'success'
+									})
+								},
+								fail: (err) => {
+									console.error('图片插入失败:', err)
+									uni.hideLoading()
+									uni.showToast({
+										title: '图片插入失败',
+										icon: 'none'
+									})
+								}
+							})
+						} else {
+							throw new Error(uploadRes.msg || '上传失败')
 						}
+					} catch (error) {
+						console.error('上传图片失败:', error)
+						uni.hideLoading()
+						uni.showToast({
+							title: error.message || '图片上传失败',
+							icon: 'none'
+						})
+					}
+				},
+				fail: (err) => {
+					console.error('选择图片失败:', err)
+					uni.showToast({
+						title: '选择图片失败',
+						icon: 'none'
 					})
 				}
 			})
@@ -287,7 +334,7 @@ export default {
 							icon: 'success'
 						});
 						setTimeout(() => {
-							uni.redirectTo({
+							uni.switchTab({
 							  url: '/pages/community/community'
 							});
 						}, 1500);

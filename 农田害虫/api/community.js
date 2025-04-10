@@ -2,7 +2,7 @@ import request from '@/utils/request';
 
 // 新增文章
 export const addArticle = async (data) => {
-    return request.post('/posts/posts', data, {
+    return request.post('/blog/blog', data, {
         showLoading: true,
         loadingText: '发布中...'
     });
@@ -23,9 +23,7 @@ export const deleteArticle = async (postId) => {
 
 // 获取所有文章
 export const getArticleList = async () => {
-    return request.get('/posts/posts/list', null, {
-        cache: true
-    });
+    return request.get('/posts/posts/list');
 };
 
 // 获取文章详情
