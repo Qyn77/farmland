@@ -69,6 +69,13 @@
 			}
 		},
 		{
+			"path" : "pages/center/forecast",
+			"style" : 
+			{
+				"navigationBarTitleText" : "灾 害 预 测"
+			}
+		},
+		{
 			"path": "pages/instruction/instruction",
 			"style": {
 				"navigationStyle": "custom"

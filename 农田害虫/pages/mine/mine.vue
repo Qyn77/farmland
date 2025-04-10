@@ -85,7 +85,9 @@ export default {
         console.log(res);
         this.username = res.data.nickName;
         this.email = res.data.email;
-        this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar || '/static/1.png';
+        if (res.data.avatar) {
+            this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar;
+        }
     },
     beforeDestroy() {
         uni.$off('avatarCropped', this.avatarCroppedHandler);

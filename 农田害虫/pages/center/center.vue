@@ -25,6 +25,9 @@
 				<button @click="navigateToImageRecognition" class="action-btn">
 					图片识别
 				</button>
+				<button @click="navigateToForecast" class="action-btn">
+					害虫预报
+				</button>
 				<button @click="navigateToAddLiveDevice" class="action-btn">
 					添加设备
 				</button>
@@ -136,6 +139,9 @@ export default {
 		},
 		navigateToAddLiveDevice() {
 			uni.navigateTo({ url: '/pages/center/addLiveDevice' });
+		},
+		navigateToForecast() {
+			uni.navigateTo({ url: '/pages/center/forecast' });
 		},
 		startNewsSwitching() {
 			setInterval(() => {
@@ -252,7 +258,7 @@ uni-page-body {
 
 /* 操作按钮 */
 .nav-buttons {
-	display: grid;
+	display: flex;
 	grid-template-columns: repeat(2, 1fr);
 	gap: 24rpx;
 	margin-bottom: 48rpx;
@@ -260,7 +266,7 @@ uni-page-body {
 	.action-btn {
 		height: 96rpx;
 		background: linear-gradient(135deg, @primary-color, @secondary-color);
-		border-radius: 12px;
+		border-radius: 8px;
 		color: @surface-white;
 		font-size: 32rpx;
 		display: flex;

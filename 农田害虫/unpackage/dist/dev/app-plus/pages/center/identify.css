@@ -1,11 +1,21 @@
 
+.page-container[data-v-d5dd9ed4] {
+    height: 100vh;
+    background: linear-gradient(180deg, #f5fff5 0%, #f0f9ff 100%);
+}
+.image-recognition-container[data-v-d5dd9ed4] {
+    padding: 20px;
+    min-height: 100%;
+}
+
 /* 容器样式 */
 .image-recognition-container[data-v-d5dd9ed4] {
     padding: 20px;
     background: linear-gradient(180deg, #f5fff5 0%, #f0f9ff 100%);
     min-height: 100vh;
-	overflow-y: auto;
-	height: 100%;
+    height: auto;
+    box-sizing: border-box;
+    position: relative;
 }
 
 /* 步骤说明 */
@@ -16,7 +26,7 @@
     padding: 15px;
     background: #fff;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .step-item[data-v-d5dd9ed4] {
     display: flex;
@@ -37,7 +47,7 @@
     border-radius: 25px;
     padding: 12px 30px;
     font-size: 16px;
-    box-shadow: 0 4px 6px rgba(76,175,80,0.2);
+    box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
     display: inline-flex;
     align-items: center;
 }
@@ -56,8 +66,8 @@
     background: #fff;
     border-radius: 12px;
     margin: 20px 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    /* overflow: hidden; */
     position: relative;
 }
 .card-header[data-v-d5dd9ed4] {
@@ -79,7 +89,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -91,9 +101,11 @@
     margin-bottom: 8px;
 }
 @keyframes rotate-d5dd9ed4 {
-from { transform: rotate(0deg);
+from {
+        transform: rotate(0deg);
 }
-to { transform: rotate(360deg);
+to {
+        transform: rotate(360deg);
 }
 }
 

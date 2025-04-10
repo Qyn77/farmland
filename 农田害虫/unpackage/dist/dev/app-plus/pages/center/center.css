@@ -191,7 +191,7 @@ uni-page-body[data-v-3f122818] {
 }
 /* 操作按钮 */
 .nav-buttons[data-v-3f122818] {
-  display: grid;
+  display: flex;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.75rem;
   margin-bottom: 1.5rem;
@@ -199,7 +199,7 @@ uni-page-body[data-v-3f122818] {
 .nav-buttons .action-btn[data-v-3f122818] {
   height: 3rem;
   background: linear-gradient(135deg, #2e7d32, #4CAF50);
-  border-radius: 12px;
+  border-radius: 8px;
   color: #ffffff;
   font-size: 1rem;
   display: flex;

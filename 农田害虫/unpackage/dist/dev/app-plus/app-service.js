@@ -38,7 +38,7 @@ if (uni.restoreGlobal) {
     }
     return target;
   };
-  const _sfc_main$t = {
+  const _sfc_main$u = {
     data() {
       return {};
     },
@@ -57,7 +57,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("view", { class: "back_on" }, [
         vue.createElementVNode("view", { class: "login" }, [
@@ -71,7 +71,7 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesLoginIndex = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$s], ["__scopeId", "data-v-d08ef7d4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/index.vue"]]);
+  const PagesLoginIndex = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$t], ["__scopeId", "data-v-d08ef7d4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/index.vue"]]);
   function formatAppLog(type, filename, ...args) {
     if (uni.__log__) {
       uni.__log__(type, filename, ...args);
@@ -1749,7 +1749,7 @@ This will fail in production.`);
       clearAccount
     };
   });
-  const _sfc_main$s = {
+  const _sfc_main$t = {
     data() {
       return {
         username: "",
@@ -1826,7 +1826,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode(
         "form",
@@ -1890,8 +1890,8 @@ This will fail in production.`);
       )
     ]);
   }
-  const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-e4e4508d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/login.vue"]]);
-  const _sfc_main$r = {
+  const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$s], ["__scopeId", "data-v-e4e4508d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/login.vue"]]);
+  const _sfc_main$s = {
     data() {
       return {
         account: "",
@@ -2084,7 +2084,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("form", { class: "from" }, [
         vue.createElementVNode("text", { class: "title" }, "注 册"),
@@ -2210,8 +2210,8 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesLoginRegist = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$q], ["__scopeId", "data-v-65b7b383"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/regist.vue"]]);
-  const _sfc_main$q = {
+  const PagesLoginRegist = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-65b7b383"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/regist.vue"]]);
+  const _sfc_main$r = {
     data() {
       return {
         account: "",
@@ -2379,7 +2379,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("form", { class: "from" }, [
         vue.createElementVNode("text", { class: "title" }, "重 置 密 码"),
@@ -2502,8 +2502,8 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-79044ba6"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/forget.vue"]]);
-  const _sfc_main$p = {
+  const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$q], ["__scopeId", "data-v-79044ba6"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/forget.vue"]]);
+  const _sfc_main$q = {
     props: {
       navTitle: {
         type: String,
@@ -2526,7 +2526,7 @@ This will fail in production.`);
       // 可以在这里添加其他与导航栏计算相关的函数
     }
   };
-  function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock(
       "view",
       {
@@ -2546,8 +2546,8 @@ This will fail in production.`);
       /* STYLE */
     );
   }
-  const NavBar = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$o], ["__scopeId", "data-v-2202255b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/NavBar.vue"]]);
-  const _sfc_main$o = {
+  const NavBar = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-2202255b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/NavBar.vue"]]);
+  const _sfc_main$p = {
     components: {
       NavBar
     },
@@ -2612,7 +2612,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
     return vue.openBlock(), vue.createElementBlock(
       vue.Fragment,
@@ -2704,8 +2704,8 @@ This will fail in production.`);
       /* STABLE_FRAGMENT */
     );
   }
-  const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n], ["__scopeId", "data-v-07e72d3c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/home.vue"]]);
-  const _sfc_main$n = {
+  const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$o], ["__scopeId", "data-v-07e72d3c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/home.vue"]]);
+  const _sfc_main$o = {
     components: {},
     data() {
       return {
@@ -2742,7 +2742,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createElementVNode("image", {
         src: $data.news.imageUrl,
@@ -2788,10 +2788,10 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesHomeNewsDetail = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m], ["__scopeId", "data-v-1e13f979"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/newsDetail.vue"]]);
+  const PagesHomeNewsDetail = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n], ["__scopeId", "data-v-1e13f979"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/newsDetail.vue"]]);
   const _imports_0$2 = "/static/farm.mp4";
-  const _sfc_main$m = {};
-  function _sfc_render$l(_ctx, _cache) {
+  const _sfc_main$n = {};
+  function _sfc_render$m(_ctx, _cache) {
     return vue.openBlock(), vue.createElementBlock("cover-view", { class: "video-monitor" }, [
       vue.createCommentVNode(" 这里模拟视频画面，实际使用时可替换为 video 组件 "),
       vue.createElementVNode("video", {
@@ -2800,8 +2800,8 @@ This will fail in production.`);
       })
     ]);
   }
-  const videoMonitor = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l], ["__scopeId", "data-v-79e02cba"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/videoMonitor.vue"]]);
-  const _sfc_main$l = {
+  const videoMonitor = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m], ["__scopeId", "data-v-79e02cba"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/videoMonitor.vue"]]);
+  const _sfc_main$m = {
     props: {
       pestScienceData: {
         type: Array,
@@ -2836,7 +2836,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "pest-science" }, [
       vue.createElementVNode("view", { class: "search-bar" }, [
         vue.withDirectives(vue.createElementVNode(
@@ -2894,9 +2894,9 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterScience = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k], ["__scopeId", "data-v-7d5b8b3d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/science.vue"]]);
+  const PagesCenterScience = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l], ["__scopeId", "data-v-7d5b8b3d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/science.vue"]]);
   const _imports_0$1 = "/static/1.png";
-  const _sfc_main$k = {
+  const _sfc_main$l = {
     components: {
       videoMonitor,
       NavBar,
@@ -2976,6 +2976,9 @@ This will fail in production.`);
       navigateToAddLiveDevice() {
         uni.navigateTo({ url: "/pages/center/addLiveDevice" });
       },
+      navigateToForecast() {
+        uni.navigateTo({ url: "/pages/center/forecast" });
+      },
       startNewsSwitching() {
         setInterval(() => {
           this.currentNewsIndex = (this.currentNewsIndex + 1) % this.latestNews.length;
@@ -2983,7 +2986,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     const _component_NavBar = vue.resolveComponent("NavBar");
     const _component_videoMonitor = vue.resolveComponent("videoMonitor");
@@ -3034,7 +3037,11 @@ This will fail in production.`);
             class: "action-btn"
           }, " 图片识别 "),
           vue.createElementVNode("button", {
-            onClick: _cache[2] || (_cache[2] = (...args) => $options.navigateToAddLiveDevice && $options.navigateToAddLiveDevice(...args)),
+            onClick: _cache[2] || (_cache[2] = (...args) => $options.navigateToForecast && $options.navigateToForecast(...args)),
+            class: "action-btn"
+          }, " 害虫预报 "),
+          vue.createElementVNode("button", {
+            onClick: _cache[3] || (_cache[3] = (...args) => $options.navigateToAddLiveDevice && $options.navigateToAddLiveDevice(...args)),
             class: "action-btn"
           }, " 添加设备 ")
         ]),
@@ -3089,8 +3096,8 @@ This will fail in production.`);
       ])) : vue.createCommentVNode("v-if", true)
     ]);
   }
-  const PagesCenterCenter = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-3f122818"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/center.vue"]]);
-  const _sfc_main$j = {
+  const PagesCenterCenter = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k], ["__scopeId", "data-v-3f122818"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/center.vue"]]);
+  const _sfc_main$k = {
     data() {
       return {
         selectedImage: "",
@@ -3131,127 +3138,132 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_icons = vue.resolveComponent("uni-icons");
-    return vue.openBlock(), vue.createElementBlock("view", { class: "image-recognition-container" }, [
-      vue.createCommentVNode(" 顶部说明区域 "),
-      vue.createElementVNode("view", { class: "instruction-section" }, [
-        vue.createElementVNode("view", { class: "step-item" }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "camera",
-            size: "24",
-            color: "#4CAF50"
-          }),
-          vue.createElementVNode("text", null, "1. 上传图片")
-        ]),
-        vue.createElementVNode("view", { class: "step-item" }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "search",
-            size: "24",
-            color: "#4CAF50"
-          }),
-          vue.createElementVNode("text", null, "2. 智能识别")
-        ]),
-        vue.createElementVNode("view", { class: "step-item" }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "info",
-            size: "24",
-            color: "#4CAF50"
-          }),
-          vue.createElementVNode("text", null, "3. 查看结果")
-        ])
-      ]),
-      vue.createCommentVNode(" 上传按钮 "),
-      vue.createElementVNode("view", { class: "upload-section" }, [
-        vue.createElementVNode("button", {
-          class: "upload-btn",
-          onClick: _cache[0] || (_cache[0] = (...args) => $options.chooseImage && $options.chooseImage(...args))
-        }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "plus",
-            size: "20",
-            color: "#fff"
-          }),
-          vue.createTextVNode(" 上传害虫图片 ")
-        ]),
-        vue.createElementVNode("text", { class: "upload-tip" }, "支持jpg/png格式，最大5M")
-      ]),
-      vue.createCommentVNode(" 图片预览区域 "),
-      $data.selectedImage ? (vue.openBlock(), vue.createElementBlock("view", {
-        key: 0,
-        class: "preview-card"
-      }, [
-        vue.createElementVNode("view", { class: "card-header" }, "图片预览"),
-        vue.createElementVNode("image", {
-          src: $data.selectedImage,
-          mode: "aspectFill",
-          class: "preview-image",
-          animation: $data.zoomAnimation
-        }, null, 8, ["src", "animation"]),
-        vue.createCommentVNode(" 加载状态 "),
-        $data.isLoading ? (vue.openBlock(), vue.createElementBlock("view", {
-          key: 0,
-          class: "loading-overlay"
-        }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "spinner-cycle",
-            size: "36",
-            color: "#fff",
-            class: "loading-icon"
-          }),
-          vue.createElementVNode("text", null, "识别中...")
-        ])) : vue.createCommentVNode("v-if", true),
-        vue.createCommentVNode(" 识别结果 "),
-        $data.recognitionResult ? (vue.openBlock(), vue.createElementBlock("view", {
-          key: 1,
-          class: "result-section",
-          animation: $data.fadeAnimation
-        }, [
-          vue.createElementVNode("view", { class: "result-title" }, [
+    return vue.openBlock(), vue.createElementBlock("scroll-view", {
+      "scroll-y": "",
+      class: "page-container"
+    }, [
+      vue.createElementVNode("view", { class: "image-recognition-container" }, [
+        vue.createCommentVNode(" 顶部说明区域 "),
+        vue.createElementVNode("view", { class: "instruction-section" }, [
+          vue.createElementVNode("view", { class: "step-item" }, [
             vue.createVNode(_component_uni_icons, {
-              type: "checkmark",
-              size: "20",
+              type: "camera",
+              size: "24",
               color: "#4CAF50"
             }),
-            vue.createTextVNode(" 识别结果 ")
+            vue.createElementVNode("text", null, "1. 上传图片")
           ]),
-          vue.createElementVNode("view", { class: "result-content" }, [
-            vue.createElementVNode("view", { class: "tag-group" }, [
-              vue.createElementVNode("text", { class: "species-tag" }, "害虫种类：蚜虫"),
-              vue.createElementVNode("text", { class: "confidence-tag" }, "置信度：92%")
+          vue.createElementVNode("view", { class: "step-item" }, [
+            vue.createVNode(_component_uni_icons, {
+              type: "search",
+              size: "24",
+              color: "#4CAF50"
+            }),
+            vue.createElementVNode("text", null, "2. 智能识别")
+          ]),
+          vue.createElementVNode("view", { class: "step-item" }, [
+            vue.createVNode(_component_uni_icons, {
+              type: "info",
+              size: "24",
+              color: "#4CAF50"
+            }),
+            vue.createElementVNode("text", null, "3. 查看结果")
+          ])
+        ]),
+        vue.createCommentVNode(" 上传按钮 "),
+        vue.createElementVNode("view", { class: "upload-section" }, [
+          vue.createElementVNode("button", {
+            class: "upload-btn",
+            onClick: _cache[0] || (_cache[0] = (...args) => $options.chooseImage && $options.chooseImage(...args))
+          }, [
+            vue.createVNode(_component_uni_icons, {
+              type: "plus",
+              size: "20",
+              color: "#fff"
+            }),
+            vue.createTextVNode(" 上传害虫图片 ")
+          ]),
+          vue.createElementVNode("text", { class: "upload-tip" }, "支持jpg/png格式，最大5M")
+        ]),
+        vue.createCommentVNode(" 图片预览区域 "),
+        $data.selectedImage ? (vue.openBlock(), vue.createElementBlock("view", {
+          key: 0,
+          class: "preview-card"
+        }, [
+          vue.createElementVNode("view", { class: "card-header" }, "图片预览"),
+          vue.createElementVNode("image", {
+            src: $data.selectedImage,
+            mode: "aspectFill",
+            class: "preview-image",
+            animation: $data.zoomAnimation
+          }, null, 8, ["src", "animation"]),
+          vue.createCommentVNode(" 加载状态 "),
+          $data.isLoading ? (vue.openBlock(), vue.createElementBlock("view", {
+            key: 0,
+            class: "loading-overlay"
+          }, [
+            vue.createVNode(_component_uni_icons, {
+              type: "spinner-cycle",
+              size: "36",
+              color: "#fff",
+              class: "loading-icon"
+            }),
+            vue.createElementVNode("text", null, "识别中...")
+          ])) : vue.createCommentVNode("v-if", true),
+          vue.createCommentVNode(" 识别结果 "),
+          $data.recognitionResult ? (vue.openBlock(), vue.createElementBlock("view", {
+            key: 1,
+            class: "result-section",
+            animation: $data.fadeAnimation
+          }, [
+            vue.createElementVNode("view", { class: "result-title" }, [
+              vue.createVNode(_component_uni_icons, {
+                type: "checkmark",
+                size: "20",
+                color: "#4CAF50"
+              }),
+              vue.createTextVNode(" 识别结果 ")
             ]),
-            vue.createElementVNode("view", { class: "detail-list" }, [
-              vue.createElementVNode("view", { class: "detail-item" }, [
-                vue.createElementVNode("text", { class: "label" }, "危害等级："),
-                vue.createElementVNode("text", { class: "value danger" }, "★★★")
+            vue.createElementVNode("view", { class: "result-content" }, [
+              vue.createElementVNode("view", { class: "tag-group" }, [
+                vue.createElementVNode("text", { class: "species-tag" }, "害虫种类：蚜虫"),
+                vue.createElementVNode("text", { class: "confidence-tag" }, "置信度：92%")
               ]),
-              vue.createElementVNode("view", { class: "detail-item" }, [
-                vue.createElementVNode("text", { class: "label" }, "防治建议："),
-                vue.createElementVNode("text", { class: "value" }, "使用吡虫啉喷雾，及时清除病叶")
+              vue.createElementVNode("view", { class: "detail-list" }, [
+                vue.createElementVNode("view", { class: "detail-item" }, [
+                  vue.createElementVNode("text", { class: "label" }, "危害等级："),
+                  vue.createElementVNode("text", { class: "value danger" }, "★★★")
+                ]),
+                vue.createElementVNode("view", { class: "detail-item" }, [
+                  vue.createElementVNode("text", { class: "label" }, "防治建议："),
+                  vue.createElementVNode("text", { class: "value" }, "使用吡虫啉喷雾，及时清除病叶")
+                ])
               ])
             ])
+          ], 8, ["animation"])) : vue.createCommentVNode("v-if", true)
+        ])) : vue.createCommentVNode("v-if", true),
+        vue.createCommentVNode(" 历史记录入口 "),
+        vue.createElementVNode("view", { class: "history-entry" }, [
+          vue.createElementVNode("navigator", { url: "/pages/history/history" }, [
+            vue.createElementVNode("text", null, "查看识别历史"),
+            vue.createVNode(_component_uni_icons, {
+              type: "arrowright",
+              size: "16"
+            })
           ])
-        ], 8, ["animation"])) : vue.createCommentVNode("v-if", true)
-      ])) : vue.createCommentVNode("v-if", true),
-      vue.createCommentVNode(" 历史记录入口 "),
-      vue.createElementVNode("view", { class: "history-entry" }, [
-        vue.createElementVNode("navigator", { url: "/pages/history/history" }, [
-          vue.createElementVNode("text", null, "查看识别历史"),
-          vue.createVNode(_component_uni_icons, {
-            type: "arrowright",
-            size: "16"
-          })
         ])
       ])
     ]);
   }
-  const PagesCenterIdentify = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i], ["__scopeId", "data-v-d5dd9ed4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/identify.vue"]]);
-  const _sfc_main$i = {
+  const PagesCenterIdentify = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-d5dd9ed4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/identify.vue"]]);
+  const _sfc_main$j = {
     components: {
       NavBar
     }
   };
-  function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "add-live-device-page" }, [
       vue.createElementVNode("view", { class: "content" }, [
         vue.createElementVNode("text", null, "添加直播设备相关内容"),
@@ -3274,7 +3286,7 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterAddLiveDevice = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$h], ["__scopeId", "data-v-fe2915d1"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/addLiveDevice.vue"]]);
+  const PagesCenterAddLiveDevice = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i], ["__scopeId", "data-v-fe2915d1"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/addLiveDevice.vue"]]);
   const pestData = [
     {
       id: "001",
@@ -3333,7 +3345,7 @@ This will fail in production.`);
       }
     }
   ];
-  const _sfc_main$h = {
+  const _sfc_main$i = {
     data() {
       return {
         pestDetail: {},
@@ -3394,7 +3406,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     return vue.openBlock(), vue.createElementBlock("view", { class: "pest-detail" }, [
       vue.createCommentVNode(" 全局加载遮罩 "),
@@ -3525,7 +3537,602 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterScienceDatail = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$g], ["__scopeId", "data-v-84d8c407"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/scienceDatail.vue"]]);
+  const PagesCenterScienceDatail = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$h], ["__scopeId", "data-v-84d8c407"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/scienceDatail.vue"]]);
+  const _sfc_main$h = {
+    data() {
+      return {
+        // 日期和季节
+        currentDate: "",
+        currentSeason: "",
+        showSeasonPicker: false,
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        // 天气数据
+        weather: {
+          temperature: 25,
+          humidity: 65,
+          weatherDesc: "晴",
+          precipitation: 0
+        },
+        weatherIconUrl: "/static/images/weather/sunny.png",
+        // 害虫预警列表
+        pestWarningList: [],
+        // 弹窗数据
+        selectedPest: null,
+        // 预设害虫数据库
+        pestDatabase: [
+          {
+            id: 1,
+            name: "蚜虫",
+            iconUrl: "/static/images/pests/aphid.png",
+            conditions: {
+              seasons: ["春季", "夏季"],
+              minTemp: 15,
+              maxTemp: 30,
+              minHumidity: 60
+            },
+            riskLevelRules: {
+              high: { humidity: 75, temperature: 25 },
+              medium: { humidity: 65, temperature: 20 }
+            },
+            prevention: "使用专用杀虫剂喷洒",
+            harmDetail: "吸食植物汁液，导致叶片卷曲，严重影响作物生长",
+            preventionDetail: "保持田间卫生，及时清除病残株，喷施呋虫胺、吡虫啉等药剂",
+            pesticides: ["吡虫啉", "呋虫胺", "啶虫脒"]
+          },
+          {
+            id: 2,
+            name: "稻飞虱",
+            iconUrl: "/static/images/pests/leafhopper.png",
+            conditions: {
+              seasons: ["夏季", "秋季"],
+              minTemp: 20,
+              maxTemp: 35,
+              minHumidity: 70
+            },
+            riskLevelRules: {
+              high: { humidity: 80, temperature: 28 },
+              medium: { humidity: 70, temperature: 25 }
+            },
+            prevention: "排水降湿+药物防治",
+            harmDetail: "刺吸稻株汁液，导致植株发黄枯萎，传播病毒病",
+            preventionDetail: "合理密植，科学灌溉，药剂防治可用噻嗪酮、吡蚜酮等",
+            pesticides: ["噻嗪酮", "吡蚜酮", "烯啶虫胺"]
+          },
+          {
+            id: 3,
+            name: "粘虫",
+            iconUrl: "/static/images/pests/armyworm.png",
+            conditions: {
+              seasons: ["夏季", "秋季"],
+              minTemp: 18,
+              maxTemp: 32,
+              minHumidity: 60
+            },
+            riskLevelRules: {
+              high: { humidity: 70, temperature: 26 },
+              medium: { humidity: 65, temperature: 22 }
+            },
+            prevention: "灯光诱杀+农药喷洒",
+            harmDetail: "幼虫食害叶片，造成缺刻或孔洞，大发生时可将作物吃光",
+            preventionDetail: "设置黑光灯诱杀成虫，发生初期喷施氯虫苯甲酰胺、甲维盐等药剂",
+            pesticides: ["氯虫苯甲酰胺", "甲维盐", "茚虫威"]
+          },
+          {
+            id: 4,
+            name: "红蜘蛛",
+            iconUrl: "/static/images/pests/spider_mite.png",
+            conditions: {
+              seasons: ["春季", "夏季", "秋季"],
+              minTemp: 20,
+              maxTemp: 40,
+              minHumidity: 30,
+              maxHumidity: 60
+            },
+            riskLevelRules: {
+              high: { humidity: 40, temperature: 30 },
+              medium: { humidity: 50, temperature: 25 }
+            },
+            prevention: "控制温湿度+喷药防治",
+            harmDetail: "吸食植物表皮细胞，导致叶片失绿，出现黄白色斑点",
+            preventionDetail: "保持适宜湿度，避免过于干燥，可喷施阿维菌素、螺虫乙酯等药剂",
+            pesticides: ["阿维菌素", "螺虫乙酯", "哒螨灵"]
+          }
+        ]
+      };
+    },
+    onLoad() {
+      this.initPage();
+    },
+    watch: {
+      showSeasonPicker(val) {
+        if (val) {
+          this.$refs.seasonPopup.open();
+        } else {
+          this.$refs.seasonPopup.close();
+        }
+      },
+      "weather.temperature"() {
+        this.generatePestWarning();
+      },
+      "weather.humidity"() {
+        this.generatePestWarning();
+      },
+      currentSeason() {
+        this.generatePestWarning();
+      }
+    },
+    methods: {
+      // 初始化页面
+      initPage() {
+        this.getCurrentDate();
+        this.detectSeason();
+        this.getWeatherData();
+      },
+      // 获取当前日期
+      getCurrentDate() {
+        const date = /* @__PURE__ */ new Date();
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        this.currentDate = `${year}年${month}月${day}日`;
+      },
+      // 根据月份检测季节
+      detectSeason() {
+        const month = (/* @__PURE__ */ new Date()).getMonth() + 1;
+        if (month >= 3 && month <= 5) {
+          this.currentSeason = "春季";
+        } else if (month >= 6 && month <= 8) {
+          this.currentSeason = "夏季";
+        } else if (month >= 9 && month <= 11) {
+          this.currentSeason = "秋季";
+        } else {
+          this.currentSeason = "冬季";
+        }
+      },
+      // 获取天气数据
+      getWeatherData() {
+        const weatherTypes = [
+          { desc: "晴", icon: "/static/images/weather/sunny.png", temp: [20, 30], humidity: [40, 60] },
+          { desc: "多云", icon: "/static/images/weather/cloudy.png", temp: [18, 28], humidity: [50, 70] },
+          { desc: "阴", icon: "/static/images/weather/overcast.png", temp: [15, 25], humidity: [60, 80] },
+          { desc: "小雨", icon: "/static/images/weather/light_rain.png", temp: [13, 22], humidity: [70, 90] }
+        ];
+        const randomWeather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
+        this.weather = {
+          temperature: this.getRandomNumber(randomWeather.temp[0], randomWeather.temp[1]),
+          humidity: this.getRandomNumber(randomWeather.humidity[0], randomWeather.humidity[1]),
+          weatherDesc: randomWeather.desc,
+          precipitation: randomWeather.desc.includes("雨") ? this.getRandomNumber(1, 30) : 0
+        };
+        this.weatherIconUrl = randomWeather.icon;
+        this.generatePestWarning();
+      },
+      // 根据条件生成害虫预警
+      generatePestWarning() {
+        this.pestWarningList = [];
+        this.pestDatabase.forEach((pest) => {
+          const conditions = pest.conditions;
+          if (!conditions.seasons.includes(this.currentSeason)) {
+            return;
+          }
+          if (this.weather.temperature < conditions.minTemp || this.weather.temperature > conditions.maxTemp) {
+            return;
+          }
+          if (this.weather.humidity < conditions.minHumidity || conditions.maxHumidity && this.weather.humidity > conditions.maxHumidity) {
+            return;
+          }
+          let riskLevel = "low";
+          const rules = pest.riskLevelRules;
+          if (this.weather.humidity >= rules.high.humidity && this.weather.temperature >= rules.high.temperature) {
+            riskLevel = "high";
+          } else if (this.weather.humidity >= rules.medium.humidity && this.weather.temperature >= rules.medium.temperature) {
+            riskLevel = "medium";
+          }
+          this.pestWarningList.push({
+            ...pest,
+            riskLevel
+          });
+        });
+        if (this.pestWarningList.length === 0) {
+          this.pestWarningList.push({
+            id: 0,
+            name: "当前无害虫预警",
+            iconUrl: "/static/images/pests/safe.png",
+            riskLevel: "safe",
+            prevention: "继续保持田间管理",
+            harmDetail: "当前天气条件下无明显害虫风险",
+            preventionDetail: "做好常规防护即可",
+            pesticides: ["无需使用农药"]
+          });
+        }
+      },
+      // 刷新数据
+      refreshData() {
+        uni.showLoading({
+          title: "刷新数据中..."
+        });
+        this.getCurrentDate();
+        this.getWeatherData();
+        setTimeout(() => {
+          uni.hideLoading();
+          uni.showToast({
+            title: "数据已更新",
+            icon: "success"
+          });
+        }, 1e3);
+      },
+      // 跳转到防治指南页面
+      navigateToGuide() {
+        uni.navigateTo({
+          url: "/pages/guide/pest-guide"
+        });
+      },
+      // 修改季节选择器点击方法
+      selectSeasonClick() {
+        this.$refs.seasonPopup.open();
+      },
+      // 关闭季节选择器
+      closeSeasonPopup() {
+        this.$refs.seasonPopup.close();
+      },
+      // 选择季节
+      selectSeason(season) {
+        this.currentSeason = season;
+        this.$refs.seasonPopup.close();
+      },
+      // 显示害虫详情
+      showPestDetail(pest) {
+        this.selectedPest = pest;
+        this.$refs.pestDetailPopup.open();
+      },
+      // 隐藏害虫详情
+      hidePestDetail() {
+        this.$refs.pestDetailPopup.close();
+      },
+      // 获取风险等级的样式类
+      getRiskClass(level) {
+        return `risk-${level}`;
+      },
+      // 获取风险等级的图标
+      getRiskIcon(level) {
+        switch (level) {
+          case "high":
+            return "error";
+          case "medium":
+            return "warn";
+          case "low":
+            return "info";
+          default:
+            return "checkmarkempty";
+        }
+      },
+      // 获取风险等级的颜色
+      getRiskColor(level) {
+        switch (level) {
+          case "high":
+            return "#ff4d4f";
+          case "medium":
+            return "#faad14";
+          case "low":
+            return "#52c41a";
+          default:
+            return "#52c41a";
+        }
+      },
+      // 获取风险等级的文本
+      getRiskText(level) {
+        switch (level) {
+          case "high":
+            return "高风险";
+          case "medium":
+            return "中风险";
+          case "low":
+            return "低风险";
+          default:
+            return "安全";
+        }
+      },
+      // 获取随机数 (min, max)
+      getRandomNumber(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+    }
+  };
+  function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
+    const _component_uni_icons = vue.resolveComponent("uni-icons");
+    const _component_uni_popup = vue.resolveComponent("uni-popup");
+    return vue.openBlock(), vue.createElementBlock("scroll-view", {
+      "scroll-y": "",
+      class: "forecast-container"
+    }, [
+      vue.createCommentVNode(" 顶部导航栏 "),
+      vue.createElementVNode("view", { class: "top-navbar" }, [
+        vue.createElementVNode("view", { class: "date-info" }, [
+          vue.createElementVNode(
+            "text",
+            { class: "date" },
+            vue.toDisplayString($data.currentDate),
+            1
+            /* TEXT */
+          ),
+          vue.createElementVNode("view", {
+            class: "season-picker",
+            onClick: _cache[0] || (_cache[0] = (...args) => $options.selectSeasonClick && $options.selectSeasonClick(...args))
+          }, [
+            vue.createElementVNode(
+              "text",
+              null,
+              vue.toDisplayString($data.currentSeason),
+              1
+              /* TEXT */
+            ),
+            vue.createVNode(_component_uni_icons, {
+              type: "down",
+              size: "14",
+              color: "#666"
+            })
+          ])
+        ]),
+        vue.createElementVNode("view", { class: "weather-info" }, [
+          vue.createElementVNode("view", { class: "weather-icon" }, [
+            vue.createElementVNode("image", {
+              src: $data.weatherIconUrl,
+              mode: "aspectFit"
+            }, null, 8, ["src"])
+          ]),
+          vue.createElementVNode("view", { class: "weather-detail" }, [
+            vue.createElementVNode(
+              "text",
+              { class: "temperature" },
+              vue.toDisplayString($data.weather.temperature) + "°C",
+              1
+              /* TEXT */
+            ),
+            vue.createElementVNode(
+              "text",
+              { class: "desc" },
+              vue.toDisplayString($data.weather.weatherDesc),
+              1
+              /* TEXT */
+            ),
+            vue.createElementVNode(
+              "text",
+              { class: "extra" },
+              "湿度: " + vue.toDisplayString($data.weather.humidity) + "%",
+              1
+              /* TEXT */
+            )
+          ])
+        ])
+      ]),
+      vue.createCommentVNode(" 中间内容区 "),
+      vue.createElementVNode("view", { class: "content-section" }, [
+        vue.createElementVNode("view", { class: "section-header" }, [
+          vue.createElementVNode("text", { class: "title" }, "害虫预警"),
+          vue.createElementVNode(
+            "text",
+            { class: "subtitle" },
+            "基于当前" + vue.toDisplayString($data.currentDate) + " | " + vue.toDisplayString($data.currentSeason) + " | " + vue.toDisplayString($data.weather.weatherDesc),
+            1
+            /* TEXT */
+          )
+        ]),
+        vue.createCommentVNode(" 预警列表 "),
+        vue.createElementVNode("view", { class: "pest-warning-list" }, [
+          (vue.openBlock(true), vue.createElementBlock(
+            vue.Fragment,
+            null,
+            vue.renderList($data.pestWarningList, (item, index) => {
+              return vue.openBlock(), vue.createElementBlock("view", {
+                class: "pest-item",
+                key: index,
+                onLongpress: ($event) => $options.showPestDetail(item)
+              }, [
+                vue.createElementVNode("view", { class: "pest-icon" }, [
+                  vue.createElementVNode("image", {
+                    src: item.iconUrl,
+                    mode: "aspectFit"
+                  }, null, 8, ["src"])
+                ]),
+                vue.createElementVNode("view", { class: "pest-info" }, [
+                  vue.createElementVNode(
+                    "text",
+                    { class: "pest-name" },
+                    vue.toDisplayString(item.name),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode(
+                    "view",
+                    {
+                      class: vue.normalizeClass(["pest-risk", $options.getRiskClass(item.riskLevel)])
+                    },
+                    [
+                      vue.createVNode(_component_uni_icons, {
+                        type: $options.getRiskIcon(item.riskLevel),
+                        size: "16",
+                        color: $options.getRiskColor(item.riskLevel)
+                      }, null, 8, ["type", "color"]),
+                      vue.createElementVNode(
+                        "text",
+                        {
+                          style: vue.normalizeStyle({ color: $options.getRiskColor(item.riskLevel) })
+                        },
+                        vue.toDisplayString($options.getRiskText(item.riskLevel)),
+                        5
+                        /* TEXT, STYLE */
+                      )
+                    ],
+                    2
+                    /* CLASS */
+                  )
+                ]),
+                vue.createElementVNode("view", { class: "pest-prevention" }, [
+                  vue.createElementVNode(
+                    "text",
+                    null,
+                    vue.toDisplayString(item.prevention),
+                    1
+                    /* TEXT */
+                  )
+                ])
+              ], 40, ["onLongpress"]);
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          ))
+        ]),
+        vue.createCommentVNode(" 数据来源说明 "),
+        vue.createElementVNode("view", { class: "data-source" }, [
+          vue.createElementVNode("text", null, "数据来源: 农业害虫预警系统 + 气象数据API")
+        ]),
+        vue.createCommentVNode(" 底部占位区，确保内容不会被底部操作栏遮挡 "),
+        vue.createElementVNode("view", { style: { "height": "100px" } })
+      ]),
+      vue.createCommentVNode(" 弹窗组件 "),
+      vue.createVNode(
+        _component_uni_popup,
+        {
+          ref: "seasonPopup",
+          type: "bottom"
+        },
+        {
+          default: vue.withCtx(() => [
+            vue.createElementVNode("view", { class: "popup-content" }, [
+              vue.createElementVNode("view", { class: "popup-header" }, [
+                vue.createElementVNode("text", null, "选择季节"),
+                vue.createVNode(_component_uni_icons, {
+                  type: "closeempty",
+                  size: "20",
+                  onClick: $options.closeSeasonPopup
+                }, null, 8, ["onClick"])
+              ]),
+              vue.createElementVNode("view", { class: "season-list" }, [
+                (vue.openBlock(true), vue.createElementBlock(
+                  vue.Fragment,
+                  null,
+                  vue.renderList($data.seasons, (season, index) => {
+                    return vue.openBlock(), vue.createElementBlock("view", {
+                      class: "season-item",
+                      key: index,
+                      onClick: ($event) => $options.selectSeason(season)
+                    }, [
+                      vue.createElementVNode(
+                        "text",
+                        null,
+                        vue.toDisplayString(season),
+                        1
+                        /* TEXT */
+                      )
+                    ], 8, ["onClick"]);
+                  }),
+                  128
+                  /* KEYED_FRAGMENT */
+                ))
+              ])
+            ])
+          ]),
+          _: 1
+          /* STABLE */
+        },
+        512
+        /* NEED_PATCH */
+      ),
+      vue.createCommentVNode(" 害虫详情弹窗 "),
+      vue.createVNode(
+        _component_uni_popup,
+        {
+          ref: "pestDetailPopup",
+          type: "center"
+        },
+        {
+          default: vue.withCtx(() => [
+            $data.selectedPest ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "pest-detail-popup"
+            }, [
+              vue.createElementVNode("view", { class: "popup-header" }, [
+                vue.createElementVNode(
+                  "text",
+                  null,
+                  vue.toDisplayString($data.selectedPest.name) + " - 防治详情",
+                  1
+                  /* TEXT */
+                ),
+                vue.createVNode(_component_uni_icons, {
+                  type: "closeempty",
+                  size: "20",
+                  onClick: $options.hidePestDetail
+                }, null, 8, ["onClick"])
+              ]),
+              vue.createElementVNode("view", { class: "pest-detail-content" }, [
+                vue.createElementVNode("view", { class: "detail-item" }, [
+                  vue.createElementVNode("text", { class: "detail-label" }, "主要危害："),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "detail-value" },
+                    vue.toDisplayString($data.selectedPest.harmDetail),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                vue.createElementVNode("view", { class: "detail-item" }, [
+                  vue.createElementVNode("text", { class: "detail-label" }, "防治措施："),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "detail-value" },
+                    vue.toDisplayString($data.selectedPest.preventionDetail),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                vue.createElementVNode("view", { class: "detail-item" }, [
+                  vue.createElementVNode("text", { class: "detail-label" }, "适用农药："),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "detail-value" },
+                    vue.toDisplayString($data.selectedPest.pesticides.join("、")),
+                    1
+                    /* TEXT */
+                  )
+                ])
+              ])
+            ])) : vue.createCommentVNode("v-if", true)
+          ]),
+          _: 1
+          /* STABLE */
+        },
+        512
+        /* NEED_PATCH */
+      ),
+      vue.createCommentVNode(" 底部操作区 "),
+      vue.createElementVNode("view", { class: "bottom-actions" }, [
+        vue.createElementVNode("button", {
+          class: "action-btn refresh-btn",
+          onClick: _cache[1] || (_cache[1] = (...args) => $options.refreshData && $options.refreshData(...args))
+        }, [
+          vue.createVNode(_component_uni_icons, {
+            type: "refresh",
+            size: "18",
+            color: "#fff"
+          }),
+          vue.createElementVNode("text", null, "刷新数据")
+        ]),
+        vue.createElementVNode("button", {
+          class: "action-btn guide-btn",
+          onClick: _cache[2] || (_cache[2] = (...args) => $options.navigateToGuide && $options.navigateToGuide(...args))
+        }, [
+          vue.createVNode(_component_uni_icons, {
+            type: "info",
+            size: "18",
+            color: "#fff"
+          }),
+          vue.createElementVNode("text", null, "防治指南")
+        ])
+      ])
+    ]);
+  }
+  const PagesCenterForecast = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$g], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/forecast.vue"]]);
   const _sfc_main$g = {
     data() {
       return {
@@ -4039,9 +4646,11 @@ This will fail in production.`);
         scrollToView: "",
         // 使用scrollIntoView来定位到特定元素
         textareaHeight: 30,
-        // 默认高度
+        // 默认高度，改为40px更符合UI
         minTextareaHeight: 30,
-        maxTextareaHeight: 120,
+        // 最小高度
+        maxTextareaHeight: 90,
+        // 最大高度，限制在100px
         lastQuestionTime: 0,
         throttleDelay: 3e3,
         // 3秒节流时间
@@ -4077,6 +4686,7 @@ This will fail in production.`);
     },
     onLoad() {
       this.setChatHistoryHeight();
+      this.textareaHeight = this.minTextareaHeight;
       this.$nextTick(() => {
         setTimeout(() => {
           this.forceScroll = true;
@@ -4103,7 +4713,7 @@ This will fail in production.`);
       chatHistory: {
         handler(newVal, oldVal) {
           if (!oldVal || newVal.length !== oldVal.length) {
-            formatAppLog("log", "at pages/instruction/ai-qa.vue:144", "聊天历史变化，消息数量:", newVal.length);
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:147", "聊天历史变化，消息数量:", newVal.length);
             if (!this.debouncedScroll) {
               this.debouncedScroll = debounce$1(() => {
                 if (!this.isUserScrolling) {
@@ -4130,16 +4740,16 @@ This will fail in production.`);
       setChatHistoryHeight() {
         try {
           const systemInfo = uni.getSystemInfoSync();
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:177", "系统信息:", systemInfo);
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:180", "系统信息:", systemInfo);
           const query = uni.createSelectorQuery().in(this);
           query.select(".input-container").boundingClientRect((inputRect) => {
             if (inputRect) {
-              formatAppLog("log", "at pages/instruction/ai-qa.vue:183", "输入容器高度:", inputRect.height);
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:186", "输入容器高度:", inputRect.height);
               const inputContainerHeight = inputRect.height || 70;
               const padding = 40;
               const safetyMargin = 20;
               this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding - safetyMargin;
-              formatAppLog("log", "at pages/instruction/ai-qa.vue:192", "计算的聊天区域高度:", this.chatHistoryHeight);
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:195", "计算的聊天区域高度:", this.chatHistoryHeight);
               this.$nextTick(() => {
                 setTimeout(() => {
                   if (this.chatHistory.length > 0) {
@@ -4152,11 +4762,11 @@ This will fail in production.`);
               const inputContainerHeight = 70;
               const padding = 30;
               this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding;
-              formatAppLog("log", "at pages/instruction/ai-qa.vue:208", "使用默认计算的聊天区域高度:", this.chatHistoryHeight);
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:211", "使用默认计算的聊天区域高度:", this.chatHistoryHeight);
             }
           }).exec();
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:212", "计算聊天区域高度出错:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:215", "计算聊天区域高度出错:", e);
           this.chatHistoryHeight = 500;
         }
       },
@@ -4205,7 +4815,7 @@ This will fail in production.`);
             throw new Error(res.msg || "服务器响应异常");
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:278", "AI回答出错:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:281", "AI回答出错:", error);
           this.chatHistory.push({
             text: "抱歉，我现在无法回答您的问题。请稍后再试。",
             isUser: false,
@@ -4225,9 +4835,9 @@ This will fail in production.`);
         }
       },
       scrollToBottom() {
-        formatAppLog("log", "at pages/instruction/ai-qa.vue:303", "执行scrollToBottom");
+        formatAppLog("log", "at pages/instruction/ai-qa.vue:306", "执行scrollToBottom");
         if (this.isScrolling) {
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:307", "滚动操作正在进行中，忽略重复调用");
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:310", "滚动操作正在进行中，忽略重复调用");
           return;
         }
         this.isScrolling = true;
@@ -4241,7 +4851,7 @@ This will fail in production.`);
                 this.scrollToView = "message-end";
                 setTimeout(() => {
                   this.scrollTop = 9999999;
-                  formatAppLog("log", "at pages/instruction/ai-qa.vue:335", "设置scrollTop为最大值:", this.scrollTop);
+                  formatAppLog("log", "at pages/instruction/ai-qa.vue:338", "设置scrollTop为最大值:", this.scrollTop);
                   setTimeout(() => {
                     this.isScrolling = false;
                   }, 300);
@@ -4251,7 +4861,7 @@ This will fail in production.`);
           }, 200);
         } else {
           this.isScrolling = false;
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:347", "非强制滚动，用户可能正在浏览历史消息");
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:350", "非强制滚动，用户可能正在浏览历史消息");
         }
       },
       async regenerateAnswer(index) {
@@ -4281,7 +4891,7 @@ This will fail in production.`);
             throw new Error(res.msg || "服务器响应异常");
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:381", "重新生成回答出错:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:384", "重新生成回答出错:", error);
           uni.showToast({
             title: error.message || "重新生成失败",
             icon: "none"
@@ -4294,39 +4904,56 @@ This will fail in production.`);
       },
       adjustTextareaHeight() {
         this.isAdjustingHeight = true;
-        if (!this.question || this.question.trim() === "") {
-          this.textareaHeight = this.minTextareaHeight;
-          this.isAdjustingHeight = false;
-          return;
-        }
         const query = uni.createSelectorQuery().in(this);
         query.select(".input-textarea").boundingClientRect((res) => {
-          if (res) {
+          if (!res) {
+            this.isAdjustingHeight = false;
+            return;
+          }
+          try {
+            const oldHeight = this.textareaHeight;
+            if (!this.question || this.question.trim() === "") {
+              this.textareaHeight = this.minTextareaHeight;
+              this.isAdjustingHeight = false;
+              return;
+            }
             const tempTextarea = document.createElement("textarea");
+            tempTextarea.style.width = res.width + "px";
+            tempTextarea.style.padding = "12px";
+            tempTextarea.style.lineHeight = "1.5";
+            tempTextarea.style.fontSize = "28rpx";
+            tempTextarea.style.boxSizing = "border-box";
+            tempTextarea.style.border = "1px solid #ddd";
             tempTextarea.style.position = "absolute";
             tempTextarea.style.top = "-9999px";
             tempTextarea.style.left = "-9999px";
-            tempTextarea.style.width = res.width + "px";
-            tempTextarea.style.fontSize = "28rpx";
-            tempTextarea.style.lineHeight = "1.5";
-            tempTextarea.style.padding = "10px";
+            tempTextarea.style.height = "auto";
+            tempTextarea.style.minHeight = this.minTextareaHeight + "px";
+            tempTextarea.style.maxHeight = this.maxTextareaHeight + "px";
             tempTextarea.value = this.question;
             document.body.appendChild(tempTextarea);
-            const scrollHeight = tempTextarea.scrollHeight;
+            let scrollHeight = tempTextarea.scrollHeight;
+            const paddingTop = parseInt(getComputedStyle(tempTextarea).paddingTop) || 0;
+            const paddingBottom = parseInt(getComputedStyle(tempTextarea).paddingBottom) || 0;
+            scrollHeight = scrollHeight - paddingTop - paddingBottom;
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:452", "内容实际高度:", scrollHeight, "当前高度:", oldHeight);
             document.body.removeChild(tempTextarea);
-            const oldHeight = this.textareaHeight;
-            this.textareaHeight = Math.min(
-              Math.max(scrollHeight, this.minTextareaHeight),
-              this.maxTextareaHeight
-            );
-            if (oldHeight !== this.textareaHeight && !this.isUserScrolling) {
-              this.$nextTick(() => {
-                setTimeout(() => {
-                  this.forceScroll = true;
-                  this.scrollToBottom();
-                }, 100);
-              });
+            let newHeight = Math.max(this.minTextareaHeight, Math.min(scrollHeight, this.maxTextareaHeight));
+            if (oldHeight !== newHeight) {
+              this.textareaHeight = newHeight;
+              if (!this.isUserScrolling) {
+                this.$nextTick(() => {
+                  setTimeout(() => {
+                    this.forceScroll = true;
+                    this.scrollToBottom();
+                  }, 100);
+                });
+              }
             }
+          } catch (e) {
+            formatAppLog("error", "at pages/instruction/ai-qa.vue:475", "计算输入框高度出错:", e);
+            this.textareaHeight = this.minTextareaHeight;
+          } finally {
             this.isAdjustingHeight = false;
           }
         }).exec();
@@ -4350,7 +4977,7 @@ This will fail in production.`);
             this.page++;
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:469", "加载历史记录失败:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:505", "加载历史记录失败:", error);
         } finally {
           this.isLoadingMore = false;
         }
@@ -4389,7 +5016,7 @@ This will fail in production.`);
         try {
           uni.setStorageSync("chatHistory", JSON.stringify(this.chatHistory));
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:508", "保存历史记录失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:544", "保存历史记录失败:", e);
         }
       },
       // 从本地存储加载聊天历史
@@ -4400,7 +5027,7 @@ This will fail in production.`);
             this.chatHistory = JSON.parse(history);
           }
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:519", "加载历史记录失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:555", "加载历史记录失败:", e);
         }
       },
       // 分页加载本地历史记录
@@ -4413,7 +5040,7 @@ This will fail in production.`);
             return allHistory.slice(start, start + this.pageSize);
           }
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:532", "加载历史记录页失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:568", "加载历史记录页失败:", e);
         }
         return [];
       },
@@ -4428,7 +5055,7 @@ This will fail in production.`);
           scrollHeight = e.detail.scrollHeight || 9999;
           clientHeight = e.detail.scrollHeight - e.detail.deltaY || 500;
         } catch (err) {
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:553", "获取滚动区域尺寸失败:", err);
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:589", "获取滚动区域尺寸失败:", err);
         }
         this.lastScrollTop || 0;
         this.lastScrollTop = scrollTop;
@@ -4438,7 +5065,7 @@ This will fail in production.`);
         this.scrollTimer = setTimeout(() => {
           const isAtBottom = scrollTop + clientHeight >= scrollHeight - 20;
           if (isAtBottom) {
-            formatAppLog("log", "at pages/instruction/ai-qa.vue:574", "滚动到底部，允许自动滚动");
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:610", "滚动到底部，允许自动滚动");
             this.isUserScrolling = false;
             if (this.chatHistory.length > 0 && this.newMessageAdded) {
               this.newMessageAdded = false;
@@ -6107,7 +6734,9 @@ This will fail in production.`);
       formatAppLog("log", "at pages/mine/mine.vue:85", res);
       this.username = res.data.nickName;
       this.email = res.data.email;
-      this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar || "/static/1.png";
+      if (res.data.avatar) {
+        this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar;
+      }
     },
     beforeDestroy() {
       uni.$off("avatarCropped", this.avatarCroppedHandler);
@@ -6138,7 +6767,7 @@ This will fail in production.`);
             }
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:116", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:118", res.errMsg);
           }
         });
       },
@@ -6190,14 +6819,14 @@ This will fail in production.`);
           throw new Error("不支持的平台");
         } catch (error) {
           uni.hideLoading();
-          formatAppLog("error", "at pages/mine/mine.vue:220", "base64转换失败:", error);
+          formatAppLog("error", "at pages/mine/mine.vue:222", "base64转换失败:", error);
           throw error;
         }
       },
       // 上传头像到服务器
       async uploadAvatarToServer(avatarUrl) {
         if (this.isUploading) {
-          formatAppLog("log", "at pages/mine/mine.vue:229", "上传已在进行中，忽略重复请求");
+          formatAppLog("log", "at pages/mine/mine.vue:231", "上传已在进行中，忽略重复请求");
           return;
         }
         this.isUploading = true;
@@ -6219,7 +6848,7 @@ This will fail in production.`);
               name: avatarUrl.split("/").pop()
             };
           }
-          formatAppLog("log", "at pages/mine/mine.vue:258", "处理后的tempFile:", tempFile);
+          formatAppLog("log", "at pages/mine/mine.vue:260", "处理后的tempFile:", tempFile);
           const result = await uploadAvatar(tempFile);
           if (loadingShown) {
             uni.hideLoading();
@@ -6227,7 +6856,7 @@ This will fail in production.`);
           }
           if (result.code === 200) {
             let newAvatarUrl = "";
-            formatAppLog("log", "at pages/mine/mine.vue:271", "上传结果:", result);
+            formatAppLog("log", "at pages/mine/mine.vue:273", "上传结果:", result);
             if (result.data) {
               if (typeof result.data === "string") {
                 newAvatarUrl = result.data;
@@ -6260,7 +6889,7 @@ This will fail in production.`);
             }
             loadingShown = false;
           }
-          formatAppLog("error", "at pages/mine/mine.vue:316", "上传错误:", error);
+          formatAppLog("error", "at pages/mine/mine.vue:318", "上传错误:", error);
           uni.showToast({
             title: error.message || "头像上传失败",
             icon: "none"
@@ -6286,7 +6915,7 @@ This will fail in production.`);
             });
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:348", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:350", res.errMsg);
             uni.showToast({
               title: "选择图片失败",
               icon: "none",
@@ -6297,7 +6926,7 @@ This will fail in production.`);
       },
       // 处理功能项点击事件
       handleFunctionClick(functionName) {
-        formatAppLog("log", "at pages/mine/mine.vue:359", `点击了 ${functionName}`);
+        formatAppLog("log", "at pages/mine/mine.vue:361", `点击了 ${functionName}`);
         if (functionName === "setting") {
           uni.navigateTo({
             url: "/pages/mine/setting"
@@ -6327,13 +6956,13 @@ This will fail in production.`);
           content: "确定要退出登录吗？",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/mine.vue:385", "用户点击确定");
+              formatAppLog("log", "at pages/mine/mine.vue:387", "用户点击确定");
               uni.clearStorageSync();
               uni.reLaunch({
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/mine.vue:392", "用户点击取消");
+              formatAppLog("log", "at pages/mine/mine.vue:394", "用户点击取消");
             }
           }
         });
@@ -7630,6 +8259,7 @@ This will fail in production.`);
   __definePage("pages/center/addLiveDevice", PagesCenterAddLiveDevice);
   __definePage("pages/center/science", PagesCenterScience);
   __definePage("pages/center/scienceDatail", PagesCenterScienceDatail);
+  __definePage("pages/center/forecast", PagesCenterForecast);
   __definePage("pages/instruction/instruction", PagesInstructionInstruction);
   __definePage("pages/instruction/books", PagesInstructionBooks);
   __definePage("pages/instruction/bookdetail", PagesInstructionBookdetail);

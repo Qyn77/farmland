@@ -111,9 +111,10 @@ export default {
 }
 
 .container {
-  padding: 20px;
+  box-sizing: border-box;
 
   .article-list {
+    padding: 15px;
     height: calc(100vh - 100px);
     overflow-y: auto;
 

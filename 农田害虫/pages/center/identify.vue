@@ -1,74 +1,76 @@
 <template>
-    <view class="image-recognition-container">
-        <!-- 顶部说明区域 -->
-        <view class="instruction-section">
-            <view class="step-item">
-                <uni-icons type="camera" size="24" color="#4CAF50"></uni-icons>
-                <text>1. 上传图片</text>
-            </view>
-            <view class="step-item">
-                <uni-icons type="search" size="24" color="#4CAF50"></uni-icons>
-                <text>2. 智能识别</text>
-            </view>
-            <view class="step-item">
-                <uni-icons type="info" size="24" color="#4CAF50"></uni-icons>
-                <text>3. 查看结果</text>
-            </view>
-        </view>
-
-        <!-- 上传按钮 -->
-        <view class="upload-section">
-            <button class="upload-btn" @click="chooseImage">
-                <uni-icons type="plus" size="20" color="#fff"></uni-icons>
-                上传害虫图片
-            </button>
-            <text class="upload-tip">支持jpg/png格式，最大5M</text>
-        </view>
-
-        <!-- 图片预览区域 -->
-        <view v-if="selectedImage" class="preview-card">
-            <view class="card-header">图片预览</view>
-            <image :src="selectedImage" mode="aspectFill" class="preview-image" :animation="zoomAnimation"></image>
-            
-            <!-- 加载状态 -->
-            <view v-if="isLoading" class="loading-overlay">
-                <uni-icons type="spinner-cycle" size="36" color="#fff" class="loading-icon"></uni-icons>
-                <text>识别中...</text>
-            </view>
-
-            <!-- 识别结果 -->
-            <view v-if="recognitionResult" class="result-section" :animation="fadeAnimation">
-                <view class="result-title">
-                    <uni-icons type="checkmark" size="20" color="#4CAF50"></uni-icons>
-                    识别结果
+    <scroll-view scroll-y class="page-container">
+        <view class="image-recognition-container">
+            <!-- 顶部说明区域 -->
+            <view class="instruction-section">
+                <view class="step-item">
+                    <uni-icons type="camera" size="24" color="#4CAF50"></uni-icons>
+                    <text>1. 上传图片</text>
                 </view>
-                <view class="result-content">
-                    <view class="tag-group">
-                        <text class="species-tag">害虫种类：蚜虫</text>
-                        <text class="confidence-tag">置信度：92%</text>
-                    </view>
-                    <view class="detail-list">
-                        <view class="detail-item">
-                            <text class="label">危害等级：</text>
-                            <text class="value danger">★★★</text>
-                        </view>
-                        <view class="detail-item">
-                            <text class="label">防治建议：</text>
-                            <text class="value">使用吡虫啉喷雾，及时清除病叶</text>
-                        </view>
-                    </view>
+                <view class="step-item">
+                    <uni-icons type="search" size="24" color="#4CAF50"></uni-icons>
+                    <text>2. 智能识别</text>
+                </view>
+                <view class="step-item">
+                    <uni-icons type="info" size="24" color="#4CAF50"></uni-icons>
+                    <text>3. 查看结果</text>
                 </view>
             </view>
-        </view>
 
-        <!-- 历史记录入口 -->
-        <view class="history-entry">
-            <navigator url="/pages/history/history">
-                <text>查看识别历史</text>
-                <uni-icons type="arrowright" size="16"></uni-icons>
-            </navigator>
+            <!-- 上传按钮 -->
+            <view class="upload-section">
+                <button class="upload-btn" @click="chooseImage">
+                    <uni-icons type="plus" size="20" color="#fff"></uni-icons>
+                    上传害虫图片
+                </button>
+                <text class="upload-tip">支持jpg/png格式，最大5M</text>
+            </view>
+
+            <!-- 图片预览区域 -->
+            <view v-if="selectedImage" class="preview-card">
+                <view class="card-header">图片预览</view>
+                <image :src="selectedImage" mode="aspectFill" class="preview-image" :animation="zoomAnimation"></image>
+
+                <!-- 加载状态 -->
+                <view v-if="isLoading" class="loading-overlay">
+                    <uni-icons type="spinner-cycle" size="36" color="#fff" class="loading-icon"></uni-icons>
+                    <text>识别中...</text>
+                </view>
+
+                <!-- 识别结果 -->
+                <view v-if="recognitionResult" class="result-section" :animation="fadeAnimation">
+                    <view class="result-title">
+                        <uni-icons type="checkmark" size="20" color="#4CAF50"></uni-icons>
+                        识别结果
+                    </view>
+                    <view class="result-content">
+                        <view class="tag-group">
+                            <text class="species-tag">害虫种类：蚜虫</text>
+                            <text class="confidence-tag">置信度：92%</text>
+                        </view>
+                        <view class="detail-list">
+                            <view class="detail-item">
+                                <text class="label">危害等级：</text>
+                                <text class="value danger">★★★</text>
+                            </view>
+                            <view class="detail-item">
+                                <text class="label">防治建议：</text>
+                                <text class="value">使用吡虫啉喷雾，及时清除病叶</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 历史记录入口 -->
+            <view class="history-entry">
+                <navigator url="/pages/history/history">
+                    <text>查看识别历史</text>
+                    <uni-icons type="arrowright" size="16"></uni-icons>
+                </navigator>
+            </view>
         </view>
-    </view>
+    </scroll-view>
 </template>
 
 <script>
@@ -89,13 +91,13 @@ export default {
                 success: async (res) => {
                     this.selectedImage = res.tempFilePaths[0];
                     this.isLoading = true;
-                    
+
                     // 模拟加载动画
                     this.createAnimations();
-                    
+
                     // 模拟API请求
                     await new Promise(resolve => setTimeout(resolve, 1500));
-                    
+
                     this.recognitionResult = {
                         species: '蚜虫',
                         confidence: 92,
@@ -124,13 +126,24 @@ export default {
 </script>
 
 <style scoped>
+.page-container {
+    height: 100vh;
+    background: linear-gradient(180deg, #f5fff5 0%, #f0f9ff 100%);
+}
+
+.image-recognition-container {
+    padding: 20px;
+    min-height: 100%;
+}
+
 /* 容器样式 */
 .image-recognition-container {
     padding: 20px;
     background: linear-gradient(180deg, #f5fff5 0%, #f0f9ff 100%);
     min-height: 100vh;
-	overflow-y: auto;
-	height: 100%;
+    height: auto;
+    box-sizing: border-box;
+    position: relative;
 }
 
 /* 步骤说明 */
@@ -141,7 +154,7 @@ export default {
     padding: 15px;
     background: #fff;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .step-item {
@@ -164,7 +177,7 @@ export default {
     border-radius: 25px;
     padding: 12px 30px;
     font-size: 16px;
-    box-shadow: 0 4px 6px rgba(76,175,80,0.2);
+    box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
     display: inline-flex;
     align-items: center;
 }
@@ -185,8 +198,8 @@ export default {
     background: #fff;
     border-radius: 12px;
     margin: 20px 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    /* overflow: hidden; */
     position: relative;
 }
 
@@ -210,7 +223,7 @@ export default {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -224,8 +237,13 @@ export default {
 }
 
 @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* 识别结果 */

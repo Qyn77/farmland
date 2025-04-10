@@ -46,9 +46,10 @@
   /* 防止导航栏被压缩 */
 }
 .container[data-v-a6ef5318] {
-  padding: 20px;
+  box-sizing: border-box;
 }
 .container .article-list[data-v-a6ef5318] {
+  padding: 15px;
   height: calc(100vh - 100px);
   overflow-y: auto;
 }
