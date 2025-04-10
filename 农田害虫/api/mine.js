@@ -12,7 +12,7 @@ export const updateUserInfo = async (data) => {
 
 // 修改密码
 export const updatePassword = async (data) => {
-  return request.put('/system/user/profile/updatePwd', data);
+  return request.put(`/system/user/profile/updatePwd?${data}`);
 };
 
 // 我的文章

@@ -5,7 +5,7 @@
                 <view class="info-item">
                     <text class="label">用户名</text>
                     <view v-if="!isEditingUsername" class="value" @tap.stop="startEditing('username')">
-                        <text class="value-text">{{ userInfo.username || '未填写' }}</text>
+                        <text class="value-text">{{ userInfo.nickName || '未填写' }}</text>
                         <text class="edit-icon">></text>
                     </view>
                     <input v-else ref="usernameInput" v-model="userInfo.username" class="input" placeholder="请输入用户名"
@@ -14,7 +14,7 @@
                 <view class="info-item">
                     <text class="label">账号</text>
                     <view v-if="!isEditingAccount" class="value" @tap.stop="startEditing('account')">
-                        <text class="value-text">{{ userInfo.account || '未填写' }}</text>
+                        <text class="value-text">{{ account || '未填写' }}</text>
                         <text class="edit-icon">></text>
                     </view>
                     <input v-else ref="accountInput" v-model="userInfo.account" class="input" placeholder="请输入账号"
@@ -23,7 +23,7 @@
                 <view class="info-item">
                     <text class="label">性别</text>
                     <view v-if="!isEditingGender" class="value" @tap.stop="startEditing('gender')">
-                        <text class="value-text">{{ userInfo.gender || '未填写' }}</text>
+                        <text class="value-text">{{ gender || '未填写' }}</text>
                         <text class="edit-icon">></text>
                     </view>
                     <picker v-else :value="genderOptions.indexOf(userInfo.gender)" :range="genderOptions"
@@ -34,7 +34,7 @@
                 <view class="info-item">
                     <text class="label">电话</text>
                     <view v-if="!isEditingPhone" class="value" @tap.stop="startEditing('phone')">
-                        <text class="value-text">{{ userInfo.phone || '未填写' }}</text>
+                        <text class="value-text">{{ userInfo.phonenumber || '未填写' }}</text>
                         <text class="edit-icon">></text>
                     </view>
                     <input v-else ref="phoneInput" v-model="userInfo.phone" class="input" placeholder="请输入电话"
@@ -89,15 +89,16 @@
 </template>
 
 <script>
+import { useAccountStore } from '@/stores/account';
+import { getUserInfo, updateUserInfo } from '@/api/mine';
 export default {
     components: {},
     data() {
         return {
             userInfo: {
-                username: '',
-                account: '',
-                gender: '',
-                phone: '',
+                nickName: '',
+                sex: '',
+                phonenumber: '',
                 email: '',
                 introduction: '',
                 signature: '',
@@ -111,8 +112,41 @@ export default {
             isEditingIntroduction: false,
             isEditingSignature: false,
             isEditingBirthdate: false,
-            genderOptions: ['男', '女', '其他']
+            genderOptions: ['男', '女', '其他'],
+            gender: '', // 性别
+            account: '' // 账号
         };
+    },
+    // 获取用户信息
+    async onLoad() {
+        uni.showLoading({
+            title: '加载中...',
+            mask: true
+        });
+        const accountStore = useAccountStore();
+        const account = accountStore.getAccount();
+        this.account = account;
+        try {
+            const res = await getUserInfo(account);
+            console.log(res);
+            this.userInfo = res.data;
+            // 设置性别
+            if (res.data.sex === "1" || res.data.sex === "男") {
+                this.gender = '男';
+            } else if (res.data.sex === "0" || res.data.sex === "女") {
+                this.gender = '女';
+            } else {
+                this.gender = '其他';
+            }
+        } catch (error) {
+            console.error('获取用户信息失败:', error);
+            uni.showToast({
+                title: error.msg || '获取用户信息失败',
+                icon: 'none'
+            });
+        } finally {
+            uni.hideLoading();
+        }
     },
     methods: {
         startEditing(field) {
@@ -197,19 +231,36 @@ export default {
         goBack() {
             uni.navigateBack();
         },
-        saveAllChanges() {
+        async saveAllChanges() {
             uni.showLoading({
-                title: '保存中...'
+                title: '保存中...',
+                mask: true
             });
-
-            // 模拟API调用或调用实际API
-            setTimeout(() => {
-                uni.hideLoading();
+            const sex = this.gender === '男' ? '1' : '0';
+            const data = {
+                nickName: this.userInfo.nickName,
+                phonenumber: this.userInfo.phonenumber,
+                email: this.userInfo.email,
+                sex: sex,
+            }
+            try {
+                const res = await updateUserInfo(data);
+                if (res.code === 200) {
+                    uni.showToast({
+                        title: '保存成功',
+                        icon: 'success'
+                    });
+                }
+                console.log(res);
+            } catch (error) {
+                console.error('保存失败:', error);
                 uni.showToast({
-                    title: '保存成功',
-                    icon: 'success'
+                    title: error.msg || '保存失败',
+                    icon: 'none'
                 });
-            }, 1000);
+            } finally {
+                uni.hideLoading();
+            }
         }
     }
 };

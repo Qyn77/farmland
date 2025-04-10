@@ -33,6 +33,7 @@
 </template>
 
 <script>
+import { useUserIdStore } from '@/stores/userId';
 // 引入导航栏组件
 import NavBar from '@/components/NavBar.vue';
 import { uploadAvatar } from '@/api/commen.js';
@@ -88,6 +89,9 @@ export default {
         if (res.data.avatar) {
             this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar;
         }
+        const userIdStore = useUserIdStore();
+        userIdStore.setUserId(res.data.userId);
+        console.log(userIdStore.getUserId());
     },
     beforeDestroy() {
         uni.$off('avatarCropped', this.avatarCroppedHandler);

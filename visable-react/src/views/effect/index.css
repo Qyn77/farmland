@@ -2,10 +2,9 @@
   width: 100%;
   min-height: 100vh;
   /* background-color: #516e5a; */
-    background: url('/public/山水1.jpg') no-repeat;
-      background-size: 100% 100%;
   overflow: hidden;
   position: relative;
+  animation: fadeIn 1s ease-out;
 }
 
 .nav {
@@ -18,8 +17,9 @@
 .content {
   width: 100%;
   background: url('/public/山水1.jpg') no-repeat;
-    background-size: 100% 100%;
+  background-size: 100% 100%;
 }
+
 .content-container {
   display: flex;
   height: calc(100vh - 72px);
@@ -42,6 +42,7 @@
   color: #ffffff;
   margin-bottom: 1.5rem;
   line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .subtitle {
@@ -50,32 +51,9 @@
   line-height: 1.6;
   margin-bottom: 2.5rem;
   max-width: 500px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.read-more-btn {
-  background-color: #e9a27b;
-  color: #ffffff;
-  border: none;
-  border-radius: 50px;
-  padding: 12px 30px;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-.read-more-btn:hover {
-  background-color: #d89269;
-  transform: translateY(-2px);
-}
-
-.read-more-btn:active {
-  transform: translateY(0);
-}
 
 .right-content {
   flex: 1;
@@ -92,7 +70,8 @@
   background-position: center;
   border-radius: 10px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.5s ease;
 }
 
 .image-container:hover {
@@ -103,7 +82,7 @@
 /* 服务部分设计 */
 .services-section {
   background-color: #ffffff;
-  padding-bottom:100px;
+  padding-bottom: 100px;
 }
 
 .services-container {
@@ -132,6 +111,7 @@
   line-height: 1.2;
   margin: 0;
   font-weight: 600;
+  animation: slideFromRight 0.8s ease-out;
 }
 
 .services-description {
@@ -165,6 +145,12 @@
   left: -15px;
   z-index: 0;
   opacity: 0.8;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.service-item:hover .service-number {
+  opacity: 0.9;
+  transform: scale(1.1) translateY(-5px);
 }
 
 .service-title {
@@ -173,6 +159,12 @@
   margin-bottom: 15px;
   position: relative;
   z-index: 1;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.service-item:hover .service-title {
+  transform: translateY(-5px);
+  color: #516e5a;
 }
 
 .service-description {
@@ -209,7 +201,7 @@
 }
 
 .service-image-3 {
-  background-image: url('https://images.unsplash.com/photo-1558894622-e35539302e9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+  background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
 }
 
 /* 历史时间线部分 */
@@ -230,6 +222,7 @@
   font-weight: 600;
   margin-bottom: 20px;
   color: #ffffff;
+  animation: slideFromRight 0.8s ease-out;
 }
 
 .history-divider {
@@ -281,6 +274,12 @@
   border: 3px solid #2d2a3c;
   z-index: 2;
   box-shadow: 0 0 0 3px rgba(233, 162, 123, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 5px rgba(233, 162, 123, 0.5);
 }
 
 .timeline-line {
@@ -290,6 +289,12 @@
   height: calc(100% + 80px);
   background-color: #e9a27b;
   opacity: 0.4;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.timeline-item:hover .timeline-line {
+  opacity: 0.7;
+  background-color: #e9a27b;
 }
 
 .timeline-item:last-child .timeline-line {
@@ -306,6 +311,12 @@
   font-weight: 600;
   margin-bottom: 20px;
   color: #ffffff;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.timeline-item:hover .timeline-event-title {
+  transform: translateX(10px);
+  color: #e9a27b;
 }
 
 .timeline-event-description {
@@ -346,7 +357,7 @@
 /* 体验设计旅程部分 */
 .experience-section {
   background-color: #ffffff;
-  padding:100px 0;
+  padding: 100px 0;
 }
 
 .experience-container {
@@ -368,6 +379,8 @@
   border-radius: 8px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
   display: block;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.5s ease;
 }
 
 .experience-content {
@@ -381,6 +394,7 @@
   margin-bottom: 30px;
   line-height: 1.2;
   font-weight: 600;
+  animation: slideFromRight 0.8s ease-out;
 }
 
 .experience-text p {
@@ -388,4 +402,117 @@
   color: #555;
   line-height: 1.7;
   margin-bottom: 20px;
+}
+
+.experience-image-wrapper:hover .about-picture {
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* 添加按钮悬停效果 */
+.button {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: #516e5a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transition: all 0.5s ease;
+}
+
+.button:hover {
+  background-color: #3e5345;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.button:hover:before {
+  left: 100%;
+}
+
+/* 添加滚动指示器 */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.scroll-indicator:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 50%;
+  animation: scrollAnimation 2s infinite;
+}
+
+@keyframes scrollAnimation {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(15px);
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 添加页面过渡动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 添加标题动画效果 */
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

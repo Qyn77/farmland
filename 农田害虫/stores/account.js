@@ -11,6 +11,9 @@ export const useAccountStore = defineStore('account', () => {
     account.value = newAccount
     uni.setStorageSync('storedAccount', newAccount) // 持久化存储
   }
+  const getAccount = () => {
+    return account.value
+  }
 
   // 清除账号方法
   const clearAccount = () => {
@@ -21,6 +24,7 @@ export const useAccountStore = defineStore('account', () => {
   return {
     account,
     setAccount,
-    clearAccount
+    clearAccount,
+    getAccount
   }
 })

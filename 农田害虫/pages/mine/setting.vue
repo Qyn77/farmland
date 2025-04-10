@@ -83,13 +83,12 @@ export default {
 				title: '修改中...',
 				mask: true
 			});
-
 			try {
-				const data = {
-					email: this.email,
+				const data = new URLSearchParams({
 					oldPassword: this.oldPassword,
-					newPassword: this.newPassword
-				};
+					newPassword: this.newPassword,
+					email: this.email,
+				}).toString();
 				const res = await updatePassword(data);
 
 				if (res.code === 200) {

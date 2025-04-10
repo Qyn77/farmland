@@ -32,24 +32,13 @@
 
 <script>
 import { deleteArticle } from '@/api/community.js';
+import { useUserIdStore } from '@/stores/userId';
+import { getMyArticleList } from '@/api/mine.js';
 
 export default {
   data() {
     return {
-      articles: [
-        {
-          id: 1,
-          title: "第一篇文章标题",
-          summary: "这是第一篇文章的简要内容。",
-          publishTime: "2024-10-01"
-        },
-        {
-          id: 2,
-          title: "第二篇文章标题",
-          summary: "这是第二篇文章的简要内容。",
-          publishTime: "2024-10-02"
-        }
-      ],
+      articles: [],
       showMenu: [false, false],
       deleteArticleId: null,
       deleteArticleIndex: null
@@ -57,6 +46,43 @@ export default {
   },
   created() {
     this.initMenuState();
+  },
+  async onLoad() {
+    const userIdStore = useUserIdStore();
+    const userId = userIdStore.getUserId();
+    console.log(userId);
+
+    // 显示加载效果
+    uni.showLoading({
+      title: '加载中...',
+      mask: true
+    });
+
+    try {
+      const res = await getMyArticleList(userId);
+      console.log(res)
+      if (res.code === 200) {
+        this.articles = res.rows.map(item => ({
+          id: item.id,
+          title: item.title,
+          summary: item.content,
+          publishTime: item.createTime || "2024-10-01",
+          likes: item.likes || 0,
+          comments: item.comments || 0,
+          collects: item.collects || 0,
+          postId: item.postId
+        }));
+      }
+    } catch (error) {
+      console.error('获取文章列表失败:', error);
+      uni.showToast({
+        title: error.msg || '获取文章列表失败',
+        icon: 'none'
+      });
+    } finally {
+      // 无论成功或失败，都隐藏加载效果
+      uni.hideLoading();
+    }
   },
   methods: {
     /**
