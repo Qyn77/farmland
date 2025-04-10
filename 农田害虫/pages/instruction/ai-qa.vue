@@ -77,9 +77,9 @@ export default {
 			chatHistoryHeight: 0,
 			scrollTop: 0,
 			scrollToView: '', // 使用scrollIntoView来定位到特定元素
-			textareaHeight: 30, // 默认高度
-			minTextareaHeight: 30,
-			maxTextareaHeight: 120,
+			textareaHeight: 30, // 默认高度，改为40px更符合UI
+			minTextareaHeight: 30, // 最小高度
+			maxTextareaHeight: 90, // 最大高度，限制在100px
 			lastQuestionTime: 0,
 			throttleDelay: 3000, // 3秒节流时间
 			page: 1,
@@ -107,6 +107,9 @@ export default {
 	onLoad() {
 		// 先设置初始高度
 		this.setChatHistoryHeight();
+
+		// 确保输入框初始高度正确
+		this.textareaHeight = this.minTextareaHeight;
 
 		// 强制第一次加载时自动滚动到底部
 		this.$nextTick(() => {
@@ -393,53 +396,86 @@ export default {
 			// 如果正在调整输入框高度，可能会影响滚动，先标记
 			this.isAdjustingHeight = true;
 
-			// 只有当有内容时才调整高度
-			if (!this.question || this.question.trim() === '') {
-				this.textareaHeight = this.minTextareaHeight;
-				this.isAdjustingHeight = false;
-				return;
-			}
-
-			// 使用uni-app的方式获取元素
+			// 获取当前输入框
 			const query = uni.createSelectorQuery().in(this);
 			query.select('.input-textarea').boundingClientRect(res => {
-				if (res) {
-					// 创建一个隐藏的textarea来计算内容高度
-					const tempTextarea = document.createElement('textarea');
-					tempTextarea.style.position = 'absolute';
-					tempTextarea.style.top = '-9999px';
-					tempTextarea.style.left = '-9999px';
-					tempTextarea.style.width = res.width + 'px';
-					tempTextarea.style.fontSize = '28rpx';
-					tempTextarea.style.lineHeight = '1.5';
-					tempTextarea.style.padding = '10px';
-					tempTextarea.value = this.question;
-					document.body.appendChild(tempTextarea);
+				if (!res) {
+					this.isAdjustingHeight = false;
+					return;
+				}
 
-					const scrollHeight = tempTextarea.scrollHeight;
-					document.body.removeChild(tempTextarea);
-
+				try {
 					// 记录旧高度
 					const oldHeight = this.textareaHeight;
 
-					// 设置高度在最小和最大值之间
-					this.textareaHeight = Math.min(
-						Math.max(scrollHeight, this.minTextareaHeight),
-						this.maxTextareaHeight
-					);
-
-					// 如果高度发生变化且正在显示底部消息，需要重新滚动
-					if (oldHeight !== this.textareaHeight && !this.isUserScrolling) {
-						// 等待高度变化应用到DOM
-						this.$nextTick(() => {
-							setTimeout(() => {
-								// 重新滚动到底部
-								this.forceScroll = true;
-								this.scrollToBottom();
-							}, 100);
-						});
+					// 1. 如果内容为空，设置为最小高度
+					if (!this.question || this.question.trim() === '') {
+						this.textareaHeight = this.minTextareaHeight;
+						this.isAdjustingHeight = false;
+						return;
 					}
 
+					// 2. 创建一个临时的textarea来计算实际内容高度
+					const tempTextarea = document.createElement('textarea');
+
+					// 设置和原输入框相同的样式属性
+					tempTextarea.style.width = res.width + 'px';
+					tempTextarea.style.padding = '12px';
+					tempTextarea.style.lineHeight = '1.5';
+					tempTextarea.style.fontSize = '28rpx';
+					tempTextarea.style.boxSizing = 'border-box';
+					tempTextarea.style.border = '1px solid #ddd';
+					tempTextarea.style.position = 'absolute';
+					tempTextarea.style.top = '-9999px';
+					tempTextarea.style.left = '-9999px';
+					tempTextarea.style.height = 'auto';
+					tempTextarea.style.minHeight = this.minTextareaHeight + 'px';
+					tempTextarea.style.maxHeight = this.maxTextareaHeight + 'px';
+
+					// 设置内容
+					tempTextarea.value = this.question;
+
+					// 添加到DOM并计算高度
+					document.body.appendChild(tempTextarea);
+
+					// 获取实际内容高度
+					let scrollHeight = tempTextarea.scrollHeight;
+
+					// 在某些浏览器中可能包含padding，确保只计算内容高度
+					const paddingTop = parseInt(getComputedStyle(tempTextarea).paddingTop) || 0;
+					const paddingBottom = parseInt(getComputedStyle(tempTextarea).paddingBottom) || 0;
+
+					// 移除padding影响
+					scrollHeight = scrollHeight - paddingTop - paddingBottom;
+
+					// 调试信息
+					console.log('内容实际高度:', scrollHeight, '当前高度:', oldHeight);
+
+					// 清理临时元素
+					document.body.removeChild(tempTextarea);
+
+					// 3. 根据内容高度设置textarea高度（限制在最小和最大高度之间）
+					let newHeight = Math.max(this.minTextareaHeight, Math.min(scrollHeight, this.maxTextareaHeight));
+
+					// 应用新高度
+					if (oldHeight !== newHeight) {
+						this.textareaHeight = newHeight;
+
+						// 如果高度变化且用户没有在滚动，触发一次滚动到底部
+						if (!this.isUserScrolling) {
+							this.$nextTick(() => {
+								setTimeout(() => {
+									this.forceScroll = true;
+									this.scrollToBottom();
+								}, 100);
+							});
+						}
+					}
+				} catch (e) {
+					console.error('计算输入框高度出错:', e);
+					// 出错时设置为默认高度
+					this.textareaHeight = this.minTextareaHeight;
+				} finally {
 					this.isAdjustingHeight = false;
 				}
 			}).exec();
@@ -590,7 +626,6 @@ export default {
 </script>
 
 <style lang="less" scoped>
-
 .ai-qa-container {
 	display: flex;
 	flex-direction: column;
@@ -770,7 +805,7 @@ export default {
 		left: 0;
 		right: 0;
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		padding: 10px 15px;
 		background-color: #fff;
 		box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
@@ -778,15 +813,32 @@ export default {
 
 		.input-textarea {
 			flex: 1;
-			padding: 12px;
+			padding: 5px;
 			border: 1px solid #ddd;
 			border-radius: 8px;
 			margin-right: 10px;
 			font-size: 28rpx;
 			background-color: #fafafa;
-			resize: none;
-			min-height: 40px;
-			max-height: 120px;
+			line-height: 1.5;
+			overflow-y: auto;
+			word-break: break-word;
+			transition: height 0.2s ease;
+
+			&::-webkit-scrollbar {
+				width: 4px;
+				background-color: transparent;
+				display: block;
+			}
+
+			&::-webkit-scrollbar-thumb {
+				background-color: #c1c1c1;
+				border-radius: 4px;
+			}
+
+			&::-webkit-scrollbar-track {
+				background-color: #f1f1f1;
+				border-radius: 4px;
+			}
 
 			&::placeholder {
 				color: #999;
@@ -804,6 +856,8 @@ export default {
 			font-size: 30rpx;
 			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 			white-space: nowrap;
+			align-self: flex-start;
+			margin-top: 2px;
 
 			.loading-spinner {
 				display: inline-block;
