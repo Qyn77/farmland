@@ -15,8 +15,11 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-intersection-observer": "^9.16.0",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.3.0",
+    "rehype-raw": "^7.0.0",
     "relation-graph-react": "^2.2.11",
+    "remark-gfm": "^4.0.1",
     "swiper": "^11.2.5",
     "swiper-react": "^1.0.0",
     "wowjs": "^1.1.3"

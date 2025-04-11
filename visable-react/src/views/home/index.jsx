@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import NavIndex from '../../components/nav/navIndex';
+import AiIndex from '../../components/ai/aiIndex';
 import styles from './home.module.less';
 
 import { useInView } from 'react-intersection-observer';
@@ -551,6 +552,9 @@ const Home = () => {
           </div>
         </div>
       </motion.div>
+
+      {/* AI助手组件 */}
+      <AiIndex />
     </div>
   );
 };

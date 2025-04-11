@@ -7,6 +7,7 @@ import Works from './views/works/index.jsx';
 import Experiment from './views/experiment/index.jsx';
 import Effect from './views/effect/index.jsx';
 import Welcome from './components/welcome';
+import AiIndex from './components/ai/aiIndex';
 import { useTransition, animated } from '@react-spring/web';
 
 
@@ -84,6 +85,7 @@ function App() {
   return (
     <Router>
       <AnimatedRoutes />
+      <AiIndex />
     </Router>
   );
 }
