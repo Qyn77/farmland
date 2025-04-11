@@ -86,6 +86,7 @@ export default {
         console.log(res);
         this.username = res.data.nickName;
         this.email = res.data.email;
+        console.log(this.email);
         if (res.data.avatar) {
             this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar;
         }

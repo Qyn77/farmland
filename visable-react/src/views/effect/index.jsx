@@ -15,11 +15,13 @@ const Effect = () => {
     const experienceControls = useAnimation();
     const servicesControls = useAnimation();
     const historyControls = useAnimation();
+    const policyControls = useAnimation();
 
     // 使用 IntersectionObserver 触发动画
     const [experienceRef, experienceInView] = useInView({ threshold: 0.2, triggerOnce: true });
     const [servicesRef, servicesInView] = useInView({ threshold: 0.2, triggerOnce: true });
     const [historyRef, historyInView] = useInView({ threshold: 0.2, triggerOnce: true });
+    const [policyRef, policyInView] = useInView({ threshold: 0.2, triggerOnce: true });
 
     // 当元素进入视图时触发动画
     useEffect(() => {
@@ -32,7 +34,10 @@ const Effect = () => {
         if (historyInView) {
             historyControls.start('visible');
         }
-    }, [experienceControls, experienceInView, servicesControls, servicesInView, historyControls, historyInView]);
+        if (policyInView) {
+            policyControls.start('visible');
+        }
+    }, [experienceControls, experienceInView, servicesControls, servicesInView, historyControls, historyInView, policyControls, policyInView]);
 
     return (
         <div className="page">
@@ -178,26 +183,27 @@ const Effect = () => {
                 </div>
             </motion.div>
 
-            {/* 历史时间线部分 */}
+
+            {/* 保护政策与传承部分 */}
             <motion.div
-                className="history-section"
-                ref={historyRef}
-                animate={historyControls}
+                className="policy-section"
+                ref={policyRef}
+                animate={policyControls}
                 initial="hidden"
                 variants={fadeInUp}
             >
-                <div className="history-container">
+                <div className="policy-container">
                     <motion.h2
-                        className="history-title"
+                        className="policy-title"
                         variants={{
                             hidden: { opacity: 0, y: 30 },
                             visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
                         }}
                     >
-                        我们的历史
+                        保护政策与传承
                     </motion.h2>
                     <motion.div
-                        className="history-divider"
+                        className="policy-divider"
                         variants={{
                             hidden: { opacity: 0, width: 0 },
                             visible: { opacity: 1, width: 60, transition: { duration: 0.8 } }
@@ -205,76 +211,76 @@ const Effect = () => {
                     ></motion.div>
 
                     <motion.p
-                        className="history-intro"
+                        className="policy-intro"
                         variants={{
                             hidden: { opacity: 0, y: 20 },
                             visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.3 } }
                         }}
                     >
-                        植境设计从一家小型办公室发展成为业内领先品牌的历程充满了创新与坚持。
-                        我们的设计理念始终围绕着将自然与建筑完美融合，为客户创造和谐舒适的生活空间。
+                        国家高度重视古代科技文化遗产的保护、研究和传承，制定了一系列政策法规，
+                        设立专门研究机构，开展多种形式的传播教育活动。
                     </motion.p>
 
-                    <div className="timeline">
-                        {[
-                            {
-                                date: "2003年4月",
-                                title: "植境设计在北京成立",
-                                description: "我们以三人团队开始，专注于小型住宅的外观设计项目，逐渐建立起独特的设计风格和良好的市场口碑。",
-                                imageClass: "timeline-image-1"
-                            },
-                            {
-                                date: "2010年9月",
-                                title: "业务扩展与发展",
-                                description: "公司团队扩展至30人，开始承接大型商业和公共空间项目，并在上海和深圳设立分支机构，将业务覆盖全国主要城市。",
-                                imageClass: "timeline-image-2"
-                            },
-                            {
-                                date: "2021年3月",
-                                title: "十八周年庆与创新升级",
-                                description: "我们成功完成了超过500个项目，引入数字化设计与可持续发展理念，获得多项国际设计大奖，成为行业标杆企业。",
-                                imageClass: "timeline-image-3"
-                            }
-                        ].map((item, index) => (
-                            <motion.div
-                                key={index}
-                                className="timeline-item"
-                                variants={{
-                                    hidden: { opacity: 0, y: 50 },
-                                    visible: {
-                                        opacity: 1,
-                                        y: 0,
-                                        transition: {
-                                            duration: 0.5,
-                                            delay: 0.4 + (index * 0.2)
-                                        }
-                                    }
-                                }}
-                            >
-                                <div className="timeline-date">{item.date}</div>
-                                <div className="timeline-connector">
-                                    <motion.div
-                                        className="timeline-dot"
-                                        initial={{ scale: 0 }}
-                                        animate={{ scale: 1 }}
-                                        transition={{ delay: 0.6 + (index * 0.2), duration: 0.4 }}
-                                    ></motion.div>
-                                    <div className="timeline-line"></div>
-                                </div>
-                                <div className="timeline-content">
-                                    <h3 className="timeline-event-title">{item.title}</h3>
-                                    <p className="timeline-event-description">{item.description}</p>
-                                </div>
-                                <motion.div
-                                    className={`timeline-image ${item.imageClass}`}
-                                    whileHover={{
-                                        scale: 1.05,
-                                        boxShadow: "0 20px 40px rgba(0, 0, 0, 0.4)"
-                                    }}
-                                    transition={{ duration: 0.3 }}
-                                ></motion.div>
-                            </motion.div>
-                        ))}
+                    <div className="policy-grid">
+                        <motion.div
+                            className="policy-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }
+                            }}
+                        >
+                            <h3 className="policy-item-title">法律法规</h3>
+                            <ul className="policy-list">
+                                <li>《中华人民共和国非物质文化遗产法》(2011年)：将传统医药、传统工艺等纳入保护范围</li>
+                                <li>《古籍保护条例》(2002年)：建立古籍保护工作机制，加强古代科技著作保护</li>
+                                <li>《"十四五"文化发展规划》：明确提出加强中华优秀传统文化传承与创新</li>
+                            </ul>
+                        </motion.div>
+
+                        <motion.div
+                            className="policy-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }
+                            }}
+                        >
+                            <h3 className="policy-item-title">保护工程</h3>
+                            <ul className="policy-list">
+                                <li>"中华古籍保护计划"(2007年启动)：对《本草纲目》等古代科技著作进行整理与出版</li>
+                                <li>"国家古籍数字化工程"：开展古代科技著作的数字化保存与共享</li>
+                                <li>"中医药古籍数字化建设工程"：重点保护医药类古籍文献</li>
+                            </ul>
+                        </motion.div>
+
+                        <motion.div
+                            className="policy-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }
+                            }}
+                        >
+                            <h3 className="policy-item-title">研究机构</h3>
+                            <ul className="policy-list">
+                                <li>中国科学院自然科学史研究所：专门研究中国古代科技发展历程</li>
+                                <li>中国农业博物馆：设有古代农学著作专门研究部门</li>
+                                <li>中国科技馆：常设"中国古代科技"展区，展示古代科技成就</li>
+                            </ul>
+                        </motion.div>
+
+                        <motion.div
+                            className="policy-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } }
+                            }}
+                        >
+                            <h3 className="policy-item-title">传承举措</h3>
+                            <ul className="policy-list">
+                                <li>教育部推动将中国古代科技成就纳入中小学课程内容</li>
+                                <li>国家文物局开展"博物馆进校园"活动，普及古代科技知识</li>
+                                <li>科技部支持古代科技复原研究，推动传统科技创新应用</li>
+                            </ul>
+                        </motion.div>
                     </div>
                 </div>
             </motion.div>

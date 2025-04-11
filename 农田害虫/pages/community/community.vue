@@ -65,6 +65,7 @@ export default {
             collects: item.collects || 0,
             postId: item.postId
           }));
+		   console.log(1111111111111111111111111111111111)
           console.log(this.articles);
         } else {
           uni.showToast({

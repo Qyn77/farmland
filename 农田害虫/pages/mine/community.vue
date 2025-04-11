@@ -70,9 +70,11 @@ export default {
           likes: item.likes || 0,
           comments: item.comments || 0,
           collects: item.collects || 0,
-          postId: item.postId
+          postId: String(item.postId),
         }));
       }
+      console.log(1111111111111111111111111111111111)
+      console.log(this.articles);
     } catch (error) {
       console.error('获取文章列表失败:', error);
       uni.showToast({

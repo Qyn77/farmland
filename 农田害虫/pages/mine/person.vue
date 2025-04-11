@@ -3,25 +3,28 @@
         <view class="personal-info-container">
             <view class="info-section">
                 <view class="info-item">
-                    <text class="label">用户名</text>
+                    <text class="label">账&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;号</text>
+                    <view class="value non-editable">
+                        <text class="value-text">{{ account || '未填写' }}</text>
+                    </view>
+                </view>
+                <view class="info-item">
+                    <text class="label">邮&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;箱</text>
+                    <view class="value non-editable">
+                        <text class="value-text">{{ userInfo.email || '未填写' }}</text>
+                    </view>
+                </view>
+                <view class="info-item">
+                    <text class="label">用 户 名</text>
                     <view v-if="!isEditingUsername" class="value" @tap.stop="startEditing('username')">
                         <text class="value-text">{{ userInfo.nickName || '未填写' }}</text>
                         <text class="edit-icon">></text>
                     </view>
-                    <input v-else ref="usernameInput" v-model="userInfo.username" class="input" placeholder="请输入用户名"
+                    <input v-else ref="usernameInput" v-model="userInfo.nickName" class="input" placeholder="请输入用户名"
                         @blur="saveEditing('username')" auto-focus />
                 </view>
                 <view class="info-item">
-                    <text class="label">账号</text>
-                    <view v-if="!isEditingAccount" class="value" @tap.stop="startEditing('account')">
-                        <text class="value-text">{{ account || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <input v-else ref="accountInput" v-model="userInfo.account" class="input" placeholder="请输入账号"
-                        @blur="saveEditing('account')" auto-focus />
-                </view>
-                <view class="info-item">
-                    <text class="label">性别</text>
+                    <text class="label">性&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;别</text>
                     <view v-if="!isEditingGender" class="value" @tap.stop="startEditing('gender')">
                         <text class="value-text">{{ gender || '未填写' }}</text>
                         <text class="edit-icon">></text>
@@ -32,22 +35,13 @@
                     </picker>
                 </view>
                 <view class="info-item">
-                    <text class="label">电话</text>
+                    <text class="label">电&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;话</text>
                     <view v-if="!isEditingPhone" class="value" @tap.stop="startEditing('phone')">
                         <text class="value-text">{{ userInfo.phonenumber || '未填写' }}</text>
                         <text class="edit-icon">></text>
                     </view>
-                    <input v-else ref="phoneInput" v-model="userInfo.phone" class="input" placeholder="请输入电话"
+                    <input v-else ref="phoneInput" v-model="userInfo.phonenumber" class="input" placeholder="请输入电话"
                         @blur="saveEditing('phone')" auto-focus />
-                </view>
-                <view class="info-item">
-                    <text class="label">邮箱</text>
-                    <view v-if="!isEditingEmail" class="value" @tap.stop="startEditing('email')">
-                        <text class="value-text">{{ userInfo.email || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <input v-else ref="emailInput" v-model="userInfo.email" class="input" placeholder="请输入邮箱"
-                        @blur="saveEditing('email')" auto-focus />
                 </view>
                 <view class="info-item">
                     <text class="label">个人简介</text>
@@ -105,10 +99,8 @@ export default {
                 birthdate: ''
             },
             isEditingUsername: false,
-            isEditingAccount: false,
             isEditingGender: false,
             isEditingPhone: false,
-            isEditingEmail: false,
             isEditingIntroduction: false,
             isEditingSignature: false,
             isEditingBirthdate: false,
@@ -240,7 +232,6 @@ export default {
             const data = {
                 nickName: this.userInfo.nickName,
                 phonenumber: this.userInfo.phonenumber,
-                email: this.userInfo.email,
                 sex: sex,
             }
             try {
@@ -329,6 +320,10 @@ export default {
     min-height: 24px;
 }
 
+.non-editable {
+    color: #888;
+}
+
 .value-text {
     flex: 1;
     overflow: hidden;
@@ -337,7 +332,7 @@ export default {
 }
 
 .edit-icon {
-    color: #4CAF50;
+    color: #485048;
     margin-left: 10px;
     opacity: 0.7;
 }
@@ -346,7 +341,7 @@ export default {
 .textarea {
     flex: 2;
     border: none;
-    border-bottom: 1px solid #4CAF50;
+    // border-bottom: 1px solid #4CAF50;
     font-size: 16px;
     background-color: transparent;
     padding: 5px 0;
