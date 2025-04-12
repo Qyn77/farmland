@@ -2,31 +2,55 @@
   height: 100vh;
   width: 100%;
   overflow-x: hidden;
+  position: relative;
+  color: #333;
 }
 .page::before {
   content: "";
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: url(/山水1.jpg) no-repeat;
+  background: url(/山水1.jpg) no-repeat center center;
   background-size: cover;
-  opacity: 0.2;
-  /* 透明度0-1之间调整 */
+  opacity: 0.15;
   z-index: -1;
+  filter: brightness(1.05) contrast(1.05);
+  transition: opacity 0.5s ease;
 }
 .nav {
   height: 72px;
   width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
 }
 .bgc {
   position: relative;
-  background-image: url('/山水1.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('/山水1.jpg');
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
   width: 100%;
   height: 500px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 30px 30px;
+  margin-bottom: 30px;
+}
+.bgc::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.8), transparent);
+  z-index: 1;
 }
 .bgc div {
   position: absolute;
@@ -34,22 +58,34 @@
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
+  width: 80%;
+  max-width: 1000px;
+  z-index: 2;
 }
 .bgc h1 {
-  font-size: 50px;
+  font-size: 60px;
   color: white;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  letter-spacing: 4px;
+  font-weight: 700;
+  margin-bottom: 20px;
 }
 .bgc p {
-  font-size: 25px;
+  font-size: 26px;
   color: white;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
   margin-top: 20px;
+  line-height: 1.6;
+  font-weight: 300;
+  letter-spacing: 1px;
 }
 .content {
   max-width: 1300px;
   margin: 0 auto;
-  margin-top: 50px;
+  margin-top: 30px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
 }
 .content .tab ul {
   display: flex;
@@ -57,12 +93,29 @@
   align-items: center;
   width: 100%;
   overflow: hidden;
-  background: #93bbbb38;
-  border-radius: 16px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1), inset 0 -2px 4px rgba(0, 0, 0, 0.05);
-  padding: 12px;
-  margin: 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), inset 0 -2px 6px rgba(0, 0, 0, 0.03);
+  padding: 15px;
+  margin: 0 auto 30px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 10;
+}
+.content .tab ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(/山水1.jpg) no-repeat center;
+  background-size: cover;
+  opacity: 0.1;
+  z-index: -1;
+  border-radius: 20px;
+  filter: saturate(1.2);
 }
 .content .tab ul li {
   display: flex;
@@ -76,25 +129,44 @@
   font-weight: 600;
   color: #4a5568;
   text-align: center;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  border-radius: 12px;
+  border-radius: 16px;
   margin: 0 6px;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   backdrop-filter: blur(4px);
+  overflow: hidden;
+}
+.content .tab ul li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  z-index: -1;
+  transition: all 0.3s ease;
 }
 .content .tab ul li:hover {
-  color: #369494;
-  background: url(/山水1.jpg) no-repeat;
+  color: #2c7a7a;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+}
+.content .tab ul li:hover::before {
+  background: url(/山水1.jpg) no-repeat center;
   background-size: cover;
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  opacity: 0.6;
 }
 .content .tab ul li.active {
-  color: #369494;
-  background: url(/山水1.jpg) no-repeat;
+  color: #2c7a7a;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+.content .tab ul li.active::before {
+  background: url(/山水1.jpg) no-repeat center;
   background-size: cover;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  opacity: 0.7;
 }
 .content .tab ul li.active::after {
   content: '';
@@ -102,31 +174,51 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 50%;
+  width: 60%;
   height: 4px;
-  background: #369494;
+  background: #2c7a7a;
   border-radius: 4px;
   transition: all 0.4s ease;
-  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
 }
 .content .works {
   width: 100%;
-  height: 600px;
-  background-color: #fff;
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  min-height: 600px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
   margin-top: 20px;
-  transition: opacity 0.3s ease-in-out;
+  transition: all 0.5s ease-in-out;
   opacity: 0;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  position: relative;
+}
+.content .works::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(/山水1.jpg) no-repeat center;
+  background-size: cover;
+  opacity: 0.05;
+  z-index: -1;
 }
 .content .works.fadeIn {
   opacity: 1;
+  transform: translateY(0);
 }
 .content .works .worksItem {
-  margin-top: 30px;
+  margin: 40px 0;
   position: relative;
-  height: 600px;
-  animation: slideIn 0.5s ease-out forwards;
+  min-height: 600px;
+  animation: slideIn 0.6s ease-out forwards;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .content .works .worksItem::before {
   content: "";
@@ -135,22 +227,35 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: url(/山水1.jpg) no-repeat;
+  background: url(/山水1.jpg) no-repeat center;
   background-size: cover;
-  opacity: 0.7;
-  /* 透明度0-1之间调整 */
+  opacity: 0.5;
   z-index: -1;
+  border-radius: 16px;
+  filter: brightness(1.1) contrast(1.05);
+  transition: all 0.5s ease;
+}
+.content .works .worksItem:hover::before {
+  opacity: 0.6;
+  filter: brightness(1.15) contrast(1.1);
+  transform: scale(1.01);
 }
 .content .works .worksItem .worksItemText {
-  position: absolute;
-  top: 50%;
-  left: -30px;
-  transform: translateY(-50%);
-  height: 500px;
-  width: 650px;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  top: 0;
+  left: 0;
+  transform: none;
+  width: 80%;
+  max-width: 700px;
+  min-height: 500px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: all 0.4s ease;
+  margin: 40px 0;
 }
 .content .works .worksItem .worksItemText::before {
   content: "";
@@ -159,32 +264,275 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: url(/山水2.jpg) no-repeat;
+  background: url(/山水2.jpg) no-repeat center;
   background-size: cover;
-  opacity: 0.7;
-  /* 透明度0-1之间调整 */
+  opacity: 0.3;
   z-index: -1;
+  border-radius: 20px;
+  filter: saturate(1.2);
+  transition: all 0.5s ease;
+}
+.content .works .worksItem .worksItemText:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
+}
+.content .works .worksItem .worksItemText:hover::before {
+  opacity: 0.4;
+  transform: scale(1.02);
 }
 .content .works .worksItem .worksItemText h1 {
   font-size: 36px;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  color: #2c3e50;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+.content .works .worksItem .worksItemText h1::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(to right, #2c7a7a, transparent);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .bookInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 20px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px dashed rgba(44, 122, 122, 0.3);
+  padding-bottom: 15px;
+}
+.content .works .worksItem .worksItemText .bookInfo .author,
+.content .works .worksItem .worksItemText .bookInfo .time {
+  display: inline-block;
+  margin-right: 15px;
+  font-size: 16px;
+  color: #555;
+  background: rgba(44, 122, 122, 0.1);
+  padding: 5px 12px;
+  border-radius: 30px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+.content .works .worksItem .worksItemText .bookInfo .author:hover,
+.content .works .worksItem .worksItemText .bookInfo .time:hover {
+  background: rgba(44, 122, 122, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.content .works .worksItem .worksItemText .bookInfo .time {
+  background: rgba(44, 77, 122, 0.1);
+}
+.content .works .worksItem .worksItemText .bookInfo .time:hover {
+  background: rgba(44, 77, 122, 0.2);
 }
 .content .works .worksItem .worksItemText p {
   font-size: 18px;
-  line-height: 1.6;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-  margin-bottom: 15px;
+  line-height: 1.8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  margin-bottom: 18px;
   text-indent: 2em;
+  color: #333;
   animation: slideIn 1s ease-in-out forwards;
+  position: relative;
+  z-index: 2;
+}
+.content .works .worksItem .worksItemText .bookDetails {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+  border-top: 1px dashed rgba(44, 122, 122, 0.3);
+  padding-top: 20px;
+}
+@media (min-width: 768px) {
+  .content .works .worksItem .worksItemText .bookDetails {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.content .works .worksItem .worksItemText .bookDetails .detailItem {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-left: 3px solid #2c7a7a;
+}
+.content .works .worksItem .worksItemText .bookDetails .detailItem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.8);
+}
+.content .works .worksItem .worksItemText .bookDetails .detailItem h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #2c7a7a;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  position: relative;
+  padding-left: 15px;
+}
+.content .works .worksItem .worksItemText .bookDetails .detailItem h3::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #2c7a7a;
+  font-weight: bold;
+}
+.content .works .worksItem .worksItemText .bookDetails .detailItem p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-indent: 0;
+}
+.content .works .worksItem .worksItemText .motto {
+  font-style: italic;
+  color: #555;
+  border-left: 3px solid #2c7a7a;
+  padding-left: 15px;
+  margin-left: 10px;
+  text-indent: 0;
 }
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 1200px) {
+  .content {
+    max-width: 95%;
+  }
+  .content .tab ul li {
+    width: 13%;
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+  .content .works .worksItem .worksItemText {
+    width: 90%;
+    padding: 30px;
+  }
+  .content .works .worksItem .worksItemText .bookDetails {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .bgc {
+    height: 400px;
+  }
+  .bgc h1 {
+    font-size: 40px;
+  }
+  .bgc p {
+    font-size: 20px;
+  }
+  .content .tab ul {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .content .tab ul li {
+    width: 30%;
+    margin: 5px;
+    height: 50px;
+    font-size: 15px;
+  }
+  .content .works .worksItem .worksItemText {
+    width: 95%;
+    padding: 25px;
+  }
+  .content .works .worksItem .worksItemText h1 {
+    font-size: 28px;
+  }
+  .content .works .worksItem .worksItemText p {
+    font-size: 16px;
+  }
+  .content .works .worksItem .worksItemText .bookInfo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .content .works .worksItem .worksItemText .bookInfo .author,
+  .content .works .worksItem .worksItemText .bookInfo .time {
+    margin-bottom: 8px;
+  }
+  .content .works .worksItem .worksItemText .bookDetails {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .bgc {
+    height: 350px;
+  }
+  .bgc h1 {
+    font-size: 32px;
+  }
+  .bgc p {
+    font-size: 18px;
+  }
+  .content .tab ul li {
+    width: 45%;
+    font-size: 14px;
+    height: 45px;
+  }
+  .content .works .worksItem .worksItemText {
+    padding: 20px;
+  }
+  .content .works .worksItem .worksItemText h1 {
+    font-size: 24px;
+  }
+  .content .works .worksItem .worksItemText p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .content .works .worksItem .worksItemText .bookInfo {
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+  .content .works .worksItem .worksItemText .bookInfo .author,
+  .content .works .worksItem .worksItemText .bookInfo .time {
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+  .content .works .worksItem .worksItemText .bookDetails {
+    margin-top: 15px;
+    gap: 10px;
+  }
+  .content .works .worksItem .worksItemText .bookDetails .detailItem {
+    padding: 12px;
+  }
+  .content .works .worksItem .worksItemText .bookDetails .detailItem h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .content .works .worksItem .worksItemText .bookDetails .detailItem p {
+    font-size: 14px;
   }
 }

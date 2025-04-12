@@ -183,6 +183,129 @@ const Effect = () => {
                 </div>
             </motion.div>
 
+            {/* 游艇设施部分 */}
+            <motion.div
+                className="facilities-section"
+                ref={historyRef}
+                animate={historyControls}
+                initial="hidden"
+                variants={fadeInUp}
+            >
+                <div className="facilities-container">
+                    <motion.h2
+                        className="facilities-title"
+                        variants={{
+                            hidden: { opacity: 0, y: 30 },
+                            visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+                        }}
+                    >
+                        舒适便利的游艇设施
+                    </motion.h2>
+                    <motion.div
+                        className="facilities-divider"
+                        variants={{
+                            hidden: { opacity: 0, width: 0 },
+                            visible: { opacity: 1, width: 60, transition: { duration: 0.8 } }
+                        }}
+                    ></motion.div>
+
+                    <div className="facilities-grid">
+                        <motion.div
+                            className="facility-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }
+                            }}
+                        >
+                            <div className="facility-icon-wrapper">
+                                <div className="facility-icon bed-icon"></div>
+                            </div>
+                            <h3 className="facility-title">双人床和电视</h3>
+                            <p className="facility-description">
+                                所有游艇都舒适地配备双人床和单人床，并配有卫星电视。
+                            </p>
+                        </motion.div>
+
+                        <motion.div
+                            className="facility-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }
+                            }}
+                        >
+                            <div className="facility-icon-wrapper">
+                                <div className="facility-icon bathroom-icon"></div>
+                            </div>
+                            <h3 className="facility-title">宽敞浴室</h3>
+                            <p className="facility-description">
+                                所有游艇都配备宽敞、舒适、时尚的浴室，让您放松身心，享受美好时光。
+                            </p>
+                        </motion.div>
+
+                        <motion.div
+                            className="facility-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }
+                            }}
+                        >
+                            <div className="facility-icon-wrapper">
+                                <div className="facility-icon ac-icon"></div>
+                            </div>
+                            <h3 className="facility-title">空调系统</h3>
+                            <p className="facility-description">
+                                即使在炎热天气中，也能享受航行体验，这归功于我们游艇上的高品质空调。
+                            </p>
+                        </motion.div>
+
+                        <motion.div
+                            className="facility-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } }
+                            }}
+                        >
+                            <div className="facility-icon-wrapper">
+                                <div className="facility-icon catering-icon"></div>
+                            </div>
+                            <h3 className="facility-title">餐饮服务</h3>
+                            <p className="facility-description">
+                                我们提供新鲜有机食品和清爽饮料，为您带来更好的美食体验。
+                            </p>
+                        </motion.div>
+                        <motion.div
+                            className="facility-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } }
+                            }}
+                        >
+                            <div className="facility-icon-wrapper">
+                                <div className="facility-icon catering-icon"></div>
+                            </div>
+                            <h3 className="facility-title">餐饮服务</h3>
+                            <p className="facility-description">
+                                我们提供新鲜有机食品和清爽饮料，为您带来更好的美食体验。
+                            </p>
+                        </motion.div>
+                        <motion.div
+                            className="facility-item"
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } }
+                            }}
+                        >
+                            <div className="facility-icon-wrapper">
+                                <div className="facility-icon catering-icon"></div>
+                            </div>
+                            <h3 className="facility-title">餐饮服务</h3>
+                            <p className="facility-description">
+                                我们提供新鲜有机食品和清爽饮料，为您带来更好的美食体验。
+                            </p>
+                        </motion.div>
+                    </div>
+                </div>
+            </motion.div>
 
             {/* 保护政策与传承部分 */}
             <motion.div

@@ -100,9 +100,12 @@ const AiIndex = () => {
     if (!isDragging) setIsDragging(true);
   };
 
-  const handleDragEnd = (info) => {
+  const handleDragEnd = (event, info) => {
     setIsDragging(false);
-    setPosition({ x: info.offset.x + position.x, y: info.offset.y + position.y });
+    // 更新位置，确保不会超出屏幕边界
+    const newX = Math.max(0, Math.min(window.innerWidth - 400, position.x + info.offset.x));
+    const newY = Math.max(0, Math.min(window.innerHeight - 500, position.y + info.offset.y));
+    setPosition({ x: newX, y: newY });
   };
 
   // 聊天区域滚动到底部
@@ -187,8 +190,14 @@ const AiIndex = () => {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            drag={isDragging}
-            dragConstraints={{ left: -300, right: 300, top: -200, bottom: 200 }}
+            drag
+            dragMomentum={false}
+            dragConstraints={{
+              left: -window.innerWidth * 0.7,
+              right: window.innerWidth * 0,
+              top: -window.innerHeight * 0.22,
+              bottom: window.innerHeight * 0.14
+            }}
             dragElastic={0.1}
             onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
@@ -271,16 +280,16 @@ const AiIndex = () => {
             <div className={styles.chatFooter}>
               <div className={styles.chatInputContainer}>
                 <textarea
-                placeholder="请输入您的问题..."
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={handleKeyPress}
-                ref={inputRef}
-                className={styles.chatInput}
-                disabled={isLoading}>  
+                  placeholder="请输入您的问题..."
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  ref={inputRef}
+                  className={styles.chatInput}
+                  disabled={isLoading}>
                 </textarea>
               </div>
-              
+
 
               <button
                 className={styles.sendButton}
