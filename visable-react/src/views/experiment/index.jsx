@@ -484,6 +484,90 @@ const Experiment = () => {
                                     </div>
                                 </div>
                             )}
+
+                            {/* 延伸阅读模块放在左侧实验信息下方 */}
+                            <div className={styles.additionalResources}>
+                                <div className={styles.decorativeLine}></div>
+                                <h3>延伸阅读</h3>
+                                <div className={styles.resourceList}>
+                                    <div className={styles.resourceItem}>
+                                        <div className={styles.resourceIcon}>📚</div>
+                                        <div className={styles.resourceInfo}>
+                                            <h4>相关古籍</h4>
+                                            <p>
+                                                {selectedExperiment === '指南针'
+                                                    ? '《梦溪笔谈》'
+                                                    : selectedExperiment === '浑天仪'
+                                                        ? '《天工开物》'
+                                                        : selectedExperiment === '日晷'
+                                                            ? '《周髀算经》'
+                                                            : '《新仪象法要》'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className={styles.resourceItem}>
+                                        <div className={styles.resourceIcon}>🔬</div>
+                                        <div className={styles.resourceInfo}>
+                                            <h4>科学原理</h4>
+                                            <p>
+                                                {selectedExperiment === '指南针'
+                                                    ? '地磁学'
+                                                    : selectedExperiment === '浑天仪'
+                                                        ? '天文学'
+                                                        : selectedExperiment === '日晷'
+                                                            ? '太阳视运动'
+                                                            : '机械工程学'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className={styles.resourceItem}>
+                                        <div className={styles.resourceIcon}>🌏</div>
+                                        <div className={styles.resourceInfo}>
+                                            <h4>世界影响</h4>
+                                            <p>
+                                                {selectedExperiment === '指南针'
+                                                    ? '航海技术革命'
+                                                    : selectedExperiment === '浑天仪'
+                                                        ? '天文观测发展'
+                                                        : selectedExperiment === '日晷'
+                                                            ? '时间计量标准'
+                                                            : '机械天文钟'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className={styles.resourceItem}>
+                                        <div className={styles.resourceIcon}>🧪</div>
+                                        <div className={styles.resourceInfo}>
+                                            <h4>相关实验</h4>
+                                            <p>
+                                                {selectedExperiment === '指南针'
+                                                    ? '磁悬浮实验'
+                                                    : selectedExperiment === '浑天仪'
+                                                        ? '星象观测'
+                                                        : selectedExperiment === '日晷'
+                                                            ? '光影测量'
+                                                            : '水力传动'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className={styles.resourceItem}>
+                                        <div className={styles.resourceIcon}>👨‍🔬</div>
+                                        <div className={styles.resourceInfo}>
+                                            <h4>相关人物</h4>
+                                            <p>
+                                                {selectedExperiment === '指南针'
+                                                    ? '郭守敬'
+                                                    : selectedExperiment === '浑天仪'
+                                                        ? '刘洪'
+                                                        : selectedExperiment === '日晷'
+                                                            ? '祖冲之'
+                                                            : '贾思勰'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className={styles.cornerDecoration}></div>
+                            </div>
                         </div>
 
                         <div className={styles.experimentSimulation}>
@@ -535,59 +619,6 @@ const Experiment = () => {
                                 </div>
                             )}
                         </div>
-                    </div>
-
-                    <div className={styles.additionalResources}>
-                        <div className={styles.decorativeLine}></div>
-                        <h3>延伸阅读</h3>
-                        <div className={styles.resourceList}>
-                            <div className={styles.resourceItem}>
-                                <div className={styles.resourceIcon}>📚</div>
-                                <div className={styles.resourceInfo}>
-                                    <h4>相关古籍推荐</h4>
-                                    <p>
-                                        {selectedExperiment === '指南针'
-                                            ? '《梦溪笔谈》'
-                                            : selectedExperiment === '浑天仪'
-                                                ? '《天工开物》'
-                                                : selectedExperiment === '日晷'
-                                                    ? '《周髀算经》'
-                                                    : '《新仪象法要》'}
-                                    </p>
-                                </div>
-                            </div>
-                            <div className={styles.resourceItem}>
-                                <div className={styles.resourceIcon}>🔬</div>
-                                <div className={styles.resourceInfo}>
-                                    <h4>现代科学原理</h4>
-                                    <p>
-                                        {selectedExperiment === '指南针'
-                                            ? '地磁学'
-                                            : selectedExperiment === '浑天仪'
-                                                ? '天文学'
-                                                : selectedExperiment === '日晷'
-                                                    ? '太阳视运动'
-                                                    : '机械工程学'}
-                                    </p>
-                                </div>
-                            </div>
-                            <div className={styles.resourceItem}>
-                                <div className={styles.resourceIcon}>🌏</div>
-                                <div className={styles.resourceInfo}>
-                                    <h4>世界影响</h4>
-                                    <p>
-                                        {selectedExperiment === '指南针'
-                                            ? '航海技术革命'
-                                            : selectedExperiment === '浑天仪'
-                                                ? '天文观测仪器发展'
-                                                : selectedExperiment === '日晷'
-                                                    ? '时间计量标准化'
-                                                    : '机械天文钟发展'}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className={styles.cornerDecoration}></div>
                     </div>
                 </div>
             )}

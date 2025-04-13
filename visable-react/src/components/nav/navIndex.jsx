@@ -38,12 +38,6 @@ const NavIndex = () => {
                     价值影响
                     <div className={styles.underline}></div>
                 </li>
-                <li className={styles.navItem} onClick={() => {
-                    window.location.href = '/screen/index.html';
-                }}>
-                    数据统计
-                    <div className={styles.underline}></div>
-                </li>
             </ul>
         </nav>
     );

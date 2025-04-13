@@ -9,7 +9,7 @@ const AiIndex = () => {
   // 状态管理
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { id: 1, text: "你好！我是AI助手，有什么可以帮您的？", sender: "ai" }
+    { id: 1, text: "你好！我是小墨，有什么可以帮您的？", sender: "ai" }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isDragging, setIsDragging] = useState(false);
@@ -163,8 +163,8 @@ const AiIndex = () => {
         whileTap={{ scale: 0.9 }}
         animate={{
           boxShadow: isOpen
-            ? "0px 0px 0px rgba(0, 0, 0, 0)"
-            : ["0px 0px 0px rgba(0, 0, 0, 0.2)", "0px 0px 20px rgba(0, 0, 0, 0.4)", "0px 0px 0px rgba(0, 0, 0, 0.2)"]
+            ? "0px 0px 0px rgba(101, 67, 33, 0)"
+            : ["0px 0px 0px rgba(101, 67, 33, 0.2)", "0px 0px 20px rgba(101, 67, 33, 0.4)", "0px 0px 0px rgba(101, 67, 33, 0.2)"]
         }}
         transition={{
           boxShadow: {
@@ -174,10 +174,10 @@ const AiIndex = () => {
         }}
       >
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525C3.22094 16.8088 3.28001 17.2161 3.17712 17.6006L2.58151 19.8267C2.32295 20.793 3.20701 21.677 4.17335 21.4185L6.39939 20.8229C6.78393 20.72 7.19121 20.7791 7.54753 20.9565C8.88837 21.6244 10.4003 22 12 22Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M8 12H8.01" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M12 12H12.01" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M16 12H16.01" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525C3.22094 16.8088 3.28001 17.2161 3.17712 17.6006L2.58151 19.8267C2.32295 20.793 3.20701 21.677 4.17335 21.4185L6.39939 20.8229C6.78393 20.72 7.19121 20.7791 7.54753 20.9565C8.88837 21.6244 10.4003 22 12 22Z" stroke="#F5F5DC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M8 12H8.01" stroke="#F5F5DC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 12H12.01" stroke="#F5F5DC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M16 12H16.01" stroke="#F5F5DC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </motion.button>
 
@@ -208,7 +208,7 @@ const AiIndex = () => {
               className={styles.chatHeader}
               onMouseDown={handleDragStart}
             >
-              <h3>智能AI助手</h3>
+              <h3>智慧墨客</h3>
               <button
                 className={styles.closeButton}
                 onClick={() => setIsOpen(false)}
@@ -232,7 +232,7 @@ const AiIndex = () => {
                 >
                   {message.sender === 'ai' && (
                     <div className={styles.avatarContainer}>
-                      <div className={styles.avatar}>AI</div>
+                      <div className={styles.avatar}>墨</div>
                     </div>
                   )}
                   <div className={styles.messageContent}>
@@ -262,11 +262,11 @@ const AiIndex = () => {
                   transition={{ duration: 0.3 }}
                 >
                   <div className={styles.avatarContainer}>
-                    <div className={styles.avatar}>AI</div>
+                    <div className={styles.avatar}>墨</div>
                   </div>
                   <div className={styles.messageContent}>
                     <div className={styles.typingIndicator}>
-                      思考中
+                      思索中
                       <span></span>
                       <span></span>
                       <span></span>
@@ -280,7 +280,7 @@ const AiIndex = () => {
             <div className={styles.chatFooter}>
               <div className={styles.chatInputContainer}>
                 <textarea
-                  placeholder="请输入您的问题..."
+                  placeholder="请阐述您的疑问..."
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}

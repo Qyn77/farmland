@@ -13,6 +13,7 @@
 </template>
 
 <script>
+import { useUserIdStore } from '@/stores/userId';
 import { getMyCollectList } from '@/api/mine.js';
 export default {
   data() {
@@ -34,9 +35,13 @@ export default {
     };
   },
   async onLoad() {
-    const res = await getMyCollectList();
+    // 获取用户id
+    const userIdStore = useUserIdStore();
+    const userId = userIdStore.getUserId();
+    console.log(userId);
+    // 获取收藏列表
+    const res = await getMyCollectList(userId);
     console.log(res);
-    console.log(1111111111111111111111111);
   },
   methods: {
     goToArticleDetail(articleId) {

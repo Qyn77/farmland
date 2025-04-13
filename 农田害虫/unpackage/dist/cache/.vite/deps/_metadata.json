@@ -1,25 +1,8 @@
 {
-  "hash": "69a71650",
-  "configHash": "9f3b1ea7",
+  "hash": "798da363",
+  "configHash": "205f8e9e",
   "lockfileHash": "fa0547ea",
-  "browserHash": "2649bde6",
-  "optimized": {
-    "axios": {
-      "src": "../../../../../node_modules/axios/index.js",
-      "file": "axios.js",
-      "fileHash": "b2d1b527",
-      "needsInterop": false
-    },
-    "lodash/debounce": {
-      "src": "../../../../../node_modules/lodash/debounce.js",
-      "file": "lodash_debounce.js",
-      "fileHash": "23cc4e65",
-      "needsInterop": true
-    }
-  },
-  "chunks": {
-    "chunk-P2LSHJDD": {
-      "file": "chunk-P2LSHJDD.js"
-    }
-  }
+  "browserHash": "51f98dc5",
+  "optimized": {},
+  "chunks": {}
 }
