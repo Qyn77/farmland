@@ -1,0 +1,460 @@
+/* 古典风格CSS，用于所有页面 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap');
+
+:root {
+  /* 颜色变量 - 古典棕色系 */
+  --classical-primary: #614124;
+  --classical-secondary: #8a6642;
+  --classical-tertiary: #a87e51;
+  --classical-accent: #9f4327;
+  --classical-accent-light: #c86540;
+
+  /* 背景颜色 */
+  --classical-bg-light: #f5f1e7;
+  --classical-bg-medium: #e8deca;
+  --classical-bg-dark: #d9c7af;
+  --classical-bg-paper: #f8f4ea;
+
+  /* 文本颜色 */
+  --classical-text-light: #f5e9d6;
+  --classical-text-dark: #3c2c14;
+  --classical-text-medium: #735e40;
+
+  /* 边框颜色 */
+  --classical-border: #8b6c42;
+  --classical-border-light: #c0aa8a;
+  --classical-border-dark: #6d4c2a;
+
+  /* 阴影 */
+  --classical-shadow-sm: 0 2px 8px rgba(62, 40, 0, 0.1);
+  --classical-shadow-md: 0 4px 15px rgba(62, 40, 0, 0.15);
+  --classical-shadow-lg: 0 8px 30px rgba(62, 40, 0, 0.2);
+
+  /* 动画时间 */
+  --classical-transition-fast: 0.2s ease;
+  --classical-transition-medium: 0.35s ease;
+  --classical-transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 全局样式覆盖 */
+body {
+  background-color: var(--classical-bg-light);
+  color: var(--classical-text-dark);
+  font-family: "Noto Serif SC", "FangSong", "STFangsong", serif;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 古典风格滚动条 */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(232, 222, 202, 0.5);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(138, 102, 66, 0.6);
+  border-radius: 0;
+  border: 2px solid rgba(245, 241, 231, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(138, 102, 66, 0.8);
+}
+
+/* 古典按钮样式 */
+.classical-btn {
+  background-color: var(--classical-bg-light);
+  color: var(--classical-primary);
+  border: 1px solid var(--classical-border);
+  padding: 10px 20px;
+  font-family: "楷体", "KaiTi", "宋体", SimSun, serif;
+  font-size: 16px;
+  transition: all var(--classical-transition-medium);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 2px;
+  box-shadow: var(--classical-shadow-sm);
+}
+
+.classical-btn::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  border: 1px dashed rgba(138, 102, 66, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--classical-transition-medium);
+}
+
+.classical-btn:hover {
+  background-color: var(--classical-bg-medium);
+  box-shadow: var(--classical-shadow-md);
+  transform: translateY(-2px);
+  color: var(--classical-accent);
+}
+
+.classical-btn:hover::before {
+  opacity: 1;
+}
+
+.classical-btn:active {
+  background-color: var(--classical-bg-dark);
+  transform: translateY(1px);
+  box-shadow: var(--classical-shadow-sm);
+}
+
+/* 主要按钮 */
+.classical-btn-primary {
+  background: linear-gradient(to right, var(--classical-secondary), var(--classical-primary), var(--classical-secondary));
+  color: var(--classical-text-light);
+  border: 1px solid var(--classical-border-light);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.classical-btn-primary:hover {
+  color: var(--classical-text-light);
+  background: linear-gradient(to right, var(--classical-primary), var(--classical-border-dark), var(--classical-primary));
+}
+
+/* 古典模态框 */
+.classical-modal {
+  background-color: var(--classical-bg-paper);
+  border: 4px double var(--classical-border);
+  box-shadow: var(--classical-shadow-lg);
+  padding: 30px;
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.classical-modal::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px dashed rgba(138, 102, 66, 0.4);
+  pointer-events: none;
+}
+
+.classical-modal-header {
+  border-bottom: 1px solid var(--classical-border-light);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.classical-modal-header::before,
+.classical-modal-header::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--classical-border);
+  font-size: 18px;
+}
+
+.classical-modal-header::before {
+  left: 10%;
+}
+
+.classical-modal-header::after {
+  right: 10%;
+}
+
+/* 古典标题样式 */
+.classical-title {
+  font-family: "楷体", "KaiTi", "宋体", SimSun, serif;
+  color: var(--classical-primary);
+  letter-spacing: 3px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.classical-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--classical-border), transparent);
+}
+
+/* 古典卡片样式 */
+.classical-card {
+  background-color: rgba(245, 241, 231, 0.8);
+  border: 3px double var(--classical-border);
+  box-shadow: var(--classical-shadow-md);
+  padding: 25px;
+  transition: all var(--classical-transition-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.classical-card::before {
+  content: '';
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  width: 80px;
+  height: 80px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='rgba(159, 67, 39, 0.08)' /%3E%3Cpath d='M 40,35 L 60,35 L 60,65 L 40,65 Z' fill='none' stroke='rgba(159, 67, 39, 0.3)' stroke-width='2' /%3E%3Cpath d='M 35,40 L 35,60 L 65,60 L 65,40 Z' fill='none' stroke='rgba(159, 67, 39, 0.3)' stroke-width='2' /%3E%3C/svg%3E");
+  opacity: 0.6;
+  z-index: 0;
+  transition: all var(--classical-transition-medium);
+}
+
+.classical-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--classical-shadow-lg);
+}
+
+.classical-card:hover::before {
+  opacity: 0.8;
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* 古典装饰元素 */
+.classical-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--classical-border), transparent);
+  margin: 25px 0;
+  position: relative;
+}
+
+.classical-divider::before,
+.classical-divider::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--classical-border);
+  background-color: var(--classical-bg-light);
+  padding: 0 10px;
+}
+
+.classical-divider::before {
+  left: calc(50% - 60px);
+}
+
+.classical-divider::after {
+  right: calc(50% - 60px);
+}
+
+/* 古典文本样式 */
+.classical-text {
+  font-family: "Noto Serif SC", "FangSong", "STFangsong", serif;
+  color: var(--classical-text-dark);
+  line-height: 1.9;
+  text-indent: 2em;
+  letter-spacing: 0.5px;
+}
+
+.classical-text-title {
+  font-family: "楷体", "KaiTi", serif;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--classical-primary);
+  margin-bottom: 15px;
+}
+
+/* 古典引用样式 */
+.classical-quote {
+  font-family: "楷体", "KaiTi", serif;
+  border-left: 3px solid var(--classical-border);
+  padding: 15px 20px;
+  background-color: rgba(232, 222, 202, 0.3);
+  margin: 25px 0;
+  position: relative;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.classical-quote::before,
+.classical-quote::after {
+  font-family: "楷体", "KaiTi", serif;
+  position: absolute;
+  color: rgba(138, 102, 66, 0.2);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.classical-quote::before {
+  content: '"';
+  left: 10px;
+  top: 0;
+}
+
+.classical-quote::after {
+  content: '"';
+  right: 10px;
+  bottom: -10px;
+}
+
+/* 添加古典表格样式 */
+.classical-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-family: "Noto Serif SC", "FangSong", "STFangsong", serif;
+}
+
+.classical-table th {
+  background-color: rgba(138, 102, 66, 0.15);
+  color: var(--classical-primary);
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: bold;
+  border-bottom: 2px solid var(--classical-border);
+  letter-spacing: 1px;
+}
+
+.classical-table td {
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--classical-border-light);
+  color: var(--classical-text-medium);
+}
+
+.classical-table tr:nth-child(even) {
+  background-color: rgba(245, 241, 231, 0.5);
+}
+
+.classical-table tr:hover {
+  background-color: rgba(168, 126, 81, 0.1);
+}
+
+/* 古典表单元素 */
+.classical-input {
+  border: 1px solid var(--classical-border-light);
+  background-color: rgba(245, 241, 231, 0.8);
+  padding: 10px 15px;
+  width: 100%;
+  font-family: "Noto Serif SC", "FangSong", "STFangsong", serif;
+  color: var(--classical-text-dark);
+  transition: all var(--classical-transition-fast);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.classical-input:focus {
+  outline: none;
+  border-color: var(--classical-border);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05), 0 0 5px rgba(168, 126, 81, 0.3);
+}
+
+.classical-input::placeholder {
+  color: rgba(115, 94, 64, 0.6);
+}
+
+/* 古典下拉菜单 */
+.classical-select {
+  border: 1px solid var(--classical-border-light);
+  background-color: rgba(245, 241, 231, 0.8);
+  padding: 10px 15px;
+  width: 100%;
+  font-family: "Noto Serif SC", "FangSong", "STFangsong", serif;
+  color: var(--classical-text-dark);
+  transition: all var(--classical-transition-fast);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0,0 L5,6 L10,0' fill='none' stroke='%238a6642' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 30px;
+}
+
+.classical-select:focus {
+  outline: none;
+  border-color: var(--classical-border);
+  box-shadow: 0 0 5px rgba(168, 126, 81, 0.3);
+}
+
+/* 中国传统颜色类 */
+.color-zhu-red {
+  color: #9d2933;
+}
+
+/* 朱砂 */
+.color-dan-red {
+  color: #be002f;
+}
+
+/* 丹色 */
+.color-xuan-yellow {
+  color: #ff8936;
+}
+
+/* 黄色 */
+.color-huang-yellow {
+  color: #e9bb1d;
+}
+
+/* 黄色 */
+.color-zhi-purple {
+  color: #8d4bbb;
+}
+
+/* 紫色 */
+.color-qing-blue {
+  color: #3b818c;
+}
+
+/* 青色 */
+.color-lv-green {
+  color: #7bcfa6;
+}
+
+/* 绿色 */
+
+/* 添加古典风格动画 */
+@keyframes ink-spread {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.classical-ink-animation {
+  position: relative;
+  overflow: hidden;
+}
+
+.classical-ink-animation::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(168, 126, 81, 0.3) 0%, rgba(168, 126, 81, 0) 60%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.classical-ink-animation:hover::after {
+  animation: ink-spread 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}

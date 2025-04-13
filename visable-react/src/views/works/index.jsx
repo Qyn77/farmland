@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import NavIndex from '../../components/nav/navIndex';
 import styles from './index.module.less';
 import { motion, AnimatePresence, useAnimation } from 'framer-motion';
@@ -20,6 +20,86 @@ const staggerContainer = {
     }
 };
 
+// 公共组件 - 书籍信息
+const BookInfo = ({ author, time }) => {
+    return (
+        <motion.div
+            className={styles.bookInfo}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+        >
+            <motion.span
+                className={styles.author}
+                whileHover={{
+                    y: -5,
+                    x: 3,
+                    scale: 1.05,
+                    backgroundColor: "rgba(122, 78, 44, 0.15)",
+                    boxShadow: "0 6px 15px rgba(122, 78, 44, 0.15)",
+                    transition: { duration: 0.2 }
+                }}
+            >
+                作者：{author}
+            </motion.span>
+            <motion.span
+                className={styles.time}
+                whileHover={{
+                    y: -5,
+                    x: -3,
+                    scale: 1.05,
+                    backgroundColor: "rgba(122, 78, 44, 0.15)",
+                    boxShadow: "0 6px 15px rgba(122, 78, 44, 0.15)",
+                    transition: { duration: 0.2 }
+                }}
+            >
+                时间：{time}
+            </motion.span>
+        </motion.div>
+    );
+};
+
+// 公共组件 - 书名标题
+const BookTitle = ({ title }) => {
+    return (
+        <motion.h1
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            whileHover={{
+                scale: 1.03,
+                textShadow: "0 0 10px rgba(122, 78, 44, 0.3)",
+                transition: { duration: 0.2 }
+            }}
+        >
+            {title}
+        </motion.h1>
+    );
+};
+
+// 公共组件 - 详情项
+const DetailItem = ({ title, content }) => {
+    return (
+        <motion.div
+            className={styles.detailItem}
+            whileHover={{
+                y: -8,
+                scale: 1.03,
+                background: "linear-gradient(135deg, rgba(251, 246, 237, 0.9), rgba(251, 246, 237, 0.8))",
+                boxShadow: "0 12px 24px rgba(122, 78, 44, 0.15), 0 6px 12px rgba(122, 78, 44, 0.1)",
+                borderLeft: "4px solid #5c3f23",
+                transition: { type: "spring", stiffness: 300, damping: 10 }
+            }}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 80, damping: 12, delay: 0.3 }}
+        >
+            <h3>{title}</h3>
+            <p>{content}</p>
+        </motion.div>
+    );
+};
+
 // 书籍卡片组件，用于复用动画效果
 const BookCard = ({ children, delay = 0 }) => {
     const [ref, inView] = useInView({
@@ -27,32 +107,104 @@ const BookCard = ({ children, delay = 0 }) => {
         threshold: 0.1
     });
 
+    const controls = useAnimation();
+
+    useEffect(() => {
+        if (inView) {
+            controls.start("visible");
+        }
+    }, [controls, inView]);
+
     const variants = {
-        hidden: { opacity: 0, y: 50 },
+        hidden: {
+            opacity: 0,
+            y: 50,
+            rotateX: -5
+        },
         visible: {
             opacity: 1,
             y: 0,
+            rotateX: 0,
             transition: {
-                duration: 0.6,
+                type: "spring",
+                stiffness: 40,
+                damping: 12,
                 delay
             }
+        },
+        hover: {
+            scale: 1.02,
+            y: -8,
+            rotateX: 2,
+            transition: {
+                type: "spring",
+                stiffness: 300,
+                damping: 10
+            }
+        },
+        tap: {
+            scale: 0.98,
+            boxShadow: "0 15px 25px rgba(0,0,0,0.1)",
+            transition: {
+                type: "spring",
+                stiffness: 400,
+                damping: 10
+            }
+        }
+    };
+
+    // 添加鼠标跟随3D效果
+    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const [elementPosition, setElementPosition] = useState({ width: 0, height: 0, left: 0, top: 0 });
+    const elementRef = useRef(null);
+
+    const handleMouseMove = (e) => {
+        if (elementRef.current) {
+            const { clientX, clientY } = e;
+            const { width, height, left, top } = elementRef.current.getBoundingClientRect();
+
+            const x = (clientX - left) / width - 0.5;
+            const y = (clientY - top) / height - 0.5;
+
+            setMousePosition({ x, y });
+            setElementPosition({ width, height, left, top });
         }
     };
 
     return (
         <motion.div
             className={styles.worksItem}
-            ref={ref}
+            ref={(node) => {
+                ref(node);
+                elementRef.current = node;
+            }}
             initial="hidden"
-            animate={inView ? "visible" : "hidden"}
+            animate={controls}
             variants={variants}
-            whileHover={{
-                scale: 1.02,
-                boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-                transition: { duration: 0.3 }
+            whileHover="hover"
+            whileTap="tap"
+            onMouseMove={handleMouseMove}
+            style={{
+                transform: inView ? `perspective(1000px) rotateY(${mousePosition.x * 8}deg) rotateX(${-mousePosition.y * 8}deg)` : "none",
+                transition: "transform 0.3s ease-out"
             }}
         >
-            {children}
+            <motion.div
+                animate={{
+                    boxShadow: inView ? `
+                        ${-mousePosition.x * 30}px 
+                        ${-mousePosition.y * 30}px 
+                        35px rgba(0,0,0,0.12), 
+                        ${mousePosition.x * 30}px 
+                        ${mousePosition.y * 30}px 
+                        35px rgba(255,255,255,0.12)
+                    ` : "none"
+                }}
+                transition={{ type: "spring", stiffness: 100, damping: 15 }}
+                className={styles.worksItemInner}
+            >
+                {children}
+            </motion.div>
         </motion.div>
     );
 };
@@ -63,27 +215,43 @@ const Overview = () => {
         threshold: 0.1
     });
 
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                when: "beforeChildren",
+                staggerChildren: 0.2
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { opacity: 0, y: 30 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                type: "spring",
+                stiffness: 50,
+                damping: 12
+            }
+        }
+    };
+
     return (
         <motion.div
             ref={ref}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            variants={fadeInUp}
+            variants={containerVariants}
             className={styles.worksItem}
         >
             <div className={styles.worksItemText}>
-                <motion.h1
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                >
+                <motion.h1 variants={itemVariants}>
                     古代科学著作概览
                 </motion.h1>
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                >
+                <motion.div variants={itemVariants}>
                     <p className={styles.motto}>
                         人生一逆旅，同悲万古尘 —— 《拟古十二首》李白
                     </p>
@@ -94,11 +262,7 @@ const Overview = () => {
                         前事之不忘，后事之师也 —— 《史记 秦始皇本纪》
                     </p>
                 </motion.div>
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={inView ? { opacity: 1 } : { opacity: 0 }}
-                    transition={{ duration: 0.5, delay: 0.6 }}
-                >
+                <motion.p variants={itemVariants}>
                     中国古代自然科学著作涵盖农学、医学、天文学、数学、工学等多个领域，凝聚了古人对自然世界的观察与思考。这些著作不仅记录了丰富的科学知识，也展现了中华文明独特的科学思想和方法论，对世界科学发展做出了重要贡献。
                 </motion.p>
             </div>
@@ -128,54 +292,39 @@ const Agriculture = () => {
         >
             <BookCard delay={0.1}>
                 <div className={styles.worksItemText}>
-                    <h1>《氾胜之书》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：氾胜之</span>
-                        <span className={styles.time}>时间：西汉晚期（约公元前1世纪）</span>
-                    </div>
-                    <p>
+                    <BookTitle title="《氾胜之书》" />
+                    <BookInfo author="氾胜之" time="西汉晚期（约公元前1世纪）" />
+                    <BookDescription>
                         西汉晚期农学巨著，我国现存最早农书之一。该书详细介绍了黄河流域先进的农业生产技术与经验，对后世农业发展影响深远，是中国古代农业技术的重要源头，为后世农学著作树立了典范，推动了中国农业技术的传承与创新。
-                    </p>
+                    </BookDescription>
                     <div className={styles.bookDetails}>
-                        <div className={styles.detailItem}>
-                            <h3>主要内容</h3>
-                            <p>详细记载了耕作技术、土壤管理、灌溉方法、农具设计、作物栽培等内容，特别强调了水利在农业生产中的重要性。</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                            <h3>关键贡献</h3>
-                            <p>首次系统阐述"深耕细作"理论，提出了农田水利和耕作技术的结合方法，为后世农业技术发展奠定了基础。</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                            <h3>历史影响</h3>
-                            <p>影响了此后两千多年中国农业技术的发展方向，其中的许多农业理念至今仍具有实用价值。</p>
-                        </div>
+                        <DetailItem title="主要内容" content="详细记载了耕作技术、土壤管理、灌溉方法、农具设计、作物栽培等内容，特别强调了水利在农业生产中的重要性。" />
+                        <DetailItem title="关键贡献" content="首次系统阐述'深耕细作'理论，提出了农田水利和耕作技术的结合方法，为后世农业技术发展奠定了基础。" />
+                        <DetailItem title="历史影响" content="影响了此后两千多年中国农业技术的发展方向，其中的许多农业理念至今仍具有实用价值。" />
                     </div>
                 </div>
             </BookCard>
 
             <BookCard delay={0.2}>
                 <div className={styles.worksItemText}>
-                    <h1>《齐民要术》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：贾思勰</span>
-                        <span className={styles.time}>时间：北魏时期（约533-544年）</span>
-                    </div>
-                    <p>
+                    <BookTitle title="《齐民要术》" />
+                    <BookInfo author="贾思勰" time="北魏时期（约533-544年）" />
+                    <BookDescription>
                         北魏时期重要农学典籍。内容涵盖农、林、牧、副、渔等多领域，系统总结了六世纪以前黄河中下游地区的农业生产经验，被誉为"中国古代农业百科全书"，对后世农业技术的传承和发展具有不可替代的作用，为古代农业的可持续发展提供了宝贵的经验。
-                    </p>
+                    </BookDescription>
                     <div className={styles.bookDetails}>
-                        <div className={styles.detailItem}>
-                            <h3>主要内容</h3>
-                            <p>全书共10卷92篇，包括农作物种植、水利灌溉、园艺栽培、畜牧养殖、食品加工及保存等多个方面的技术。</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                            <h3>关键贡献</h3>
-                            <p>系统记录了中国古代农业生产的"因时、因地、因物"的科学方法，是中国古代生态农业思想的集中体现。</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                            <h3>历史影响</h3>
-                            <p>对中国乃至东亚地区的农业生产产生了深远影响，在日本、朝鲜等地广为流传，被翻译成多种语言。</p>
-                        </div>
+                        <DetailItem
+                            title="主要内容"
+                            content="全书共10卷92篇，包括农作物种植、水利灌溉、园艺栽培、畜牧养殖、食品加工及保存等多个方面的技术。"
+                        />
+                        <DetailItem
+                            title="关键贡献"
+                            content="系统记录了中国古代农业生产的'因时、因地、因物'的科学方法，是中国古代生态农业思想的集中体现。"
+                        />
+                        <DetailItem
+                            title="历史影响"
+                            content="对中国乃至东亚地区的农业生产产生了深远影响，在日本、朝鲜等地广为流传，被翻译成多种语言。"
+                        />
                     </div>
                 </div>
             </BookCard>
@@ -183,10 +332,7 @@ const Agriculture = () => {
             <BookCard delay={0.3}>
                 <div className={styles.worksItemText}>
                     <h1>《陈敷农书》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：陈敷</span>
-                        <span className={styles.time}>时间：南宋时期（约12世纪）</span>
-                    </div>
+                    <BookInfo author="陈敷" time="南宋时期（约12世纪）" />
                     <p>
                         南宋时期具有创新性的农书。该书强调农业生产的因地制宜，提出了许多先进的农业技术措施，对后世农业技术发展产生了积极的推动作用，是中国古代农学史上的一颗璀璨明珠，为后世农业技术的创新提供了重要的理论支持。
                     </p>
@@ -210,10 +356,7 @@ const Agriculture = () => {
             <BookCard delay={0.4}>
                 <div className={styles.worksItemText}>
                     <h1>《王祯农书》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：王祯</span>
-                        <span className={styles.time}>时间：元代（约1313年）</span>
-                    </div>
+                    <BookInfo author="王祯" time="元代（约1313年）" />
                     <p>
                         元代农学名著。内容丰富，包括农业技术、农具图谱等，对后世农学发展有重要影响。尤其在农业机械和工具方面提供了宝贵的资料，详细介绍了各种农具的结构、原理和使用方法，为后世农业机械化的发展奠定了基础。
                     </p>
@@ -237,10 +380,7 @@ const Agriculture = () => {
             <BookCard delay={0.5}>
                 <div className={styles.worksItemText}>
                     <h1>《农政全书》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：徐光启</span>
-                        <span className={styles.time}>时间：明代（1639年）</span>
-                    </div>
+                    <BookInfo author="徐光启" time="明代（1639年）" />
                     <p>
                         明代重要的农学著作。内容广泛，涵盖了农业生产的各个方面，还吸收了西方的科学知识，是中国古代农学的集大成之作，对明清时期的农业生产和科学发展产生了深远的影响，为后世农业的现代化转型提供了重要的参考。
                     </p>
@@ -287,10 +427,7 @@ const Medicine = () => {
             <BookCard delay={0.1}>
                 <div className={styles.worksItemText}>
                     <h1>《扁鹊内经》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：扁鹊</span>
-                        <span className={styles.time}>时间：战国时期（公元前5-3世纪）</span>
-                    </div>
+                    <BookInfo author="扁鹊" time="战国时期（公元前5-3世纪）" />
                     <p>
                         战国时期的医学著作。主要阐述了中医的理论基础和诊断方法，扁鹊以其高超的医术和诊断技艺著称。该书为中医学的发展奠定了坚实的基础，是中医学理论体系形成的重要标志，对后世中医基础理论的完善和创新具有重要的指导意义。
                     </p>
@@ -314,10 +451,7 @@ const Medicine = () => {
             <BookCard delay={0.2}>
                 <div className={styles.worksItemText}>
                     <h1>《扁鹊外经》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：扁鹊</span>
-                        <span className={styles.time}>时间：战国时期（公元前5-3世纪）</span>
-                    </div>
+                    <BookInfo author="扁鹊" time="战国时期（公元前5-3世纪）" />
                     <p>
                         同为扁鹊所著，内容主要涉及外科疾病的治疗。尤其是针灸等治疗方法，与《内经》相辅相成，共同构建了中医学的理论与实践体系，对后世中医外科的发展产生了深远的影响，为中医外科技术的传承和创新提供了重要的理论支持。
                     </p>
@@ -341,10 +475,7 @@ const Medicine = () => {
             <BookCard delay={0.3}>
                 <div className={styles.worksItemText}>
                     <h1>《濒湖脉学》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：李中梓（字濒湖）</span>
-                        <span className={styles.time}>时间：明代（约1578年）</span>
-                    </div>
+                    <BookInfo author="李中梓（字濒湖）" time="明代（约1578年）" />
                     <p>
                         明代医学著作。主要讲述脉诊的方法和理论，对中医诊断学有重要贡献。详细阐述了各种脉象及其临床意义，为中医临床诊断提供了重要的理论依据和实践指导，推动了中医诊断技术的发展和创新。
                     </p>
@@ -368,10 +499,7 @@ const Medicine = () => {
             <BookCard delay={0.4}>
                 <div className={styles.worksItemText}>
                     <h1>《奇经八脉考》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：陈修园</span>
-                        <span className={styles.time}>时间：清代（约1800年）</span>
-                    </div>
+                    <BookInfo author="陈修园" time="清代（约1800年）" />
                     <p>
                         清代医学著作。讨论了中医中奇经八脉的理论和实践，对经络学说有深入研究。为中医理论体系的完善做出了贡献，是研究中医经络学说的重要参考书，为后世中医经络学的研究提供了重要的理论基础。
                     </p>
@@ -395,12 +523,9 @@ const Medicine = () => {
             <BookCard delay={0.5}>
                 <div className={styles.worksItemText}>
                     <h1>《湿热条辨》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：王孟英</span>
-                        <span className={styles.time}>时间：清代（约1800年）</span>
-                    </div>
+                    <BookInfo author="王孟英" time="清代（约1800年）" />
                     <p>
-                        清代医学著作。是中医学理论的经典之一，详细讲解了湿热病的辨证论治，为中医临床治疗湿热病症提供了重要的理论依据，对后世中医温病学的发展产生了深远的影响，为中医临床治疗技术的创新提供了重要的理论支持。
+                        清代重要的医学著作，主要论述湿热病证的诊断和治疗，在辨证论治方面有独特见解。对于湿热病机的认识和治疗原则的制定具有重要影响，提供了丰富的临床经验和处方，为后世中医治疗湿热疾病提供了重要的理论指导。
                     </p>
                     <div className={styles.bookDetails}>
                         <div className={styles.detailItem}>
@@ -1216,14 +1341,64 @@ const OtherScience = () => {
     );
 };
 
+// 公共组件 - 书籍描述
+const BookDescription = ({ children }) => {
+    return (
+        <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            whileHover={{
+                scale: 1.01,
+                textShadow: "0 1px 2px rgba(122, 78, 44, 0.1)",
+                background: "linear-gradient(to right, rgba(122, 78, 44, 0.03), transparent, rgba(122, 78, 44, 0.03))",
+                transition: { duration: 0.2 }
+            }}
+        >
+            {children}
+        </motion.p>
+    );
+};
+
 const Works = () => {
     const [activeTab, setActiveTab] = useState(0);
     const [pageLoaded, setPageLoaded] = useState(false);
+    const [bgcImage, setBgcImage] = useState('/山水1.jpg');
+    const [bgcPosition, setBgcPosition] = useState({ x: 0, y: 0 });
+    const bgcRef = useRef(null);
 
     useEffect(() => {
         // 页面加载动画
         setPageLoaded(true);
+
+        // 背景视差效果
+        const handleMouseMove = (e) => {
+            if (bgcRef.current) {
+                const { width, height } = bgcRef.current.getBoundingClientRect();
+                const x = (e.clientX / width - 0.5) * 20;
+                const y = (e.clientY / height - 0.5) * 20;
+                setBgcPosition({ x, y });
+            }
+        };
+
+        window.addEventListener('mousemove', handleMouseMove);
+        return () => window.removeEventListener('mousemove', handleMouseMove);
     }, []);
+
+    // 根据标签页改变背景图片
+    useEffect(() => {
+        const bgImages = [
+            '/山水1.jpg',
+            '/山水1.jpg',  // 农学
+            '/山水2.jpg',  // 医学
+            '/山水1.jpg',  // 天文学
+            '/山水2.jpg',  // 数学
+            '/山水1.jpg',  // 工学
+            '/山水2.jpg',  // 其他
+        ];
+
+        setBgcImage(bgImages[activeTab]);
+    }, [activeTab]);
 
     const handleTabClick = (index) => {
         setActiveTab(index);
@@ -1266,6 +1441,10 @@ const Works = () => {
             animate="animate"
             exit="exit"
             variants={pageVariants}
+            style={{
+                "--bgImage": `url(${bgcImage})`,
+                backgroundPosition: `calc(50% + ${bgcPosition.x}px) calc(50% + ${bgcPosition.y}px)`
+            }}
         >
             <motion.div
                 className={styles.nav}
@@ -1277,9 +1456,14 @@ const Works = () => {
             </motion.div>
             <motion.div
                 className={styles.bgc}
+                ref={bgcRef}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
+                style={{
+                    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('${bgcImage}')`,
+                    backgroundPosition: `calc(50% + ${bgcPosition.x * 1.5}px) calc(50% + ${bgcPosition.y * 1.5}px)`
+                }}
             >
                 <div>
                     <motion.h1
@@ -1311,7 +1495,12 @@ const Works = () => {
                                 key={index}
                                 className={activeTab === index ? styles.active : ''}
                                 onClick={() => handleTabClick(index)}
-                                whileHover={{ scale: 1.05 }}
+                                whileHover={{
+                                    scale: 1.05,
+                                    backgroundColor: "rgba(122, 78, 44, 0.15)",
+                                    color: "#5c3f23",
+                                    boxShadow: "0 10px 20px rgba(120, 75, 32, 0.2)",
+                                }}
                                 whileTap={{ scale: 0.95 }}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}

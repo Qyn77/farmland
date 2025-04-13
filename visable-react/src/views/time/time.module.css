@@ -59,6 +59,7 @@
   flex-direction: column;
   max-width: 700px;
   position: relative;
+  padding: 30px 0;
 }
 .content-title {
   font-weight: normal;
@@ -95,6 +96,8 @@
   display: flex;
   position: relative;
   transform: translateY(-80px);
+  margin-bottom: 60px;
+  cursor: pointer;
 }
 .item:before {
   /* 设置在伪元素before中的内容  */
@@ -129,6 +132,41 @@
   opacity: 1;
   transform: translateY(0);
   filter: blur(0px);
+  z-index: 5;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  position: relative;
+}
+.item--active:after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: white;
+  top: 50%;
+  right: -25px;
+  transform: translateY(-50%);
+  opacity: 0.8;
+  animation: pulse 1.5s infinite;
+}
+.item:nth-child(even).item--active:after {
+  right: auto;
+  left: -25px;
+}
+@keyframes pulse {
+  0% {
+    transform: translateY(-50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 0.8;
+  }
 }
 .item--active:before {
   top: 50%;
@@ -137,6 +175,17 @@
 }
 .item--active .content-title {
   margin: -50px 0 20px 0;
+}
+.item:hover {
+  opacity: 0.8;
+  filter: blur(0.5px);
+  transform: scale(1.01);
+  transition: all 0.3s ease;
+}
+.item--active:hover {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1.03);
 }
 .img {
   max-width: 100%;
@@ -162,6 +211,8 @@
     align-self: baseline !important;
     width: 100%;
     padding: 0 30px 150px 80px;
+    opacity: 0.5;
+    filter: blur(1px);
   }
   .item:before {
     left: 10px !important;
@@ -171,12 +222,68 @@
     width: 60px;
     border: none !important;
   }
+  .item--active {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  .item--active:after {
+    left: 25px;
+    right: auto;
+  }
+  .item:nth-child(even).item--active:after {
+    left: 25px;
+  }
   .item:last-child {
     padding-bottom: 40px;
   }
-}
-@media only screen and (max-width: 767px) {
   .timeline:before {
     left: 40px;
+  }
+  .navButtons {
+    right: 15px;
+    bottom: 150px;
+    top: auto;
+    transform: none;
+    flex-direction: row;
+    gap: 10px;
+  }
+  .content-title {
+    font-size: 36px;
+  }
+}
+.navButtons {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+.navButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.navButton:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: scale(1.1);
+}
+@media only screen and (max-width: 767px) {
+  .navButtons {
+    right: 15px;
+    bottom: 150px;
+    top: auto;
+    transform: none;
   }
 }

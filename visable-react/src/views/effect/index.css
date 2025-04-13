@@ -1,10 +1,13 @@
 .page {
   width: 100%;
   min-height: 100vh;
-  /* background-color: #516e5a; */
+  background-color: #f9f5e9;
   overflow: hidden;
   position: relative;
   animation: fadeIn 1s ease-out;
+  font-family: "SimSun", "宋体", serif;
+  display: flex;
+  flex-direction: column;
 }
 
 .nav {
@@ -12,20 +15,36 @@
   height: 72px;
   position: relative;
   z-index: 10;
+  background-color: #f9f5e9;
+  border-bottom: 1px solid #d3c5a6;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  line-height: 1;
 }
 
 .content {
   width: 100%;
   background: url('/public/山水1.jpg') no-repeat;
-  background-size: 100% 100%;
+  background-size: cover;
+  background-position: center;
+  margin: 0;
+  padding: 0;
+  flex-grow: 1;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
 }
 
 .content-container {
+  position: relative;
   display: flex;
   height: calc(100vh - 72px);
   width: 80%;
   max-width: 1450px;
   margin: 0 auto;
+  z-index: 1;
+  padding-top: 0;
 }
 
 .left-content {
@@ -38,11 +57,13 @@
 
 .main-title {
   font-size: 4rem;
-  font-weight: bold;
+  font-weight: normal;
   color: #ffffff;
   margin-bottom: 1.5rem;
   line-height: 1.2;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 5px;
+  font-family: "STZhongsong", "华文中宋", serif;
 }
 
 .subtitle {
@@ -53,7 +74,6 @@
   max-width: 500px;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
-
 
 .right-content {
   flex: 1;
@@ -68,16 +88,16 @@
   background-image: url('/public/山水2.jpg');
   background-size: cover;
   background-position: center;
-  border-radius: 10px;
+  border-radius: 4px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     box-shadow 0.5s ease;
+  border: 1px solid #d3c5a6;
 }
 
 .image-container:hover {
   transform: scale(1.02);
 }
-
 
 /* 服务部分设计 */
 .services-section {
@@ -204,12 +224,25 @@
   background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
 }
 
-
-
 /* 体验设计旅程部分 */
 .experience-section {
-  background-color: #ffffff;
+  background-color: #f9f5e9;
   padding: 100px 0;
+  position: relative;
+}
+
+.experience-section:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/public/山水2.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 .experience-container {
@@ -218,6 +251,7 @@
   display: flex;
   align-items: center;
   gap: 60px;
+  position: relative;
 }
 
 .experience-image-wrapper {
@@ -228,11 +262,12 @@
 .about-picture {
   width: 100%;
   height: 120%;
-  border-radius: 8px;
+  border-radius: 4px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
   display: block;
   transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     box-shadow 0.5s ease;
+  border: 1px solid #d3c5a6;
 }
 
 .experience-content {
@@ -241,17 +276,31 @@
 }
 
 .experience-title {
-  font-size: 3.5rem;
-  color: #333;
+  font-size: 2.8rem;
+  color: #5e4c3e;
   margin-bottom: 30px;
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: normal;
   animation: slideFromRight 0.8s ease-out;
+  letter-spacing: 3px;
+  font-family: "STZhongsong", "华文中宋", serif;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.experience-title:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background-color: #a67c52;
 }
 
 .experience-text p {
   font-size: 1.1rem;
-  color: #555;
+  color: #8c7b6b;
   line-height: 1.7;
   margin-bottom: 20px;
 }
@@ -265,12 +314,11 @@
 .button {
   display: inline-block;
   padding: 12px 30px;
-  background-color: #516e5a;
+  background-color: #a67c52;
   color: white;
   border: none;
   border-radius: 4px;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-weight: normal;
   letter-spacing: 1px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -293,7 +341,7 @@
 }
 
 .button:hover {
-  background-color: #3e5345;
+  background-color: #8c683e;
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
@@ -315,6 +363,7 @@
   display: flex;
   justify-content: center;
   padding-top: 10px;
+  z-index: 2;
 }
 
 .scroll-indicator:before {
@@ -371,9 +420,9 @@
 
 /* 添加保护政策与传承部分的样式 */
 .policy-section {
-  background-color: #516e5a;
+  background-color: #5e4c3e;
   padding: 100px 0;
-  color: #ffffff;
+  color: #f9f5e9;
 }
 
 .policy-container {
@@ -383,17 +432,19 @@
 }
 
 .policy-title {
-  font-size: 3rem;
-  font-weight: 600;
+  font-size: 2.8rem;
+  font-weight: normal;
   margin-bottom: 20px;
-  color: #ffffff;
+  color: #f9f5e9;
   text-align: center;
+  letter-spacing: 3px;
+  font-family: "STZhongsong", "华文中宋", serif;
 }
 
 .policy-divider {
-  width: 60px;
+  width: 100px;
   height: 3px;
-  background-color: #e9a27b;
+  background-color: #f9f5e9;
   margin: 0 auto 40px;
 }
 
@@ -403,7 +454,7 @@
   font-size: 1.1rem;
   line-height: 1.7;
   text-align: center;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(249, 245, 233, 0.9);
 }
 
 .policy-grid {
@@ -415,8 +466,9 @@
 .policy-item {
   background-color: rgba(255, 255, 255, 0.1);
   padding: 25px;
-  border-radius: 8px;
+  border-radius: 4px;
   transition: transform 0.3s ease, background-color 0.3s ease;
+  border: 1px solid rgba(249, 245, 233, 0.2);
 }
 
 .policy-item:hover {
@@ -426,10 +478,11 @@
 
 .policy-item-title {
   font-size: 1.5rem;
-  color: #e9a27b;
+  color: #f9f5e9;
   margin-bottom: 20px;
   position: relative;
   padding-bottom: 12px;
+  font-weight: normal;
 }
 
 .policy-item-title::after {
@@ -468,49 +521,110 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #e9a27b;
+  background-color: #f9f5e9;
 }
 
 /* 响应式调整 */
-@media (max-width: 768px) {
-  .policy-grid {
+@media (max-width: 992px) {
+  .classics-grid {
     grid-template-columns: 1fr;
   }
 
-  .policy-title {
+  .classics-title,
+  .facilities-title,
+  .policy-title,
+  .data-title,
+  .experience-title {
     font-size: 2.5rem;
   }
 
-  .policy-intro {
+  .classics-intro,
+  .policy-intro,
+  .data-intro {
     font-size: 1rem;
+  }
+
+  .data-row {
+    flex-direction: column;
+  }
+
+  .data-chart {
+    min-width: 100%;
+  }
+
+  .bar-chart {
+    height: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .policy-grid,
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-container {
+    flex-direction: column;
+  }
+
+  .experience-image-wrapper,
+  .experience-content {
+    max-width: 100%;
+  }
+
+  .main-title {
+    font-size: 3rem;
+  }
+
+  .facility-description {
+    max-width: 100%;
   }
 }
 
 /* 添加游艇设施部分样式 */
 .facilities-section {
-  background-color: #f9f9f9;
+  background-color: #f9f5e9;
   padding: 100px 0;
   color: #333;
+  position: relative;
+}
+
+.facilities-section:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/public/山水2.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 .facilities-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 30px;
+  position: relative;
 }
 
 .facilities-title {
-  font-size: 3rem;
-  font-weight: 600;
+  font-size: 2.8rem;
+  font-weight: normal;
   margin-bottom: 20px;
-  color: #516e5a;
+  color: #5e4c3e;
   text-align: center;
+  letter-spacing: 3px;
+  font-family: "STZhongsong", "华文中宋", serif;
 }
 
 .facilities-divider {
-  width: 60px;
+  width: 100px;
   height: 3px;
-  background-color: #e9a27b;
+  background-color: #a67c52;
   margin: 0 auto 60px;
 }
 
@@ -524,26 +638,31 @@
 .facility-item {
   text-align: center;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 4px;
   transition: transform 0.3s ease;
   position: relative;
+  background-color: #ffffff;
+  border: 1px solid #d3c5a6;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
 }
 
 .facility-item:hover {
   transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
 }
 
 .facility-icon-wrapper {
   width: 70px;
   height: 70px;
   margin: 0 auto 20px;
-  background-color: #f5f5f5;
+  background-color: #f9f5e9;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #d3c5a6;
 }
 
 .facility-item:hover .facility-icon-wrapper {
@@ -558,6 +677,7 @@
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
+  filter: hue-rotate(30deg) brightness(0.9);
 }
 
 .bed-icon {
@@ -578,31 +698,462 @@
 
 .facility-title {
   font-size: 1.5rem;
-  color: #333;
+  color: #5e4c3e;
   margin-bottom: 12px;
-  font-weight: 600;
+  font-weight: normal;
 }
 
 .facility-description {
   font-size: 0.95rem;
-  color: #666;
+  color: #8c7b6b;
   line-height: 1.6;
   max-width: 85%;
   margin: 0 auto;
 }
 
-/* 响应式调整 */
-@media (max-width: 768px) {
-  .facilities-grid {
-    grid-template-columns: 1fr;
-    padding: 0;
-  }
+/* 添加中国古典自然科学著作相关样式 */
+.classics-section {
+  background-color: #f9f5e9;
+  padding: 100px 0;
+  color: #333;
+  position: relative;
+}
 
-  .facilities-title {
-    font-size: 2.5rem;
-  }
+.classics-section:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/public/山水1.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  pointer-events: none;
+}
 
-  .facility-description {
-    max-width: 100%;
-  }
+.classics-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  position: relative;
+}
+
+.classics-title {
+  font-size: 2.8rem;
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #5e4c3e;
+  text-align: center;
+  letter-spacing: 3px;
+  font-family: "STZhongsong", "华文中宋", serif;
+}
+
+.classics-divider {
+  width: 100px;
+  height: 3px;
+  background-color: #a67c52;
+  margin: 0 auto 40px;
+}
+
+.classics-intro {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
+  color: #8c7b6b;
+}
+
+.classics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 40px;
+}
+
+.classics-item {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #d3c5a6;
+}
+
+.classics-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.classics-item-title {
+  font-size: 1.8rem;
+  color: #a67c52;
+  margin-bottom: 25px;
+  position: relative;
+  padding-bottom: 15px;
+  font-weight: normal;
+}
+
+.classics-item-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background-color: #a67c52;
+}
+
+.classics-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.classics-book {
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #d3c5a6;
+}
+
+.classics-book:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.classics-book h4 {
+  font-size: 1.3rem;
+  color: #5e4c3e;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.classics-book p {
+  font-size: 0.95rem;
+  color: #8c7b6b;
+  line-height: 1.6;
+}
+
+/* 添加科学著作数据统计部分的样式 */
+.data-section {
+  background-color: #f9f5e9;
+  padding: 100px 0;
+  color: #333;
+}
+
+.data-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.data-title {
+  font-size: 2.8rem;
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #5e4c3e;
+  text-align: center;
+  letter-spacing: 3px;
+  font-family: "STZhongsong", "华文中宋", serif;
+}
+
+.data-divider {
+  width: 100px;
+  height: 3px;
+  background-color: #a67c52;
+  margin: 0 auto 40px;
+}
+
+.data-intro {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
+  color: #8c7b6b;
+}
+
+.data-stats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.data-stat-item {
+  flex: 1;
+  min-width: 280px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+  border: 1px solid #d3c5a6;
+}
+
+.data-stat-item:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  font-size: 3.5rem;
+  font-weight: normal;
+  color: #a67c52;
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 1.2rem;
+  color: #5e4c3e;
+  margin-bottom: 20px;
+}
+
+.stat-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #eae0cc;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  background-color: #a67c52;
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+
+.stat-description {
+  font-size: 0.9rem;
+  color: #8c7b6b;
+  line-height: 1.5;
+}
+
+.data-chart {
+  flex: 1;
+  min-width: 450px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #d3c5a6;
+}
+
+.chart-title {
+  font-size: 1.4rem;
+  color: #5e4c3e;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: normal;
+}
+
+.pie-chart-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.pie-chart {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eae0cc;
+  border: 1px solid #d3c5a6;
+}
+
+.pie-segment {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+.segment-1 {
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+  background-color: #a67c52;
+  transform: rotate(0deg);
+}
+
+.segment-2 {
+  clip-path: polygon(50% 50%, 100% 0, 50% 0, 0 0);
+  background-color: #c49b76;
+  transform: rotate(130deg);
+}
+
+.segment-3 {
+  clip-path: polygon(50% 50%, 50% 0, 0 0, 0 50%);
+  background-color: #8c683e;
+  transform: rotate(215deg);
+}
+
+.segment-4 {
+  clip-path: polygon(50% 50%, 0 50%, 0 100%);
+  background-color: #d3b996;
+  transform: rotate(280deg);
+}
+
+.segment-5 {
+  clip-path: polygon(50% 50%, 0 100%, 100% 100%);
+  background-color: #b28b5e;
+  transform: rotate(320deg);
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-color {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+.color-1 {
+  background-color: #a67c52;
+}
+
+.color-2 {
+  background-color: #c49b76;
+}
+
+.color-3 {
+  background-color: #8c683e;
+}
+
+.color-4 {
+  background-color: #d3b996;
+}
+
+.color-5 {
+  background-color: #b28b5e;
+}
+
+.legend-text {
+  font-size: 0.9rem;
+  color: #8c7b6b;
+}
+
+.bar-chart-container {
+  padding: 20px 0;
+}
+
+.bar-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 200px;
+}
+
+.bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-label {
+  font-size: 0.9rem;
+  color: #8c7b6b;
+}
+
+.bar-value-container {
+  width: 30px;
+  height: 70%;
+  background-color: #eae0cc;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #d3c5a6;
+}
+
+.bar-value {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: #a67c52;
+  border-radius: 4px 4px 0 0;
+  transition: height 1s ease-out;
+}
+
+.bar-percent {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5e4c3e;
+}
+
+.data-translations {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #d3c5a6;
+}
+
+.translations-title {
+  font-size: 1.4rem;
+  color: #5e4c3e;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: normal;
+}
+
+.translations-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.translation-item {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  background-color: #f9f5e9;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #d3c5a6;
+}
+
+.translation-book {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #5e4c3e;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #d3c5a6;
+}
+
+.translation-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.language-tag {
+  padding: 5px 10px;
+  background-color: #a67c52;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 0.8rem;
 }

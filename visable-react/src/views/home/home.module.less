@@ -1,9 +1,35 @@
+// 最外层消除空白
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  height: 100%;
+  background-color: #f4ece0;
+}
+
 // 页面整体
 .page {
   position: relative;
   height: auto;
   width: 100%;
-  padding-bottom: 10px;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: "FangSong", "KaiTi", "STKaiti", serif;
+  color: #614124;
+  background-color: #f4ece0; // 添加背景色确保没有白色
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; // 确保至少占满整个视口高度
+  box-sizing: border-box;
+
+  // 取消所有子元素强制间距设置，允许组件自己控制内部间距
+  // 但保持顶级元素的紧凑性
+  &>div.nav,
+  &>div.swiperIndex {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 
   &::before {
     content: "";
@@ -14,21 +40,25 @@
     height: 100%;
     background: url(/山水1.jpg) no-repeat;
     background-size: cover;
-    opacity: 0.2;
-    /* 透明度0-1之间调整 */
+    opacity: 0.15;
+    /* 透明度调整 */
     z-index: -1;
   }
 }
 
-// 轮播图
+// 轮播图，确保没有上方空白
 .swiperIndex {
   width: 100%;
   height: 95vh; // 根据实际需求调整高度
+  margin: 0 !important;
+  padding: 0 !important;
 
   .swiperContainer {
     width: 100%;
     height: 100%;
     position: relative;
+    margin: 0;
+    padding: 0;
 
     .swiperSlide {
       display: flex;
@@ -44,7 +74,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(97, 65, 36, 0.2);
         z-index: 1;
       }
 
@@ -52,6 +82,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        filter: sepia(20%);
       }
 
       // 左边文字
@@ -63,19 +94,38 @@
         width: 35%;
         z-index: 2;
         height: 320px;
+        background: rgba(255, 245, 226, 0.7);
+        border: 8px double #8a6642;
+        padding: 20px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
 
         h3 {
           font-size: 48px;
           font-weight: bold;
-          text-transform: uppercase;
-          color: #fff;
+          color: #614124;
           margin-bottom: 1rem;
+          font-family: "STKaiti", "KaiTi", serif;
+          text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+          position: relative;
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80%;
+            height: 2px;
+            background: url('/path/to/chinese-pattern.png') repeat-x;
+            background-size: contain;
+          }
         }
 
         p {
           font-size: 19px;
-          color: #fff;
+          color: #614124;
           margin-bottom: 2rem;
+          line-height: 1.8;
+          font-family: "FangSong", "STFangsong", serif;
         }
       }
 
@@ -95,13 +145,15 @@
           margin-right: 30px;
           width: 230px;
           height: 100%;
-          background-color: rgb(137, 219, 126);
-          border-radius: 20px;
+          background-color: rgba(255, 245, 226, 0.8);
+          border-radius: 15px;
+          border: 4px solid #8a6642;
           overflow: hidden;
+          box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
 
           &:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 0 20px rgba(97, 65, 36, 0.4);
             cursor: pointer;
             transition: all 0.5s ease-in-out;
           }
@@ -114,10 +166,10 @@
 
       .swiper-button-prev,
       .swiper-button-next {
-        color: #ffffff;
+        color: #8a6642;
         width: 100px;
         height: 80px;
-        border-radius: 50%;
+        border-radius: 0;
         position: absolute;
         bottom: 50px;
         top: auto;
@@ -148,23 +200,23 @@
       .swiper-pagination-bullet {
         width: 100px;
         height: 10px;
-        background: rgba(255, 255, 255, 0.5);
+        background: rgba(138, 102, 66, 0.5);
         opacity: 1;
-        border-radius: 15px;
+        border-radius: 0;
 
         &-active {
-          background: #ffffff;
+          background: #8a6642;
         }
       }
 
       .swiper-button-prev,
       .swiper-button-next {
         // visibility: hidden;
-        color: #ffffff;
+        color: #8a6642;
         width: 0px;
         height: 60px;
         // background: rgba(0, 0, 0, 0.3);
-        border-radius: 50%;
+        border-radius: 0;
 
         &::after {
           font-size: 40px;
@@ -188,62 +240,114 @@
 // 经典著作
 /* 经典著作展示部分样式 */
 .classicBooksSection {
-  padding: 80px 0;
+  padding: 60px 0;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 20px auto;
+  box-sizing: border-box;
+  width: 100vw;
+  position: relative;
 }
 
 .sectionHeader {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 40px;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "✦";
+    font-size: 24px;
+    color: #8a6642;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &::before {
+    left: 28%;
+  }
+
+  &::after {
+    right: 28%;
+  }
 }
 
 .sectionTitle {
   font-size: 36px;
   font-weight: 700;
-  color: #333;
+  color: #614124;
   margin-bottom: 15px;
+  font-family: "STKaiti", "KaiTi", serif;
+  letter-spacing: 8px;
+  position: relative;
+  display: inline-block;
+  padding: 0 40px;
+
+  &::before,
+  &::after {
+    content: "—";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: #8a6642;
+  }
+
+  &::before {
+    left: -40px;
+  }
+
+  &::after {
+    right: -40px;
+  }
 }
 
 .sectionDivider {
   width: 60px;
-  height: 3px;
-  background-color: #4caf50;
-  margin: 0 auto;
+  height: 2px;
+  background-color: #8a6642;
+  margin: 10px auto 30px;
+  position: relative;
 }
 
 .booksContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
   padding: 0 20px;
 }
 
 .bookCard {
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  background-color: #fff;
+  background-color: rgba(253, 249, 238, 0.95);
   height: 100%;
   display: flex;
   flex-direction: column;
+  border: 1px solid rgba(224, 208, 182, 0.8);
+  position: relative;
+  padding: 20px;
+  border-radius: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .bookCard:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(97, 65, 36, 0.12);
 }
 
 .bookImage {
-  height: 200px;
+  height: 180px;
   background-size: cover;
   background-position: center;
   position: relative;
+  margin-bottom: 15px;
+  border-radius: 3px;
+  overflow: hidden;
 }
 
 .bookContent {
-  padding: 25px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -252,47 +356,58 @@
 .bookTitle {
   font-size: 22px;
   font-weight: 700;
-  margin-bottom: 10px;
-  color: #2c3e50;
+  margin-bottom: 15px;
+  color: #614124;
+  font-family: "STKaiti", "KaiTi", serif;
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 1px dotted rgba(138, 102, 66, 0.2);
 }
 
 .bookMeta {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   font-size: 14px;
   color: #666;
+  justify-content: space-between;
 }
 
 .bookAuthor,
 .bookPeriod {
-  padding: 4px 8px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
+  padding: 4px 10px;
+  background-color: rgba(240, 232, 218, 0.7);
+  color: #614124;
+  border-radius: 0;
+  font-family: "FangSong", "STFangsong", serif;
+  font-size: 13px;
 }
 
 .bookDescription {
-  margin-bottom: 20px;
-  color: #555;
-  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #614124;
+  line-height: 1.7;
   flex: 1;
+  font-family: "FangSong", "STFangsong", serif;
+  font-size: 14px;
 }
 
 .bookImpact {
-  padding-top: 15px;
-  border-top: 1px solid #eee;
+  padding-top: 10px;
+  border-top: 1px solid rgba(138, 102, 66, 0.2);
 }
 
 .bookImpact h4 {
   font-size: 16px;
-  color: #4caf50;
+  color: #8a6642;
   margin-bottom: 8px;
+  font-family: "STKaiti", "KaiTi", serif;
 }
 
 .bookImpact p {
   font-size: 14px;
-  color: #666;
-  line-height: 1.5;
+  color: #614124;
+  line-height: 1.7;
+  font-family: "FangSong", "STFangsong", serif;
 }
 
 /* 响应式调整 */
@@ -312,12 +427,15 @@
 
 // 卡片1
 .travelSection1 {
-  margin-top: 100px;
+  margin: 40px 0;
   padding: 4rem 0;
-  // background: linear-gradient(135deg, #fcfcfc 0%, #c3cfe2 100%);
+  background: url('/path/to/bamboo-paper.png');
+  background-size: cover;
   animation: appear linear;
   animation-timeline: view();
   animation-range: entry 0% cover 40%;
+  box-sizing: border-box;
+  width: 100%;
 
   .container {
     max-width: 1200px;
@@ -340,26 +458,56 @@
     flex: 1;
     max-width: 50%;
     padding-right: 2rem;
+    background: rgba(255, 245, 226, 0.7);
+    padding: 30px;
+    border: 1px solid #8a6642;
+    position: relative;
 
+    &::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 1px solid rgba(138, 102, 66, 0.3);
+      pointer-events: none;
+    }
 
     .title {
       font-size: 2.5rem;
       font-weight: bold;
-      text-transform: uppercase;
-      color: #000;
+      color: #614124;
       margin-bottom: 1.5rem;
+      font-family: "STKaiti", "KaiTi", serif;
+      position: relative;
+      padding-bottom: 15px;
+      letter-spacing: 4px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60%;
+        height: 2px;
+        background-color: #8a6642;
+      }
     }
 
     .paragraph {
       font-size: 1.1rem;
-      line-height: 1.6;
-      color: #666;
+      line-height: 1.8;
+      color: #614124;
       margin-bottom: 2rem;
+      font-family: "FangSong", "STFangsong", serif;
+      text-align: justify;
     }
 
     .signature img {
       width: 150px;
       height: auto;
+      filter: sepia(30%);
     }
   }
 
@@ -380,21 +528,23 @@
 
     .imageWrapper {
       position: relative;
+      margin-left: 50px;
       width: 100%;
       height: 400px;
-
     }
 
     .image {
       position: absolute;
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
       transition: transform 0.5s ease;
+      border: 8px solid #fff;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      filter: sepia(20%);
     }
 
     .image1 {
       width: 350px;
       height: 450px;
-      // transform: rotate(-5deg);
       left: 0;
       bottom: 0;
       z-index: 1;
@@ -414,11 +564,15 @@
 
 // 卡片2
 .journeySection {
-  margin: 120px;
+  margin: 40px 0;
   padding: 4rem 0;
+  background: url('/path/to/rice-paper-texture.png');
+  background-size: cover;
   animation: appear linear;
   animation-timeline: view();
   animation-range: entry 0% cover 40%;
+  box-sizing: border-box;
+  width: 100%;
 
   .journeyWrapper {
     max-width: 1200px;
@@ -431,13 +585,10 @@
       align-items: center;
       justify-content: space-between;
 
-
       .journeyImages {
         flex: 1;
         max-width: 50%;
         position: relative;
-        padding-right: 2rem;
-
 
         .journeyImageContainer {
           position: relative;
@@ -458,6 +609,9 @@
             position: absolute;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             transition: transform 0.5s ease;
+            border: 8px solid #fff;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            filter: sepia(20%);
           }
 
           .journeyPhotoOne {
@@ -484,25 +638,56 @@
         flex: 1;
         max-width: 50%;
         padding-left: 2rem;
+        background: rgba(255, 245, 226, 0.7);
+        padding: 30px;
+        border: 1px solid #8a6642;
+        position: relative;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+          border: 1px solid rgba(138, 102, 66, 0.3);
+          pointer-events: none;
+        }
 
         .journeyHeading {
           font-size: 2.5rem;
           font-weight: bold;
-          text-transform: uppercase;
-          color: #000;
+          color: #614124;
           margin-bottom: 1.5rem;
+          font-family: "STKaiti", "KaiTi", serif;
+          position: relative;
+          padding-bottom: 15px;
+          letter-spacing: 4px;
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60%;
+            height: 2px;
+            background-color: #8a6642;
+          }
         }
 
         .journeyDescription {
           font-size: 1.1rem;
-          line-height: 1.6;
-          color: #666;
+          line-height: 1.8;
+          color: #614124;
           margin-bottom: 2rem;
+          font-family: "FangSong", "STFangsong", serif;
+          text-align: justify;
         }
 
         .journeySign img {
           width: 150px;
           height: auto;
+          filter: sepia(30%);
         }
       }
     }
@@ -570,38 +755,109 @@
 
 /* 历史时间线部分 */
 .history-section {
-  background-color: #2d2a3c;
   padding: 100px 0;
-  color: #ffffff;
+  margin: 40px 0;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: #f4ece0;
+  background-image: url('/path/to/chinese-pattern-bg.png');
+  background-repeat: repeat;
+  color: #614124;
+  border-top: 3px double #8a6642;
+  border-bottom: 3px double #8a6642;
 }
 
 .history-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
+  background-color: rgba(255, 245, 226, 0.7);
+  padding: 40px;
+  border: 1px solid #8a6642;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px dashed rgba(138, 102, 66, 0.3);
+    pointer-events: none;
+  }
 }
 
 .history-title {
   font-size: 3rem;
   font-weight: 600;
   margin-bottom: 20px;
-  color: #ffffff;
-  animation: slideFromRight 0.8s ease-out;
+  color: #614124;
+  font-family: "STKaiti", "KaiTi", serif;
+  letter-spacing: 6px;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  padding: 0 40px;
+
+  &::before,
+  &::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: #8a6642;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
 }
 
 .history-divider {
   width: 60px;
   height: 3px;
-  background-color: #e9a27b;
+  background-color: #8a6642;
   margin-bottom: 40px;
+  margin: 0 auto 40px;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #8a6642;
+    top: -1px;
+  }
+
+  &::before {
+    left: -8px;
+  }
+
+  &::after {
+    right: -8px;
+  }
 }
 
 .history-intro {
   max-width: 600px;
   font-size: 1.1rem;
-  line-height: 1.7;
+  line-height: 1.8;
   margin-bottom: 70px;
-  color: rgba(255, 255, 255, 0.8);
+  color: #614124;
+  font-family: "FangSong", "STFangsong", serif;
+  text-align: center;
+  margin: 0 auto 70px;
+  border-bottom: 1px solid #d9c7af;
+  padding-bottom: 20px;
 }
 
 .timeline {
@@ -619,7 +875,8 @@
   font-size: 1rem;
   font-weight: 600;
   padding-top: 6px;
-  color: rgba(255, 255, 255, 0.9);
+  color: #614124;
+  font-family: "STKaiti", "KaiTi", serif;
 }
 
 .timeline-connector {
@@ -633,17 +890,18 @@
 .timeline-dot {
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  background-color: #e9a27b;
-  border: 3px solid #2d2a3c;
+  border-radius: 0;
+  background-color: #8a6642;
+  border: 3px solid #f4ece0;
   z-index: 2;
-  box-shadow: 0 0 0 3px rgba(233, 162, 123, 0.3);
+  box-shadow: 0 0 0 3px rgba(138, 102, 66, 0.3);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: rotate(45deg);
 }
 
 .timeline-item:hover .timeline-dot {
-  transform: scale(1.3);
-  box-shadow: 0 0 0 5px rgba(233, 162, 123, 0.5);
+  transform: scale(1.3) rotate(45deg);
+  box-shadow: 0 0 0 5px rgba(138, 102, 66, 0.5);
 }
 
 .timeline-line {
@@ -651,14 +909,14 @@
   top: 18px;
   width: 2px;
   height: calc(100% + 80px);
-  background-color: #e9a27b;
+  background-color: #8a6642;
   opacity: 0.4;
   transition: opacity 0.3s ease, background-color 0.3s ease;
 }
 
 .timeline-item:hover .timeline-line {
   opacity: 0.7;
-  background-color: #e9a27b;
+  background-color: #8a6642;
 }
 
 .timeline-item:last-child .timeline-line {
@@ -668,36 +926,55 @@
 .timeline-content {
   flex: 1;
   padding-right: 40px;
+  background: rgba(255, 250, 240, 0.5);
+  padding: 20px;
+  border: 1px solid rgba(138, 102, 66, 0.3);
 }
 
 .timeline-event-title {
   font-size: 1.8rem;
   font-weight: 600;
   margin-bottom: 20px;
-  color: #ffffff;
+  color: #614124;
+  font-family: "STKaiti", "KaiTi", serif;
   transition: transform 0.3s ease, color 0.3s ease;
+  position: relative;
+  padding-bottom: 10px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    height: 1px;
+    background-color: #8a6642;
+  }
 }
 
 .timeline-item:hover .timeline-event-title {
   transform: translateX(10px);
-  color: #e9a27b;
+  color: #8a6642;
 }
 
 .timeline-event-description {
   font-size: 1rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.8;
+  color: #614124;
+  font-family: "FangSong", "STFangsong", serif;
 }
 
 .timeline-image {
   width: 380px;
   height: 240px;
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s ease;
+  border: 5px solid #fff;
+  filter: sepia(20%);
 }
 
 .timeline-image:hover {
@@ -714,4 +991,22 @@
 
 .timeline-image-3 {
   background-image: url('https://images.unsplash.com/photo-1604328698692-f76ea9498e76?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');
+}
+
+// 导航区域
+.nav {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #f4ece0;
+  width: 100%;
+  z-index: 100;
+}
+
+// 确保所有section之间没有间隙
+.classicBooksSection,
+.travelSection1,
+.journeySection,
+.history-section {
+  box-sizing: border-box;
+  width: 100%;
 }

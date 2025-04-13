@@ -7,8 +7,10 @@ const Time = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeImage, setActiveImage] = useState('');
   const [isShow, setIsShow] = useState(false);
+  const [isManualScroll, setIsManualScroll] = useState(false);
   const shellRef = useRef(null);
   const itemRefs = useRef([]);
+  const scrollTimeout = useRef(null);
 
   const timelineItems = [
     {
@@ -101,8 +103,21 @@ const Time = () => {
   useEffect(() => {
     initTimeline();
     itemRefs.current = itemRefs.current.slice(0, timelineItems.length);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    // 使用捕获阶段，确保我们能够尽早捕获滚动事件
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    window.addEventListener('keydown', handleKeyDown);
+
+    // 初始加载时执行一次滚动处理以设置正确的激活卡片
+    setTimeout(handleScroll, 300);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll, { capture: true });
+      window.removeEventListener('keydown', handleKeyDown);
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current);
+      }
+    };
   }, []);
 
   // 初始化
@@ -111,57 +126,134 @@ const Time = () => {
     setActiveImage(timelineItems[0].imgSrc);
   };
 
-  // 滚动处理
-  const handleScroll = () => {
-    const scrollY = window.scrollY || document.documentElement.scrollTop;
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-    setIsShow(scrollY > 100);
-
-    // 缓冲区域计算
-    const buffer = windowHeight * 0.2; // 20%的视口高度作为缓冲区
-
-    // 当滚动位置接近顶部时，激活第一个卡片
-    if (scrollY < 50) {
-      setActiveIndex(0);
-      setActiveImage(timelineItems[0].imgSrc);
-      return;
-    }
-
-    // 当滚动到底部时，激活最后一个卡片
-    if (scrollY + windowHeight >= documentHeight - buffer) {
-      updateActiveState(timelineItems.length - 1);
-      return;
-    }
-
-    // 计算每个卡片的可见性
-    timelineItems.forEach((_, index) => {
-      const element = itemRefs.current[index];
-      if (!element) return;
-
-      const { offsetTop, offsetHeight } = element;
-      const elementCenter = offsetTop + offsetHeight / 2;
-      const viewportCenter = scrollY + windowHeight / 2;
-
-      // 使用元素中心点与视口中心点的距离来判断
-      if (Math.abs(elementCenter - viewportCenter) < windowHeight * 0.3) {
-        updateActiveState(index);
-      }
-    });
-  };
-
-  // 状态更新
-  const updateActiveState = (index) => {
+  // 更新高亮状态，无论是滚动触发还是点击触发
+  const updateActiveItem = (index) => {
     if (activeIndex !== index) {
       setActiveIndex(index);
       setActiveImage(timelineItems[index].imgSrc);
     }
   };
 
+  // 滚动处理
+  const handleScroll = () => {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    setIsShow(scrollY > 100);
+
+    // 如果是手动触发的滚动，不进行卡片检测
+    if (isManualScroll) return;
+
+    // 当滚动到顶部或接近顶部时，聚焦第一个卡片
+    if (scrollY < 150) {
+      updateActiveItem(0);
+    }
+
+    // 找到视窗中最靠近中心的卡片
+    let minDistance = Infinity;
+    let newActiveIndex = activeIndex;
+
+    for (let i = 0; i < itemRefs.current.length; i++) {
+      const itemRef = itemRefs.current[i];
+      if (!itemRef) continue;
+
+      // 使用 getBoundingClientRect 获取相对于视口的位置
+      const rect = itemRef.getBoundingClientRect();
+
+      // 计算元素中心点
+      const elementMiddle = rect.top + rect.height / 2;
+
+      // 视窗中心点
+      const viewportMiddle = windowHeight / 2;
+
+      // 计算距离
+      const distance = Math.abs(elementMiddle - viewportMiddle);
+
+      // 如果这个元素离视窗中心更近
+      if (distance < minDistance) {
+        minDistance = distance;
+        newActiveIndex = i;
+      }
+    }
+
+    // 更新激活状态
+    if (newActiveIndex !== activeIndex) {
+      updateActiveItem(newActiveIndex);
+    }
+  };
+
+  // 点击卡片处理
+  const handleItemClick = (index) => {
+    // 标记正在进行手动滚动
+    setIsManualScroll(true);
+
+    // 清除之前的超时
+    if (scrollTimeout.current) {
+      clearTimeout(scrollTimeout.current);
+    }
+
+    // 滚动到该卡片
+    scrollToItem(index);
+
+    // 设置超时，在滚动结束后恢复自动检测
+    scrollTimeout.current = setTimeout(() => {
+      setIsManualScroll(false);
+    }, 1000); // 1秒后恢复
+  };
+
+  // 滚动到指定卡片
+  const scrollToItem = (index) => {
+    // 直接更新当前激活的卡片
+    updateActiveItem(index);
+
+    const itemRef = itemRefs.current[index];
+    if (itemRef) {
+      // 获取元素位置
+      const rect = itemRef.getBoundingClientRect();
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      // 计算目标滚动位置（使元素中心点对齐到视窗中心点）
+      const elementMiddle = rect.top + rect.height / 2;
+      const viewportMiddle = window.innerHeight / 2;
+      const targetScrollPosition = scrollTop + elementMiddle - viewportMiddle;
+
+      // 平滑滚动
+      window.scrollTo({
+        top: targetScrollPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  // 键盘导航
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (activeIndex > 0) {
+        handleItemClick(activeIndex - 1);
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (activeIndex < timelineItems.length - 1) {
+        handleItemClick(activeIndex + 1);
+      }
+    }
+  };
+
   // 返回顶部
   const scrollToTop = () => {
+    setIsManualScroll(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (scrollTimeout.current) {
+      clearTimeout(scrollTimeout.current);
+    }
+
+    scrollTimeout.current = setTimeout(() => {
+      setIsManualScroll(false);
+      updateActiveItem(0);
+    }, 1000);
   };
+
   return (
     <div className={styles['time-page']}>
       {isShow && (
@@ -172,6 +264,27 @@ const Time = () => {
           </button>
         </div>
       )}
+
+      {/* 导航按钮 */}
+      <div className={styles.navButtons}>
+        <button
+          className={styles.navButton}
+          onClick={() => activeIndex > 0 && handleItemClick(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          style={{ opacity: activeIndex === 0 ? 0.5 : 1 }}
+        >
+          ↑
+        </button>
+        <button
+          className={styles.navButton}
+          onClick={() => activeIndex < timelineItems.length - 1 && handleItemClick(activeIndex + 1)}
+          disabled={activeIndex === timelineItems.length - 1}
+          style={{ opacity: activeIndex === timelineItems.length - 1 ? 0.5 : 1 }}
+        >
+          ↓
+        </button>
+      </div>
+
       <div className={styles.shell} style={{ backgroundImage: `url(${activeImage})` }} ref={shellRef}>
         <div className={styles.header}>
           <SplitText
@@ -193,6 +306,8 @@ const Time = () => {
               ref={el => itemRefs.current[index] = el}
               className={`${styles.item} ${activeIndex === index ? styles['item--active'] : ''}`}
               data-text={item.dataText}
+              onClick={() => handleItemClick(index)}
+              style={{ cursor: 'pointer' }}
             >
               <div className={styles['content']}>
                 <img className={styles['img']} src={item.imgSrc} alt="" />
