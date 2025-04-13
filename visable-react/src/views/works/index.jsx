@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import NavIndex from '../../components/nav/navIndex';
 import styles from './index.module.less';
 import { motion, AnimatePresence, useAnimation } from 'framer-motion';
@@ -118,13 +118,11 @@ const BookCard = ({ children, delay = 0 }) => {
     const variants = {
         hidden: {
             opacity: 0,
-            y: 50,
-            rotateX: -5
+            y: 50
         },
         visible: {
             opacity: 1,
             y: 0,
-            rotateX: 0,
             transition: {
                 type: "spring",
                 stiffness: 40,
@@ -135,7 +133,6 @@ const BookCard = ({ children, delay = 0 }) => {
         hover: {
             scale: 1.02,
             y: -8,
-            rotateX: 2,
             transition: {
                 type: "spring",
                 stiffness: 300,
@@ -153,122 +150,354 @@ const BookCard = ({ children, delay = 0 }) => {
         }
     };
 
-    // 添加鼠标跟随3D效果
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-    const [elementPosition, setElementPosition] = useState({ width: 0, height: 0, left: 0, top: 0 });
-    const elementRef = useRef(null);
-
-    const handleMouseMove = (e) => {
-        if (elementRef.current) {
-            const { clientX, clientY } = e;
-            const { width, height, left, top } = elementRef.current.getBoundingClientRect();
-
-            const x = (clientX - left) / width - 0.5;
-            const y = (clientY - top) / height - 0.5;
-
-            setMousePosition({ x, y });
-            setElementPosition({ width, height, left, top });
-        }
-    };
-
     return (
         <motion.div
             className={styles.worksItem}
-            ref={(node) => {
-                ref(node);
-                elementRef.current = node;
-            }}
+            ref={ref}
             initial="hidden"
             animate={controls}
             variants={variants}
             whileHover="hover"
             whileTap="tap"
-            onMouseMove={handleMouseMove}
-            style={{
-                transform: inView ? `perspective(1000px) rotateY(${mousePosition.x * 8}deg) rotateX(${-mousePosition.y * 8}deg)` : "none",
-                transition: "transform 0.3s ease-out"
-            }}
         >
-            <motion.div
-                animate={{
-                    boxShadow: inView ? `
-                        ${-mousePosition.x * 30}px 
-                        ${-mousePosition.y * 30}px 
-                        35px rgba(0,0,0,0.12), 
-                        ${mousePosition.x * 30}px 
-                        ${mousePosition.y * 30}px 
-                        35px rgba(255,255,255,0.12)
-                    ` : "none"
-                }}
-                transition={{ type: "spring", stiffness: 100, damping: 15 }}
-                className={styles.worksItemInner}
-            >
+            <motion.div className={styles.worksItemInner}>
                 {children}
             </motion.div>
         </motion.div>
     );
 };
 
-const Overview = () => {
+const Overview = memo(props => {
+    // 学科分类数据
+    const subjectData = [
+        { name: '天文历法', count: 287, color: '#4BACC6' },
+        { name: '数学', count: 236, color: '#8064A2' },
+        { name: '医药', count: 421, color: '#9BBB59' },
+        { name: '农学', count: 178, color: '#F79646' },
+        { name: '工艺技术', count: 329, color: '#C0504D' }
+    ];
+
+    // 朝代数据
+    const dynastyData = [
+        { name: '先秦', count: 89 },
+        { name: '秦汉', count: 143 },
+        { name: '魏晋南北朝', count: 167 },
+        { name: '隋唐', count: 205 },
+        { name: '宋元', count: 412 },
+        { name: '明清', count: 435 }
+    ];
+
+    // 区域分布数据
+    const regionData = [
+        { name: '华北', count: 356, color: '#8064A2' },
+        { name: '华东', count: 423, color: '#4BACC6' },
+        { name: '华中', count: 271, color: '#9BBB59' },
+        { name: '华南', count: 218, color: '#F79646' },
+        { name: '西南', count: 124, color: '#C0504D' },
+        { name: '西北', count: 159, color: '#D99694' }
+    ];
+
+    // 热点图数据 - 历代科技成就影响力
+    const heatmapData = [
+        { dynasty: '先秦', astronomy: 25, math: 30, medicine: 35, agriculture: 40, technology: 20 },
+        { dynasty: '秦汉', astronomy: 45, math: 35, medicine: 55, agriculture: 50, technology: 40 },
+        { dynasty: '魏晋南北朝', astronomy: 40, math: 30, medicine: 60, agriculture: 45, technology: 35 },
+        { dynasty: '隋唐', astronomy: 60, math: 55, medicine: 70, agriculture: 50, technology: 65 },
+        { dynasty: '宋元', astronomy: 75, math: 85, medicine: 80, agriculture: 70, technology: 90 },
+        { dynasty: '明清', astronomy: 70, math: 65, medicine: 85, agriculture: 75, technology: 85 }
+    ];
+
+    // 计算总数
+    const totalWorks = subjectData.reduce((sum, item) => sum + item.count, 0);
+    const totalRegionWorks = regionData.reduce((sum, item) => sum + item.count, 0);
+
+    // 计算百分比
+    const getPercent = (count, total) => {
+        return ((count / total) * 100).toFixed(1) + '%';
+    };
+
+    // 最大的朝代数量，用于计算柱状图宽度百分比
+    const maxDynastyCount = Math.max(...dynastyData.map(d => d.count));
+
+    // 动画控制
     const [ref, inView] = useInView({
-        triggerOnce: true,
+        triggerOnce: false,
         threshold: 0.1
     });
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                when: "beforeChildren",
-                staggerChildren: 0.2
-            }
-        }
-    };
+    // 饼图动画控制
+    const pieControls = useAnimation();
+    const barControls = useAnimation();
+    const regionControls = useAnimation();
+    const heatmapControls = useAnimation();
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                type: "spring",
-                stiffness: 50,
-                damping: 12
-            }
+    useEffect(() => {
+        if (inView) {
+            pieControls.start(i => ({
+                scale: [0, 1],
+                opacity: [0, 1],
+                transition: { duration: 0.5, delay: i * 0.1 }
+            }));
+
+            barControls.start(i => ({
+                width: `${(dynastyData[i].count / maxDynastyCount) * 100}%`,
+                transition: { duration: 0.8, delay: i * 0.2, ease: "easeOut" }
+            }));
+
+            regionControls.start(i => ({
+                scale: [0, 1],
+                opacity: [0, 1],
+                transition: { duration: 0.5, delay: i * 0.1 }
+            }));
+
+            heatmapControls.start(i => ({
+                opacity: [0, 1],
+                scale: [0, 1],
+                transition: { duration: 0.5, delay: i * 0.08 }
+            }));
         }
-    };
+    }, [inView, pieControls, barControls, regionControls, heatmapControls, maxDynastyCount, dynastyData]);
 
     return (
         <motion.div
-            ref={ref}
-            initial="hidden"
-            animate={inView ? "visible" : "hidden"}
-            variants={containerVariants}
             className={styles.worksItem}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            whileHover={{
+                y: -8,
+                transition: {
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 10
+                }
+            }}
         >
             <div className={styles.worksItemText}>
-                <motion.h1 variants={itemVariants}>
-                    古代科学著作概览
-                </motion.h1>
-                <motion.div variants={itemVariants}>
+                <div className={styles.overviewQuotes}>
                     <p className={styles.motto}>
-                        人生一逆旅，同悲万古尘 —— 《拟古十二首》李白
+                        "中国古代科技是人类文明史上的瑰宝，承载着数千年的智慧结晶。"
                     </p>
-                    <p className={styles.motto}>
-                        天予不取，反受其咎；时至不迎，反受其殃 —— 《说苑·谈丛》
-                    </p>
-                    <p className={styles.motto}>
-                        前事之不忘，后事之师也 —— 《史记 秦始皇本纪》
-                    </p>
-                </motion.div>
-                <motion.p variants={itemVariants}>
-                    中国古代自然科学著作涵盖农学、医学、天文学、数学、工学等多个领域，凝聚了古人对自然世界的观察与思考。这些著作不仅记录了丰富的科学知识，也展现了中华文明独特的科学思想和方法论，对世界科学发展做出了重要贡献。
-                </motion.p>
+                </div>
+
+                <div className={styles.overviewIntro}>
+                    <p>中国古代科学著作是中华民族智慧的结晶，涵盖天文、数学、医药、农学和工艺技术等多个领域。它们不仅反映了古代中国人民对自然规律的认识和实践经验的总结，还展示了中国古代科学技术的发展水平和创新能力。</p>
+                    <p>这些著作以其系统性、实用性和创新性，为中国乃至世界科学技术的发展做出了重要贡献。通过研究这些古代科技著作，我们可以更好地理解中国古代科学技术的发展脉络，领略中华文明的辉煌成就。</p>
+                </div>
+
+                <div ref={ref} className={styles.dataVisualization}>
+                    <h2>学科分布</h2>
+                    <div className={styles.chartContainer}>
+                        <div className={styles.pieChart}>
+                            {subjectData.map((item, index) => (
+                                <motion.div
+                                    key={item.name}
+                                    className={styles.pieSegment}
+                                    custom={index}
+                                    animate={pieControls}
+                                    initial={{ opacity: 0, scale: 0 }}
+                                    style={{
+                                        '--segment-index': index,
+                                        '--segment-color': item.color,
+                                        '--segment-percent': `${(item.count / totalWorks) * 100}%`
+                                    }}
+                                />
+                            ))}
+                            <div className={styles.pieCenter}>
+                                <span>{totalWorks}</span>
+                                <small>总著作数量</small>
+                            </div>
+                        </div>
+
+                        <div className={styles.chartLegend}>
+                            {subjectData.map(item => (
+                                <div key={item.name} className={styles.legendItem}>
+                                    <div className={styles.colorBox} style={{ backgroundColor: item.color }}></div>
+                                    <span className={styles.legendName}>{item.name}</span>
+                                    <span className={styles.legendCount}>{item.count} 部</span>
+                                    <span className={styles.legendPercent}>{getPercent(item.count, totalWorks)}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                <div className={styles.dynastyStats}>
+                    <h2>朝代分布</h2>
+                    <div className={styles.barChartContainer}>
+                        {dynastyData.map((item, index) => (
+                            <div key={item.name} className={styles.barChartItem}>
+                                <span className={styles.barLabel}>{item.name}</span>
+                                <div className={styles.barWrapper}>
+                                    <motion.div
+                                        className={styles.barValue}
+                                        custom={index}
+                                        animate={barControls}
+                                        initial={{ width: "0%" }}
+                                        data-value={item.count}
+                                        style={{
+                                            background: `linear-gradient(to right, #8064A2, ${index % 2 === 0 ? '#4BACC6' : '#9BBB59'})`
+                                        }}
+                                    />
+                                </div>
+                                <span className={styles.barCount}>{item.count}部</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <div className={styles.dataVisualization}>
+                    <h2>区域分布</h2>
+                    <div className={styles.chartContainer}>
+                        <div className={styles.pieChart}>
+                            {regionData.map((item, index) => (
+                                <motion.div
+                                    key={item.name}
+                                    className={styles.pieSegment}
+                                    custom={index}
+                                    animate={regionControls}
+                                    initial={{ opacity: 0, scale: 0 }}
+                                    style={{
+                                        '--segment-index': index,
+                                        '--segment-color': item.color,
+                                        '--segment-percent': `${(item.count / totalRegionWorks) * 100}%`
+                                    }}
+                                />
+                            ))}
+                            <div className={styles.pieCenter}>
+                                <span>{totalRegionWorks}</span>
+                                <small>区域分布</small>
+                            </div>
+                        </div>
+
+                        <div className={styles.chartLegend}>
+                            {regionData.map(item => (
+                                <div key={item.name} className={styles.legendItem}>
+                                    <div className={styles.colorBox} style={{ backgroundColor: item.color }}></div>
+                                    <span className={styles.legendName}>{item.name}</span>
+                                    <span className={styles.legendCount}>{item.count} 部</span>
+                                    <span className={styles.legendPercent}>{getPercent(item.count, totalRegionWorks)}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                <div className={styles.heatmapVisualization}>
+                    <h2>历代科技成就热力图</h2>
+                    <div className={styles.heatmapContainer}>
+                        <div className={styles.heatmapHeader}>
+                            <div className={styles.heatmapHeaderCell}>朝代</div>
+                            <div className={styles.heatmapHeaderCell}>天文历法</div>
+                            <div className={styles.heatmapHeaderCell}>数学</div>
+                            <div className={styles.heatmapHeaderCell}>医药</div>
+                            <div className={styles.heatmapHeaderCell}>农学</div>
+                            <div className={styles.heatmapHeaderCell}>工艺技术</div>
+                        </div>
+                        {heatmapData.map((row, rowIndex) => (
+                            <div key={row.dynasty} className={styles.heatmapRow}>
+                                <div className={styles.heatmapLabelCell}>{row.dynasty}</div>
+                                {['astronomy', 'math', 'medicine', 'agriculture', 'technology'].map((field, colIndex) => (
+                                    <motion.div
+                                        key={`${row.dynasty}-${field}`}
+                                        className={styles.heatmapCell}
+                                        custom={rowIndex * 5 + colIndex}
+                                        animate={heatmapControls}
+                                        initial={{ opacity: 0, scale: 0 }}
+                                        style={{
+                                            backgroundColor: `rgba(${field === 'astronomy' ? '75, 172, 198' :
+                                                field === 'math' ? '128, 100, 162' :
+                                                    field === 'medicine' ? '155, 187, 89' :
+                                                        field === 'agriculture' ? '247, 150, 70' :
+                                                            '192, 80, 77'}, ${row[field] / 100})`,
+                                            transform: `scale(${row[field] / 100 * 0.7 + 0.3})`
+                                        }}
+                                    >
+                                        {row[field]}
+                                    </motion.div>
+                                ))}
+                            </div>
+                        ))}
+                        <div className={styles.heatmapLegend}>
+                            <div className={styles.heatmapLegendLabel}>影响力指数</div>
+                            <div className={styles.heatmapLegendGradient}></div>
+                            <div className={styles.heatmapLegendValues}>
+                                <span>低</span>
+                                <span>中</span>
+                                <span>高</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className={styles.scientificMilestones}>
+                    <h2>科技里程碑</h2>
+                    <div className={styles.timeline}>
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>公元前4世纪</div>
+                            <div className={styles.timelineContent}>
+                                <h3>《考工记》</h3>
+                                <p>中国最早的一部手工业技术著作，详细记录了周代的手工业生产技术和工艺标准。</p>
+                            </div>
+                        </div>
+
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>公元前2世纪</div>
+                            <div className={styles.timelineContent}>
+                                <h3>《九章算术》</h3>
+                                <p>代表中国古代数学成就的经典著作，奠定了中国古代数学的基础理论体系。</p>
+                            </div>
+                        </div>
+
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>105年</div>
+                            <div className={styles.timelineContent}>
+                                <h3>蔡伦改进造纸术</h3>
+                                <p>东汉蔡伦改进造纸技术，使纸张成为主要的书写材料，促进了文化传播。</p>
+                            </div>
+                        </div>
+
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>132年</div>
+                            <div className={styles.timelineContent}>
+                                <h3>《伤寒杂病论》</h3>
+                                <p>张仲景著，奠定了中医辨证论治的基础，被誉为中医临床医学的经典。</p>
+                            </div>
+                        </div>
+
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>1088年</div>
+                            <div className={styles.timelineContent}>
+                                <h3>《梦溪笔谈》</h3>
+                                <p>沈括著，记录了宋代在天文、数学、物理、化学等方面的科学发现和成就。</p>
+                            </div>
+                        </div>
+
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>1313年</div>
+                            <div className={styles.timelineContent}>
+                                <h3>《农书》</h3>
+                                <p>元代王祯著，系统总结了中国古代农业生产技术，包含农具图谱等内容。</p>
+                            </div>
+                        </div>
+
+                        <div className={styles.timelineItem}>
+                            <div className={styles.timelineDate}>1578年</div>
+                            <div className={styles.timelineContent}>
+                                <h3>《本草纲目》</h3>
+                                <p>李时珍历时27年编撰，收录药物1892种，是世界医药史上的重要著作。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className={styles.conclusion}>
+                    <p>中国古代科技著作不仅记录了丰富的科学知识和实践经验，更展示了中华民族的智慧和创造力。通过这些著作，我们可以看到中国古代科学家在天文、数学、医药、农学和工艺技术等领域的卓越成就，以及他们对世界科技发展的重要贡献。这些宝贵的科技遗产值得我们深入研究和传承。</p>
+                </div>
             </div>
         </motion.div>
     );
-};
+});
 
 const Agriculture = () => {
     const controls = useAnimation();
@@ -581,6 +810,24 @@ const Astronomy = () => {
         threshold: 0.1
     });
 
+    // 天文观测数据
+    const observationData = [
+        { name: '恒星', ancientCount: 1464, modernCount: 8000, color: '#4BACC6' },
+        { name: '星座', ancientCount: 283, modernCount: 88, color: '#8064A2' },
+        { name: '行星', ancientCount: 5, modernCount: 8, color: '#9BBB59' },
+        { name: '彗星', ancientCount: 89, modernCount: 3743, color: '#F79646' }
+    ];
+
+    // 中国古代天文著作时间线数据
+    const astronomyTimelineData = [
+        { year: '前400年', work: '甘石星经', author: '甘德、石申', achievement: '记录恒星和星座位置' },
+        { year: '前120年', work: '淮南子·天文训', author: '刘安', achievement: '系统总结天体运行规律' },
+        { year: '104年', work: '四分历', author: '刘欣', achievement: '确立以365.25天为回归年的历法' },
+        { year: '440年', work: '宋书·天文志', author: '沈约', achievement: '记录天象和历法改革' },
+        { year: '724年', work: '开元占经', author: '瞿昙悉达', achievement: '综合印度和中国天文学成就' },
+        { year: '1280年', work: '授时历', author: '郭守敬', achievement: '精确测定回归年长度为365.2425天' }
+    ];
+
     useEffect(() => {
         if (inView) {
             controls.start("visible");
@@ -596,32 +843,110 @@ const Astronomy = () => {
         >
             <BookCard delay={0.1}>
                 <div className={styles.worksItemText}>
-                    <h1>《甘石星经》</h1>
-                    <div className={styles.bookInfo}>
-                        <span className={styles.author}>作者：甘石</span>
-                        <span className={styles.time}>时间：西汉时期（公元前2世纪）</span>
-                    </div>
-                    <p>
-                        西汉时期的天文学著作。是中国古代天文学和占星学的重要典籍，主要涉及星象学和历法，对后世天文学研究具有重要的参考价值，为后世天文学的发展奠定了基础，推动了中国古代天文学的传承与创新。
-                    </p>
+                    <BookTitle title="《甘石星经》" />
+                    <BookInfo author="甘德、石申" time="战国时期（约公元前4世纪）" />
+                    <BookDescription>
+                        中国最早的天文著作之一，由战国时期的天文学家甘德和石申分别撰写，后合编为一。详细记录了恒星和星座的位置，是中国古代天文学的重要文献，对后世天文学的发展产生了深远的影响，为中国古代天象观测和历法制定提供了重要的科学依据。
+                    </BookDescription>
                     <div className={styles.bookDetails}>
-                        <div className={styles.detailItem}>
-                            <h3>主要内容</h3>
-                            <p>详细记载了星象和历法，包括二十八宿、十二次、四象、二十八星官等。</p>
+                        <DetailItem title="主要内容" content="记录了800多颗恒星和120多个星官（星座），详细描述了各星官的位置和所含星数。" />
+                        <DetailItem title="关键贡献" content="建立了中国第一个完整的恒星系统，为后世天文观测奠定了基础，被誉为'中国古代的星表'。" />
+                        <DetailItem title="历史影响" content="是中国古代最早的天文学专著，对后世如《史记·天官书》《晋书·天文志》等天文著作产生了深远影响。" />
+                    </div>
+
+                    <div className={styles.starChartVisualization}>
+                        <h2>古今天文观测数据对比</h2>
+                        <div className={styles.comparisonChart}>
+                            {observationData.map((item, index) => (
+                                <div key={item.name} className={styles.comparisonItem}>
+                                    <div className={styles.comparisonLabel}>{item.name}</div>
+                                    <div className={styles.comparisonBars}>
+                                        <div className={styles.comparisonBarWrapper}>
+                                            <div className={styles.comparisonBarLabel}>古代</div>
+                                            <div className={styles.comparisonBarContainer}>
+                                                <motion.div
+                                                    className={styles.comparisonBar}
+                                                    initial={{ width: 0 }}
+                                                    animate={{ width: `${Math.min(100, item.ancientCount / 30)}%` }}
+                                                    transition={{ duration: 1, delay: 0.2 * index }}
+                                                    style={{ backgroundColor: item.color }}
+                                                >
+                                                    <span>{item.ancientCount}</span>
+                                                </motion.div>
+                                            </div>
+                                        </div>
+                                        <div className={styles.comparisonBarWrapper}>
+                                            <div className={styles.comparisonBarLabel}>现代</div>
+                                            <div className={styles.comparisonBarContainer}>
+                                                <motion.div
+                                                    className={styles.comparisonBar}
+                                                    initial={{ width: 0 }}
+                                                    animate={{ width: `${Math.min(100, item.modernCount / 100)}%` }}
+                                                    transition={{ duration: 1, delay: 0.2 * index + 0.1 }}
+                                                    style={{ backgroundColor: item.color, opacity: 0.7 }}
+                                                >
+                                                    <span>{item.modernCount}</span>
+                                                </motion.div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
-                        <div className={styles.detailItem}>
-                            <h3>关键贡献</h3>
-                            <p>是中国古代天文学的重要著作，对后世天文学的发展产生了深远影响。</p>
-                        </div>
-                        <div className={styles.detailItem}>
-                            <h3>历史影响</h3>
-                            <p>对中国古代天文学的发展产生了深远影响，成为研究中国古代天文学的重要参考。</p>
+                    </div>
+
+                    <div className={styles.astronomyTimeline}>
+                        <h2>中国古代天文著作时间线</h2>
+                        <div className={styles.timelineContainer}>
+                            {astronomyTimelineData.map((item, index) => (
+                                <motion.div
+                                    key={item.work}
+                                    className={styles.timelineEvent}
+                                    initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ duration: 0.8, delay: 0.2 * index }}
+                                >
+                                    <div className={styles.timelineYear}>{item.year}</div>
+                                    <div className={styles.timelineContent}>
+                                        <h3>{item.work}</h3>
+                                        <div className={styles.timelineAuthor}>作者：{item.author}</div>
+                                        <p>{item.achievement}</p>
+                                    </div>
+                                </motion.div>
+                            ))}
                         </div>
                     </div>
                 </div>
             </BookCard>
 
             <BookCard delay={0.2}>
+                <div className={styles.worksItemText}>
+                    <h1>《周髀算经》</h1>
+                    <div className={styles.bookInfo}>
+                        <span className={styles.author}>作者：周公旦（传）</span>
+                        <span className={styles.time}>时间：春秋战国至西汉时期</span>
+                    </div>
+                    <p>
+                        中国古代重要的天文数学著作，阐述天地测量、天体运行规律等内容。提出了"天圆地方"的宇宙模型，详细记录了测量天体的方法和工具，对古代天文学和数学发展有重要贡献，也是了解中国古代天文观测技术的重要文献。
+                    </p>
+                    <div className={styles.bookDetails}>
+                        <div className={styles.detailItem}>
+                            <h3>主要内容</h3>
+                            <p>主要包括天文测量方法、日影测量、天体运行规律等内容，阐述了"周髀"（古代测量工具）的使用方法。</p>
+                        </div>
+                        <div className={styles.detailItem}>
+                            <h3>关键贡献</h3>
+                            <p>首次系统地阐述了中国古代"盖天说"宇宙理论，提出天体距离测量方法，结合了天文学与数学。</p>
+                        </div>
+                        <div className={styles.detailItem}>
+                            <h3>历史影响</h3>
+                            <p>对中国古代天文学的发展产生了重要影响，其中记载的"勾股定理"证明方法对数学发展也有重要贡献。</p>
+                        </div>
+                    </div>
+                </div>
+            </BookCard>
+
+            <BookCard delay={0.3}>
                 <div className={styles.worksItemText}>
                     <h1>《灵宪》</h1>
                     <div className={styles.bookInfo}>
@@ -648,7 +973,7 @@ const Astronomy = () => {
                 </div>
             </BookCard>
 
-            <BookCard delay={0.3}>
+            <BookCard delay={0.4}>
                 <div className={styles.worksItemText}>
                     <h1>《晋书·天文志》</h1>
                     <div className={styles.bookInfo}>
@@ -675,7 +1000,7 @@ const Astronomy = () => {
                 </div>
             </BookCard>
 
-            <BookCard delay={0.4}>
+            <BookCard delay={0.5}>
                 <div className={styles.worksItemText}>
                     <h1>《新唐书·天文志》</h1>
                     <div className={styles.bookInfo}>
@@ -702,7 +1027,7 @@ const Astronomy = () => {
                 </div>
             </BookCard>
 
-            <BookCard delay={0.5}>
+            <BookCard delay={0.6}>
                 <div className={styles.worksItemText}>
                     <h1>《开元占经》</h1>
                     <div className={styles.bookInfo}>
@@ -729,7 +1054,7 @@ const Astronomy = () => {
                 </div>
             </BookCard>
 
-            <BookCard delay={0.6}>
+            <BookCard delay={0.7}>
                 <div className={styles.worksItemText}>
                     <h1>《历象考成》</h1>
                     <div className={styles.bookInfo}>
@@ -1490,7 +1815,7 @@ const Works = () => {
                     transition={{ duration: 0.5, delay: 0.7 }}
                 >
                     <ul>
-                        {['概述', '农学', '医学', '天文学', '数学', '工学', '其他自然科学'].map((tab, index) => (
+                        {['概述', '农学', '医学', '天文学', '数学', '工学', '其他'].map((tab, index) => (
                             <motion.li
                                 key={index}
                                 className={activeTab === index ? styles.active : ''}

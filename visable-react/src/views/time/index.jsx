@@ -265,26 +265,6 @@ const Time = () => {
         </div>
       )}
 
-      {/* 导航按钮 */}
-      <div className={styles.navButtons}>
-        <button
-          className={styles.navButton}
-          onClick={() => activeIndex > 0 && handleItemClick(activeIndex - 1)}
-          disabled={activeIndex === 0}
-          style={{ opacity: activeIndex === 0 ? 0.5 : 1 }}
-        >
-          ↑
-        </button>
-        <button
-          className={styles.navButton}
-          onClick={() => activeIndex < timelineItems.length - 1 && handleItemClick(activeIndex + 1)}
-          disabled={activeIndex === timelineItems.length - 1}
-          style={{ opacity: activeIndex === timelineItems.length - 1 ? 0.5 : 1 }}
-        >
-          ↓
-        </button>
-      </div>
-
       <div className={styles.shell} style={{ backgroundImage: `url(${activeImage})` }} ref={shellRef}>
         <div className={styles.header}>
           <SplitText

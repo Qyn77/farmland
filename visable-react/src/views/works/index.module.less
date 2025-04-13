@@ -51,7 +51,6 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   border-radius: 0 0 20px 20px;
   margin-bottom: 30px;
-  border-bottom: 3px solid rgba(120, 96, 72, 0.6);
 
   &::after {
     content: '';
@@ -122,7 +121,6 @@
       backdrop-filter: blur(10px);
       position: relative;
       z-index: 10;
-      transform-style: preserve-3d;
 
       &::before {
         content: '';
@@ -160,7 +158,6 @@
         backdrop-filter: blur(4px);
         overflow: hidden;
         will-change: transform, color, box-shadow;
-        transform-style: preserve-3d;
 
         &::before {
           content: '';
@@ -256,17 +253,15 @@
     }
 
     .worksItem {
-      margin: 40px 0;
+      margin: 30px 0;
       position: relative;
-      min-height: 600px;
+      min-height: 700px;
       animation: slideIn 0.6s ease-out forwards;
       display: flex;
       justify-content: center;
       align-items: center;
       border-radius: 10px;
       overflow: hidden;
-      perspective: 1200px;
-      transform-style: preserve-3d;
       will-change: transform;
       cursor: default;
 
@@ -299,7 +294,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        transform-style: preserve-3d;
         will-change: transform, box-shadow;
         transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
       }
@@ -309,9 +303,9 @@
         top: 0;
         left: 0;
         transform: none;
-        width: 85%;
-        max-width: 800px;
-        min-height: 500px;
+        width: 95%;
+        max-width: 1000px;
+        min-height: 600px;
         padding: 40px 50px;
         border-radius: 10px;
         box-shadow: 0 15px 35px rgba(62, 40, 0, 0.15), 0 5px 15px rgba(62, 40, 0, 0.08);
@@ -319,8 +313,7 @@
         backdrop-filter: blur(12px);
         border: 1px solid rgba(120, 96, 72, 0.4);
         transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-        margin: 40px 0;
-        transform-style: preserve-3d;
+        margin: 20px 0;
         background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a0855c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 
         &::after {
@@ -360,18 +353,17 @@
 
         &:hover {
           box-shadow: 0 25px 50px rgba(62, 40, 0, 0.2), 0 10px 20px rgba(62, 40, 0, 0.1);
-          transform: translateY(-8px) rotateX(2deg);
+        }
 
-          &::before {
-            opacity: 0.12;
-            transform: scale(1.03);
-            filter: sepia(0.5) brightness(1.05);
-          }
+        &:hover::before {
+          opacity: 0.12;
+          transform: scale(1.03);
+          filter: sepia(0.5) brightness(1.05);
+        }
 
-          &::after {
-            opacity: 0.2;
-            transform: scale(1.1) rotate(5deg);
-          }
+        &:hover::after {
+          opacity: 0.2;
+          transform: scale(1.1) rotate(5deg);
         }
 
         h1 {
@@ -387,8 +379,6 @@
           font-family: "STKaiti", "KaiTi", "SimSun", serif;
           border-bottom: 2px solid rgba(120, 96, 72, 0.3);
           padding-bottom: 8px;
-          transform-style: preserve-3d;
-          transform: translateZ(10px);
           transition: all 0.3s ease;
 
           &::before {
@@ -425,8 +415,6 @@
           padding-bottom: 18px;
           gap: 12px;
           position: relative;
-          transform-style: preserve-3d;
-          transform: translateZ(5px);
           transition: all 0.3s ease;
 
           &::after {
@@ -494,8 +482,6 @@
           position: relative;
           z-index: 2;
           letter-spacing: 1px;
-          transform-style: preserve-3d;
-          transform: translateZ(2px);
           transition: all 0.3s ease;
         }
 
@@ -507,8 +493,6 @@
           border-top: 1px dashed rgba(120, 96, 72, 0.4);
           padding-top: 25px;
           position: relative;
-          transform-style: preserve-3d;
-          transform: translateZ(8px);
           transition: all 0.3s ease;
 
           &::before {
@@ -530,7 +514,7 @@
 
           .detailItem {
             background: rgba(251, 246, 237, 0.8);
-            padding: 20px;
+            padding: 25px;
             border-radius: 8px;
             box-shadow: 0 6px 16px rgba(62, 40, 0, 0.08), 0 3px 6px rgba(62, 40, 0, 0.05);
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
@@ -540,6 +524,9 @@
             transform-origin: center bottom;
             border: 1px solid rgba(120, 96, 72, 0.25);
             will-change: transform, box-shadow, background;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
 
             &::before {
               content: '';
@@ -629,13 +616,11 @@
           border-radius: 0 8px 8px 0;
           font-size: 17px;
           line-height: 1.7;
-          transform-style: preserve-3d;
-          transform: translateZ(3px);
           transition: all 0.3s ease;
 
           &:hover {
             background: rgba(122, 78, 44, 0.08);
-            transform: translateZ(3px) translateX(3px);
+            transform: translateX(3px);
           }
 
           &::before,
@@ -657,6 +642,813 @@
             content: '"';
             right: 10px;
             bottom: -5px;
+          }
+        }
+
+        .overviewQuotes {
+          margin-bottom: 24px;
+
+          .motto {
+            font-style: italic;
+            color: #888;
+            margin-bottom: 12px;
+          }
+        }
+
+        .overviewIntro {
+          margin-bottom: 40px;
+
+          p {
+            margin-bottom: 16px;
+            line-height: 1.8;
+          }
+        }
+
+        // 数据可视化样式
+        .dataVisualization {
+          margin-bottom: 50px;
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #4BACC6, #9BBB59);
+              border-radius: 2px;
+            }
+          }
+
+          .chartContainer {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            @media (max-width: 768px) {
+              flex-direction: column;
+            }
+          }
+
+          .pieChart {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background: #f5f5f5;
+
+            .pieSegment {
+              position: absolute;
+              width: 100%;
+              height: 100%;
+              transform: rotate(calc(var(--segment-index) * 72deg));
+              clip-path: polygon(50% 50%, 50% 0%, 50% 0%, 50% 0%);
+
+              &:before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                background: conic-gradient(var(--segment-color) 0% var(--segment-percent),
+                    transparent var(--segment-percent) 100%);
+              }
+            }
+
+            .pieCenter {
+              position: absolute;
+              width: 150px;
+              height: 150px;
+              background: white;
+              border-radius: 50%;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+              span {
+                font-size: 28px;
+                font-weight: bold;
+                color: #333;
+              }
+
+              small {
+                font-size: 14px;
+                color: #888;
+              }
+            }
+          }
+
+          .chartLegend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: calc(100% - 320px);
+
+            @media (max-width: 768px) {
+              width: 100%;
+            }
+          }
+
+          .legendItem {
+            display: flex;
+            align-items: center;
+
+            .colorBox {
+              width: 16px;
+              height: 16px;
+              margin-right: 10px;
+              border-radius: 2px;
+            }
+
+            .legendName {
+              min-width: 60px;
+              font-weight: 500;
+            }
+
+            .legendCount {
+              margin-left: auto;
+              margin-right: 10px;
+              color: #555;
+            }
+
+            .legendPercent {
+              min-width: 50px;
+              text-align: right;
+              color: #888;
+            }
+          }
+        }
+
+        // 朝代统计样式
+        .dynastyStats {
+          margin-bottom: 50px;
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #F79646, #C0504D);
+              border-radius: 2px;
+            }
+          }
+
+          .barChartContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+
+          .barChartItem {
+            display: flex;
+            align-items: center;
+
+            .barLabel {
+              min-width: 100px;
+              font-weight: 500;
+            }
+
+            .barWrapper {
+              flex: 1;
+              height: 24px;
+              background: #f5f5f5;
+              border-radius: 4px;
+              overflow: hidden;
+              position: relative;
+            }
+
+            .barValue {
+              height: 100%;
+              background: linear-gradient(to right, #8064A2, #4BACC6);
+              border-radius: 4px;
+              position: relative;
+              min-width: 30px;
+              transition: width 1s ease-out;
+
+              &:after {
+                content: attr(data-value);
+                position: absolute;
+                right: 8px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: white;
+                font-size: 12px;
+                font-weight: bold;
+              }
+            }
+          }
+        }
+
+        // 时间线样式
+        .scientificMilestones {
+          margin-bottom: 50px;
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #9BBB59, #F79646);
+              border-radius: 2px;
+            }
+          }
+
+          .timeline {
+            position: relative;
+            padding-left: 30px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              top: 0;
+              bottom: 0;
+              left: 7px;
+              width: 2px;
+              background: #ddd;
+            }
+          }
+
+          .timelineItem {
+            position: relative;
+            margin-bottom: 30px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: -30px;
+              top: 5px;
+              width: 16px;
+              height: 16px;
+              border-radius: 50%;
+              background: white;
+              border: 2px solid #4BACC6;
+              z-index: 1;
+            }
+
+            .timelineDate {
+              font-weight: bold;
+              color: #4BACC6;
+              margin-bottom: 6px;
+            }
+
+            .timelineContent {
+              padding: 20px;
+              background: #f9f9f9;
+              border-radius: 6px;
+              box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+              min-height: 120px;
+
+              h3 {
+                margin-bottom: 8px;
+                color: #333;
+              }
+
+              p {
+                margin: 0;
+                color: #666;
+                line-height: 1.5;
+              }
+            }
+          }
+        }
+
+        // 比较表格样式
+        .comparative {
+          margin-bottom: 50px;
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #C0504D, #8064A2);
+              border-radius: 2px;
+            }
+          }
+
+          .compareTable {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+
+            .compareHeader {
+              display: flex;
+
+              .compareCell {
+                flex: 1;
+                padding: 15px;
+                background: #4BACC6;
+                color: white;
+                font-weight: bold;
+                text-align: center;
+
+                &:first-child {
+                  flex: 0.5;
+                  border-top-left-radius: 6px;
+                }
+
+                &:last-child {
+                  border-top-right-radius: 6px;
+                }
+              }
+            }
+
+            .compareRow {
+              display: flex;
+
+              &:nth-child(even) {
+                background: #f5f5f5;
+              }
+
+              &:last-child {
+                .compareCell {
+                  &:first-child {
+                    border-bottom-left-radius: 6px;
+                  }
+
+                  &:last-child {
+                    border-bottom-right-radius: 6px;
+                  }
+                }
+              }
+
+              .compareCell {
+                flex: 1;
+                padding: 15px;
+                border-bottom: 1px solid #ddd;
+                border-right: 1px solid #ddd;
+                line-height: 1.5;
+
+                &:first-child {
+                  flex: 0.5;
+                  font-weight: 500;
+                  border-left: 1px solid #ddd;
+                }
+              }
+            }
+          }
+        }
+
+        .conclusion {
+          margin-top: 40px;
+          padding: 20px;
+          background: #f9f9f9;
+          border-radius: 8px;
+          border-left: 4px solid #9BBB59;
+
+          p {
+            line-height: 1.8;
+            margin: 0;
+          }
+        }
+
+        // 热力图样式
+        .heatmapVisualization {
+          margin-bottom: 50px;
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #C0504D, #F79646);
+              border-radius: 2px;
+            }
+          }
+
+          .heatmapContainer {
+            background: rgba(251, 246, 237, 0.7);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(62, 40, 0, 0.08);
+            border: 1px solid rgba(120, 96, 72, 0.2);
+            position: relative;
+            overflow: hidden;
+          }
+
+          .heatmapHeader {
+            display: flex;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(120, 96, 72, 0.2);
+          }
+
+          .heatmapHeaderCell {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #5c3f23;
+          }
+
+          .heatmapRow {
+            display: flex;
+            border-bottom: 1px solid rgba(120, 96, 72, 0.1);
+
+            &:last-child {
+              border-bottom: none;
+            }
+          }
+
+          .heatmapLabelCell {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: 500;
+            color: #5c3f23;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .heatmapCell {
+            flex: 1;
+            height: 60px;
+            margin: 5px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: default;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            will-change: transform;
+
+            &:hover {
+              transform: scale(1.1) !important;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+              z-index: 10;
+            }
+          }
+
+          .heatmapLegend {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .heatmapLegendLabel {
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #5c3f23;
+          }
+
+          .heatmapLegendGradient {
+            width: 200px;
+            height: 10px;
+            background: linear-gradient(to right, rgba(75, 172, 198, 0.3), rgba(75, 172, 198, 0.9));
+            border-radius: 5px;
+            margin-bottom: 5px;
+          }
+
+          .heatmapLegendValues {
+            width: 200px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+          }
+        }
+
+        // 数据可视化统一样式优化
+        .dataVisualization,
+        .dynastyStats,
+        .heatmapVisualization {
+          background: rgba(251, 246, 237, 0.5);
+          border-radius: 12px;
+          padding: 25px;
+          box-shadow: 0 5px 15px rgba(62, 40, 0, 0.05);
+          border: 1px solid rgba(120, 96, 72, 0.15);
+          margin-bottom: 40px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            box-shadow: 0 8px 25px rgba(62, 40, 0, 0.08);
+            background: rgba(251, 246, 237, 0.65);
+          }
+
+          h2 {
+            margin-bottom: 25px;
+          }
+        }
+
+        // 调整柱状图样式
+        .dynastyStats {
+          .barChartItem {
+            margin-bottom: 15px;
+
+            .barCount {
+              margin-left: 10px;
+              min-width: 50px;
+              text-align: right;
+              font-weight: 500;
+              color: #5c3f23;
+            }
+          }
+        }
+
+        // 天文观测数据对比图表样式
+        .starChartVisualization {
+          margin: 40px 0;
+          background: rgba(251, 246, 237, 0.5);
+          border-radius: 12px;
+          padding: 25px;
+          box-shadow: 0 5px 15px rgba(62, 40, 0, 0.05);
+          border: 1px solid rgba(120, 96, 72, 0.15);
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #4BACC6, #8064A2);
+              border-radius: 2px;
+            }
+          }
+
+          .comparisonChart {
+            background: rgba(251, 246, 237, 0.7);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(62, 40, 0, 0.08);
+            border: 1px solid rgba(120, 96, 72, 0.2);
+          }
+
+          .comparisonItem {
+            margin-bottom: 25px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+
+          .comparisonLabel {
+            font-weight: 600;
+            color: #5c3f23;
+            margin-bottom: 10px;
+            font-size: 16px;
+          }
+
+          .comparisonBars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+          }
+
+          .comparisonBarWrapper {
+            display: flex;
+            align-items: center;
+          }
+
+          .comparisonBarLabel {
+            width: 50px;
+            text-align: right;
+            padding-right: 15px;
+            font-size: 14px;
+            color: #5c4d3b;
+          }
+
+          .comparisonBarContainer {
+            flex: 1;
+            height: 26px;
+            background: rgba(251, 246, 237, 0.5);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+          }
+
+          .comparisonBar {
+            height: 100%;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+
+            span {
+              color: white;
+              font-weight: 600;
+              font-size: 14px;
+              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            }
+          }
+        }
+
+        // 天文时间线样式
+        .astronomyTimeline {
+          margin: 40px 0;
+          background: rgba(251, 246, 237, 0.5);
+          border-radius: 12px;
+          padding: 25px;
+          box-shadow: 0 5px 15px rgba(62, 40, 0, 0.05);
+          border: 1px solid rgba(120, 96, 72, 0.15);
+
+          h2 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+
+            &:before {
+              content: "";
+              position: absolute;
+              left: 0;
+              top: 6px;
+              height: 18px;
+              width: 4px;
+              background: linear-gradient(to bottom, #F79646, #9BBB59);
+              border-radius: 2px;
+            }
+          }
+
+          .timelineContainer {
+            position: relative;
+            padding: 20px 0;
+
+            &:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              bottom: 0;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 2px;
+              background: linear-gradient(to bottom, #4BACC6, #F79646);
+            }
+          }
+
+          .timelineEvent {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+
+            &:nth-child(odd) {
+              flex-direction: row-reverse;
+
+              .timelineYear {
+                margin-left: 0;
+                margin-right: -45px;
+                background: #4BACC6;
+              }
+
+              .timelineContent {
+                margin-right: 50px;
+                margin-left: 0;
+                align-items: flex-end;
+                border-left: none;
+                border-right: 4px solid #4BACC6;
+                text-align: right;
+
+                &:before {
+                  left: auto;
+                  right: -12px;
+                  border-color: transparent #4BACC6 transparent transparent;
+                }
+              }
+            }
+
+            &:nth-child(even) {
+              .timelineYear {
+                background: #F79646;
+              }
+
+              .timelineContent {
+                border-left: 4px solid #F79646;
+
+                &:before {
+                  border-color: transparent transparent transparent #F79646;
+                }
+              }
+            }
+          }
+
+          .timelineYear {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            width: 90px;
+            height: 36px;
+            margin-left: -45px;
+            background: #9BBB59;
+            color: white;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+          }
+
+          .timelineContent {
+            flex: 0 0 calc(50% - 50px);
+            margin-left: 50px;
+            background: rgba(251, 246, 237, 0.8);
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border-left: 4px solid #9BBB59;
+            position: relative;
+
+            &:before {
+              content: '';
+              position: absolute;
+              top: 12px;
+              left: -12px;
+              border-width: 6px;
+              border-style: solid;
+              border-color: transparent transparent transparent #9BBB59;
+            }
+
+            h3 {
+              margin-bottom: 6px;
+              color: #5c3f23;
+              font-weight: 600;
+            }
+
+            .timelineAuthor {
+              font-size: 14px;
+              color: #5c4d3b;
+              margin-bottom: 8px;
+              opacity: 0.8;
+            }
+
+            p {
+              margin: 0;
+              font-size: 15px;
+              text-indent: 0;
+            }
           }
         }
       }

@@ -46,7 +46,6 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   border-radius: 0 0 20px 20px;
   margin-bottom: 30px;
-  border-bottom: 3px solid rgba(120, 96, 72, 0.6);
 }
 .bgc::after {
   content: '';
@@ -109,7 +108,6 @@
   backdrop-filter: blur(10px);
   position: relative;
   z-index: 10;
-  transform-style: preserve-3d;
 }
 .content .tab ul::before {
   content: '';
@@ -146,7 +144,6 @@
   backdrop-filter: blur(4px);
   overflow: hidden;
   will-change: transform, color, box-shadow;
-  transform-style: preserve-3d;
 }
 .content .tab ul li::before {
   content: '';
@@ -230,17 +227,15 @@
   transform: translateY(0);
 }
 .content .works .worksItem {
-  margin: 40px 0;
+  margin: 30px 0;
   position: relative;
-  min-height: 600px;
+  min-height: 700px;
   animation: slideIn 0.6s ease-out forwards;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 10px;
   overflow: hidden;
-  perspective: 1200px;
-  transform-style: preserve-3d;
   will-change: transform;
   cursor: default;
 }
@@ -271,7 +266,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  transform-style: preserve-3d;
   will-change: transform, box-shadow;
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -280,9 +274,9 @@
   top: 0;
   left: 0;
   transform: none;
-  width: 85%;
-  max-width: 800px;
-  min-height: 500px;
+  width: 95%;
+  max-width: 1000px;
+  min-height: 600px;
   padding: 40px 50px;
   border-radius: 10px;
   box-shadow: 0 15px 35px rgba(62, 40, 0, 0.15), 0 5px 15px rgba(62, 40, 0, 0.08);
@@ -290,8 +284,7 @@
   backdrop-filter: blur(12px);
   border: 1px solid rgba(120, 96, 72, 0.4);
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  margin: 40px 0;
-  transform-style: preserve-3d;
+  margin: 20px 0;
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a0855c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 .content .works .worksItem .worksItemText::after {
@@ -329,7 +322,6 @@
 }
 .content .works .worksItem .worksItemText:hover {
   box-shadow: 0 25px 50px rgba(62, 40, 0, 0.2), 0 10px 20px rgba(62, 40, 0, 0.1);
-  transform: translateY(-8px) rotateX(2deg);
 }
 .content .works .worksItem .worksItemText:hover::before {
   opacity: 0.12;
@@ -353,8 +345,6 @@
   font-family: "STKaiti", "KaiTi", "SimSun", serif;
   border-bottom: 2px solid rgba(120, 96, 72, 0.3);
   padding-bottom: 8px;
-  transform-style: preserve-3d;
-  transform: translateZ(10px);
   transition: all 0.3s ease;
 }
 .content .works .worksItem .worksItemText h1::before {
@@ -388,8 +378,6 @@
   padding-bottom: 18px;
   gap: 12px;
   position: relative;
-  transform-style: preserve-3d;
-  transform: translateZ(5px);
   transition: all 0.3s ease;
 }
 .content .works .worksItem .worksItemText .bookInfo::after {
@@ -452,8 +440,6 @@
   position: relative;
   z-index: 2;
   letter-spacing: 1px;
-  transform-style: preserve-3d;
-  transform: translateZ(2px);
   transition: all 0.3s ease;
 }
 .content .works .worksItem .worksItemText .bookDetails {
@@ -464,8 +450,6 @@
   border-top: 1px dashed rgba(120, 96, 72, 0.4);
   padding-top: 25px;
   position: relative;
-  transform-style: preserve-3d;
-  transform: translateZ(8px);
   transition: all 0.3s ease;
 }
 .content .works .worksItem .worksItemText .bookDetails::before {
@@ -487,7 +471,7 @@
 }
 .content .works .worksItem .worksItemText .bookDetails .detailItem {
   background: rgba(251, 246, 237, 0.8);
-  padding: 20px;
+  padding: 25px;
   border-radius: 8px;
   box-shadow: 0 6px 16px rgba(62, 40, 0, 0.08), 0 3px 6px rgba(62, 40, 0, 0.05);
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
@@ -497,6 +481,9 @@
   transform-origin: center bottom;
   border: 1px solid rgba(120, 96, 72, 0.25);
   will-change: transform, box-shadow, background;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
 }
 .content .works .worksItem .worksItemText .bookDetails .detailItem::before {
   content: '';
@@ -577,13 +564,11 @@
   border-radius: 0 8px 8px 0;
   font-size: 17px;
   line-height: 1.7;
-  transform-style: preserve-3d;
-  transform: translateZ(3px);
   transition: all 0.3s ease;
 }
 .content .works .worksItem .worksItemText .motto:hover {
   background: rgba(122, 78, 44, 0.08);
-  transform: translateZ(3px) translateX(3px);
+  transform: translateX(3px);
 }
 .content .works .worksItem .worksItemText .motto::before,
 .content .works .worksItem .worksItemText .motto::after {
@@ -602,6 +587,692 @@
   content: '"';
   right: 10px;
   bottom: -5px;
+}
+.content .works .worksItem .worksItemText .overviewQuotes {
+  margin-bottom: 24px;
+}
+.content .works .worksItem .worksItemText .overviewQuotes .motto {
+  font-style: italic;
+  color: #888;
+  margin-bottom: 12px;
+}
+.content .works .worksItem .worksItemText .overviewIntro {
+  margin-bottom: 40px;
+}
+.content .works .worksItem .worksItemText .overviewIntro p {
+  margin-bottom: 16px;
+  line-height: 1.8;
+}
+.content .works .worksItem .worksItemText .dataVisualization {
+  margin-bottom: 50px;
+}
+.content .works .worksItem .worksItemText .dataVisualization h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .dataVisualization h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #4BACC6, #9BBB59);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .dataVisualization .chartContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+@media (max-width: 768px) {
+  .content .works .worksItem .worksItemText .dataVisualization .chartContainer {
+    flex-direction: column;
+  }
+}
+.content .works .worksItem .worksItemText .dataVisualization .pieChart {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  background: #f5f5f5;
+}
+.content .works .worksItem .worksItemText .dataVisualization .pieChart .pieSegment {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(calc(var(--segment-index) * 72deg));
+  clip-path: polygon(50% 50%, 50% 0%, 50% 0%, 50% 0%);
+}
+.content .works .worksItem .worksItemText .dataVisualization .pieChart .pieSegment:before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(var(--segment-color) 0% var(--segment-percent), transparent var(--segment-percent) 100%);
+}
+.content .works .worksItem .worksItemText .dataVisualization .pieChart .pieCenter {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.content .works .worksItem .worksItemText .dataVisualization .pieChart .pieCenter span {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+}
+.content .works .worksItem .worksItemText .dataVisualization .pieChart .pieCenter small {
+  font-size: 14px;
+  color: #888;
+}
+.content .works .worksItem .worksItemText .dataVisualization .chartLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: calc(100% - 320px);
+}
+@media (max-width: 768px) {
+  .content .works .worksItem .worksItemText .dataVisualization .chartLegend {
+    width: 100%;
+  }
+}
+.content .works .worksItem .worksItemText .dataVisualization .legendItem {
+  display: flex;
+  align-items: center;
+}
+.content .works .worksItem .worksItemText .dataVisualization .legendItem .colorBox {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .dataVisualization .legendItem .legendName {
+  min-width: 60px;
+  font-weight: 500;
+}
+.content .works .worksItem .worksItemText .dataVisualization .legendItem .legendCount {
+  margin-left: auto;
+  margin-right: 10px;
+  color: #555;
+}
+.content .works .worksItem .worksItemText .dataVisualization .legendItem .legendPercent {
+  min-width: 50px;
+  text-align: right;
+  color: #888;
+}
+.content .works .worksItem .worksItemText .dynastyStats {
+  margin-bottom: 50px;
+}
+.content .works .worksItem .worksItemText .dynastyStats h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .dynastyStats h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #F79646, #C0504D);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem {
+  display: flex;
+  align-items: center;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem .barLabel {
+  min-width: 100px;
+  font-weight: 500;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem .barWrapper {
+  flex: 1;
+  height: 24px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem .barValue {
+  height: 100%;
+  background: linear-gradient(to right, #8064A2, #4BACC6);
+  border-radius: 4px;
+  position: relative;
+  min-width: 30px;
+  transition: width 1s ease-out;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem .barValue:after {
+  content: attr(data-value);
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+.content .works .worksItem .worksItemText .scientificMilestones {
+  margin-bottom: 50px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #9BBB59, #F79646);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timeline {
+  position: relative;
+  padding-left: 30px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timeline:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: #ddd;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem {
+  position: relative;
+  margin-bottom: 30px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem:last-child {
+  margin-bottom: 0;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem:before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #4BACC6;
+  z-index: 1;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem .timelineDate {
+  font-weight: bold;
+  color: #4BACC6;
+  margin-bottom: 6px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem .timelineContent {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  min-height: 120px;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem .timelineContent h3 {
+  margin-bottom: 8px;
+  color: #333;
+}
+.content .works .worksItem .worksItemText .scientificMilestones .timelineItem .timelineContent p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+.content .works .worksItem .worksItemText .comparative {
+  margin-bottom: 50px;
+}
+.content .works .worksItem .worksItemText .comparative h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .comparative h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #C0504D, #8064A2);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareHeader {
+  display: flex;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareHeader .compareCell {
+  flex: 1;
+  padding: 15px;
+  background: #4BACC6;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareHeader .compareCell:first-child {
+  flex: 0.5;
+  border-top-left-radius: 6px;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareHeader .compareCell:last-child {
+  border-top-right-radius: 6px;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareRow {
+  display: flex;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareRow:nth-child(even) {
+  background: #f5f5f5;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareRow:last-child .compareCell:first-child {
+  border-bottom-left-radius: 6px;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareRow:last-child .compareCell:last-child {
+  border-bottom-right-radius: 6px;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareRow .compareCell {
+  flex: 1;
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  line-height: 1.5;
+}
+.content .works .worksItem .worksItemText .comparative .compareTable .compareRow .compareCell:first-child {
+  flex: 0.5;
+  font-weight: 500;
+  border-left: 1px solid #ddd;
+}
+.content .works .worksItem .worksItemText .conclusion {
+  margin-top: 40px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid #9BBB59;
+}
+.content .works .worksItem .worksItemText .conclusion p {
+  line-height: 1.8;
+  margin: 0;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization {
+  margin-bottom: 50px;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #C0504D, #F79646);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapContainer {
+  background: rgba(251, 246, 237, 0.7);
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(62, 40, 0, 0.08);
+  border: 1px solid rgba(120, 96, 72, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapHeader {
+  display: flex;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(120, 96, 72, 0.2);
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapHeaderCell {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-weight: 600;
+  color: #5c3f23;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapRow {
+  display: flex;
+  border-bottom: 1px solid rgba(120, 96, 72, 0.1);
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapRow:last-child {
+  border-bottom: none;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapLabelCell {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  font-weight: 500;
+  color: #5c3f23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapCell {
+  flex: 1;
+  height: 60px;
+  margin: 5px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  cursor: default;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapCell:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapLegend {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapLegendLabel {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #5c3f23;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapLegendGradient {
+  width: 200px;
+  height: 10px;
+  background: linear-gradient(to right, rgba(75, 172, 198, 0.3), rgba(75, 172, 198, 0.9));
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.content .works .worksItem .worksItemText .heatmapVisualization .heatmapLegendValues {
+  width: 200px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+}
+.content .works .worksItem .worksItemText .dataVisualization,
+.content .works .worksItem .worksItemText .dynastyStats,
+.content .works .worksItem .worksItemText .heatmapVisualization {
+  background: rgba(251, 246, 237, 0.5);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(62, 40, 0, 0.05);
+  border: 1px solid rgba(120, 96, 72, 0.15);
+  margin-bottom: 40px;
+  transition: all 0.3s ease;
+}
+.content .works .worksItem .worksItemText .dataVisualization:hover,
+.content .works .worksItem .worksItemText .dynastyStats:hover,
+.content .works .worksItem .worksItemText .heatmapVisualization:hover {
+  box-shadow: 0 8px 25px rgba(62, 40, 0, 0.08);
+  background: rgba(251, 246, 237, 0.65);
+}
+.content .works .worksItem .worksItemText .dataVisualization h2,
+.content .works .worksItem .worksItemText .dynastyStats h2,
+.content .works .worksItem .worksItemText .heatmapVisualization h2 {
+  margin-bottom: 25px;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem {
+  margin-bottom: 15px;
+}
+.content .works .worksItem .worksItemText .dynastyStats .barChartItem .barCount {
+  margin-left: 10px;
+  min-width: 50px;
+  text-align: right;
+  font-weight: 500;
+  color: #5c3f23;
+}
+.content .works .worksItem .worksItemText .starChartVisualization {
+  margin: 40px 0;
+  background: rgba(251, 246, 237, 0.5);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(62, 40, 0, 0.05);
+  border: 1px solid rgba(120, 96, 72, 0.15);
+}
+.content .works .worksItem .worksItemText .starChartVisualization h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .starChartVisualization h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #4BACC6, #8064A2);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonChart {
+  background: rgba(251, 246, 237, 0.7);
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(62, 40, 0, 0.08);
+  border: 1px solid rgba(120, 96, 72, 0.2);
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonItem {
+  margin-bottom: 25px;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonItem:last-child {
+  margin-bottom: 0;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonLabel {
+  font-weight: 600;
+  color: #5c3f23;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonBars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonBarWrapper {
+  display: flex;
+  align-items: center;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonBarLabel {
+  width: 50px;
+  text-align: right;
+  padding-right: 15px;
+  font-size: 14px;
+  color: #5c4d3b;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonBarContainer {
+  flex: 1;
+  height: 26px;
+  background: rgba(251, 246, 237, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonBar {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+.content .works .worksItem .worksItemText .starChartVisualization .comparisonBar span {
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.content .works .worksItem .worksItemText .astronomyTimeline {
+  margin: 40px 0;
+  background: rgba(251, 246, 237, 0.5);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(62, 40, 0, 0.05);
+  border: 1px solid rgba(120, 96, 72, 0.15);
+}
+.content .works .worksItem .worksItemText .astronomyTimeline h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+  color: #333;
+  position: relative;
+  padding-left: 14px;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline h2:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #F79646, #9BBB59);
+  border-radius: 2px;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContainer {
+  position: relative;
+  padding: 20px 0;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContainer:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(to bottom, #4BACC6, #F79646);
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent {
+  display: flex;
+  margin-bottom: 30px;
+  position: relative;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(odd) {
+  flex-direction: row-reverse;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(odd) .timelineYear {
+  margin-left: 0;
+  margin-right: -45px;
+  background: #4BACC6;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(odd) .timelineContent {
+  margin-right: 50px;
+  margin-left: 0;
+  align-items: flex-end;
+  border-left: none;
+  border-right: 4px solid #4BACC6;
+  text-align: right;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(odd) .timelineContent:before {
+  left: auto;
+  right: -12px;
+  border-color: transparent #4BACC6 transparent transparent;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(even) .timelineYear {
+  background: #F79646;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(even) .timelineContent {
+  border-left: 4px solid #F79646;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineEvent:nth-child(even) .timelineContent:before {
+  border-color: transparent transparent transparent #F79646;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineYear {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 90px;
+  height: 36px;
+  margin-left: -45px;
+  background: #9BBB59;
+  color: white;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContent {
+  flex: 0 0 calc(50% - 50px);
+  margin-left: 50px;
+  background: rgba(251, 246, 237, 0.8);
+  padding: 15px 20px;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 4px solid #9BBB59;
+  position: relative;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContent:before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: -12px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #9BBB59;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContent h3 {
+  margin-bottom: 6px;
+  color: #5c3f23;
+  font-weight: 600;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContent .timelineAuthor {
+  font-size: 14px;
+  color: #5c4d3b;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+.content .works .worksItem .worksItemText .astronomyTimeline .timelineContent p {
+  margin: 0;
+  font-size: 15px;
+  text-indent: 0;
 }
 @keyframes slideIn {
   from {

@@ -274,6 +274,7 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s;
+  position: relative;
 }
 .navButton:hover {
   background: rgba(0, 0, 0, 0.7);

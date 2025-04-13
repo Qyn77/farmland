@@ -360,20 +360,21 @@ const Experiment = () => {
                                 key={index}
                                 onClick={() => handleExperimentSelect(box.id)}
                             >
-                                <div className={styles.experimentBadge}>{index + 1}</div>
                                 <img src={box.image} alt={box.text} />
                                 <div className={styles.flexBoxContent}>
                                     <h3>{box.text}</h3>
                                     <p className={styles.experimentDesc}>{box.description}</p>
-                                    <div className={styles.experimentMeta}>
-                                        <div className={styles.periodTag}>{box.period}</div>
-                                        <div className={styles.yearTag}>{box.year}</div>
-                                    </div>
-                                    <div className={styles.experimentFooter}>
-                                        <div className={styles.inventorInfo}>
-                                            发明人：<span className={styles.inventor}>{box.inventor}</span>
+                                    <div className={styles.hiddenContent}>
+                                        <div className={styles.experimentMeta}>
+                                            <div className={styles.periodTag}>{box.period}</div>
+                                            <div className={styles.yearTag}>{box.year}</div>
                                         </div>
-                                        <div className={styles.importanceTag}>{box.importance}</div>
+                                        <div className={styles.experimentFooter}>
+                                            <div className={styles.inventorInfo}>
+                                                发明人：<span className={styles.inventor}>{box.inventor}</span>
+                                            </div>
+                                            <div className={styles.importanceTag}>{box.importance}</div>
+                                        </div>
                                     </div>
                                     <div className={styles.experimentCTA}>点击体验</div>
                                 </div>

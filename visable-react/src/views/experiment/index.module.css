@@ -1154,6 +1154,7 @@
   background-color: rgba(252, 248, 240, 0.8);
   transition: .3s;
   z-index: 1;
+  overflow: hidden;
 }
 
 .flexBoxContent h3 {
@@ -1290,11 +1291,11 @@
 
 .flexBox:hover img {
   filter: sepia(10%) contrast(110%) saturate(120%);
-  height: 50%;
+  height: 40%;
 }
 
 .flexBox:hover .flexBoxContent {
-  height: 50%;
+  height: 60%;
   background-color: rgba(252, 248, 240, 0.9);
 }
 
@@ -1320,9 +1321,40 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  /* 在移动端始终显示部分内容 */
+  .hiddenContent {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 10px;
+  }
+
+  .flexBox img {
+    height: 40%;
+  }
+
+  .flexBoxContent {
+    height: 60%;
+  }
+}
+
+.hiddenContent {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.5s ease;
+  margin-top: 0;
+}
+
+.flexBox:hover .hiddenContent {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 10px;
 }
 
 .experimentBadge {
+  display: none;
+  /* 隐藏实验徽章 */
   position: absolute;
   top: 10px;
   left: 10px;
