@@ -40,9 +40,10 @@ body {
 }
 .swiperIndex {
   width: 100%;
-  height: 95vh;
+  height: 720px;
   margin: 0 !important;
   padding: 0 !important;
+  margin-top: 80px !important;
 }
 .swiperIndex .swiperContainer {
   width: 100%;
@@ -76,9 +77,9 @@ body {
 }
 .swiperIndex .swiperContainer .swiperSlide .leftText {
   position: absolute;
-  top: 30%;
+  top: 26%;
   transform: translateY(-50%);
-  left: 5%;
+  left: 8%;
   width: 35%;
   z-index: 2;
   height: 320px;
@@ -115,8 +116,8 @@ body {
 }
 .swiperIndex .swiperContainer .swiperSlide .smallImg {
   position: absolute;
-  top: 30%;
-  left: 50%;
+  top: 25%;
+  left: 60%;
   transform: translateY(-50%);
   z-index: 2;
   width: 999%;
@@ -841,13 +842,6 @@ body {
 }
 .timeline-image-3 {
   background-image: url('https://images.unsplash.com/photo-1604328698692-f76ea9498e76?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');
-}
-.nav {
-  margin: 0 !important;
-  padding: 0 !important;
-  background-color: #f4ece0;
-  width: 100%;
-  z-index: 100;
 }
 .classicBooksSection,
 .travelSection1,

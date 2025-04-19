@@ -38,7 +38,7 @@ if (uni.restoreGlobal) {
     }
     return target;
   };
-  const _sfc_main$u = {
+  const _sfc_main$v = {
     data() {
       return {};
     },
@@ -57,7 +57,7 @@ if (uni.restoreGlobal) {
       }
     }
   };
-  function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("view", { class: "back_on" }, [
         vue.createElementVNode("view", { class: "login" }, [
@@ -71,7 +71,7 @@ if (uni.restoreGlobal) {
       ])
     ]);
   }
-  const PagesLoginIndex = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$t], ["__scopeId", "data-v-d08ef7d4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/index.vue"]]);
+  const PagesLoginIndex = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["render", _sfc_render$u], ["__scopeId", "data-v-d08ef7d4"], ["__file", "G:/桌面/farmland/农田害虫/pages/login/index.vue"]]);
   function formatAppLog(type, filename, ...args) {
     if (uni.__log__) {
       uni.__log__(type, filename, ...args);
@@ -1739,6 +1739,9 @@ This will fail in production.`);
       account.value = newAccount;
       uni.setStorageSync("storedAccount", newAccount);
     };
+    const getAccount = () => {
+      return account.value;
+    };
     const clearAccount = () => {
       account.value = "";
       uni.removeStorageSync("storedAccount");
@@ -1746,10 +1749,11 @@ This will fail in production.`);
     return {
       account,
       setAccount,
-      clearAccount
+      clearAccount,
+      getAccount
     };
   });
-  const _sfc_main$t = {
+  const _sfc_main$u = {
     data() {
       return {
         username: "",
@@ -1826,7 +1830,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode(
         "form",
@@ -1890,8 +1894,8 @@ This will fail in production.`);
       )
     ]);
   }
-  const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$s], ["__scopeId", "data-v-e4e4508d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/login.vue"]]);
-  const _sfc_main$s = {
+  const PagesLoginLogin = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$t], ["__scopeId", "data-v-e4e4508d"], ["__file", "G:/桌面/farmland/农田害虫/pages/login/login.vue"]]);
+  const _sfc_main$t = {
     data() {
       return {
         account: "",
@@ -2084,7 +2088,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("form", { class: "from" }, [
         vue.createElementVNode("text", { class: "title" }, "注 册"),
@@ -2210,8 +2214,8 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesLoginRegist = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-65b7b383"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/regist.vue"]]);
-  const _sfc_main$r = {
+  const PagesLoginRegist = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$s], ["__scopeId", "data-v-65b7b383"], ["__file", "G:/桌面/farmland/农田害虫/pages/login/regist.vue"]]);
+  const _sfc_main$s = {
     data() {
       return {
         account: "",
@@ -2379,7 +2383,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "back" }, [
       vue.createElementVNode("form", { class: "from" }, [
         vue.createElementVNode("text", { class: "title" }, "重 置 密 码"),
@@ -2502,8 +2506,8 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$q], ["__scopeId", "data-v-79044ba6"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/login/forget.vue"]]);
-  const _sfc_main$q = {
+  const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-79044ba6"], ["__file", "G:/桌面/farmland/农田害虫/pages/login/forget.vue"]]);
+  const _sfc_main$r = {
     props: {
       navTitle: {
         type: String,
@@ -2526,7 +2530,7 @@ This will fail in production.`);
       // 可以在这里添加其他与导航栏计算相关的函数
     }
   };
-  function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock(
       "view",
       {
@@ -2546,8 +2550,8 @@ This will fail in production.`);
       /* STYLE */
     );
   }
-  const NavBar = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-2202255b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/NavBar.vue"]]);
-  const _sfc_main$p = {
+  const NavBar = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$q], ["__scopeId", "data-v-2202255b"], ["__file", "G:/桌面/farmland/农田害虫/components/NavBar.vue"]]);
+  const _sfc_main$q = {
     components: {
       NavBar
     },
@@ -2612,7 +2616,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
     return vue.openBlock(), vue.createElementBlock(
       vue.Fragment,
@@ -2704,8 +2708,8 @@ This will fail in production.`);
       /* STABLE_FRAGMENT */
     );
   }
-  const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$o], ["__scopeId", "data-v-07e72d3c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/home.vue"]]);
-  const _sfc_main$o = {
+  const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-07e72d3c"], ["__file", "G:/桌面/farmland/农田害虫/pages/home/home.vue"]]);
+  const _sfc_main$p = {
     components: {},
     data() {
       return {
@@ -2742,7 +2746,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createElementVNode("image", {
         src: $data.news.imageUrl,
@@ -2788,20 +2792,20 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesHomeNewsDetail = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n], ["__scopeId", "data-v-1e13f979"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/home/newsDetail.vue"]]);
-  const _imports_0$2 = "/static/farm.mp4";
-  const _sfc_main$n = {};
-  function _sfc_render$m(_ctx, _cache) {
+  const PagesHomeNewsDetail = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$o], ["__scopeId", "data-v-1e13f979"], ["__file", "G:/桌面/farmland/农田害虫/pages/home/newsDetail.vue"]]);
+  const _imports_0$3 = "/static/farm.mp4";
+  const _sfc_main$o = {};
+  function _sfc_render$n(_ctx, _cache) {
     return vue.openBlock(), vue.createElementBlock("cover-view", { class: "video-monitor" }, [
       vue.createCommentVNode(" 这里模拟视频画面，实际使用时可替换为 video 组件 "),
       vue.createElementVNode("video", {
-        src: _imports_0$2,
+        src: _imports_0$3,
         controls: ""
       })
     ]);
   }
-  const videoMonitor = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m], ["__scopeId", "data-v-79e02cba"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/components/videoMonitor.vue"]]);
-  const _sfc_main$m = {
+  const videoMonitor = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n], ["__scopeId", "data-v-79e02cba"], ["__file", "G:/桌面/farmland/农田害虫/components/videoMonitor.vue"]]);
+  const _sfc_main$n = {
     props: {
       pestScienceData: {
         type: Array,
@@ -2836,7 +2840,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "pest-science" }, [
       vue.createElementVNode("view", { class: "search-bar" }, [
         vue.withDirectives(vue.createElementVNode(
@@ -2894,9 +2898,9 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterScience = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l], ["__scopeId", "data-v-7d5b8b3d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/science.vue"]]);
-  const _imports_0$1 = "/static/1.png";
-  const _sfc_main$l = {
+  const PagesCenterScience = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m], ["__scopeId", "data-v-7d5b8b3d"], ["__file", "G:/桌面/farmland/农田害虫/pages/center/science.vue"]]);
+  const _imports_0$2 = "/static/1.png";
+  const _sfc_main$m = {
     components: {
       videoMonitor,
       NavBar,
@@ -2986,7 +2990,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     const _component_NavBar = vue.resolveComponent("NavBar");
     const _component_videoMonitor = vue.resolveComponent("videoMonitor");
@@ -3027,7 +3031,7 @@ This will fail in production.`);
           $data.is ? (vue.openBlock(), vue.createBlock(_component_videoMonitor, { key: 0 })) : (vue.openBlock(), vue.createElementBlock("img", {
             key: 1,
             onClick: _cache[0] || (_cache[0] = ($event) => $data.is = true),
-            src: _imports_0$1,
+            src: _imports_0$2,
             class: "video-placeholder"
           }))
         ]),
@@ -3096,8 +3100,8 @@ This will fail in production.`);
       ])) : vue.createCommentVNode("v-if", true)
     ]);
   }
-  const PagesCenterCenter = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k], ["__scopeId", "data-v-3f122818"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/center.vue"]]);
-  const _sfc_main$k = {
+  const PagesCenterCenter = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l], ["__scopeId", "data-v-3f122818"], ["__file", "G:/桌面/farmland/农田害虫/pages/center/center.vue"]]);
+  const _sfc_main$l = {
     data() {
       return {
         selectedImage: "",
@@ -3138,7 +3142,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_icons = vue.resolveComponent("uni-icons");
     return vue.openBlock(), vue.createElementBlock("scroll-view", {
       "scroll-y": "",
@@ -3257,13 +3261,13 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterIdentify = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-d5dd9ed4"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/identify.vue"]]);
-  const _sfc_main$j = {
+  const PagesCenterIdentify = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k], ["__scopeId", "data-v-d5dd9ed4"], ["__file", "G:/桌面/farmland/农田害虫/pages/center/identify.vue"]]);
+  const _sfc_main$k = {
     components: {
       NavBar
     }
   };
-  function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "add-live-device-page" }, [
       vue.createElementVNode("view", { class: "content" }, [
         vue.createElementVNode("text", null, "添加直播设备相关内容"),
@@ -3286,7 +3290,7 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterAddLiveDevice = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i], ["__scopeId", "data-v-fe2915d1"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/addLiveDevice.vue"]]);
+  const PagesCenterAddLiveDevice = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-fe2915d1"], ["__file", "G:/桌面/farmland/农田害虫/pages/center/addLiveDevice.vue"]]);
   const pestData = [
     {
       id: "001",
@@ -3345,7 +3349,7 @@ This will fail in production.`);
       }
     }
   ];
-  const _sfc_main$i = {
+  const _sfc_main$j = {
     data() {
       return {
         pestDetail: {},
@@ -3406,7 +3410,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     return vue.openBlock(), vue.createElementBlock("view", { class: "pest-detail" }, [
       vue.createCommentVNode(" 全局加载遮罩 "),
@@ -3537,15 +3541,18 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterScienceDatail = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$h], ["__scopeId", "data-v-84d8c407"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/scienceDatail.vue"]]);
-  const _sfc_main$h = {
+  const PagesCenterScienceDatail = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i], ["__scopeId", "data-v-84d8c407"], ["__file", "G:/桌面/farmland/农田害虫/pages/center/scienceDatail.vue"]]);
+  const _sfc_main$i = {
     data() {
       return {
         // 日期和季节
         currentDate: "",
         currentSeason: "",
-        showSeasonPicker: false,
         seasons: ["春季", "夏季", "秋季", "冬季"],
+        // 位置信息
+        location: "获取中...",
+        latitude: 0,
+        longitude: 0,
         // 天气数据
         weather: {
           temperature: 25,
@@ -3643,30 +3650,12 @@ This will fail in production.`);
     onLoad() {
       this.initPage();
     },
-    watch: {
-      showSeasonPicker(val) {
-        if (val) {
-          this.$refs.seasonPopup.open();
-        } else {
-          this.$refs.seasonPopup.close();
-        }
-      },
-      "weather.temperature"() {
-        this.generatePestWarning();
-      },
-      "weather.humidity"() {
-        this.generatePestWarning();
-      },
-      currentSeason() {
-        this.generatePestWarning();
-      }
-    },
     methods: {
       // 初始化页面
       initPage() {
         this.getCurrentDate();
         this.detectSeason();
-        this.getWeatherData();
+        this.getLocation();
       },
       // 获取当前日期
       getCurrentDate() {
@@ -3689,6 +3678,41 @@ This will fail in production.`);
           this.currentSeason = "冬季";
         }
       },
+      // 获取位置信息
+      getLocation() {
+        uni.showLoading({
+          title: "获取位置中..."
+        });
+        uni.getLocation({
+          type: "gcj02",
+          success: (res) => {
+            this.latitude = res.latitude;
+            this.longitude = res.longitude;
+            this.getLocationName(res.latitude, res.longitude);
+          },
+          fail: (err) => {
+            formatAppLog("error", "at pages/center/forecast.vue:268", "获取位置失败", err);
+            uni.hideLoading();
+            uni.showToast({
+              title: "获取位置失败，使用默认数据",
+              icon: "none"
+            });
+            this.location = "北京市";
+            this.getWeatherData();
+          }
+        });
+      },
+      // 根据经纬度获取位置名称
+      getLocationName(latitude, longitude) {
+        const cities = ["北京市", "上海市", "广州市", "深圳市", "成都市", "杭州市", "南京市", "武汉市", "西安市", "重庆市"];
+        this.location = cities[Math.floor(Math.random() * cities.length)];
+        uni.hideLoading();
+        this.getWeatherData();
+      },
+      // 刷新位置
+      refreshLocation() {
+        this.getLocation();
+      },
       // 获取天气数据
       getWeatherData() {
         const weatherTypes = [
@@ -3705,6 +3729,12 @@ This will fail in production.`);
           precipitation: randomWeather.desc.includes("雨") ? this.getRandomNumber(1, 30) : 0
         };
         this.weatherIconUrl = randomWeather.icon;
+        this.generatePestWarning();
+      },
+      // 季节选择改变
+      onSeasonChange(e) {
+        const index = e.detail.value;
+        this.currentSeason = this.seasons[index];
         this.generatePestWarning();
       },
       // 根据条件生成害虫预警
@@ -3752,7 +3782,7 @@ This will fail in production.`);
           title: "刷新数据中..."
         });
         this.getCurrentDate();
-        this.getWeatherData();
+        this.getLocation();
         setTimeout(() => {
           uni.hideLoading();
           uni.showToast({
@@ -3766,19 +3796,6 @@ This will fail in production.`);
         uni.navigateTo({
           url: "/pages/guide/pest-guide"
         });
-      },
-      // 修改季节选择器点击方法
-      selectSeasonClick() {
-        this.$refs.seasonPopup.open();
-      },
-      // 关闭季节选择器
-      closeSeasonPopup() {
-        this.$refs.seasonPopup.close();
-      },
-      // 选择季节
-      selectSeason(season) {
-        this.currentSeason = season;
-        this.$refs.seasonPopup.close();
       },
       // 显示害虫详情
       showPestDetail(pest) {
@@ -3838,7 +3855,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_icons = vue.resolveComponent("uni-icons");
     const _component_uni_popup = vue.resolveComponent("uni-popup");
     return vue.openBlock(), vue.createElementBlock("scroll-view", {
@@ -3855,25 +3872,47 @@ This will fail in production.`);
             1
             /* TEXT */
           ),
-          vue.createElementVNode("view", {
-            class: "season-picker",
-            onClick: _cache[0] || (_cache[0] = (...args) => $options.selectSeasonClick && $options.selectSeasonClick(...args))
-          }, [
-            vue.createElementVNode(
-              "text",
-              null,
-              vue.toDisplayString($data.currentSeason),
-              1
-              /* TEXT */
-            ),
-            vue.createVNode(_component_uni_icons, {
-              type: "down",
-              size: "14",
-              color: "#666"
-            })
+          vue.createElementVNode("view", { class: "season-selector" }, [
+            vue.createElementVNode("picker", {
+              mode: "selector",
+              range: $data.seasons,
+              onChange: _cache[0] || (_cache[0] = (...args) => $options.onSeasonChange && $options.onSeasonChange(...args))
+            }, [
+              vue.createElementVNode("view", { class: "season-picker" }, [
+                vue.createElementVNode(
+                  "text",
+                  null,
+                  vue.toDisplayString($data.currentSeason),
+                  1
+                  /* TEXT */
+                ),
+                vue.createVNode(_component_uni_icons, {
+                  type: "down",
+                  size: "14",
+                  color: "#666"
+                })
+              ])
+            ], 40, ["range"])
           ])
         ]),
         vue.createElementVNode("view", { class: "weather-info" }, [
+          vue.createElementVNode("view", {
+            class: "location-info",
+            onClick: _cache[1] || (_cache[1] = (...args) => $options.refreshLocation && $options.refreshLocation(...args))
+          }, [
+            vue.createVNode(_component_uni_icons, {
+              type: "location",
+              size: "16",
+              color: "#fff"
+            }),
+            vue.createElementVNode(
+              "text",
+              null,
+              vue.toDisplayString($data.location),
+              1
+              /* TEXT */
+            )
+          ]),
           vue.createElementVNode("view", { class: "weather-icon" }, [
             vue.createElementVNode("image", {
               src: $data.weatherIconUrl,
@@ -3912,7 +3951,7 @@ This will fail in production.`);
           vue.createElementVNode(
             "text",
             { class: "subtitle" },
-            "基于当前" + vue.toDisplayString($data.currentDate) + " | " + vue.toDisplayString($data.currentSeason) + " | " + vue.toDisplayString($data.weather.weatherDesc),
+            "基于当前" + vue.toDisplayString($data.currentDate) + " | " + vue.toDisplayString($data.currentSeason) + " | " + vue.toDisplayString($data.location) + " | " + vue.toDisplayString($data.weather.weatherDesc),
             1
             /* TEXT */
           )
@@ -3984,60 +4023,17 @@ This will fail in production.`);
         ]),
         vue.createCommentVNode(" 数据来源说明 "),
         vue.createElementVNode("view", { class: "data-source" }, [
-          vue.createElementVNode("text", null, "数据来源: 农业害虫预警系统 + 气象数据API")
+          vue.createElementVNode(
+            "text",
+            null,
+            "数据来源: 农业害虫预警系统 + " + vue.toDisplayString($data.location) + "气象数据",
+            1
+            /* TEXT */
+          )
         ]),
         vue.createCommentVNode(" 底部占位区，确保内容不会被底部操作栏遮挡 "),
         vue.createElementVNode("view", { style: { "height": "100px" } })
       ]),
-      vue.createCommentVNode(" 弹窗组件 "),
-      vue.createVNode(
-        _component_uni_popup,
-        {
-          ref: "seasonPopup",
-          type: "bottom"
-        },
-        {
-          default: vue.withCtx(() => [
-            vue.createElementVNode("view", { class: "popup-content" }, [
-              vue.createElementVNode("view", { class: "popup-header" }, [
-                vue.createElementVNode("text", null, "选择季节"),
-                vue.createVNode(_component_uni_icons, {
-                  type: "closeempty",
-                  size: "20",
-                  onClick: $options.closeSeasonPopup
-                }, null, 8, ["onClick"])
-              ]),
-              vue.createElementVNode("view", { class: "season-list" }, [
-                (vue.openBlock(true), vue.createElementBlock(
-                  vue.Fragment,
-                  null,
-                  vue.renderList($data.seasons, (season, index) => {
-                    return vue.openBlock(), vue.createElementBlock("view", {
-                      class: "season-item",
-                      key: index,
-                      onClick: ($event) => $options.selectSeason(season)
-                    }, [
-                      vue.createElementVNode(
-                        "text",
-                        null,
-                        vue.toDisplayString(season),
-                        1
-                        /* TEXT */
-                      )
-                    ], 8, ["onClick"]);
-                  }),
-                  128
-                  /* KEYED_FRAGMENT */
-                ))
-              ])
-            ])
-          ]),
-          _: 1
-          /* STABLE */
-        },
-        512
-        /* NEED_PATCH */
-      ),
       vue.createCommentVNode(" 害虫详情弹窗 "),
       vue.createVNode(
         _component_uni_popup,
@@ -4109,7 +4105,7 @@ This will fail in production.`);
       vue.createElementVNode("view", { class: "bottom-actions" }, [
         vue.createElementVNode("button", {
           class: "action-btn refresh-btn",
-          onClick: _cache[1] || (_cache[1] = (...args) => $options.refreshData && $options.refreshData(...args))
+          onClick: _cache[2] || (_cache[2] = (...args) => $options.refreshData && $options.refreshData(...args))
         }, [
           vue.createVNode(_component_uni_icons, {
             type: "refresh",
@@ -4120,7 +4116,7 @@ This will fail in production.`);
         ]),
         vue.createElementVNode("button", {
           class: "action-btn guide-btn",
-          onClick: _cache[2] || (_cache[2] = (...args) => $options.navigateToGuide && $options.navigateToGuide(...args))
+          onClick: _cache[3] || (_cache[3] = (...args) => $options.navigateToGuide && $options.navigateToGuide(...args))
         }, [
           vue.createVNode(_component_uni_icons, {
             type: "info",
@@ -4132,8 +4128,8 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCenterForecast = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$g], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/center/forecast.vue"]]);
-  const _sfc_main$g = {
+  const PagesCenterForecast = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$h], ["__file", "G:/桌面/farmland/农田害虫/pages/center/forecast.vue"]]);
+  const _sfc_main$h = {
     data() {
       return {
         books: [
@@ -4191,7 +4187,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createCommentVNode(" 书籍列表 "),
       vue.createElementVNode("view", { class: "bookshelf" }, [
@@ -4234,77 +4230,306 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesInstructionBooks = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$f], ["__scopeId", "data-v-a9d23cfa"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/books.vue"]]);
-  const _sfc_main$f = {
+  const PagesInstructionBooks = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$g], ["__scopeId", "data-v-a9d23cfa"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/books.vue"]]);
+  const _imports_0$1 = "/static/images/empty.png";
+  const _sfc_main$g = {
     data() {
       return {
+        searchText: "",
+        isLoadingMore: false,
+        categories: [
+          { id: "all", name: "全部" },
+          { id: "pest", name: "害虫防治" },
+          { id: "planting", name: "种植技术" },
+          { id: "eco", name: "生态农业" },
+          { id: "policy", name: "政策法规" },
+          { id: "tech", name: "智慧农业" }
+        ],
         articles: [
           {
             id: 1,
             title: "常见农田害虫及防治方法",
-            summary: "本文介绍了几种常见的农田害虫及其有效的防治措施。",
-            time: "2024-10-01"
+            summary: "本文介绍了几种常见的农田害虫及其有效的防治措施，帮助农民朋友有效防控病虫害。",
+            time: "2024-10-01",
+            views: 328,
+            categoryId: "pest",
+            imageUrl: "https://images.unsplash.com/photo-1586771107445-d3ca888129ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            featured: true
           },
           {
             id: 2,
             title: "如何预防农田害虫滋生",
-            summary: "分享了一些预防农田害虫滋生的实用技巧。",
-            time: "2024-10-02"
+            summary: "分享了一些预防农田害虫滋生的实用技巧，从源头减少害虫危害。",
+            time: "2024-10-02",
+            views: 256,
+            categoryId: "pest",
+            imageUrl: "https://images.unsplash.com/photo-1626186740396-ee7e351af02a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          },
+          {
+            id: 3,
+            title: "水稻高产栽培技术详解",
+            summary: "介绍水稻高产栽培的关键技术，包括品种选择、育苗管理、肥水管理等方面。",
+            time: "2024-10-03",
+            views: 412,
+            categoryId: "planting",
+            imageUrl: "https://images.unsplash.com/photo-1536632420553-45694bd4e139?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            featured: true
+          },
+          {
+            id: 4,
+            title: "农田生态系统中的天敌利用",
+            summary: "介绍如何利用农田生态系统中的天敌来控制害虫数量，减少化学农药使用。",
+            time: "2024-10-05",
+            views: 198,
+            categoryId: "eco",
+            imageUrl: "https://images.unsplash.com/photo-1526559341915-0fc7ce6c7764?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          },
+          {
+            id: 5,
+            title: "测土配方施肥技术指南",
+            summary: "详细解析测土配方施肥的原理与操作方法，帮助农民实现精准施肥。",
+            time: "2024-10-06",
+            views: 235,
+            categoryId: "planting",
+            imageUrl: "https://images.unsplash.com/photo-1535913989690-80fda53a1382?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          },
+          {
+            id: 6,
+            title: "2024年农业补贴政策解读",
+            summary: "解读最新的农业补贴政策，帮助农民了解自己可以享受的补贴项目。",
+            time: "2024-10-08",
+            views: 520,
+            categoryId: "policy",
+            imageUrl: "https://images.unsplash.com/photo-1507608158173-1dcec673a2e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            featured: true
+          },
+          {
+            id: 7,
+            title: "智能农业设备应用指南",
+            summary: "介绍当前智能农业设备的种类、功能及其在农业生产中的应用场景。",
+            time: "2024-10-10",
+            views: 312,
+            categoryId: "tech",
+            imageUrl: "https://images.unsplash.com/photo-1586528116493-a029325540fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          },
+          {
+            id: 8,
+            title: "有机农业与生态循环系统",
+            summary: "探讨有机农业的基本原则和实践方法，以及如何构建农业生态循环系统。",
+            time: "2024-10-12",
+            views: 186,
+            categoryId: "eco",
+            imageUrl: "https://images.unsplash.com/photo-1589651420693-631e18939d53?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
           }
         ]
       };
+    },
+    computed: {
+      filteredArticles() {
+        let result = this.articles;
+        if (this.searchText) {
+          const searchLower = this.searchText.toLowerCase();
+          result = result.filter(
+            (article) => article.title.toLowerCase().includes(searchLower) || article.summary.toLowerCase().includes(searchLower)
+          );
+        }
+        return result;
+      },
+      featuredArticles() {
+        return this.articles.filter((article) => article.featured);
+      }
     },
     methods: {
       goToArticleDetail(articleId) {
         uni.navigateTo({
           url: `/pages/instruction/article_detail?id=${articleId}`
         });
+      },
+      getCategoryName(categoryId) {
+        const category = this.categories.find((item) => item.id === categoryId);
+        return category ? category.name : "";
+      },
+      searchArticles() {
+      },
+      showMoreFeatured() {
+        uni.showToast({
+          title: "查看更多功能开发中",
+          icon: "none"
+        });
       }
     }
   };
-  function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "content" }, [
-      (vue.openBlock(true), vue.createElementBlock(
-        vue.Fragment,
-        null,
-        vue.renderList($data.articles, (article) => {
-          return vue.openBlock(), vue.createElementBlock("view", {
-            class: "article-item",
-            key: article.id,
-            onClick: ($event) => $options.goToArticleDetail(article.id)
+  function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-container" }, [
+      vue.createCommentVNode(' 顶部搜索区域\r\n    <view class="header">\r\n      <view class="search-box">\r\n        <text class="iconfont icon-search">&#xe67d;</text>\r\n        <input type="text" placeholder="搜索农业知识" v-model="searchText" @input="searchArticles" class="search-input" />\r\n      </view>\r\n    </view> '),
+      vue.createCommentVNode(" 内容区域 "),
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "true",
+        class: "content-scroll"
+      }, [
+        vue.createCommentVNode(" 推荐区域 "),
+        vue.createElementVNode("view", { class: "featured-section" }, [
+          vue.createElementVNode("view", { class: "section-header" }, [
+            vue.createElementVNode("text", { class: "section-title" }, "精选推荐"),
+            vue.createElementVNode("text", {
+              class: "section-more",
+              onClick: _cache[0] || (_cache[0] = (...args) => $options.showMoreFeatured && $options.showMoreFeatured(...args))
+            }, "查看更多")
+          ]),
+          vue.createElementVNode("scroll-view", {
+            "scroll-x": "true",
+            class: "featured-scroll",
+            "show-scrollbar": "false"
+          }, [
+            (vue.openBlock(true), vue.createElementBlock(
+              vue.Fragment,
+              null,
+              vue.renderList($options.featuredArticles, (article) => {
+                return vue.openBlock(), vue.createElementBlock("view", {
+                  class: "featured-item",
+                  key: article.id,
+                  onClick: ($event) => $options.goToArticleDetail(article.id)
+                }, [
+                  vue.createElementVNode(
+                    "view",
+                    {
+                      class: "featured-image",
+                      style: vue.normalizeStyle({ backgroundImage: `url(${article.imageUrl})` })
+                    },
+                    [
+                      vue.createElementVNode(
+                        "view",
+                        { class: "featured-badge" },
+                        vue.toDisplayString($options.getCategoryName(article.categoryId)),
+                        1
+                        /* TEXT */
+                      )
+                    ],
+                    4
+                    /* STYLE */
+                  ),
+                  vue.createElementVNode("view", { class: "featured-content" }, [
+                    vue.createElementVNode(
+                      "text",
+                      { class: "featured-title" },
+                      vue.toDisplayString(article.title),
+                      1
+                      /* TEXT */
+                    ),
+                    vue.createElementVNode(
+                      "text",
+                      { class: "featured-summary" },
+                      vue.toDisplayString(article.summary),
+                      1
+                      /* TEXT */
+                    )
+                  ])
+                ], 8, ["onClick"]);
+              }),
+              128
+              /* KEYED_FRAGMENT */
+            ))
+          ])
+        ]),
+        vue.createCommentVNode(" 文章列表 "),
+        vue.createElementVNode("view", { class: "article-list" }, [
+          (vue.openBlock(true), vue.createElementBlock(
+            vue.Fragment,
+            null,
+            vue.renderList($options.filteredArticles, (article) => {
+              return vue.openBlock(), vue.createElementBlock("view", {
+                class: "article-item",
+                key: article.id,
+                onClick: ($event) => $options.goToArticleDetail(article.id)
+              }, [
+                vue.createElementVNode("view", { class: "article-content" }, [
+                  vue.createElementVNode("view", { class: "article-header" }, [
+                    vue.createElementVNode(
+                      "text",
+                      { class: "article-title" },
+                      vue.toDisplayString(article.title),
+                      1
+                      /* TEXT */
+                    ),
+                    vue.createElementVNode(
+                      "view",
+                      { class: "article-badge" },
+                      vue.toDisplayString($options.getCategoryName(article.categoryId)),
+                      1
+                      /* TEXT */
+                    )
+                  ]),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "article-summary" },
+                    vue.toDisplayString(article.summary),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode("view", { class: "article-footer" }, [
+                    vue.createElementVNode(
+                      "text",
+                      { class: "article-time" },
+                      vue.toDisplayString(article.time),
+                      1
+                      /* TEXT */
+                    ),
+                    vue.createElementVNode("view", { class: "article-stats" }, [
+                      vue.createElementVNode(
+                        "text",
+                        { class: "stat-item" },
+                        "阅读 " + vue.toDisplayString(article.views || 0),
+                        1
+                        /* TEXT */
+                      )
+                    ])
+                  ])
+                ]),
+                article.imageUrl ? (vue.openBlock(), vue.createElementBlock("view", {
+                  key: 0,
+                  class: "article-image"
+                }, [
+                  vue.createElementVNode("image", {
+                    src: article.imageUrl,
+                    mode: "aspectFill"
+                  }, null, 8, ["src"])
+                ])) : vue.createCommentVNode("v-if", true)
+              ], 8, ["onClick"]);
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          )),
+          vue.createCommentVNode(" 加载更多 "),
+          $options.filteredArticles.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+            key: 0,
+            class: "load-more"
           }, [
             vue.createElementVNode(
               "text",
-              { class: "article-title" },
-              vue.toDisplayString(article.title),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("br"),
-            vue.createElementVNode(
-              "text",
-              { class: "article-summary" },
-              vue.toDisplayString(article.summary),
-              1
-              /* TEXT */
-            ),
-            vue.createElementVNode("br"),
-            vue.createElementVNode(
-              "text",
-              { class: "article-time" },
-              vue.toDisplayString(article.time),
+              { class: "load-more-text" },
+              vue.toDisplayString($data.isLoadingMore ? "加载中..." : "已经到底了"),
               1
               /* TEXT */
             )
-          ], 8, ["onClick"]);
-        }),
-        128
-        /* KEYED_FRAGMENT */
-      ))
+          ])) : vue.createCommentVNode("v-if", true),
+          vue.createCommentVNode(" 无数据提示 "),
+          $options.filteredArticles.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+            key: 1,
+            class: "empty-tips"
+          }, [
+            vue.createElementVNode("image", {
+              src: _imports_0$1,
+              mode: "aspectFit",
+              class: "empty-image"
+            }),
+            vue.createElementVNode("text", { class: "empty-text" }, "暂无相关内容")
+          ])) : vue.createCommentVNode("v-if", true)
+        ])
+      ])
     ]);
   }
-  const PagesInstructionArticles = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$e], ["__scopeId", "data-v-f030f117"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/articles.vue"]]);
-  const _sfc_main$e = {
+  const PagesInstructionArticles = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$f], ["__scopeId", "data-v-f030f117"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/articles.vue"]]);
+  const _sfc_main$f = {
     data() {
       return {
         videos: [
@@ -4313,28 +4538,49 @@ This will fail in production.`);
             url: "@/static/farm.mp4",
             imgUrl: "/static/1.png",
             title: "农田害虫防治视频教程",
+            description: "本视频详细讲解了如何识别常见农田害虫，以及使用生物防治和化学防治的方法。",
+            duration: "10:25",
+            viewCount: "1.2万",
             showImg: true,
             videoContext: null
           },
           {
-            id: 1,
+            id: 2,
             url: "@/static/farm.mp4",
             imgUrl: "/static/1.png",
-            title: "农田害虫防治视频教程",
+            title: "水稻种植技术详解",
+            description: "本视频介绍了水稻种植的全过程，包括选种、育苗、插秧、田间管理和收获等环节。",
+            duration: "15:40",
+            viewCount: "8743",
             showImg: true,
             videoContext: null
           },
           {
-            id: 1,
+            id: 3,
             url: "@/static/farm.mp4",
             imgUrl: "/static/1.png",
-            title: "农田害虫防治视频教程",
+            title: "有机农业实践指南",
+            description: "通过实地案例，展示有机农业的操作方法和核心理念，助力绿色农业发展。",
+            duration: "12:18",
+            viewCount: "5621",
+            showImg: true,
+            videoContext: null
+          },
+          {
+            id: 4,
+            url: "@/static/farm.mp4",
+            imgUrl: "/static/1.png",
+            title: "智能农业设备使用教程",
+            description: "展示当前流行的智能农业设备的使用方法和维护技巧，提高农业生产效率。",
+            duration: "18:32",
+            viewCount: "7325",
             showImg: true,
             videoContext: null
           }
-          // 其他视频数据...
         ]
       };
+    },
+    onLoad() {
     },
     onShow() {
       this.resetAllVideos();
@@ -4384,47 +4630,101 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "content" }, [
-      (vue.openBlock(true), vue.createElementBlock(
-        vue.Fragment,
-        null,
-        vue.renderList($data.videos, (video, index) => {
-          return vue.openBlock(), vue.createElementBlock("view", {
-            class: "video-item",
-            key: video.id
-          }, [
-            vue.withDirectives(vue.createElementVNode("image", {
-              src: video.imgUrl,
-              onClick: ($event) => $options.playVideo(index),
-              mode: "aspectFill"
-            }, null, 8, ["src", "onClick"]), [
-              [vue.vShow, video.showImg]
-            ]),
-            vue.withDirectives(vue.createElementVNode("video", {
-              src: video.url,
-              id: "video" + index,
-              controls: "",
-              onPause: ($event) => $options.pauseHandler(index),
-              onEnded: ($event) => $options.endHandler(index)
-            }, null, 40, ["src", "id", "onPause", "onEnded"]), [
-              [vue.vShow, !video.showImg]
-            ]),
-            vue.createElementVNode(
-              "text",
-              { class: "video-title" },
-              vue.toDisplayString(video.title),
-              1
-              /* TEXT */
-            )
-          ]);
-        }),
-        128
-        /* KEYED_FRAGMENT */
-      ))
+  function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-container" }, [
+      vue.createCommentVNode(" 视频列表 "),
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "true",
+        class: "content-scroll"
+      }, [
+        vue.createElementVNode("view", { class: "video-list" }, [
+          (vue.openBlock(true), vue.createElementBlock(
+            vue.Fragment,
+            null,
+            vue.renderList($data.videos, (video, index) => {
+              return vue.openBlock(), vue.createElementBlock("view", {
+                class: "video-item",
+                key: video.id
+              }, [
+                vue.createElementVNode("view", { class: "video-container" }, [
+                  vue.createCommentVNode(" 视频缩略图 "),
+                  vue.withDirectives(vue.createElementVNode("view", {
+                    class: "thumbnail-container",
+                    onClick: ($event) => $options.playVideo(index)
+                  }, [
+                    vue.createElementVNode("image", {
+                      class: "thumbnail",
+                      src: video.imgUrl,
+                      mode: "aspectFill"
+                    }, null, 8, ["src"]),
+                    vue.createElementVNode("view", { class: "play-icon" }, [
+                      vue.createElementVNode("text", { class: "icon-play" }, "")
+                    ])
+                  ], 8, ["onClick"]), [
+                    [vue.vShow, video.showImg]
+                  ]),
+                  vue.createCommentVNode(" 视频播放器 "),
+                  vue.withDirectives(vue.createElementVNode("video", {
+                    src: video.url,
+                    id: "video" + index,
+                    class: "video-player",
+                    controls: "",
+                    onPause: ($event) => $options.pauseHandler(index),
+                    onEnded: ($event) => $options.endHandler(index)
+                  }, null, 40, ["src", "id", "onPause", "onEnded"]), [
+                    [vue.vShow, !video.showImg]
+                  ])
+                ]),
+                vue.createCommentVNode(" 视频信息 "),
+                vue.createElementVNode("view", { class: "video-info" }, [
+                  vue.createElementVNode(
+                    "text",
+                    { class: "video-title" },
+                    vue.toDisplayString(video.title),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode("view", { class: "video-meta" }, [
+                    vue.createElementVNode(
+                      "text",
+                      { class: "video-duration" },
+                      vue.toDisplayString(video.duration || "10:25"),
+                      1
+                      /* TEXT */
+                    ),
+                    vue.createElementVNode(
+                      "text",
+                      { class: "video-views" },
+                      vue.toDisplayString(video.viewCount || "1.2万") + "次观看",
+                      1
+                      /* TEXT */
+                    )
+                  ]),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "video-desc" },
+                    vue.toDisplayString(video.description || "本视频详细讲解了农田害虫的识别方法和有效防治措施，帮助农民朋友提高农作物产量。"),
+                    1
+                    /* TEXT */
+                  )
+                ])
+              ]);
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          ))
+        ])
+      ]),
+      vue.createCommentVNode(" 底部提示 "),
+      $data.videos.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+        key: 0,
+        class: "footer-tips"
+      }, [
+        vue.createElementVNode("text", { class: "tips-text" }, "已加载全部视频")
+      ])) : vue.createCommentVNode("v-if", true)
     ]);
   }
-  const PagesInstructionVideos = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$d], ["__scopeId", "data-v-16573309"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/videos.vue"]]);
+  const PagesInstructionVideos = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$e], ["__scopeId", "data-v-16573309"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/videos.vue"]]);
   const getAi = async (data) => {
     return request.post("/api/qa/ask", data, {
       showLoading: true,
@@ -4630,7 +4930,7 @@ This will fail in production.`);
   }
   var debounce_1 = debounce;
   const debounce$1 = /* @__PURE__ */ getDefaultExportFromCjs(debounce_1);
-  const _sfc_main$d = {
+  const _sfc_main$e = {
     data() {
       return {
         question: "",
@@ -5079,7 +5379,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "ai-qa-container" }, [
       vue.createCommentVNode(" 聊天历史区域 "),
       vue.createElementVNode("scroll-view", {
@@ -5210,8 +5510,8 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesInstructionAiQa = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$c], ["__scopeId", "data-v-4ea21d94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/ai-qa.vue"]]);
-  const _sfc_main$c = {
+  const PagesInstructionAiQa = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$d], ["__scopeId", "data-v-4ea21d94"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/ai-qa.vue"]]);
+  const _sfc_main$d = {
     components: {
       Books: PagesInstructionBooks,
       Articles: PagesInstructionArticles,
@@ -5290,7 +5590,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
     const _component_uni_load_more = vue.resolveComponent("uni-load-more");
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
@@ -5353,9 +5653,9 @@ This will fail in production.`);
       ], 44, ["current"])
     ]);
   }
-  const PagesInstructionInstruction = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$b], ["__scopeId", "data-v-ef339763"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/instruction.vue"]]);
+  const PagesInstructionInstruction = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$c], ["__scopeId", "data-v-ef339763"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/instruction.vue"]]);
   const _imports_0 = "/static/directory.svg";
-  const _sfc_main$b = {
+  const _sfc_main$c = {
     data() {
       return {
         book: {
@@ -5440,7 +5740,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock(
       vue.Fragment,
       null,
@@ -5625,8 +5925,8 @@ This will fail in production.`);
       /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
     );
   }
-  const PagesInstructionBookdetail = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$a], ["__scopeId", "data-v-a7f6e099"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/bookdetail.vue"]]);
-  const _sfc_main$a = {
+  const PagesInstructionBookdetail = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$b], ["__scopeId", "data-v-a7f6e099"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/bookdetail.vue"]]);
+  const _sfc_main$b = {
     data() {
       return {
         article: {
@@ -5634,8 +5934,13 @@ This will fail in production.`);
           title: "",
           summary: "",
           time: "",
-          content: ""
-        }
+          content: "",
+          readCount: 0,
+          tags: []
+        },
+        readProgress: 0,
+        showBackToTop: false,
+        relatedArticles: []
       };
     },
     onLoad(options) {
@@ -5646,51 +5951,216 @@ This will fail in production.`);
           title: "常见农田害虫及防治方法",
           summary: "本文介绍了几种常见的农田害虫及其有效的防治措施。",
           time: "2024-10-01",
-          content: "在农田中，常见的害虫有蚜虫、蝗虫等。对于蚜虫，可以使用生物防治方法，例如引入蚜虫的天敌瓢虫。而对于蝗虫，可以采用化学防治，使用合适的杀虫剂进行喷洒。同时，保持农田的清洁和合理的种植密度也有助于减少害虫的滋生。"
+          content: "在农田中，常见的害虫有蚜虫、蝗虫等。对于蚜虫，可以使用生物防治方法，例如引入蚜虫的天敌瓢虫。而对于蝗虫，可以采用化学防治，使用合适的杀虫剂进行喷洒。同时，保持农田的清洁和合理的种植密度也有助于减少害虫的滋生。\n\n蚜虫是农作物的主要害虫之一，它们通过吸食植物的汁液来获取营养，从而导致叶片卷曲、变黄甚至枯萎。此外，蚜虫还会分泌蜜露，引起煤污病，并且能够传播多种病毒病。\n\n防治蚜虫的方法：\n1. 生物防治：引入天敌如瓢虫、草蛉等捕食蚜虫\n2. 物理防治：使用黄色粘虫板诱捕蚜虫\n3. 化学防治：使用吡虫啉、啶虫脒等杀虫剂进行喷洒\n\n蝗虫是另一种常见的农田害虫，它们主要危害禾本科作物，如水稻、小麦、玉米等。蝗虫的危害主要表现为啃食作物叶片，严重时可导致减产甚至绝收。\n\n防治蝗虫的方法：\n1. 农业防治：及时清除田间杂草，破坏其栖息地\n2. 化学防治：使用氯氰菊酯、高效氯氟氰菊酯等杀虫剂喷洒\n3. 生物防治：利用白僵菌等病原微生物进行防治",
+          readCount: 328,
+          tags: ["害虫防治", "农田管理", "生态农业"]
         },
         {
           id: 2,
           title: "如何预防农田害虫滋生",
           summary: "分享了一些预防农田害虫滋生的实用技巧。",
           time: "2024-10-02",
-          content: "预防农田害虫滋生可以从多个方面入手。首先，要选择抗虫品种的种子进行种植。其次，定期清理农田中的杂草和残株，减少害虫的栖息地。另外，合理施肥和灌溉，增强农作物的抵抗力也是非常重要的。还可以采用轮作的方式，破坏害虫的生存环境。"
+          content: "预防农田害虫滋生可以从多个方面入手。首先，要选择抗虫品种的种子进行种植。其次，定期清理农田中的杂草和残株，减少害虫的栖息地。另外，合理施肥和灌溉，增强农作物的抵抗力也是非常重要的。还可以采用轮作的方式，破坏害虫的生存环境。\n\n选择抗虫品种是预防害虫滋生的第一步。现代育种技术已经培育出许多具有抗虫性的作物品种，这些品种能够自然抵抗某些特定的害虫侵害，从源头上减少害虫的危害。\n\n合理的农田管理也是预防害虫滋生的关键。定期清除杂草不仅可以减少害虫的栖息地，还能减少与作物争夺养分的杂草。此外，及时清理残株也能减少越冬害虫的数量。\n\n科学施肥是增强作物抵抗力的重要手段。均衡的施肥能够提高作物的抗性，特别是适量的钾肥和微量元素的施用，对提高作物抗逆性有明显效果。\n\n轮作是一种有效的耕作制度，通过改变田间的作物种类，可以打破害虫的生活周期，减少害虫的累积效应。例如，禾本科作物与豆科作物的轮作，能有效减少某些专性害虫的危害。",
+          readCount: 256,
+          tags: ["预防措施", "种植技术", "害虫管理"]
+        },
+        {
+          id: 3,
+          title: "农田生态系统中的天敌利用",
+          summary: "介绍如何利用农田生态系统中的天敌来控制害虫数量。",
+          time: "2024-10-05",
+          content: "利用天敌控制害虫是一种绿色环保的防治方法...",
+          readCount: 198,
+          tags: ["生物防治", "天敌利用", "绿色农业"]
         }
       ];
-      this.article = articles.find((article) => article.id === articleId);
+      let foundArticle = articles.find((article) => article.id === articleId);
+      if (foundArticle) {
+        this.article = foundArticle;
+        this.article.readCount++;
+        this.relatedArticles = articles.filter((item) => item.id !== articleId).map((item) => ({
+          id: item.id,
+          title: item.title,
+          summary: item.summary
+        }));
+      } else {
+        uni.showToast({
+          title: "未找到文章",
+          icon: "none"
+        });
+      }
+    },
+    methods: {
+      // 滚动事件处理
+      onScroll(e) {
+        const scrollHeight = e.detail.scrollHeight;
+        const scrollTop = e.detail.scrollTop;
+        const clientHeight = e.detail.scrollHeight / 2;
+        this.readProgress = Math.min(100, Math.round(scrollTop / (scrollHeight - clientHeight) * 100));
+        this.showBackToTop = scrollTop > 300;
+      },
+      // 回到顶部
+      scrollToTop() {
+        uni.pageScrollTo({
+          scrollTop: 0,
+          duration: 300
+        });
+      },
+      // 返回上一页
+      goBack() {
+        uni.navigateBack();
+      },
+      // 分享文章
+      shareArticle() {
+        uni.showToast({
+          title: "分享功能开发中",
+          icon: "none"
+        });
+      },
+      // 跳转到相关文章
+      goToArticle(id) {
+        uni.navigateTo({
+          url: `/pages/instruction/article_detail?id=${id}`
+        });
+      }
     }
   };
-  function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "article-detail" }, [
+  function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-wrapper" }, [
+      vue.createCommentVNode(" 阅读进度条 "),
+      vue.createElementVNode("view", { class: "progress-bar" }, [
+        vue.createElementVNode(
+          "view",
+          {
+            class: "progress-inner",
+            style: vue.normalizeStyle({ width: $data.readProgress + "%" })
+          },
+          null,
+          4
+          /* STYLE */
+        )
+      ]),
+      vue.createCommentVNode(" 文章内容区域 "),
       vue.createElementVNode(
-        "text",
-        { class: "article-detail-title" },
-        vue.toDisplayString($data.article.title),
-        1
-        /* TEXT */
-      ),
-      vue.createElementVNode("br"),
-      vue.createElementVNode(
-        "text",
-        { class: "article-detail-time" },
-        vue.toDisplayString($data.article.time),
-        1
-        /* TEXT */
-      ),
-      vue.createElementVNode("br"),
-      vue.createElementVNode(
-        "text",
-        { class: "article-detail-content" },
-        vue.toDisplayString($data.article.content),
-        1
-        /* TEXT */
+        "scroll-view",
+        {
+          "scroll-y": "true",
+          class: "scroll-container",
+          onScroll: _cache[0] || (_cache[0] = (...args) => $options.onScroll && $options.onScroll(...args))
+        },
+        [
+          vue.createElementVNode("view", { class: "article-detail" }, [
+            vue.createElementVNode("view", { class: "article-header" }, [
+              vue.createElementVNode(
+                "text",
+                { class: "article-detail-title" },
+                vue.toDisplayString($data.article.title),
+                1
+                /* TEXT */
+              ),
+              vue.createElementVNode("view", { class: "article-meta" }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "article-detail-time" },
+                  vue.toDisplayString($data.article.time),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode(
+                  "text",
+                  { class: "article-read-count" },
+                  "阅读 " + vue.toDisplayString($data.article.readCount || 0),
+                  1
+                  /* TEXT */
+                )
+              ]),
+              vue.createCommentVNode(" 作者信息 "),
+              vue.createElementVNode("view", { class: "author-info" }, [
+                vue.createElementVNode("view", { class: "author-avatar" }),
+                vue.createElementVNode("view", { class: "author-name" }, "农业专家")
+              ])
+            ]),
+            vue.createCommentVNode(" 文章内容 "),
+            vue.createElementVNode("view", { class: "article-body" }, [
+              vue.createElementVNode(
+                "text",
+                { class: "article-detail-content" },
+                vue.toDisplayString($data.article.content),
+                1
+                /* TEXT */
+              )
+            ]),
+            vue.createCommentVNode(" 文章标签 "),
+            vue.createElementVNode("view", { class: "article-tags" }, [
+              (vue.openBlock(true), vue.createElementBlock(
+                vue.Fragment,
+                null,
+                vue.renderList($data.article.tags, (tag, index) => {
+                  return vue.openBlock(), vue.createElementBlock(
+                    "view",
+                    {
+                      class: "tag",
+                      key: index
+                    },
+                    vue.toDisplayString(tag),
+                    1
+                    /* TEXT */
+                  );
+                }),
+                128
+                /* KEYED_FRAGMENT */
+              ))
+            ])
+          ]),
+          vue.createCommentVNode(" 相关文章推荐 "),
+          vue.createElementVNode("view", { class: "related-articles" }, [
+            vue.createElementVNode("view", { class: "section-title" }, "相关文章"),
+            (vue.openBlock(true), vue.createElementBlock(
+              vue.Fragment,
+              null,
+              vue.renderList($data.relatedArticles, (item) => {
+                return vue.openBlock(), vue.createElementBlock("view", {
+                  class: "related-item",
+                  key: item.id,
+                  onClick: ($event) => $options.goToArticle(item.id)
+                }, [
+                  vue.createElementVNode(
+                    "text",
+                    { class: "related-title" },
+                    vue.toDisplayString(item.title),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "related-summary" },
+                    vue.toDisplayString(item.summary),
+                    1
+                    /* TEXT */
+                  )
+                ], 8, ["onClick"]);
+              }),
+              128
+              /* KEYED_FRAGMENT */
+            ))
+          ])
+        ],
+        32
+        /* NEED_HYDRATION */
       )
     ]);
   }
-  const PagesInstructionArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$9], ["__scopeId", "data-v-103a729d"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/instruction/article_detail.vue"]]);
+  const PagesInstructionArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$a], ["__scopeId", "data-v-103a729d"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/article_detail.vue"]]);
   const addArticle = async (data) => {
     return request.post("/blog/blog", data, {
       showLoading: true,
       loadingText: "发布中..."
+    });
+  };
+  const updateArticle = async (data) => {
+    return request.put("/posts/posts", data, {
+      showLoading: true,
+      loadingText: "更新中..."
     });
   };
   const deleteArticle = async (postId) => {
@@ -5702,17 +6172,38 @@ This will fail in production.`);
   const getArticleDetail = async (postId) => {
     return request.get(`/posts/posts/${postId}`);
   };
-  const getCommentList = async (postId) => {
-    return request.get(`/posts/posts/comments/${postId}`);
+  const collectArticle = async (data) => {
+    return request.put("/posts/posts/update", data);
   };
-  const _sfc_main$9 = {
+  const commentArticle = async (data) => {
+    return request.post("/common/comments", data);
+  };
+  const getCommentList = async (postId) => {
+    return request.get(`/common/comments/${postId}`);
+  };
+  function removeHtmlTags(html, maxLength) {
+    if (!html)
+      return "";
+    let text = html.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+    text = text.replace(/<\/(p|div|h1|h2|h3|h4|h5|h6|li|tr|table|br|section|article)>/gi, "\n");
+    text = text.replace(/<[^>]*>/g, "");
+    text = text.replace(/\n\s*\n/g, "\n");
+    text = text.trim();
+    if (maxLength && text.length > maxLength) {
+      text = text.substring(0, maxLength) + "...";
+    }
+    return text;
+  }
+  const _sfc_main$a = {
     components: {
       NavBar
     },
     data() {
       return {
         articles: [],
-        isRefreshing: false
+        isRefreshing: false,
+        refreshLock: false
+        // 添加刷新锁，防止频繁触发
       };
     },
     async onLoad() {
@@ -5720,26 +6211,37 @@ This will fail in production.`);
     },
     methods: {
       async onRefresh() {
+        if (this.isRefreshing || this.refreshLock)
+          return;
+        this.refreshLock = true;
         this.isRefreshing = true;
-        await this.fetchArticleList();
-        this.isRefreshing = false;
+        setTimeout(async () => {
+          try {
+            await this.fetchArticleList();
+          } catch (error) {
+            formatAppLog("error", "at pages/community/community.vue:68", "刷新数据失败:", error);
+          } finally {
+            this.isRefreshing = false;
+            setTimeout(() => {
+              this.refreshLock = false;
+            }, 500);
+          }
+        }, 300);
       },
       async fetchArticleList() {
         try {
           const res = await getArticleList();
-          formatAppLog("log", "at pages/community/community.vue:56", res);
           if (res.code === 200) {
             this.articles = res.rows.map((item) => ({
               id: item.id,
               title: item.title,
-              summary: item.content,
+              summary: removeHtmlTags(item.content, 100),
               publishTime: item.createTime || "2024-10-01",
               likes: item.likes || 0,
               comments: item.comments || 0,
               collects: item.collects || 0,
               postId: item.postId
             }));
-            formatAppLog("log", "at pages/community/community.vue:68", this.articles);
           } else {
             uni.showToast({
               title: "获取文章列表失败",
@@ -5747,7 +6249,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/community.vue:76", "获取文章列表失败:", error);
+          formatAppLog("error", "at pages/community/community.vue:102", "获取文章列表失败:", error);
           uni.showToast({
             title: "获取文章列表失败",
             icon: "error"
@@ -5755,7 +6257,6 @@ This will fail in production.`);
         }
       },
       goToArticleDetail(postId) {
-        formatAppLog("log", "at pages/community/community.vue:84", postId);
         uni.navigateTo({
           url: `/pages/community/articleDetail?id=${postId}`
         });
@@ -5767,7 +6268,7 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
     return vue.openBlock(), vue.createElementBlock("view", null, [
       vue.createVNode(_component_NavBar, { "nav-title": "社区" }),
@@ -5776,7 +6277,8 @@ This will fail in production.`);
         "scroll-y": "true",
         "refresher-enabled": "true",
         "refresher-triggered": $data.isRefreshing,
-        onRefresherrefresh: _cache[1] || (_cache[1] = (...args) => $options.onRefresh && $options.onRefresh(...args))
+        onRefresherrefresh: _cache[1] || (_cache[1] = (...args) => $options.onRefresh && $options.onRefresh(...args)),
+        "refresher-threshold": "80"
       }, [
         vue.createCommentVNode(" 文章列表 "),
         vue.createElementVNode("view", { class: "article-list" }, [
@@ -5836,7 +6338,14 @@ This will fail in production.`);
             }),
             128
             /* KEYED_FRAGMENT */
-          ))
+          )),
+          vue.createCommentVNode(" 空状态提示 "),
+          $data.articles.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+            key: 0,
+            class: "empty-state"
+          }, [
+            vue.createElementVNode("text", { class: "empty-text" }, "暂无文章内容")
+          ])) : vue.createCommentVNode("v-if", true)
         ]),
         vue.createCommentVNode(" 发布文章按钮 "),
         vue.createElementVNode("button", {
@@ -5848,17 +6357,37 @@ This will fail in production.`);
       ], 40, ["refresher-triggered"])
     ]);
   }
-  const PagesCommunityCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-a6ef5318"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/community.vue"]]);
-  const _sfc_main$8 = {
+  const PagesCommunityCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$9], ["__scopeId", "data-v-a6ef5318"], ["__file", "G:/桌面/farmland/农田害虫/pages/community/community.vue"]]);
+  const useUserIdStore = defineStore("userId", () => {
+    const userId = vue.ref(uni.getStorageSync("userId") || "");
+    const getUserId = () => {
+      return userId.value;
+    };
+    const setUserId = (id) => {
+      userId.value = id;
+    };
+    const clearUserId = () => {
+      userId.value = "";
+    };
+    return {
+      userId,
+      getUserId,
+      setUserId,
+      clearUserId
+    };
+  });
+  const _sfc_main$9 = {
     data() {
       return {
-        postId: 0,
+        postId: "",
+        userId: "",
         article: {
           title: "示例文章标题",
           content: "这是一篇示例文章的内容，包含了一些关于农事的相关信息，例如如何种植农作物、如何防治病虫害等。",
           isLiked: false,
           likes: 0,
           isCollected: false,
+          collects: 0,
           comments: []
         },
         showCommentBox: false,
@@ -5868,12 +6397,30 @@ This will fail in production.`);
       };
     },
     async onLoad(options) {
-      formatAppLog("log", "at pages/community/articleDetail.vue:79", options);
+      formatAppLog("log", "at pages/community/articleDetail.vue:91", options);
+      const userIdStore = useUserIdStore();
+      this.userId = userIdStore.getUserId();
+      formatAppLog("log", "at pages/community/articleDetail.vue:95", "我要获取用户ID了");
+      formatAppLog("log", "at pages/community/articleDetail.vue:96", this.userId);
       if (options.id) {
         this.postId = options.id;
         const res = await getArticleDetail(this.postId);
-        formatAppLog("log", "at pages/community/articleDetail.vue:84", "我要获取信息了");
-        formatAppLog("log", "at pages/community/articleDetail.vue:85", res);
+        formatAppLog("log", "at pages/community/articleDetail.vue:102", "我要获取信息了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:103", res);
+        try {
+          if (res.code === 200) {
+            this.article.title = res.data.title;
+            this.article.content = res.data.content;
+            this.article.publishTime = res.data.publishTime;
+            this.article.likes = res.data.likes || 0;
+            this.article.collects = res.data.collects || 0;
+            this.article.isLiked = res.data.isLiked || false;
+            this.article.isCollected = res.data.isCollected || false;
+            this.fetchComments();
+          }
+        } catch (error) {
+          formatAppLog("log", "at pages/community/articleDetail.vue:119", error);
+        }
       } else {
         uni.showToast({
           title: "文章ID不存在",
@@ -5882,30 +6429,160 @@ This will fail in production.`);
       }
     },
     methods: {
-      likeArticle() {
-        if (this.article.isLiked) {
-          this.article.likes--;
-        } else {
-          this.article.likes++;
+      /**
+       * 获取文章评论列表
+       */
+      async fetchComments() {
+        try {
+          const res = await getCommentList(this.postId);
+          formatAppLog("log", "at pages/community/articleDetail.vue:136", "获取评论结果：", res);
+          if (res.code === 200) {
+            this.article.comments = res.data || [];
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/community/articleDetail.vue:141", "获取评论失败：", error);
         }
-        this.article.isLiked = !this.article.isLiked;
+      },
+      /**
+       * 点赞文章
+       */
+      async likeArticle() {
+        try {
+          uni.showLoading({
+            title: this.article.isLiked ? "取消点赞..." : "点赞中...",
+            mask: true
+          });
+          const data = {
+            postId: this.postId,
+            likes: this.article.isLiked ? this.article.likes - 1 : this.article.likes + 1,
+            collects: this.article.collects,
+            userId: this.userId
+          };
+          formatAppLog("log", "at pages/community/articleDetail.vue:164", "发送点赞请求，参数：", data);
+          formatAppLog("log", "at pages/community/articleDetail.vue:165", "当前postId类型:", typeof this.postId);
+          const res = await collectArticle(data);
+          formatAppLog("log", "at pages/community/articleDetail.vue:169", "点赞结果:", res);
+          if (res.code === 200) {
+            if (this.article.isLiked) {
+              this.article.likes = Math.max(0, this.article.likes - 1);
+            } else {
+              this.article.likes++;
+            }
+            this.article.isLiked = !this.article.isLiked;
+            uni.showToast({
+              title: this.article.isLiked ? "点赞成功" : "已取消点赞",
+              icon: "success"
+            });
+          } else {
+            uni.showToast({
+              title: res.msg || "操作失败",
+              icon: "none"
+            });
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/community/articleDetail.vue:191", "点赞操作失败:", error);
+          uni.showToast({
+            title: "操作失败，请稍后再试",
+            icon: "none"
+          });
+        } finally {
+          uni.hideLoading();
+        }
       },
       async showCommentInput() {
         this.showCommentBox = true;
-        formatAppLog("log", "at pages/community/articleDetail.vue:106", "我要获取评论了");
-        const res = await getCommentList(this.postId);
-        formatAppLog("log", "at pages/community/articleDetail.vue:108", "我要获取评论了");
-        formatAppLog("log", "at pages/community/articleDetail.vue:109", res.data);
+        this.fetchComments();
       },
-      submitComment() {
-        if (this.newComment.trim()) {
-          this.article.comments.push(this.newComment);
-          this.newComment = "";
-          this.showCommentBox = false;
+      async submitComment() {
+        if (!this.newComment.trim()) {
+          uni.showToast({
+            title: "评论内容不能为空",
+            icon: "none"
+          });
+          return;
+        }
+        try {
+          uni.showLoading({
+            title: "提交中..."
+          });
+          const data = {
+            postId: this.postId,
+            content: this.newComment,
+            userId: this.userId,
+            nums: 0
+          };
+          formatAppLog("log", "at pages/community/articleDetail.vue:227", "我要提交评论了");
+          formatAppLog("log", "at pages/community/articleDetail.vue:228", data);
+          const res = await commentArticle(data);
+          formatAppLog("log", "at pages/community/articleDetail.vue:231", "评论提交结果：", res);
+          if (res.code === 200) {
+            uni.showToast({
+              title: "评论成功",
+              icon: "success"
+            });
+            await this.fetchComments();
+            this.newComment = "";
+            this.showCommentBox = false;
+          } else {
+            uni.showToast({
+              title: res.msg || "评论失败",
+              icon: "none"
+            });
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/community/articleDetail.vue:252", "评论提交失败：", error);
+          uni.showToast({
+            title: "评论提交失败",
+            icon: "none"
+          });
+        } finally {
+          uni.hideLoading();
         }
       },
-      toggleCollect() {
-        this.article.isCollected = !this.article.isCollected;
+      /**
+       * 收藏文章
+       */
+      async toggleCollect() {
+        try {
+          uni.showLoading({
+            title: this.article.isCollected ? "取消收藏..." : "收藏中...",
+            mask: true
+          });
+          const data = {
+            postId: this.postId,
+            likes: this.article.likes,
+            collects: this.article.isCollected ? this.article.collects - 1 : this.article.collects + 1,
+            userId: this.userId
+          };
+          formatAppLog("log", "at pages/community/articleDetail.vue:281", "发送收藏请求，参数：", data);
+          const res = await collectArticle(data);
+          formatAppLog("log", "at pages/community/articleDetail.vue:285", "收藏结果:", res);
+          if (res.code === 200) {
+            if (this.article.isCollected) {
+              this.article.collects = Math.max(0, this.article.collects - 1);
+            } else {
+              this.article.collects++;
+            }
+            this.article.isCollected = !this.article.isCollected;
+            uni.showToast({
+              title: this.article.isCollected ? "收藏成功" : "已取消收藏",
+              icon: "success"
+            });
+          } else {
+            uni.showToast({
+              title: res.msg || "操作失败",
+              icon: "none"
+            });
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/community/articleDetail.vue:307", "收藏操作失败:", error);
+          uni.showToast({
+            title: "操作失败，请稍后再试",
+            icon: "none"
+          });
+        } finally {
+          uni.hideLoading();
+        }
       },
       // 编辑文章
       editArticle() {
@@ -5915,75 +6592,169 @@ This will fail in production.`);
       }
     }
   };
-  function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
+  function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_uni_icons = vue.resolveComponent("uni-icons");
-    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
-      vue.createElementVNode("view", { class: "article-content" }, [
-        vue.createElementVNode(
-          "view",
-          { class: "article-title" },
-          vue.toDisplayString($data.article.title),
-          1
-          /* TEXT */
-        ),
-        vue.createElementVNode("view", { class: "article-meta" }, [
-          vue.createElementVNode("text", { class: "read-count" }, "阅读 1.2k"),
-          vue.createElementVNode("text", { class: "publish-time" }, "2023-08-18")
-        ]),
-        vue.createElementVNode("div", {
-          class: "article-body",
-          innerHTML: $data.article.content
-        }, null, 8, ["innerHTML"]),
-        vue.createCommentVNode(" 互动按钮组 "),
-        vue.createElementVNode("view", { class: "interaction-buttons" }, [
-          vue.createElementVNode(
-            "button",
-            {
-              onClick: _cache[0] || (_cache[0] = (...args) => $options.likeArticle && $options.likeArticle(...args)),
-              class: vue.normalizeClass(["action-btn", { "liked": $data.article.isLiked }]),
-              style: vue.normalizeStyle({ animation: $data.article.isLiked ? "likeAnimation 0.3s" : "" })
-            },
-            [
-              vue.createElementVNode("i", { class: "iconfont icon-dianzan" }),
-              vue.createCommentVNode(" <span>{{ article.likes || '点赞' }}</span> ")
-            ],
-            6
-            /* CLASS, STYLE */
-          ),
-          vue.createElementVNode(
-            "button",
-            {
-              class: "action-btn",
-              onClick: _cache[1] || (_cache[1] = (...args) => $options.showCommentInput && $options.showCommentInput(...args)),
-              style: vue.normalizeStyle({ animation: $data.showCommentBox ? "bounceIn 0.3s" : "" })
-            },
-            [
-              vue.createElementVNode("i", { class: "iconfont icon-pinglun" }),
-              vue.createCommentVNode(" <span>评论</span> ")
-            ],
-            4
-            /* STYLE */
-          ),
-          vue.createElementVNode(
-            "button",
-            {
-              onClick: _cache[2] || (_cache[2] = (...args) => $options.toggleCollect && $options.toggleCollect(...args)),
-              class: vue.normalizeClass(["action-btn", { "collected": $data.article.isCollected }]),
-              style: vue.normalizeStyle({ animation: $data.article.isCollected ? "collectAnimation 0.3s" : "" })
-            },
-            [
-              vue.createElementVNode("i", { class: "iconfont icon-shoucang" }),
-              vue.createCommentVNode(" <span>{{ article.isCollected ? '已收藏' : '收藏' }}</span> ")
-            ],
-            6
-            /* CLASS, STYLE */
-          ),
-          vue.createCommentVNode(" 编辑按钮 "),
-          vue.createElementVNode("button", {
-            class: "action-btn edit-btn",
-            onClick: _cache[3] || (_cache[3] = (...args) => $options.editArticle && $options.editArticle(...args))
-          }, [
-            vue.createElementVNode("i", { class: "iconfont icon-bianji" })
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-wrapper" }, [
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "true",
+        class: "scroll-container"
+      }, [
+        vue.createElementVNode("view", { class: "container" }, [
+          vue.createElementVNode("view", { class: "article-content" }, [
+            vue.createElementVNode(
+              "view",
+              { class: "article-title" },
+              vue.toDisplayString($data.article.title),
+              1
+              /* TEXT */
+            ),
+            vue.createElementVNode("view", { class: "article-meta" }, [
+              vue.createElementVNode(
+                "text",
+                { class: "publish-time" },
+                vue.toDisplayString($data.article.publishTime),
+                1
+                /* TEXT */
+              )
+            ]),
+            vue.createElementVNode("div", {
+              class: "article-body",
+              innerHTML: $data.article.content
+            }, null, 8, ["innerHTML"]),
+            vue.createCommentVNode(" 互动按钮组 "),
+            vue.createElementVNode("view", { class: "interaction-buttons" }, [
+              vue.createElementVNode(
+                "button",
+                {
+                  onClick: _cache[0] || (_cache[0] = (...args) => $options.likeArticle && $options.likeArticle(...args)),
+                  class: vue.normalizeClass(["action-btn", { "liked": $data.article.isLiked }]),
+                  style: vue.normalizeStyle({ animation: $data.article.isLiked ? "likeAnimation 0.3s" : "" })
+                },
+                [
+                  vue.createElementVNode("span", null, [
+                    vue.createElementVNode("i", { class: "iconfont icon-dianzan" }),
+                    vue.createTextVNode(),
+                    vue.createElementVNode(
+                      "span",
+                      null,
+                      vue.toDisplayString($data.article.likes),
+                      1
+                      /* TEXT */
+                    )
+                  ])
+                ],
+                6
+                /* CLASS, STYLE */
+              ),
+              vue.createElementVNode(
+                "button",
+                {
+                  class: "action-btn",
+                  onClick: _cache[1] || (_cache[1] = (...args) => $options.showCommentInput && $options.showCommentInput(...args)),
+                  style: vue.normalizeStyle({ animation: $data.showCommentBox ? "bounceIn 0.3s" : "" })
+                },
+                [
+                  vue.createElementVNode("span", null, [
+                    vue.createElementVNode("i", { class: "iconfont icon-pinglun" }),
+                    vue.createTextVNode(),
+                    vue.createElementVNode(
+                      "span",
+                      null,
+                      vue.toDisplayString($data.article.comments.length),
+                      1
+                      /* TEXT */
+                    )
+                  ]),
+                  vue.createCommentVNode(" <span>评论</span> ")
+                ],
+                4
+                /* STYLE */
+              ),
+              vue.createElementVNode(
+                "button",
+                {
+                  onClick: _cache[2] || (_cache[2] = (...args) => $options.toggleCollect && $options.toggleCollect(...args)),
+                  class: vue.normalizeClass(["action-btn", { "collected": $data.article.isCollected }]),
+                  style: vue.normalizeStyle({ animation: $data.article.isCollected ? "collectAnimation 0.3s" : "" })
+                },
+                [
+                  vue.createElementVNode("span", null, [
+                    vue.createElementVNode("i", { class: "iconfont icon-shoucang" }),
+                    vue.createTextVNode(),
+                    vue.createElementVNode(
+                      "span",
+                      null,
+                      vue.toDisplayString($data.article.collects),
+                      1
+                      /* TEXT */
+                    )
+                  ]),
+                  vue.createCommentVNode(" <span>{{ article.isCollected ? '已收藏' : '收藏' }}</span> ")
+                ],
+                6
+                /* CLASS, STYLE */
+              )
+            ])
+          ]),
+          vue.createCommentVNode(" 评论列表 "),
+          vue.createElementVNode("view", { class: "comment-list" }, [
+            vue.createElementVNode("view", { class: "section-title" }, [
+              vue.createVNode(_component_uni_icons, {
+                type: "chatboxes",
+                size: "18",
+                color: "#4CAF50"
+              }),
+              vue.createTextVNode(
+                " 全部评论（" + vue.toDisplayString($data.article.comments.length) + "） ",
+                1
+                /* TEXT */
+              )
+            ]),
+            $data.article.comments.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "no-comments"
+            }, " 暂无评论，快来发表第一条评论吧~ ")) : vue.createCommentVNode("v-if", true),
+            (vue.openBlock(true), vue.createElementBlock(
+              vue.Fragment,
+              null,
+              vue.renderList($data.article.comments, (comment, index) => {
+                return vue.openBlock(), vue.createElementBlock("view", {
+                  class: "comment-item",
+                  key: index
+                }, [
+                  vue.createElementVNode("view", { class: "comment-user" }, [
+                    vue.createVNode(_component_uni_icons, {
+                      type: "person",
+                      size: "16",
+                      color: "#4CAF50"
+                    }),
+                    vue.createElementVNode(
+                      "text",
+                      { class: "username" },
+                      "用户" + vue.toDisplayString(comment.userId),
+                      1
+                      /* TEXT */
+                    )
+                  ]),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "comment-content" },
+                    vue.toDisplayString(comment.content),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode(
+                    "text",
+                    { class: "comment-time" },
+                    vue.toDisplayString(comment.createTime),
+                    1
+                    /* TEXT */
+                  )
+                ]);
+              }),
+              128
+              /* KEYED_FRAGMENT */
+            ))
           ])
         ])
       ]),
@@ -5995,7 +6766,7 @@ This will fail in production.`);
         vue.withDirectives(vue.createElementVNode(
           "input",
           {
-            "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $data.newComment = $event),
+            "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newComment = $event),
             placeholder: "留下你的宝贵评论...",
             class: "comment-input",
             "placeholder-class": "input-placeholder"
@@ -6008,61 +6779,12 @@ This will fail in production.`);
         ]),
         vue.createElementVNode("text", {
           class: "submit-btn",
-          onClick: _cache[5] || (_cache[5] = (...args) => $options.submitComment && $options.submitComment(...args))
+          onClick: _cache[4] || (_cache[4] = (...args) => $options.submitComment && $options.submitComment(...args))
         }, "发布")
-      ])) : vue.createCommentVNode("v-if", true),
-      vue.createCommentVNode(" 评论列表 "),
-      vue.createElementVNode("view", { class: "comment-list" }, [
-        vue.createElementVNode("view", { class: "section-title" }, [
-          vue.createVNode(_component_uni_icons, {
-            type: "chatboxes",
-            size: "18",
-            color: "#4CAF50"
-          }),
-          vue.createTextVNode(
-            " 全部评论（" + vue.toDisplayString($data.article.comments.length) + "） ",
-            1
-            /* TEXT */
-          )
-        ]),
-        (vue.openBlock(true), vue.createElementBlock(
-          vue.Fragment,
-          null,
-          vue.renderList($data.article.comments, (comment, index) => {
-            return vue.openBlock(), vue.createElementBlock("view", {
-              class: "comment-item",
-              key: index
-            }, [
-              vue.createElementVNode("view", { class: "comment-user" }, [
-                vue.createVNode(_component_uni_icons, {
-                  type: "person",
-                  size: "16",
-                  color: "#4CAF50"
-                }),
-                vue.createElementVNode(
-                  "text",
-                  { class: "username" },
-                  "用户" + vue.toDisplayString(index + 1),
-                  1
-                  /* TEXT */
-                )
-              ]),
-              vue.createElementVNode(
-                "text",
-                { class: "comment-content" },
-                vue.toDisplayString(comment),
-                1
-                /* TEXT */
-              )
-            ]);
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        ))
-      ])
+      ])) : vue.createCommentVNode("v-if", true)
     ]);
   }
-  const PagesCommunityArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-05b0641b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articleDetail.vue"]]);
+  const PagesCommunityArticleDetail = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-05b0641b"], ["__file", "G:/桌面/farmland/农田害虫/pages/community/articleDetail.vue"]]);
   const uploadImage = (file) => {
     return new Promise((resolve, reject) => {
       const token = uni.getStorageSync("token");
@@ -6111,7 +6833,7 @@ This will fail in production.`);
       });
     });
   };
-  const _sfc_main$7 = {
+  const _sfc_main$8 = {
     data() {
       return {
         readOnly: false,
@@ -6289,6 +7011,653 @@ This will fail in production.`);
             } else {
               uni.showToast({
                 title: "提交失败，请重写再试",
+                icon: "none"
+              });
+            }
+          }
+        });
+      }
+    }
+  };
+  function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-body" }, [
+      vue.createElementVNode("view", { class: "submit-footer" }, [
+        vue.createElementVNode("view", {
+          class: "submit-btn",
+          onClick: _cache[0] || (_cache[0] = (...args) => $options.handleSubmit && $options.handleSubmit(...args))
+        }, "提交内容")
+      ]),
+      vue.createElementVNode("view", { class: "wrapper" }, [
+        vue.createElementVNode("view", {
+          class: "toolbar",
+          onClick: _cache[8] || (_cache[8] = (...args) => $options.format && $options.format(...args)),
+          style: { "height": "120px", "overflow-y": "auto" }
+        }, [
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.bold ? "ql-active" : "", "iconfont icon-zitijiacu"]),
+              "data-name": "bold"
+            },
+            [
+              vue.createElementVNode("text", null, "加粗")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.italic ? "ql-active" : "", "iconfont icon-zitixieti"]),
+              "data-name": "italic"
+            },
+            [
+              vue.createElementVNode("text", null, "斜体")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.underline ? "ql-active" : "", "iconfont icon-zitixiahuaxian"]),
+              "data-name": "underline"
+            },
+            [
+              vue.createElementVNode("text", null, "下划线")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.strike ? "ql-active" : "", "iconfont icon-zitishanchuxian"]),
+              "data-name": "strike"
+            },
+            [
+              vue.createElementVNode("text", null, "删除线")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.align === "left" ? "ql-active" : "", "iconfont icon-zuoduiqi"]),
+              "data-name": "align",
+              "data-value": "left"
+            },
+            [
+              vue.createElementVNode("text", null, "左对齐")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.align === "center" ? "ql-active" : "", "iconfont icon-juzhongduiqi"]),
+              "data-name": "align",
+              "data-value": "center"
+            },
+            [
+              vue.createElementVNode("text", null, "居中对齐")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.align === "right" ? "ql-active" : "", "iconfont icon-youduiqi"]),
+              "data-name": "align",
+              "data-value": "right"
+            },
+            [
+              vue.createElementVNode("text", null, "右对齐")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.align === "justify" ? "ql-active" : "", "iconfont icon-zuoyouduiqi"]),
+              "data-name": "align",
+              "data-value": "justify"
+            },
+            [
+              vue.createElementVNode("text", null, "两端对齐")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.lineHeight ? "ql-active" : "", "iconfont icon-line-height"]),
+              "data-name": "lineHeight",
+              "data-value": "2"
+            },
+            [
+              vue.createElementVNode("text", null, "设置行高")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.letterSpacing ? "ql-active" : "", "iconfont icon-Character-Spacing"]),
+              "data-name": "letterSpacing",
+              "data-value": "2em"
+            },
+            [
+              vue.createElementVNode("text", null, "设置字间距")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.marginTop ? "ql-active" : "", "iconfont icon-722bianjiqi_duanqianju"]),
+              "data-name": "marginTop",
+              "data-value": "20px"
+            },
+            [
+              vue.createElementVNode("text", null, "设置段前距")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.marginBottom ? "ql-active" : "", "iconfont icon-723bianjiqi_duanhouju"]),
+              "data-name": "marginBottom",
+              "data-value": "20px"
+            },
+            [
+              vue.createElementVNode("text", null, "设置段后距")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-clearedformat",
+            onClick: _cache[1] || (_cache[1] = (...args) => $options.removeFormat && $options.removeFormat(...args))
+          }, [
+            vue.createElementVNode("text", null, "清除格式")
+          ]),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.fontFamily ? "ql-active" : "", "iconfont icon-font"]),
+              "data-name": "fontFamily",
+              "data-value": "Pacifico"
+            },
+            [
+              vue.createElementVNode("text", null, "设置字体")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.fontSize === "24px" ? "ql-active" : "", "iconfont icon-fontsize"]),
+              "data-name": "fontSize",
+              "data-value": "24px"
+            },
+            [
+              vue.createElementVNode("text", null, "设置字体大小")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.color === "#0000ff" ? "ql-active" : "", "iconfont icon-text_color"]),
+              "data-name": "color",
+              "data-value": "#0000ff"
+            },
+            [
+              vue.createElementVNode("text", null, "设置文字颜色")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.backgroundColor === "#00ff00" ? "ql-active" : "", "iconfont icon-fontbgcolor"]),
+              "data-name": "backgroundColor",
+              "data-value": "#00ff00"
+            },
+            [
+              vue.createElementVNode("text", null, "设置背景颜色")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-date",
+            onClick: _cache[2] || (_cache[2] = (...args) => $options.insertDate && $options.insertDate(...args))
+          }, [
+            vue.createElementVNode("text", null, "插入日期")
+          ]),
+          vue.createElementVNode("view", {
+            class: "iconfont icon--checklist",
+            "data-name": "list",
+            "data-value": "check"
+          }, [
+            vue.createElementVNode("text", null, "复选框列表")
+          ]),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.list === "ordered" ? "ql-active" : "", "iconfont icon-youxupailie"]),
+              "data-name": "list",
+              "data-value": "ordered"
+            },
+            [
+              vue.createElementVNode("text", null, "有序列表")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.list === "bullet" ? "ql-active" : "", "iconfont icon-wuxupailie"]),
+              "data-name": "list",
+              "data-value": "bullet"
+            },
+            [
+              vue.createElementVNode("text", null, "无序列表")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-undo",
+            onClick: _cache[3] || (_cache[3] = (...args) => $options.undo && $options.undo(...args))
+          }, [
+            vue.createElementVNode("text", null, "撤销")
+          ]),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-redo",
+            onClick: _cache[4] || (_cache[4] = (...args) => $options.redo && $options.redo(...args))
+          }, [
+            vue.createElementVNode("text", null, "重做")
+          ]),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-outdent",
+            "data-name": "indent",
+            "data-value": "-1"
+          }, [
+            vue.createElementVNode("text", null, "减少缩进")
+          ]),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-indent",
+            "data-name": "indent",
+            "data-value": "+1"
+          }, [
+            vue.createElementVNode("text", null, "增加缩进")
+          ]),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-fengexian",
+            onClick: _cache[5] || (_cache[5] = (...args) => $options.insertDivider && $options.insertDivider(...args))
+          }, [
+            vue.createElementVNode("text", null, "插入分隔线")
+          ]),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-charutupian",
+            onClick: _cache[6] || (_cache[6] = (...args) => $options.insertImage && $options.insertImage(...args))
+          }, [
+            vue.createElementVNode("text", null, "插入图片")
+          ]),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.header === 1 ? "ql-active" : "", "iconfont icon-format-header-1"]),
+              "data-name": "header",
+              "data-value": 1
+            },
+            [
+              vue.createElementVNode("text", null, "标题 1")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.script === "sub" ? "ql-active" : "", "iconfont icon-zitixiabiao"]),
+              "data-name": "script",
+              "data-value": "sub"
+            },
+            [
+              vue.createElementVNode("text", null, "下标")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.script === "super" ? "ql-active" : "", "iconfont icon-zitishangbiao"]),
+              "data-name": "script",
+              "data-value": "super"
+            },
+            [
+              vue.createElementVNode("text", null, "上标")
+            ],
+            2
+            /* CLASS */
+          ),
+          vue.createElementVNode("view", {
+            class: "iconfont icon-shanchu",
+            onClick: _cache[7] || (_cache[7] = (...args) => $options.clear && $options.clear(...args))
+          }, [
+            vue.createElementVNode("text", null, "清除内容")
+          ]),
+          vue.createElementVNode(
+            "view",
+            {
+              class: vue.normalizeClass([$data.formats.direction === "rtl" ? "ql-active" : "", "iconfont icon-direction-rtl"]),
+              "data-name": "direction",
+              "data-value": "rtl"
+            },
+            [
+              vue.createElementVNode("text", null, "文字方向从右到左")
+            ],
+            2
+            /* CLASS */
+          )
+        ])
+      ]),
+      vue.createElementVNode("view", { class: "title" }, [
+        vue.withDirectives(vue.createElementVNode(
+          "input",
+          {
+            "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => $data.title = $event),
+            placeholder: "请输入吸引人的标题...",
+            class: "input-field title-input"
+          },
+          null,
+          512
+          /* NEED_PATCH */
+        ), [
+          [vue.vModelText, $data.title]
+        ])
+      ]),
+      vue.createElementVNode("view", { class: "editor-wrapper" }, [
+        vue.createElementVNode("editor", {
+          id: "editor",
+          class: "ql-container",
+          placeholder: "开始输入...",
+          "show-img-size": "",
+          "show-img-toolbar": "",
+          "show-img-resize": "",
+          onStatuschange: _cache[10] || (_cache[10] = (...args) => $options.onStatusChange && $options.onStatusChange(...args)),
+          "read-only": $data.readOnly,
+          onReady: _cache[11] || (_cache[11] = (...args) => $options.onEditorReady && $options.onEditorReady(...args))
+        }, null, 40, ["read-only"])
+      ])
+    ]);
+  }
+  const PagesCommunityArticlePublish = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-bea5ef3b"], ["__file", "G:/桌面/farmland/农田害虫/pages/community/articlePublish.vue"]]);
+  const _sfc_main$7 = {
+    data() {
+      return {
+        readOnly: false,
+        formats: {},
+        title: "",
+        content: "",
+        postId: "",
+        id: 0,
+        userId: 0,
+        likes: 0,
+        collects: 0,
+        categoryId: 0,
+        editorCtx: null
+      };
+    },
+    computed: {
+      // 直接读取store状态
+      currentAccount() {
+        return useAccountStore().account;
+      }
+    },
+    async onLoad(options) {
+      this.postId = options.id;
+      const res = await getArticleDetail(this.postId);
+      formatAppLog("log", "at pages/community/articleUpdata.vue:178", res);
+      uni.showLoading({
+        title: "加载中...",
+        mask: true
+      });
+      try {
+        if (res.code === 200) {
+          this.title = res.data.title;
+          this.content = res.data.content;
+          this.id = res.data.id;
+          this.likes = res.data.likes;
+          this.collects = res.data.collects;
+          this.categoryId = res.data.categoryId;
+          this.userId = res.data.userId;
+          this.waitForEditorReady().then(() => {
+            this.setEditorContent(this.content);
+          });
+        } else {
+          uni.showToast({
+            title: "获取文章详情失败",
+            icon: "none"
+          });
+        }
+      } catch (error) {
+        uni.showToast({
+          title: error.msg,
+          icon: "none"
+        });
+      } finally {
+        uni.hideLoading();
+      }
+    },
+    methods: {
+      // 等待编辑器准备就绪
+      waitForEditorReady() {
+        return new Promise((resolve) => {
+          const checkEditor = () => {
+            if (this.editorCtx) {
+              resolve();
+            } else {
+              setTimeout(checkEditor, 100);
+            }
+          };
+          checkEditor();
+        });
+      },
+      // 设置编辑器内容
+      setEditorContent(html) {
+        if (this.editorCtx) {
+          this.editorCtx.setContents({
+            html,
+            success: () => {
+              formatAppLog("log", "at pages/community/articleUpdata.vue:234", "编辑器内容设置成功");
+            },
+            fail: (err) => {
+              formatAppLog("error", "at pages/community/articleUpdata.vue:237", "编辑器内容设置失败:", err);
+            }
+          });
+        } else {
+          formatAppLog("error", "at pages/community/articleUpdata.vue:241", "编辑器上下文未初始化");
+        }
+      },
+      // 切换编辑器的只读状态
+      readOnlyChange() {
+        this.readOnly = !this.readOnly;
+      },
+      // 编辑器准备就绪时的回调函数，初始化编辑器上下文
+      onEditorReady() {
+        uni.createSelectorQuery().select("#editor").context((res) => {
+          this.editorCtx = res.context;
+          if (this.content) {
+            this.setEditorContent(this.content);
+          }
+        }).exec();
+      },
+      // 执行撤销操作
+      undo() {
+        this.editorCtx.undo();
+      },
+      // 执行重做操作
+      redo() {
+        this.editorCtx.redo();
+      },
+      // 设置文本格式，如加粗、斜体等
+      format(e) {
+        let {
+          name,
+          value
+        } = e.target.dataset;
+        if (!name)
+          return;
+        this.editorCtx.format(name, value);
+      },
+      // 监听编辑器状态变化，更新当前格式状态
+      onStatusChange(e) {
+        const formats = e.detail;
+        this.formats = formats;
+      },
+      // 在编辑器中插入分隔线
+      insertDivider() {
+        this.editorCtx.insertDivider({
+          success: function() {
+            formatAppLog("log", "at pages/community/articleUpdata.vue:293", "insert divider success");
+          }
+        });
+      },
+      // 清空编辑器内容，会弹出确认框
+      clear() {
+        uni.showModal({
+          title: "清空编辑器",
+          content: "确定清空编辑器全部内容？",
+          success: (res) => {
+            if (res.confirm) {
+              this.editorCtx.clear({
+                success: function(res2) {
+                  formatAppLog("log", "at pages/community/articleUpdata.vue:306", "clear success");
+                }
+              });
+            }
+          }
+        });
+      },
+      // 清除文本格式
+      removeFormat() {
+        this.editorCtx.removeFormat();
+      },
+      // 在编辑器中插入当前日期
+      insertDate() {
+        const date = /* @__PURE__ */ new Date();
+        const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
+        this.editorCtx.insertText({
+          text: formatDate
+        });
+      },
+      // 选择并插入图片到编辑器
+      async insertImage() {
+        uni.chooseImage({
+          count: 1,
+          success: async (res) => {
+            formatAppLog("log", "at pages/community/articleUpdata.vue:330", "选择的图片:", res);
+            uni.showLoading({
+              title: "图片上传中...",
+              mask: true
+            });
+            try {
+              const uploadRes = await uploadImage(res.tempFiles[0]);
+              formatAppLog("log", "at pages/community/articleUpdata.vue:341", "上传结果:", uploadRes);
+              if (uploadRes.code === 200) {
+                this.editorCtx.insertImage({
+                  src: uploadRes.url,
+                  // 注意这里使用 uploadRes.data 而不是 uploadRes.url
+                  alt: "图像",
+                  success: () => {
+                    formatAppLog("log", "at pages/community/articleUpdata.vue:349", "图片插入成功");
+                    uni.hideLoading();
+                    uni.showToast({
+                      title: "图片上传成功",
+                      icon: "success"
+                    });
+                  },
+                  fail: (err) => {
+                    formatAppLog("error", "at pages/community/articleUpdata.vue:357", "图片插入失败:", err);
+                    uni.hideLoading();
+                    uni.showToast({
+                      title: "图片插入失败",
+                      icon: "none"
+                    });
+                  }
+                });
+              } else {
+                throw new Error(uploadRes.msg || "上传失败");
+              }
+            } catch (error) {
+              formatAppLog("error", "at pages/community/articleUpdata.vue:369", "上传图片失败:", error);
+              uni.hideLoading();
+              uni.showToast({
+                title: error.message || "图片上传失败",
+                icon: "none"
+              });
+            }
+          },
+          fail: (err) => {
+            formatAppLog("error", "at pages/community/articleUpdata.vue:378", "选择图片失败:", err);
+            uni.showToast({
+              title: "选择图片失败",
+              icon: "none"
+            });
+          }
+        });
+      },
+      // 提交文章内容，获取编辑器内容并返回上一页
+      async handleSubmit() {
+        this.editorCtx.getContents({
+          success: async (res) => {
+            formatAppLog("log", "at pages/community/articleUpdata.vue:391", "提交内容:", res.html);
+            this.content = res.html;
+            const data = {
+              id: this.id,
+              postId: this.postId,
+              userId: this.userId,
+              likes: this.likes,
+              collects: this.collects,
+              categoryId: this.categoryId,
+              title: this.title,
+              content: this.content
+            };
+            formatAppLog("log", "at pages/community/articleUpdata.vue:404", data);
+            formatAppLog("log", "at pages/community/articleUpdata.vue:405", typeof data.content);
+            const resApi = await updateArticle(data);
+            if (resApi.code === 200) {
+              uni.showToast({
+                title: "修改成功",
+                icon: "success"
+              });
+              setTimeout(() => {
+                uni.navigateTo({
+                  url: "/pages/mine/community"
+                });
+              }, 1500);
+            } else {
+              uni.showToast({
+                title: "修改失败，请重写再试",
                 icon: "none"
               });
             }
@@ -6688,12 +8057,18 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesCommunityArticlePublish = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6], ["__scopeId", "data-v-bea5ef3b"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/community/articlePublish.vue"]]);
+  const PagesCommunityArticleUpdata = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6], ["__scopeId", "data-v-0da8746f"], ["__file", "G:/桌面/farmland/农田害虫/pages/community/articleUpdata.vue"]]);
   const getUserInfo = async () => {
     return request.get("/system/user/profile");
   };
+  const updateUserInfo = async (data) => {
+    return request.put("/system/user/profile", data);
+  };
   const updatePassword = async (data) => {
-    return request.put("/system/user/profile/updatePwd", data);
+    return request.put(`/system/user/profile/updatePwd?${data}`);
+  };
+  const getMyArticleList = async (userId) => {
+    return request.get(`/posts/posts/search/${userId}`);
   };
   const getMyCollectList = async (userId) => {
     return request.get(`/blog/blog/collect/${userId}`);
@@ -6711,7 +8086,7 @@ This will fail in production.`);
         if (currentTimestamp - this.lastAvatarTimestamp < 1e3 || currentTimestamp - lastStoredTimestamp < 1e3) {
           formatAppLog(
             "log",
-            "at pages/mine/mine.vue:59",
+            "at pages/mine/mine.vue:60",
             "事件太频繁，忽略此次调用",
             currentTimestamp - this.lastAvatarTimestamp,
             currentTimestamp - lastStoredTimestamp
@@ -6720,7 +8095,7 @@ This will fail in production.`);
         }
         this.lastAvatarTimestamp = currentTimestamp;
         if (this.isUploading) {
-          formatAppLog("log", "at pages/mine/mine.vue:69", "上传已在进行中，忽略重复请求");
+          formatAppLog("log", "at pages/mine/mine.vue:70", "上传已在进行中，忽略重复请求");
           return;
         }
         this.avatarUrl = url;
@@ -6731,12 +8106,16 @@ This will fail in production.`);
     // 获取个人信息
     async onLoad() {
       const res = await getUserInfo();
-      formatAppLog("log", "at pages/mine/mine.vue:85", res);
+      formatAppLog("log", "at pages/mine/mine.vue:86", res);
       this.username = res.data.nickName;
       this.email = res.data.email;
+      formatAppLog("log", "at pages/mine/mine.vue:89", this.email);
       if (res.data.avatar) {
         this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar;
       }
+      const userIdStore = useUserIdStore();
+      userIdStore.setUserId(res.data.userId);
+      formatAppLog("log", "at pages/mine/mine.vue:95", userIdStore.getUserId());
     },
     beforeDestroy() {
       uni.$off("avatarCropped", this.avatarCroppedHandler);
@@ -6767,7 +8146,7 @@ This will fail in production.`);
             }
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:118", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:123", res.errMsg);
           }
         });
       },
@@ -6819,14 +8198,14 @@ This will fail in production.`);
           throw new Error("不支持的平台");
         } catch (error) {
           uni.hideLoading();
-          formatAppLog("error", "at pages/mine/mine.vue:222", "base64转换失败:", error);
+          formatAppLog("error", "at pages/mine/mine.vue:227", "base64转换失败:", error);
           throw error;
         }
       },
       // 上传头像到服务器
       async uploadAvatarToServer(avatarUrl) {
         if (this.isUploading) {
-          formatAppLog("log", "at pages/mine/mine.vue:231", "上传已在进行中，忽略重复请求");
+          formatAppLog("log", "at pages/mine/mine.vue:236", "上传已在进行中，忽略重复请求");
           return;
         }
         this.isUploading = true;
@@ -6848,7 +8227,7 @@ This will fail in production.`);
               name: avatarUrl.split("/").pop()
             };
           }
-          formatAppLog("log", "at pages/mine/mine.vue:260", "处理后的tempFile:", tempFile);
+          formatAppLog("log", "at pages/mine/mine.vue:265", "处理后的tempFile:", tempFile);
           const result = await uploadAvatar(tempFile);
           if (loadingShown) {
             uni.hideLoading();
@@ -6856,7 +8235,7 @@ This will fail in production.`);
           }
           if (result.code === 200) {
             let newAvatarUrl = "";
-            formatAppLog("log", "at pages/mine/mine.vue:273", "上传结果:", result);
+            formatAppLog("log", "at pages/mine/mine.vue:278", "上传结果:", result);
             if (result.data) {
               if (typeof result.data === "string") {
                 newAvatarUrl = result.data;
@@ -6889,7 +8268,7 @@ This will fail in production.`);
             }
             loadingShown = false;
           }
-          formatAppLog("error", "at pages/mine/mine.vue:318", "上传错误:", error);
+          formatAppLog("error", "at pages/mine/mine.vue:323", "上传错误:", error);
           uni.showToast({
             title: error.message || "头像上传失败",
             icon: "none"
@@ -6915,7 +8294,7 @@ This will fail in production.`);
             });
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:350", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:355", res.errMsg);
             uni.showToast({
               title: "选择图片失败",
               icon: "none",
@@ -6926,7 +8305,7 @@ This will fail in production.`);
       },
       // 处理功能项点击事件
       handleFunctionClick(functionName) {
-        formatAppLog("log", "at pages/mine/mine.vue:361", `点击了 ${functionName}`);
+        formatAppLog("log", "at pages/mine/mine.vue:366", `点击了 ${functionName}`);
         if (functionName === "setting") {
           uni.navigateTo({
             url: "/pages/mine/setting"
@@ -6956,13 +8335,13 @@ This will fail in production.`);
           content: "确定要退出登录吗？",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/mine.vue:387", "用户点击确定");
+              formatAppLog("log", "at pages/mine/mine.vue:392", "用户点击确定");
               uni.clearStorageSync();
               uni.reLaunch({
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/mine.vue:394", "用户点击取消");
+              formatAppLog("log", "at pages/mine/mine.vue:399", "用户点击取消");
             }
           }
         });
@@ -7032,31 +8411,62 @@ This will fail in production.`);
       }, "退出登录")
     ]);
   }
-  const PagesMineMine = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$5], ["__scopeId", "data-v-7c2ebfa5"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/mine.vue"]]);
+  const PagesMineMine = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$5], ["__scopeId", "data-v-7c2ebfa5"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/mine.vue"]]);
   const _sfc_main$5 = {
     components: {},
     data() {
       return {
         userInfo: {
-          username: "",
-          account: "",
-          gender: "",
-          phone: "",
+          nickName: "",
+          sex: "",
+          phonenumber: "",
           email: "",
           introduction: "",
           signature: "",
           birthdate: ""
         },
         isEditingUsername: false,
-        isEditingAccount: false,
         isEditingGender: false,
         isEditingPhone: false,
-        isEditingEmail: false,
         isEditingIntroduction: false,
         isEditingSignature: false,
         isEditingBirthdate: false,
-        genderOptions: ["男", "女", "其他"]
+        genderOptions: ["男", "女", "其他"],
+        gender: "",
+        // 性别
+        account: ""
+        // 账号
       };
+    },
+    // 获取用户信息
+    async onLoad() {
+      uni.showLoading({
+        title: "加载中...",
+        mask: true
+      });
+      const accountStore = useAccountStore();
+      const account = accountStore.getAccount();
+      this.account = account;
+      try {
+        const res = await getUserInfo(account);
+        formatAppLog("log", "at pages/mine/person.vue:123", res);
+        this.userInfo = res.data;
+        if (res.data.sex === "1" || res.data.sex === "男") {
+          this.gender = "男";
+        } else if (res.data.sex === "0" || res.data.sex === "女") {
+          this.gender = "女";
+        } else {
+          this.gender = "其他";
+        }
+      } catch (error) {
+        formatAppLog("error", "at pages/mine/person.vue:134", "获取用户信息失败:", error);
+        uni.showToast({
+          title: error.msg || "获取用户信息失败",
+          icon: "none"
+        });
+      } finally {
+        uni.hideLoading();
+      }
     },
     methods: {
       startEditing(field) {
@@ -7090,7 +8500,7 @@ This will fail in production.`);
             if (typeof uni !== "undefined" && uni.showKeyboard) {
               uni.showKeyboard({
                 defaultValue: this.userInfo[field] || "",
-                success: () => formatAppLog("log", "at pages/mine/person.vue:165", "键盘已显示")
+                success: () => formatAppLog("log", "at pages/mine/person.vue:191", "键盘已显示")
               });
             }
           }
@@ -7101,32 +8511,50 @@ This will fail in production.`);
       },
       saveEditing(field) {
         this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = false;
-        formatAppLog("log", "at pages/mine/person.vue:183", `保存 ${field}:`, this.userInfo[field]);
+        formatAppLog("log", "at pages/mine/person.vue:209", `保存 ${field}:`, this.userInfo[field]);
       },
       handleGenderChange(event) {
         this.userInfo.gender = this.genderOptions[event.detail.value];
-        formatAppLog("log", "at pages/mine/person.vue:188", "选择的性别:", this.userInfo.gender);
+        formatAppLog("log", "at pages/mine/person.vue:214", "选择的性别:", this.userInfo.gender);
         this.isEditingGender = false;
       },
       handleBirthdateChange(event) {
         this.userInfo.birthdate = event.detail.value;
-        formatAppLog("log", "at pages/mine/person.vue:194", "选择的出生日期:", this.userInfo.birthdate);
+        formatAppLog("log", "at pages/mine/person.vue:220", "选择的出生日期:", this.userInfo.birthdate);
         this.isEditingBirthdate = false;
       },
       goBack() {
         uni.navigateBack();
       },
-      saveAllChanges() {
+      async saveAllChanges() {
         uni.showLoading({
-          title: "保存中..."
+          title: "保存中...",
+          mask: true
         });
-        setTimeout(() => {
-          uni.hideLoading();
+        const sex = this.gender === "男" ? "1" : "0";
+        const data = {
+          nickName: this.userInfo.nickName,
+          phonenumber: this.userInfo.phonenumber,
+          sex
+        };
+        try {
+          const res = await updateUserInfo(data);
+          if (res.code === 200) {
+            uni.showToast({
+              title: "保存成功",
+              icon: "success"
+            });
+          }
+          formatAppLog("log", "at pages/mine/person.vue:245", res);
+        } catch (error) {
+          formatAppLog("error", "at pages/mine/person.vue:247", "保存失败:", error);
           uni.showToast({
-            title: "保存成功",
-            icon: "success"
+            title: error.msg || "保存失败",
+            icon: "none"
           });
-        }, 1e3);
+        } finally {
+          uni.hideLoading();
+        }
       }
     }
   };
@@ -7135,7 +8563,31 @@ This will fail in production.`);
       vue.createElementVNode("view", { class: "personal-info-container" }, [
         vue.createElementVNode("view", { class: "info-section" }, [
           vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "用户名"),
+            vue.createElementVNode("text", { class: "label" }, "账      号"),
+            vue.createElementVNode("view", { class: "value non-editable" }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.account || "未填写"),
+                1
+                /* TEXT */
+              )
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "邮      箱"),
+            vue.createElementVNode("view", { class: "value non-editable" }, [
+              vue.createElementVNode(
+                "text",
+                { class: "value-text" },
+                vue.toDisplayString($data.userInfo.email || "未填写"),
+                1
+                /* TEXT */
+              )
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "info-item" }, [
+            vue.createElementVNode("text", { class: "label" }, "用 户 名"),
             !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "value",
@@ -7144,7 +8596,7 @@ This will fail in production.`);
               vue.createElementVNode(
                 "text",
                 { class: "value-text" },
-                vue.toDisplayString($data.userInfo.username || "未填写"),
+                vue.toDisplayString($data.userInfo.nickName || "未填写"),
                 1
                 /* TEXT */
               ),
@@ -7154,7 +8606,7 @@ This will fail in production.`);
               {
                 key: 1,
                 ref: "usernameInput",
-                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.username = $event),
+                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.nickName = $event),
                 class: "input",
                 placeholder: "请输入用户名",
                 onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username")),
@@ -7164,53 +8616,20 @@ This will fail in production.`);
               544
               /* NEED_HYDRATION, NEED_PATCH */
             )), [
-              [vue.vModelText, $data.userInfo.username]
+              [vue.vModelText, $data.userInfo.nickName]
             ])
           ]),
           vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "账号"),
-            !$data.isEditingAccount ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value",
-              onClick: _cache[3] || (_cache[3] = vue.withModifiers(($event) => $options.startEditing("account"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.account || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-              "input",
-              {
-                key: 1,
-                ref: "accountInput",
-                "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $data.userInfo.account = $event),
-                class: "input",
-                placeholder: "请输入账号",
-                onBlur: _cache[5] || (_cache[5] = ($event) => $options.saveEditing("account")),
-                "auto-focus": ""
-              },
-              null,
-              544
-              /* NEED_HYDRATION, NEED_PATCH */
-            )), [
-              [vue.vModelText, $data.userInfo.account]
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "性别"),
+            vue.createElementVNode("text", { class: "label" }, "性      别"),
             !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "value",
-              onClick: _cache[6] || (_cache[6] = vue.withModifiers(($event) => $options.startEditing("gender"), ["stop"]))
+              onClick: _cache[3] || (_cache[3] = vue.withModifiers(($event) => $options.startEditing("gender"), ["stop"]))
             }, [
               vue.createElementVNode(
                 "text",
                 { class: "value-text" },
-                vue.toDisplayString($data.userInfo.gender || "未填写"),
+                vue.toDisplayString($data.gender || "未填写"),
                 1
                 /* TEXT */
               ),
@@ -7219,8 +8638,8 @@ This will fail in production.`);
               key: 1,
               value: $data.genderOptions.indexOf($data.userInfo.gender),
               range: $data.genderOptions,
-              onChange: _cache[7] || (_cache[7] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
-              onBlur: _cache[8] || (_cache[8] = ($event) => $options.saveEditing("gender"))
+              onChange: _cache[4] || (_cache[4] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
+              onBlur: _cache[5] || (_cache[5] = ($event) => $options.saveEditing("gender"))
             }, [
               vue.createElementVNode(
                 "view",
@@ -7232,16 +8651,16 @@ This will fail in production.`);
             ], 40, ["value", "range"]))
           ]),
           vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "电话"),
+            vue.createElementVNode("text", { class: "label" }, "电      话"),
             !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "value",
-              onClick: _cache[9] || (_cache[9] = vue.withModifiers(($event) => $options.startEditing("phone"), ["stop"]))
+              onClick: _cache[6] || (_cache[6] = vue.withModifiers(($event) => $options.startEditing("phone"), ["stop"]))
             }, [
               vue.createElementVNode(
                 "text",
                 { class: "value-text" },
-                vue.toDisplayString($data.userInfo.phone || "未填写"),
+                vue.toDisplayString($data.userInfo.phonenumber || "未填写"),
                 1
                 /* TEXT */
               ),
@@ -7251,50 +8670,17 @@ This will fail in production.`);
               {
                 key: 1,
                 ref: "phoneInput",
-                "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $data.userInfo.phone = $event),
+                "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $data.userInfo.phonenumber = $event),
                 class: "input",
                 placeholder: "请输入电话",
-                onBlur: _cache[11] || (_cache[11] = ($event) => $options.saveEditing("phone")),
+                onBlur: _cache[8] || (_cache[8] = ($event) => $options.saveEditing("phone")),
                 "auto-focus": ""
               },
               null,
               544
               /* NEED_HYDRATION, NEED_PATCH */
             )), [
-              [vue.vModelText, $data.userInfo.phone]
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "邮箱"),
-            !$data.isEditingEmail ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value",
-              onClick: _cache[12] || (_cache[12] = vue.withModifiers(($event) => $options.startEditing("email"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.email || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-              "input",
-              {
-                key: 1,
-                ref: "emailInput",
-                "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.email = $event),
-                class: "input",
-                placeholder: "请输入邮箱",
-                onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("email")),
-                "auto-focus": ""
-              },
-              null,
-              544
-              /* NEED_HYDRATION, NEED_PATCH */
-            )), [
-              [vue.vModelText, $data.userInfo.email]
+              [vue.vModelText, $data.userInfo.phonenumber]
             ])
           ]),
           vue.createElementVNode("view", { class: "info-item" }, [
@@ -7302,7 +8688,7 @@ This will fail in production.`);
             !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "value break-word",
-              onClick: _cache[15] || (_cache[15] = vue.withModifiers(($event) => $options.startEditing("introduction"), ["stop"]))
+              onClick: _cache[9] || (_cache[9] = vue.withModifiers(($event) => $options.startEditing("introduction"), ["stop"]))
             }, [
               vue.createElementVNode(
                 "text",
@@ -7317,10 +8703,10 @@ This will fail in production.`);
               {
                 key: 1,
                 ref: "introductionTextarea",
-                "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $data.userInfo.introduction = $event),
+                "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $data.userInfo.introduction = $event),
                 class: "textarea break-word",
                 placeholder: "请输入个人简介",
-                onBlur: _cache[17] || (_cache[17] = ($event) => $options.saveEditing("introduction")),
+                onBlur: _cache[11] || (_cache[11] = ($event) => $options.saveEditing("introduction")),
                 "auto-focus": ""
               },
               null,
@@ -7335,7 +8721,7 @@ This will fail in production.`);
             !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "value break-word",
-              onClick: _cache[18] || (_cache[18] = vue.withModifiers(($event) => $options.startEditing("signature"), ["stop"]))
+              onClick: _cache[12] || (_cache[12] = vue.withModifiers(($event) => $options.startEditing("signature"), ["stop"]))
             }, [
               vue.createElementVNode(
                 "text",
@@ -7350,10 +8736,10 @@ This will fail in production.`);
               {
                 key: 1,
                 ref: "signatureTextarea",
-                "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => $data.userInfo.signature = $event),
+                "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.signature = $event),
                 class: "textarea break-word",
                 placeholder: "请输入个性签名",
-                onBlur: _cache[20] || (_cache[20] = ($event) => $options.saveEditing("signature")),
+                onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("signature")),
                 "auto-focus": ""
               },
               null,
@@ -7368,7 +8754,7 @@ This will fail in production.`);
             !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("view", {
               key: 0,
               class: "value",
-              onClick: _cache[21] || (_cache[21] = vue.withModifiers(($event) => $options.startEditing("birthdate"), ["stop"]))
+              onClick: _cache[15] || (_cache[15] = vue.withModifiers(($event) => $options.startEditing("birthdate"), ["stop"]))
             }, [
               vue.createElementVNode(
                 "text",
@@ -7384,8 +8770,8 @@ This will fail in production.`);
               value: $data.userInfo.birthdate,
               start: "1900-01-01",
               end: "2100-12-31",
-              onChange: _cache[22] || (_cache[22] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
-              onBlur: _cache[23] || (_cache[23] = ($event) => $options.saveEditing("birthdate"))
+              onChange: _cache[16] || (_cache[16] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
+              onBlur: _cache[17] || (_cache[17] = ($event) => $options.saveEditing("birthdate"))
             }, [
               vue.createElementVNode(
                 "view",
@@ -7400,13 +8786,13 @@ This will fail in production.`);
         vue.createElementVNode("view", { class: "action-buttons" }, [
           vue.createElementVNode("button", {
             class: "save-btn",
-            onClick: _cache[24] || (_cache[24] = (...args) => $options.saveAllChanges && $options.saveAllChanges(...args))
+            onClick: _cache[18] || (_cache[18] = (...args) => $options.saveAllChanges && $options.saveAllChanges(...args))
           }, "保存个人信息")
         ])
       ])
     ]);
   }
-  const PagesMinePerson = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$4], ["__scopeId", "data-v-29744a94"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/person.vue"]]);
+  const PagesMinePerson = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$4], ["__scopeId", "data-v-29744a94"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/person.vue"]]);
   const _sfc_main$4 = {
     components: {},
     data() {
@@ -7452,11 +8838,11 @@ This will fail in production.`);
           mask: true
         });
         try {
-          const data = {
-            email: this.email,
+          const data = new URLSearchParams({
             oldPassword: this.oldPassword,
-            newPassword: this.newPassword
-          };
+            newPassword: this.newPassword,
+            email: this.email
+          }).toString();
           const res = await updatePassword(data);
           if (res.code === 200) {
             uni.showToast({
@@ -7497,7 +8883,7 @@ This will fail in production.`);
           content: "确定要注销账号吗？此操作不可逆！",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/setting.vue:136", "用户点击确定，执行账号注销操作");
+              formatAppLog("log", "at pages/mine/setting.vue:135", "用户点击确定，执行账号注销操作");
               uni.showToast({
                 title: "账号注销成功",
                 icon: "success"
@@ -7506,7 +8892,7 @@ This will fail in production.`);
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/setting.vue:146", "用户点击取消");
+              formatAppLog("log", "at pages/mine/setting.vue:145", "用户点击取消");
             }
           }
         });
@@ -7623,7 +9009,7 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesMineSetting = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-0bb48146"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/setting.vue"]]);
+  const PagesMineSetting = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-0bb48146"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/setting.vue"]]);
   const _sfc_main$3 = {
     data() {
       return {
@@ -7644,9 +9030,32 @@ This will fail in production.`);
       };
     },
     async onLoad() {
-      const res = await getMyCollectList();
-      formatAppLog("log", "at pages/mine/favourite.vue:38", res);
-      formatAppLog("log", "at pages/mine/favourite.vue:39", 11111111111111111e8);
+      const userIdStore = useUserIdStore();
+      const userId = userIdStore.getUserId();
+      formatAppLog("log", "at pages/mine/favourite.vue:45", userId);
+      const res = await getMyCollectList(userId);
+      uni.showLoading({
+        title: "加载中...",
+        mask: true
+      });
+      try {
+        if (res.code === 200 && res.rows && res.rows.length > 0) {
+          this.articles = res.rows.map((item) => ({
+            id: item.id,
+            title: item.title,
+            summary: removeHtmlTags(item.content, 100),
+            publishTime: item.publishTime || "2024-10-01"
+          }));
+          formatAppLog("log", "at pages/mine/favourite.vue:63", this.articles);
+        }
+      } catch (error) {
+        uni.showToast({
+          title: error.msg || "获取收藏列表失败",
+          icon: "none"
+        });
+      } finally {
+        uni.hideLoading();
+      }
     },
     methods: {
       goToArticleDetail(articleId) {
@@ -7659,7 +9068,10 @@ This will fail in production.`);
   function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
       vue.createCommentVNode(" 文章列表 "),
-      vue.createElementVNode("view", { class: "article-list" }, [
+      $data.articles.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+        key: 0,
+        class: "article-list"
+      }, [
         (vue.openBlock(true), vue.createElementBlock(
           vue.Fragment,
           null,
@@ -7695,27 +9107,19 @@ This will fail in production.`);
           128
           /* KEYED_FRAGMENT */
         ))
-      ])
+      ])) : (vue.openBlock(), vue.createElementBlock("view", {
+        key: 1,
+        class: "article-list"
+      }, [
+        vue.createElementVNode("view", { class: "no-posts" }, "暂无收藏...")
+      ]))
     ]);
   }
-  const PagesMineFavourite = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-8e4ff433"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/favourite.vue"]]);
+  const PagesMineFavourite = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-8e4ff433"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/favourite.vue"]]);
   const _sfc_main$2 = {
     data() {
       return {
-        articles: [
-          {
-            id: 1,
-            title: "第一篇文章标题",
-            summary: "这是第一篇文章的简要内容。",
-            publishTime: "2024-10-01"
-          },
-          {
-            id: 2,
-            title: "第二篇文章标题",
-            summary: "这是第二篇文章的简要内容。",
-            publishTime: "2024-10-02"
-          }
-        ],
+        articles: [],
         showMenu: [false, false],
         deleteArticleId: null,
         deleteArticleIndex: null
@@ -7724,7 +9128,50 @@ This will fail in production.`);
     created() {
       this.initMenuState();
     },
+    async onLoad() {
+      const userIdStore = useUserIdStore();
+      const userId = userIdStore.getUserId();
+      formatAppLog("log", "at pages/mine/community.vue:48", userId);
+      uni.showLoading({
+        title: "加载中...",
+        mask: true
+      });
+      try {
+        const res = await getMyArticleList(userId);
+        formatAppLog("log", "at pages/mine/community.vue:58", res);
+        if (res.code === 200) {
+          this.articles = res.rows.map((item) => ({
+            id: item.id,
+            title: item.title,
+            summary: removeHtmlTags(item.content, 100),
+            publishTime: item.createTime || "2024-10-01",
+            likes: item.likes || 0,
+            comments: item.comments || 0,
+            collects: item.collects || 0,
+            postId: item.postId
+          }));
+          this.initMenuState();
+        }
+      } catch (error) {
+        formatAppLog("error", "at pages/mine/community.vue:74", "获取文章列表失败:", error);
+        uni.showToast({
+          title: error.msg || "获取文章列表失败",
+          icon: "none"
+        });
+      } finally {
+        uni.hideLoading();
+      }
+    },
     methods: {
+      /**
+       * 处理容器点击事件，关闭所有菜单
+       * 当点击页面空白区域时，关闭所有打开的菜单
+       */
+      onContainerClick() {
+        if (this.showMenu.some((state) => state === true)) {
+          this.closeAllMenus();
+        }
+      },
       /**
        * 初始化菜单状态数组
        * 根据文章数量创建对应长度的数组，初始值都为false
@@ -7773,7 +9220,15 @@ This will fail in production.`);
         this.deleteArticleId = articleId;
         this.deleteArticleIndex = index;
         this.closeAllMenus();
-        this.$refs.deletePopup.open();
+        uni.showModal({
+          title: "删除文章",
+          content: "确定要删除这篇文章吗？",
+          success: (res) => {
+            if (res.confirm) {
+              this.confirmDelete();
+            }
+          }
+        });
       },
       /**
        * 确认删除文章
@@ -7781,9 +9236,17 @@ This will fail in production.`);
        */
       async confirmDelete() {
         try {
-          const res = await deleteArticle(this.deleteArticleId);
+          uni.showLoading({
+            title: "删除中...",
+            mask: true
+          });
+          const article = this.articles.find((article2) => article2.id === this.deleteArticleId);
+          if (!article) {
+            throw new Error("未找到要删除的文章");
+          }
+          const res = await deleteArticle(article.postId);
           if (res.code === 200) {
-            this.articles = this.articles.filter((article) => article.id !== this.deleteArticleId);
+            this.articles = this.articles.filter((article2) => article2.id !== this.deleteArticleId);
             uni.showToast({
               title: "删除成功",
               icon: "success"
@@ -7795,11 +9258,13 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/mine/community.vue:138", "删除失败:", error);
+          formatAppLog("error", "at pages/mine/community.vue:194", "删除失败:", error);
           uni.showToast({
             title: error.msg || "删除失败",
             icon: "none"
           });
+        } finally {
+          uni.hideLoading();
         }
       },
       /**
@@ -7816,7 +9281,7 @@ This will fail in production.`);
        */
       editArticle(articleId) {
         uni.navigateTo({
-          url: `/pages/community/editArticle?id=${articleId}`
+          url: `/pages/community/articleUpdata?id=${articleId}`
         });
         this.closeAllMenus();
       },
@@ -7832,9 +9297,10 @@ This will fail in production.`);
     }
   };
   function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
-    const _component_uni_popup_dialog = vue.resolveComponent("uni-popup-dialog");
-    const _component_uni_popup = vue.resolveComponent("uni-popup");
-    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
+    return vue.openBlock(), vue.createElementBlock("view", {
+      class: "container",
+      onClick: _cache[0] || (_cache[0] = vue.withModifiers((...args) => $options.onContainerClick && $options.onContainerClick(...args), ["stop"]))
+    }, [
       vue.createElementVNode("view", { class: "article-list" }, [
         $data.articles.length > 0 ? (vue.openBlock(true), vue.createElementBlock(
           vue.Fragment,
@@ -7843,7 +9309,7 @@ This will fail in production.`);
             return vue.openBlock(), vue.createElementBlock("view", {
               class: "article-item",
               key: article.id,
-              onClick: ($event) => $options.goToArticleDetail(article.id)
+              onClick: vue.withModifiers(($event) => $options.goToArticleDetail(article.postId), ["stop"])
             }, [
               vue.createElementVNode(
                 "view",
@@ -7882,7 +9348,7 @@ This will fail in production.`);
                 }, "删除", 8, ["onClick"]),
                 vue.createElementVNode("view", {
                   class: "menu-item",
-                  onClick: vue.withModifiers(($event) => $options.editArticle(article.id), ["stop"])
+                  onClick: vue.withModifiers(($event) => $options.editArticle(article.postId), ["stop"])
                 }, "编辑", 8, ["onClick"])
               ])) : vue.createCommentVNode("v-if", true)
             ], 8, ["onClick"]);
@@ -7893,34 +9359,10 @@ This will fail in production.`);
           key: 1,
           class: "no-posts"
         }, "暂无社区动态..."))
-      ]),
-      vue.createCommentVNode(" 删除确认弹窗 "),
-      vue.createVNode(
-        _component_uni_popup,
-        {
-          ref: "deletePopup",
-          type: "dialog"
-        },
-        {
-          default: vue.withCtx(() => [
-            vue.createVNode(_component_uni_popup_dialog, {
-              mode: "base",
-              title: "删除文章",
-              content: "确定要删除这篇文章吗？",
-              "before-close": true,
-              onConfirm: $options.confirmDelete,
-              onClose: $options.cancelDelete
-            }, null, 8, ["onConfirm", "onClose"])
-          ]),
-          _: 1
-          /* STABLE */
-        },
-        512
-        /* NEED_PATCH */
-      )
+      ])
     ]);
   }
-  const PagesMineCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__scopeId", "data-v-d05b716c"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/community.vue"]]);
+  const PagesMineCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__scopeId", "data-v-d05b716c"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/community.vue"]]);
   const _sfc_main$1 = {
     data() {
       return {
@@ -8247,7 +9689,7 @@ This will fail in production.`);
       ])
     ]);
   }
-  const PagesMineAvatar = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render], ["__scopeId", "data-v-6f5de06a"], ["__file", "C:/Users/HP/Desktop/farmland/农田害虫/pages/mine/avatar.vue"]]);
+  const PagesMineAvatar = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render], ["__scopeId", "data-v-6f5de06a"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/avatar.vue"]]);
   __definePage("pages/login/index", PagesLoginIndex);
   __definePage("pages/login/login", PagesLoginLogin);
   __definePage("pages/login/regist", PagesLoginRegist);
@@ -8270,6 +9712,7 @@ This will fail in production.`);
   __definePage("pages/community/community", PagesCommunityCommunity);
   __definePage("pages/community/articleDetail", PagesCommunityArticleDetail);
   __definePage("pages/community/articlePublish", PagesCommunityArticlePublish);
+  __definePage("pages/community/articleUpdata", PagesCommunityArticleUpdata);
   __definePage("pages/mine/mine", PagesMineMine);
   __definePage("pages/mine/person", PagesMinePerson);
   __definePage("pages/mine/setting", PagesMineSetting);
@@ -8287,7 +9730,7 @@ This will fail in production.`);
       formatAppLog("log", "at App.vue:10", "App Hide");
     }
   };
-  const App = /* @__PURE__ */ _export_sfc(_sfc_main, [["__file", "C:/Users/HP/Desktop/farmland/农田害虫/App.vue"]]);
+  const App = /* @__PURE__ */ _export_sfc(_sfc_main, [["__file", "G:/桌面/farmland/农田害虫/App.vue"]]);
   function createApp() {
     const app = vue.createVueApp(App);
     const pinia = createPinia();

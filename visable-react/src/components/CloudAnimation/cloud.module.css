@@ -4,30 +4,25 @@
   left: 0;
   width: 100%;
   height: 40%;
-  z-index: 999999;
+  z-index: 999999 !important;
 }
-
 .cloudPage img {
   position: absolute;
   top: 0;
   transition: transform 0.5s ease;
 }
-
 .cloudPage .imgRotate {
   transform: rotateY(180deg);
 }
-
 .cloudPage .left,
 .cloudPage .right {
   width: 100%;
   height: 120%;
   animation: floating 8s ease-in-out infinite;
 }
-
 .cloudPage li {
   list-style: none;
 }
-
 .cloudPage .left {
   position: absolute;
   left: 0;
@@ -35,39 +30,33 @@
   width: 50%;
   height: 100%;
 }
-
 .cloudPage .left li {
   animation: drift 12s linear infinite;
   opacity: 0.9;
   filter: drop-shadow(10px 5px 3px rgba(0, 0, 0, 0.1));
 }
-
 .cloudPage .left li:nth-child(n) {
   width: 180px;
   animation: drift 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   animation-delay: calc(var(--i) * -1.5s);
 }
-
 .cloudPage .left li:nth-child(2) {
   position: absolute;
   left: -150px;
   top: 30;
   z-index: 999;
 }
-
 .cloudPage .left li:nth-child(3) {
   position: absolute;
   left: -20px;
   top: 120px;
   z-index: 999;
 }
-
 .cloudPage .left li:nth-child(4) {
   position: absolute;
   left: -200px;
   top: 0px;
 }
-
 .cloudPage .right {
   position: absolute;
   right: 0;
@@ -75,39 +64,33 @@
   width: 50%;
   height: 100%;
 }
-
 .cloudPage .right li:nth-child(1) {
   position: absolute;
   left: 0;
   top: 20px;
   transform: translateX(200px);
 }
-
 .cloudPage .right li:nth-child(2) {
   position: absolute;
   left: 150px;
   top: 30px;
   z-index: 999;
 }
-
 .cloudPage .right li:nth-child(3) {
   position: absolute;
   left: 0px;
   top: 60px;
   z-index: 999;
 }
-
 .cloudPage .right li:nth-child(3) li:nth-child(4) img {
   position: absolute;
 }
-
 .left li,
 .right li {
   position: relative;
   transition: all 0.8s ease-out;
   will-change: transform, opacity;
 }
-
 .no {
   display: none;
 }

@@ -5,9 +5,11 @@ import { useNavigate, useLocation } from 'react-router-dom';
 const NavIndex = () => {
     const navigate = useNavigate();
     const location = useLocation();
+
     const getActiveClass = (path) => {
         return location.pathname === path ? styles.active : '';
     };
+
     const navigateTo = (path) => {
         navigate(path);
     };

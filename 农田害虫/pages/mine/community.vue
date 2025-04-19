@@ -1,9 +1,9 @@
 <template>
-  <view class="container">
+  <view class="container" @tap.stop="onContainerClick">
     <view class="article-list">
       <template v-if="articles.length > 0">
         <view class="article-item" v-for="(article, index) in articles" :key="article.id"
-          @tap="goToArticleDetail(article.id)">
+          @tap.stop="goToArticleDetail(article.postId)">
           <view class="article-title">{{ article.title }}</view>
           <view class="article-summary">{{ article.summary }}</view>
           <view class="article-time">{{ article.publishTime }}</view>
@@ -12,7 +12,7 @@
           </view>
           <view v-if="showMenu[index]" class="action-menu">
             <view class="menu-item" @tap.stop="showDeleteConfirm(article.id, index)">删除</view>
-            <view class="menu-item" @tap.stop="editArticle(article.id)">编辑</view>
+            <view class="menu-item" @tap.stop="editArticle(article.postId)">编辑</view>
           </view>
         </view>
       </template>
@@ -20,13 +20,6 @@
         <view class="no-posts">暂无社区动态...</view>
       </template>
     </view>
-
-    <!-- 删除确认弹窗 -->
-    <uni-popup ref="deletePopup" type="dialog">
-      <uni-popup-dialog mode="base" title="删除文章" content="确定要删除这篇文章吗？" :before-close="true" @confirm="confirmDelete"
-        @close="cancelDelete">
-      </uni-popup-dialog>
-    </uni-popup>
   </view>
 </template>
 
@@ -34,8 +27,10 @@
 import { deleteArticle } from '@/api/community.js';
 import { useUserIdStore } from '@/stores/userId';
 import { getMyArticleList } from '@/api/mine.js';
+import { removeHtmlTags } from '@/utils/removeHtml';
 
 export default {
+
   data() {
     return {
       articles: [],
@@ -65,16 +60,16 @@ export default {
         this.articles = res.rows.map(item => ({
           id: item.id,
           title: item.title,
-          summary: item.content,
+          summary: removeHtmlTags(item.content, 100),
           publishTime: item.createTime || "2024-10-01",
           likes: item.likes || 0,
           comments: item.comments || 0,
           collects: item.collects || 0,
-          postId: String(item.postId),
+          postId: item.postId,
         }));
+        // 初始化菜单状态
+        this.initMenuState();
       }
-      console.log(1111111111111111111111111111111111)
-      console.log(this.articles);
     } catch (error) {
       console.error('获取文章列表失败:', error);
       uni.showToast({
@@ -87,6 +82,16 @@ export default {
     }
   },
   methods: {
+    /**
+     * 处理容器点击事件，关闭所有菜单
+     * 当点击页面空白区域时，关闭所有打开的菜单
+     */
+    onContainerClick() {
+      if (this.showMenu.some(state => state === true)) {
+        this.closeAllMenus();
+      }
+    },
+
     /**
      * 初始化菜单状态数组
      * 根据文章数量创建对应长度的数组，初始值都为false
@@ -140,7 +145,16 @@ export default {
       this.deleteArticleId = articleId;
       this.deleteArticleIndex = index;
       this.closeAllMenus();
-      this.$refs.deletePopup.open();
+      // 使用uni-app的API显示确认弹窗
+      uni.showModal({
+        title: '删除文章',
+        content: '确定要删除这篇文章吗？',
+        success: (res) => {
+          if (res.confirm) {
+            this.confirmDelete();
+          }
+        }
+      });
     },
 
     /**
@@ -149,9 +163,23 @@ export default {
      */
     async confirmDelete() {
       try {
-        const res = await deleteArticle(this.deleteArticleId);
+        uni.showLoading({
+          title: '删除中...',
+          mask: true
+        });
+
+        // 获取要删除的文章对象
+        const article = this.articles.find(article => article.id === this.deleteArticleId);
+        if (!article) {
+          throw new Error('未找到要删除的文章');
+        }
+
+        // 使用postId进行删除
+        const res = await deleteArticle(article.postId);
         if (res.code === 200) {
+          // 从列表中移除已删除的文章
           this.articles = this.articles.filter(article => article.id !== this.deleteArticleId);
+
           uni.showToast({
             title: '删除成功',
             icon: 'success'
@@ -168,6 +196,8 @@ export default {
           title: error.msg || '删除失败',
           icon: 'none'
         });
+      } finally {
+        uni.hideLoading();
       }
     },
 
@@ -186,7 +216,7 @@ export default {
      */
     editArticle(articleId) {
       uni.navigateTo({
-        url: `/pages/community/editArticle?id=${articleId}`
+        url: `/pages/community/articleUpdata?id=${articleId}`
       });
       this.closeAllMenus();
     },
@@ -245,7 +275,7 @@ export default {
         height: 40px;
         position: absolute;
         right: 0;
-        bottom: 26rpx;
+        top: 0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -260,7 +290,7 @@ export default {
 
       .action-menu {
         position: absolute;
-        bottom: 80rpx;
+        top: 40px;
         right: 10px;
         background-color: #fff;
         border: 1px solid #eee;

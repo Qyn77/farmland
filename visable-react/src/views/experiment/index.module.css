@@ -41,7 +41,8 @@
 
 /* 导航栏 */
 .nav {
-  height: 72px;
+  visibility: hidden;
+  height: 80px;
   width: 100%;
   background-color: rgba(252, 248, 240, 0.8);
   border-bottom: 1px solid #d3b17d;

@@ -47,10 +47,12 @@
 }
 .container[data-v-a6ef5318] {
   box-sizing: border-box;
+  height: calc(100vh - 50px);
+  /* 减去导航栏高度 */
 }
 .container .article-list[data-v-a6ef5318] {
   padding: 15px;
-  height: calc(100vh - 100px);
+  min-height: 100%;
   overflow-y: auto;
 }
 .container .article-list .article-item[data-v-a6ef5318] {
@@ -88,6 +90,18 @@
 .container .article-list .article-item .article-time .iconfont[data-v-a6ef5318] {
   font-size: 12px;
   margin-left: 2px;
+}
+.container .article-list .empty-state[data-v-a6ef5318] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 0;
+  color: #999;
+}
+.container .article-list .empty-state .empty-text[data-v-a6ef5318] {
+  font-size: 16px;
+  margin-top: 10px;
 }
 .container .publish-button[data-v-a6ef5318] {
   position: fixed;

@@ -1,16 +1,18 @@
 .navigation-bar {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 5%;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  background: transparent;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-  z-index: 9999;
+  width: 100% !important;
+  height: 80px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 1rem 5% !important;
+  background: rgba(245, 247, 250, 0.2) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1) !important;
+  z-index: 99 !important;
 }
 .navigation-bar .logo span {
   font-size: 1.8rem;

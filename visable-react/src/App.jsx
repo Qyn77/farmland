@@ -8,6 +8,8 @@ import Experiment from './views/experiment/index.jsx';
 import Effect from './views/effect/index.jsx';
 import Welcome from './components/welcome';
 import AiIndex from './components/ai/aiIndex';
+import Music from '@/components/music/index.jsx';
+import NavIndex from './components/nav/navIndex';
 import { useTransition, animated } from '@react-spring/web';
 
 
@@ -84,9 +86,22 @@ const AnimatedRoutes = () => {
 function App() {
   return (
     <Router>
-      <AnimatedRoutes />
-      <AiIndex />
+      <AppContent />
     </Router>
   );
 }
+
+function AppContent() {
+  const location = useLocation();
+
+  return (
+    <>
+      {location.pathname !== '/' && <NavIndex />}
+      <AnimatedRoutes />
+      {location.pathname !== '/' && <AiIndex />}
+      {location.pathname !== '/' && <Music />}
+    </>
+  );
+}
+
 export default App

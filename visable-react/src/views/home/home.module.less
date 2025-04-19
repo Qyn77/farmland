@@ -49,9 +49,10 @@ body {
 // 轮播图，确保没有上方空白
 .swiperIndex {
   width: 100%;
-  height: 95vh; // 根据实际需求调整高度
+  height: 720px; // 根据实际需求调整高度
   margin: 0 !important;
   padding: 0 !important;
+  margin-top: 80px !important; // 添加顶部边距，为导航栏留出空间
 
   .swiperContainer {
     width: 100%;
@@ -88,9 +89,9 @@ body {
       // 左边文字
       .leftText {
         position: absolute;
-        top: 30%;
+        top: 26%;
         transform: translateY(-50%);
-        left: 5%;
+        left: 8%;
         width: 35%;
         z-index: 2;
         height: 320px;
@@ -132,8 +133,8 @@ body {
       // 小图片轮播
       .smallImg {
         position: absolute;
-        top: 30%;
-        left: 50%;
+        top: 25%;
+        left: 60%;
         transform: translateY(-50%);
         z-index: 2;
         width: 999%;
@@ -993,14 +994,6 @@ body {
   background-image: url('https://images.unsplash.com/photo-1604328698692-f76ea9498e76?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');
 }
 
-// 导航区域
-.nav {
-  margin: 0 !important;
-  padding: 0 !important;
-  background-color: #f4ece0;
-  width: 100%;
-  z-index: 100;
-}
 
 // 确保所有section之间没有间隙
 .classicBooksSection,

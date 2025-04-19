@@ -101,6 +101,11 @@ const Time = () => {
 
   // 生命周期
   useEffect(() => {
+    // 立即激活第一张图片
+    setActiveIndex(0);
+    setActiveImage(timelineItems[0].imgSrc);
+
+    // 初始化时间线
     initTimeline();
     itemRefs.current = itemRefs.current.slice(0, timelineItems.length);
 
@@ -109,7 +114,20 @@ const Time = () => {
     window.addEventListener('keydown', handleKeyDown);
 
     // 初始加载时执行一次滚动处理以设置正确的激活卡片
-    setTimeout(handleScroll, 300);
+    // 延迟执行确保DOM已完全渲染
+    const timer = setTimeout(() => {
+      // 如果页面不在顶部，滚动到顶部
+      if (window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      // 再次确保第一个卡片被激活
+      setActiveIndex(0);
+      setActiveImage(timelineItems[0].imgSrc);
+
+      // 执行滚动处理
+      handleScroll();
+    }, 300);
 
     return () => {
       window.removeEventListener('scroll', handleScroll, { capture: true });
@@ -117,6 +135,7 @@ const Time = () => {
       if (scrollTimeout.current) {
         clearTimeout(scrollTimeout.current);
       }
+      clearTimeout(timer);
     };
   }, []);
 
@@ -143,11 +162,6 @@ const Time = () => {
     // 如果是手动触发的滚动，不进行卡片检测
     if (isManualScroll) return;
 
-    // 当滚动到顶部或接近顶部时，聚焦第一个卡片
-    if (scrollY < 150) {
-      updateActiveItem(0);
-    }
-
     // 找到视窗中最靠近中心的卡片
     let minDistance = Infinity;
     let newActiveIndex = activeIndex;
@@ -168,8 +182,8 @@ const Time = () => {
       // 计算距离
       const distance = Math.abs(elementMiddle - viewportMiddle);
 
-      // 如果这个元素离视窗中心更近
-      if (distance < minDistance) {
+      // 如果这个元素离视窗中心更近 (特殊处理西汉和三国卡片，给它们一些优势)
+      if (distance < minDistance - (i === 2 ? 20 : 0) - (i === 4 ? 25 : 0)) {
         minDistance = distance;
         newActiveIndex = i;
       }
@@ -195,9 +209,15 @@ const Time = () => {
     scrollToItem(index);
 
     // 设置超时，在滚动结束后恢复自动检测
+    const delay = (index === 2 || index === 4) ? 1200 : 1000; // 西汉和三国卡片需要更长的延迟
     scrollTimeout.current = setTimeout(() => {
       setIsManualScroll(false);
-    }, 1000); // 1秒后恢复
+
+      // 对于特殊卡片，确保它在滚动结束后被聚焦
+      if (index === 2 || index === 4) {
+        updateActiveItem(index);
+      }
+    }, delay);
   };
 
   // 滚动到指定卡片
@@ -209,12 +229,28 @@ const Time = () => {
     if (itemRef) {
       // 获取元素位置
       const rect = itemRef.getBoundingClientRect();
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
 
       // 计算目标滚动位置（使元素中心点对齐到视窗中心点）
-      const elementMiddle = rect.top + rect.height / 2;
-      const viewportMiddle = window.innerHeight / 2;
-      const targetScrollPosition = scrollTop + elementMiddle - viewportMiddle;
+      let targetScrollPosition;
+
+      // 特殊处理西汉和三国卡片的位置
+      if (index === 2) {
+        // 将西汉卡片对齐到视窗上方1/3处
+        const viewportThird = window.innerHeight / 3;
+        targetScrollPosition = scrollTop + rect.top - viewportThird;
+      } else if (index === 4) {
+        // 将三国卡片对齐到视窗上方1/4处
+        const viewportQuarter = window.innerHeight / 4;
+        targetScrollPosition = scrollTop + rect.top - viewportQuarter;
+      } else {
+        const elementMiddle = rect.top + rect.height / 2;
+        const viewportMiddle = window.innerHeight / 2;
+        targetScrollPosition = scrollTop + elementMiddle - viewportMiddle;
+      }
+
+      // 确保滚动位置合理，不要超出页面范围
+      targetScrollPosition = Math.max(0, targetScrollPosition);
 
       // 平滑滚动
       window.scrollTo({
@@ -242,6 +278,12 @@ const Time = () => {
   // 返回顶部
   const scrollToTop = () => {
     setIsManualScroll(true);
+
+    // 立即设置第一个卡片为激活状态
+    setActiveIndex(0);
+    setActiveImage(timelineItems[0].imgSrc);
+
+    // 平滑滚动到顶部
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (scrollTimeout.current) {
@@ -250,7 +292,6 @@ const Time = () => {
 
     scrollTimeout.current = setTimeout(() => {
       setIsManualScroll(false);
-      updateActiveItem(0);
     }, 1000);
   };
 
@@ -275,9 +316,6 @@ const Time = () => {
             animationTo={{ opacity: 1, transform: 'translate3d(0,0,0)' }}
             easing="easeOutCubic"
           />
-        </div>
-        <div className={styles.nav}>
-          <NavIndex />
         </div>
         <div className={styles['timeline']}>
           {timelineItems.map((item, index) => (

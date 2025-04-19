@@ -118,6 +118,10 @@ export default {
 			latitude: 0,
 			longitude: 0,
 
+			// 常用城市列表
+			commonCities: ['北京市', '上海市', '广州市', '深圳市', '成都市', '杭州市', '南京市', '武汉市', '西安市', '重庆市'],
+			showCityPicker: false,
+
 			// 天气数据
 			weather: {
 				temperature: 25,
@@ -125,7 +129,7 @@ export default {
 				weatherDesc: '晴',
 				precipitation: 0
 			},
-			weatherIconUrl: '/static/images/weather/sunny.png',
+			weatherIconUrl: '/static/1.png',
 
 			// 害虫预警列表
 			pestWarningList: [],
@@ -138,7 +142,7 @@ export default {
 				{
 					id: 1,
 					name: '蚜虫',
-					iconUrl: '/static/images/pests/aphid.png',
+					iconUrl: '/static/1.png',
 					conditions: {
 						seasons: ['春季', '夏季'],
 						minTemp: 15,
@@ -255,130 +259,192 @@ export default {
 				title: '获取位置中...'
 			});
 
-			uni.getLocation({
-				type: 'gcj02',
+			// 直接使用IP定位，不使用设备GPS，避免坐标系转换失败的问题
+			this.getLocationByIP();
+		},
+
+		// 通过IP获取位置信息
+		getLocationByIP() {
+			// 使用多个API源以提高准确性
+			this.tryMultipleLocationAPIs();
+		},
+
+		// 尝试多个位置API
+		tryMultipleLocationAPIs() {
+			uni.showLoading({
+				title: '获取位置中...'
+			});
+
+			// 首先尝试使用高德地图API获取位置（更适合中国用户）
+			uni.request({
+				url: 'https://restapi.amap.com/v3/ip?key=e0aa38c6029bd7407d8cc45f3849f0af',
+				method: 'GET',
 				success: (res) => {
-					this.latitude = res.latitude;
-					this.longitude = res.longitude;
-
-					// 根据经纬度获取位置名称
-					this.getLocationName(res.latitude, res.longitude);
+					if (res.data && res.data.status === '1' && res.data.city) {
+						// 高德地图API成功
+						this.location = res.data.city;
+						console.log('高德地图获取位置成功:', this.location);
+						this.getWeatherData();
+						uni.hideLoading();
+					} else {
+						// 高德API失败，尝试ipapi.co
+						this.fallbackToIpApi();
+					}
 				},
-				fail: (err) => {
-					console.error('获取位置失败', err);
-					uni.hideLoading();
-					uni.showToast({
-						title: '获取位置失败，使用默认数据',
-						icon: 'none'
-					});
-
-					// 使用默认位置
-					this.location = '北京市';
-					this.getWeatherData();
+				fail: () => {
+					// 高德API请求失败，尝试ipapi.co
+					this.fallbackToIpApi();
 				}
 			});
 		},
 
-		// 根据经纬度获取位置名称
-		getLocationName(latitude, longitude) {
-			// 使用逆地理编码API获取位置名称
-			// 这里模拟一个中国的城市列表随机选择
-			const cities = ['北京市', '上海市', '广州市', '深圳市', '成都市', '杭州市', '南京市', '武汉市', '西安市', '重庆市'];
-			this.location = cities[Math.floor(Math.random() * cities.length)];
-
-			uni.hideLoading();
-
-			// 实际项目中应该使用类似代码：
-			/*
+		// 备用位置API
+		fallbackToIpApi() {
 			uni.request({
-				url: 'https://apis.map.qq.com/ws/geocoder/v1/',
-				data: {
-					location: latitude + ',' + longitude,
-					key: 'YOUR_KEY',
-					get_poi: 0
-				},
+				url: 'https://ipapi.co/json/',
+				method: 'GET',
 				success: (res) => {
-					if (res.data.status === 0) {
-						// 获取城市名称
-						this.location = res.data.result.address_component.city;
-						// 获取天气
-						this.getWeatherData();
+					if (res.data && res.data.city) {
+						this.location = res.data.city;
+						console.log('ipapi.co获取位置成功:', this.location);
+					} else {
+						// 使用默认位置
+						this.location = '北京市';
 					}
+					this.getWeatherData();
+				},
+				fail: () => {
+					// 所有API都失败，使用默认位置
+					this.location = '北京市';
+					this.getWeatherData();
 				},
 				complete: () => {
 					uni.hideLoading();
 				}
 			});
-			*/
-
-			// 获取位置后获取天气
-			this.getWeatherData();
 		},
 
 		// 刷新位置
 		refreshLocation() {
-			this.getLocation();
+			this.tryMultipleLocationAPIs();
+		},
+
+		// 打开城市选择器
+		openCityPicker() {
+			this.showCityPicker = true;
+		},
+
+		// 选择城市
+		selectCity(city) {
+			this.location = city;
+			this.showCityPicker = false;
+			this.getWeatherData();
 		},
 
 		// 获取天气数据
 		getWeatherData() {
-			// 实际项目中这里应当调用天气API，并传入location参数
-			// 模拟天气数据
-			const weatherTypes = [
-				{ desc: '晴', icon: '/static/images/weather/sunny.png', temp: [20, 30], humidity: [40, 60] },
-				{ desc: '多云', icon: '/static/images/weather/cloudy.png', temp: [18, 28], humidity: [50, 70] },
-				{ desc: '阴', icon: '/static/images/weather/overcast.png', temp: [15, 25], humidity: [60, 80] },
-				{ desc: '小雨', icon: '/static/images/weather/light_rain.png', temp: [13, 22], humidity: [70, 90] }
-			];
-
-			// 随机选择一种天气或者根据实际情况设置
-			const randomWeather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
-
-			this.weather = {
-				temperature: this.getRandomNumber(randomWeather.temp[0], randomWeather.temp[1]),
-				humidity: this.getRandomNumber(randomWeather.humidity[0], randomWeather.humidity[1]),
-				weatherDesc: randomWeather.desc,
-				precipitation: randomWeather.desc.includes('雨') ? this.getRandomNumber(1, 30) : 0
-			};
-
-			this.weatherIconUrl = randomWeather.icon;
-
-			// 生成害虫预警数据
-			this.generatePestWarning();
-
-			// 实际项目中应使用uni.request调用天气API，传入location参数
-			/* 
+			// 尝试使用和风天气API（对中国城市支持更好）
 			uni.request({
-				url: 'https://api.weatherapi.com/v1/current.json',
-				data: {
-					key: 'YOUR_API_KEY',
-					q: this.location,
-					aqi: 'no'
+				url: `https://devapi.qweather.com/v7/weather/now?key=8c12e2f377494829bbc9c835b667d34d&location=${encodeURIComponent(this.location)}`,
+				method: 'GET',
+				success: (res) => {
+					console.log('和风天气API返回:', res.data);
+					if (res.data && res.data.code === '200' && res.data.now) {
+						const now = res.data.now;
+						this.weather = {
+							temperature: parseInt(now.temp),
+							humidity: parseInt(now.humidity),
+							weatherDesc: now.text,
+							precipitation: parseFloat(now.precip) || 0
+						};
+
+						// 匹配天气图标
+						this.weatherIconUrl = this.getWeatherIconFromCode(now.icon);
+
+						// 生成害虫预警
+						this.generatePestWarning();
+					} else {
+						// 如果和风天气API失败，尝试wttr.in
+						this.tryWttrWeatherAPI();
+					}
+				},
+				fail: () => {
+					// 如果和风天气API请求失败，尝试wttr.in
+					this.tryWttrWeatherAPI();
+				}
+			});
+		},
+
+		// 尝试wttr.in天气API
+		tryWttrWeatherAPI() {
+			uni.request({
+				url: `https://wttr.in/${encodeURIComponent(this.location)}?format=j1`,
+				method: 'GET',
+				header: {
+					'User-Agent': 'Mozilla/5.0'
 				},
 				success: (res) => {
-					// 处理返回的天气数据
-					this.weather = {
-						temperature: res.data.current.temp_c,
-						humidity: res.data.current.humidity,
-						weatherDesc: res.data.current.condition.text,
-						precipitation: res.data.current.precip_mm
-					};
-					
-					// 设置天气图标
-					this.weatherIconUrl = this.getWeatherIcon(res.data.current.condition.code);
-					
-					// 生成害虫预警
-					this.generatePestWarning();
+					if (res.data && res.data.current_condition) {
+						const weatherData = res.data.current_condition[0];
+						this.weather = {
+							temperature: parseInt(weatherData.temp_C),
+							humidity: parseInt(weatherData.humidity),
+							weatherDesc: weatherData.weatherDesc[0].value,
+							precipitation: parseFloat(weatherData.precipMM) || 0
+						};
+
+						this.weatherIconUrl = this.getWeatherIcon(this.weather.weatherDesc);
+						this.generatePestWarning();
+					} else {
+						// 如果wttr.in也失败，使用默认天气数据
+						this.setDefaultWeather();
+						this.generatePestWarning();
+					}
 				},
-				fail: (err) => {
-					console.error('获取天气数据失败', err);
+				fail: () => {
+					// 所有API都失败，使用默认天气数据
+					this.setDefaultWeather();
+					this.generatePestWarning();
+
 					uni.showToast({
 						title: '获取天气数据失败',
 						icon: 'none'
 					});
 				}
 			});
-			*/
+		},
+
+		// 从和风天气图标代码获取图标
+		getWeatherIconFromCode(iconCode) {
+			// 匹配和风天气图标代码
+			const iconMap = {
+				'100': '/static/images/weather/sunny.png', // 晴
+				'101': '/static/images/weather/cloudy.png', // 多云
+				'102': '/static/images/weather/cloudy.png', // 少云
+				'103': '/static/images/weather/cloudy.png', // 晴间多云
+				'104': '/static/images/weather/overcast.png', // 阴
+				'300': '/static/images/weather/light_rain.png', // 阵雨
+				'301': '/static/images/weather/light_rain.png', // 强阵雨
+				'302': '/static/images/weather/light_rain.png', // 雷阵雨
+				'303': '/static/images/weather/light_rain.png', // 强雷阵雨
+				'304': '/static/images/weather/light_rain.png', // 雷阵雨伴有冰雹
+				'305': '/static/images/weather/light_rain.png', // 小雨
+				'306': '/static/images/weather/light_rain.png', // 中雨
+				'307': '/static/images/weather/light_rain.png', // 大雨
+				'308': '/static/images/weather/light_rain.png', // 极端降雨
+				'309': '/static/images/weather/light_rain.png', // 毛毛雨/细雨
+				'310': '/static/images/weather/light_rain.png', // 暴雨
+				'311': '/static/images/weather/light_rain.png', // 大暴雨
+				'312': '/static/images/weather/light_rain.png', // 特大暴雨
+				'313': '/static/images/weather/light_rain.png', // 冻雨
+				'314': '/static/images/weather/light_rain.png', // 小到中雨
+				'315': '/static/images/weather/light_rain.png', // 中到大雨
+				'316': '/static/images/weather/light_rain.png', // 大到暴雨
+				'317': '/static/images/weather/light_rain.png', // 暴雨到大暴雨
+				'318': '/static/images/weather/light_rain.png', // 大暴雨到特大暴雨
+			};
+
+			return iconMap[iconCode] || '/static/images/weather/sunny.png';
 		},
 
 		// 季节选择改变
@@ -523,6 +589,41 @@ export default {
 		// 获取随机数 (min, max)
 		getRandomNumber(min, max) {
 			return Math.floor(Math.random() * (max - min + 1)) + min;
+		},
+
+		// 设置默认天气数据
+		setDefaultWeather() {
+			const weatherTypes = [
+				{ desc: '晴', icon: '/static/images/weather/sunny.png', temp: [20, 30], humidity: [40, 60] },
+				{ desc: '多云', icon: '/static/images/weather/cloudy.png', temp: [18, 28], humidity: [50, 70] }
+			];
+
+			// 随机选择一种天气
+			const randomWeather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
+
+			this.weather = {
+				temperature: this.getRandomNumber(randomWeather.temp[0], randomWeather.temp[1]),
+				humidity: this.getRandomNumber(randomWeather.humidity[0], randomWeather.humidity[1]),
+				weatherDesc: randomWeather.desc,
+				precipitation: 0
+			};
+
+			this.weatherIconUrl = randomWeather.icon;
+		},
+
+		// 根据天气描述获取图标
+		getWeatherIcon(weatherDesc) {
+			// 根据天气描述返回对应的图标
+			weatherDesc = weatherDesc.toLowerCase();
+			if (weatherDesc.includes('rain') || weatherDesc.includes('雨')) {
+				return '/static/images/weather/light_rain.png';
+			} else if (weatherDesc.includes('cloud') || weatherDesc.includes('多云')) {
+				return '/static/images/weather/cloudy.png';
+			} else if (weatherDesc.includes('overcast') || weatherDesc.includes('阴')) {
+				return '/static/images/weather/overcast.png';
+			} else {
+				return '/static/images/weather/sunny.png';
+			}
 		}
 	}
 }

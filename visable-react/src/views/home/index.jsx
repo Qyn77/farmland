@@ -1,6 +1,5 @@
 import React, { useRef, useEffect } from 'react';
 import NavIndex from '../../components/nav/navIndex';
-import AiIndex from '../../components/ai/aiIndex';
 import styles from './home.module.less';
 
 import { useInView } from 'react-intersection-observer';
@@ -14,6 +13,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-fade';
+import { div } from 'framer-motion/client';
 
 // 经典著作数据
 const classicBooks = [
@@ -206,19 +206,14 @@ const Home = () => {
   }, [historyControls, historyInView, classicBooksControls, classicBooksInView, travelControls1, travelInView1, travelControls2, travelInView2, techContribControls, techContribInView]);
 
   return (
-    /* 导航区域 */
     <div className={styles.page} style={{ margin: 0, padding: 0, backgroundColor: "#f4ece0" }}>
-      <div className={styles.nav} style={{ margin: 0, padding: 0 }}>
-        <NavIndex />
-      </div>
-
       {/* 轮播图区域 */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
         className={styles.swiperIndex}
-        style={{ margin: 0, padding: 0 }}
+        style={{ margin: 0, padding: 0, marginTop: '80px' }}
         onMouseEnter={() => swiperRef.current?.autoplay?.stop()}
         onMouseLeave={() => {
           if (swiperRef.current && swiperRef.current.autoplay && !swiperRef.current.autoplay.running) {
@@ -563,7 +558,7 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.2 } }
                 }}
               >
-                古代农学的智慧传承
+                古代工艺的精妙技术
               </motion.h2>
               <motion.p
                 className={styles.paragraph}
@@ -572,7 +567,7 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.4 } }
                 }}
               >
-                中国古代农学著作如《齐民要术》、《农政全书》等，记录了丰富的农业生产技术与经验。这些智慧结晶不仅指导了古代农业生产，更为现代可持续农业提供了宝贵借鉴。从精耕细作到四季轮作，从水利灌溉到土壤改良，古人对自然规律的深刻理解与尊重，展现了中华民族与自然和谐共生的生态智慧，为解决当今农业发展面临的挑战提供了独特视角。
+                《天工开物》等古代工艺著作详细记录了中国古代冶金、制瓷、造纸、纺织等多领域的精湛技艺。这些工艺技术不仅在当时领先世界，更对后世产生深远影响。从青铜器铸造到瓷器烧制，从造纸术到印刷术，古代工匠们对材料特性的深刻理解与创新应用，展现了中华民族精巧的匠心智慧。这些珍贵的技术遗产，为研究古代科技发展提供了宝贵资料，也为现代工艺创新提供了独特启示。
               </motion.p>
               <motion.div
                 className={styles.signature}
@@ -581,7 +576,7 @@ const Home = () => {
                   visible: { opacity: 1, scale: 1, transition: { duration: 0.6, delay: 0.6 } }
                 }}
               >
-                <img src="/path/to/signature.png" alt="古农印记" />
+                <img src="/path/to/signature.png" alt="古匠印记" />
               </motion.div>
             </motion.div>
             {/* 右侧图片部分 */}
@@ -662,7 +657,7 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.5 } }
                 }}
               >
-                传统医药的现代价值
+                古代天文历法的奥秘
               </motion.h2>
               <motion.p
                 className={styles.journeyDescription}
@@ -671,7 +666,7 @@ const Home = () => {
                   visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.7 } }
                 }}
               >
-                《本草纲目》等中医药典籍承载着数千年的实践经验与理论体系，其中记载的药物知识、诊疗方法至今仍具有重要研究价值。在现代科技手段的辅助下，传统医药智慧正焕发新生。从中草药有效成分的提取到针灸理论的科学验证，传统医学知识正与现代医学相互融合，为人类健康事业贡献着独特力量。这一古老智慧体系，正在全球范围内获得越来越多的认可与应用。
+                中国古代天文历法著作如《周髀算经》、《授时历》等，记录了古人对宇宙规律的深刻观察与理解。古代天文学家通过精密观测星象运行，创造了世界上最早的天文仪器和最精确的历法系统。从浑天仪到简仪，从二十四节气到干支纪年，古人对天象的敬畏与探索精神，促进了农业生产的发展，也奠定了中国传统时间观念的基础。这些天文智慧不仅指导着古代社会生活，也为现代天文学研究提供了珍贵的历史资料。
               </motion.p>
               <motion.div
                 className={styles.journeySign}
@@ -680,7 +675,7 @@ const Home = () => {
                   visible: { opacity: 1, scale: 1, transition: { duration: 0.6, delay: 0.9 } }
                 }}
               >
-                <img src="/signature.png" alt="医道传承" />
+                <img src="/signature.png" alt="天文传承" />
               </motion.div>
             </motion.div>
           </div>
@@ -716,7 +711,7 @@ const Home = () => {
         <div style={{ height: '1px', backgroundColor: '#8a6642', flex: 1, maxWidth: '30%', opacity: 0.5 }}></div>
       </div>
 
-      {/* 科技成果展示部分 */}
+      {/* 古籍流传与影响部分 */}
       <motion.section
         ref={techContribRef}
         animate={techContribControls}
@@ -746,7 +741,7 @@ const Home = () => {
               visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
             }}
           >
-            古代科学著作分类
+            古籍流传与影响
           </motion.h2>
           <motion.div
             style={{
@@ -782,40 +777,40 @@ const Home = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '30px' }}>
             {[
               {
-                icon: '🌿',
-                title: '本草医药类',
-                period: '先秦至清代',
-                description: '记录药物知识、医理和诊疗方法的著作，如《神农本草经》、《本草纲目》等，是中医药学的理论基础。'
+                icon: '🌏',
+                title: '域外传播',
+                period: '唐宋至明清',
+                description: '中国古代科技著作通过丝绸之路、海上贸易和文化交流向世界各地传播，《本草纲目》等被译为多国语言，推动了世界科技发展。'
               },
               {
-                icon: '🌾',
-                title: '农学园艺类',
-                period: '魏晋至明清',
-                description: '记载农业技术与经验的著作，如《齐民要术》、《农政全书》等，体现了中国古代先进的农业生产智慧。'
+                icon: '👨‍👦',
+                title: '学术传承',
+                period: '历朝历代',
+                description: '中国古代科学家通过师徒传授、家族传承和官学教育等方式，将科技知识代代相传，形成了独特的学术脉络和流派。'
               },
               {
-                icon: '⚒️',
-                title: '工艺技术类',
-                period: '汉至明清',
-                description: '记录手工业生产技术的著作，如《天工开物》、《考工记》等，展现了中国古代精湛的工艺制造水平。'
+                icon: '🔬',
+                title: '现代应用',
+                period: '近现代',
+                description: '古代科技著作中的知识在现代仍有重要应用价值，传统农法、中医药理论和古代工艺技术等正被重新发掘和创新利用。'
               },
               {
-                icon: '🔭',
-                title: '天文历法类',
-                period: '先秦至清代',
-                description: '记录天文观测与历法计算的著作，如《周髀算经》、《授时历》等，反映了古人对宇宙规律的探索。'
+                icon: '🏛️',
+                title: '典籍保护',
+                period: '现代',
+                description: '通过数字化保存、修复古籍和建立专门图书馆等方式，珍贵的古代科技文献得到了有效保护和传承，便于更多人研究使用。'
               },
               {
-                icon: '🧮',
-                title: '数学算法类',
-                period: '汉至宋元',
-                description: '记载数学理论与计算方法的著作，如《九章算术》、《算法统宗》等，奠定了中国传统数学体系。'
+                icon: '🧠',
+                title: '思想影响',
+                period: '历史长河',
+                description: '古代科技著作中体现的"天人合一"、"道法自然"等思想理念，对中国传统文化产生深远影响，也为当代生态文明建设提供参考。'
               },
               {
-                icon: '📚',
-                title: '百科全书类',
-                period: '宋至清代',
-                description: '综合记录各领域科学知识的著作，如《梦溪笔谈》、《农桑衣食撮要》等，是古代科学知识的集大成者。'
+                icon: '🌱',
+                title: '创新启示',
+                period: '当代',
+                description: '古人的创新精神和解决问题的方法，为现代科技创新提供了宝贵启示，许多古代技术原理正被赋予新的生命力。'
               }
             ].map((item, index) => (
               <motion.div

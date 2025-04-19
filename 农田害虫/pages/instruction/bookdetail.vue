@@ -6,16 +6,18 @@
       <img src="/static/directory.svg" alt="">
     </button>
 
-    <!-- 目录列表添加滚动和阴影 -->
-    <view v-if="showTOC" class="toc-list">
-      <scroll-view scroll-y class="toc-scroll">
-        <view 
-          v-for="(chapter, index) in book.chapters" 
-          :key="index" 
-          class="toc-item"
-          :class="{active: currentChapter === index}"
-          @click="goToChapter(index)"
-        >
+    <!-- 目录蒙层 - 点击关闭目录 -->
+    <view v-if="showTOC" class="toc-mask" @click="closeTOC"></view>
+
+    <!-- 从底部滑出的目录列表 -->
+    <view v-if="showTOC" class="toc-drawer" :class="{ 'toc-drawer-show': showTOC }">
+      <view class="toc-header">
+        <view class="drawer-indicator"></view>
+        <text class="toc-title">目录</text>
+      </view>
+      <scroll-view scroll-y class="toc-scroll" @touchstart="touchStart" @touchend="touchEnd">
+        <view v-for="(chapter, index) in book.chapters" :key="index" class="toc-item"
+          :class="{ active: currentChapter === index }" @click="goToChapter(index)">
           <text class="chapter-index">第{{ index + 1 }}章</text>
           {{ chapter.title }}
         </view>
@@ -23,14 +25,10 @@
     </view>
 
     <!-- 添加书籍内容区域的卡片式设计 -->
-    <view class="book-content" :class="{ 'hide-before-read':!isReading }">
+    <view class="book-content" :class="{ 'hide-before-read': !isReading }">
       <!-- 封面添加阴影和悬停效果 -->
       <view class="cover-wrapper" v-if="!isReading">
-        <image 
-          :src="book.cover" 
-          mode="aspectFit"
-          class="book-cover"
-        ></image>
+        <image :src="book.cover" mode="aspectFit" class="book-cover"></image>
       </view>
 
       <!-- 书籍信息排版优化 -->
@@ -59,19 +57,11 @@
 
       <!-- 翻页按钮样式升级 -->
       <view class="action-buttons" v-if="isReading">
-        <button 
-          class="btn prev-btn" 
-          @click="prevChapter" 
-          :disabled="currentChapter === 0"
-        >
+        <button class="btn prev-btn" @click="prevChapter" :disabled="currentChapter === 0">
           <text class="iconfont icon-arrow-left"></text>
           上一章
         </button>
-        <button 
-          class="btn next-btn"
-          @click="nextChapter" 
-          :disabled="currentChapter === book.chapters.length - 1"
-        >
+        <button class="btn next-btn" @click="nextChapter" :disabled="currentChapter === book.chapters.length - 1">
           下一章
           <text class="iconfont icon-arrow-right"></text>
         </button>
@@ -94,7 +84,9 @@ export default {
       },
       showTOC: false,
       currentChapter: -1,
-      isReading: false
+      isReading: false,
+      touchStartY: 0,
+      touchEndY: 0
     };
   },
   onLoad(options) {
@@ -106,7 +98,7 @@ export default {
         cover: 'https://example.com/book1-cover.jpg',
         title: '《农田害虫防治大全》',
         author: '张三',
-        description: '新书的重心在于“构建一个光怪陆离却合理有趣的仙侠世界”，对于一个崭新世界基础构建，即人与精怪鬼魅如何共处人间，会比较花力气和心思。当然，“传统”仙侠的套路，也会有，也是必然是不可或缺的。',
+        description: '新书的重心在于"构建一个光怪陆离却合理有趣的仙侠世界"，对于一个崭新世界基础构建，即人与精怪鬼魅如何共处人间，会比较花力气和心思。当然，"传统"仙侠的套路，也会有，也是必然是不可或缺的。',
         chapters: [
           {
             title: '第一章 惊蛰',
@@ -143,7 +135,20 @@ export default {
   },
   methods: {
     toggleTOC() {
-      this.showTOC =!this.showTOC;
+      this.showTOC = !this.showTOC;
+    },
+    closeTOC() {
+      this.showTOC = false;
+    },
+    touchStart(e) {
+      this.touchStartY = e.changedTouches[0].clientY;
+    },
+    touchEnd(e) {
+      this.touchEndY = e.changedTouches[0].clientY;
+      // 如果是向下滑动超过50px，关闭目录
+      if (this.touchEndY - this.touchStartY > 50) {
+        this.closeTOC();
+      }
     },
     goToChapter(index) {
       this.currentChapter = index;
@@ -174,11 +179,13 @@ export default {
 <style lang="less" scoped>
 .book-detail-container {
   padding: 30rpx;
-  min-height: 90vh;
+  min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   font-family: 'Microsoft Yahei', 'PingFang SC', sans-serif;
+  position: relative;
+  overflow: hidden;
 
-.toc-button {
+  .toc-button {
     position: fixed;
     top: 100rpx;
     right: 40rpx;
@@ -186,50 +193,95 @@ export default {
     height: 80rpx;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.1);
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10;
-    img{
-		width: 50rpx;
-		height: 50rpx;
-	}
+    z-index: 9;
+
+    img {
+      width: 50rpx;
+      height: 50rpx;
+    }
   }
 
-.toc-list {
+  // 目录蒙层
+  .toc-mask {
     position: fixed;
-    top: 140rpx;
-    right: 40rpx;
-    width: 560rpx;
-    max-height: 70vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 98;
+    animation: fade-in 0.3s ease;
+  }
+
+  // 从底部滑出的目录抽屉
+  .toc-drawer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 80vh;
     background: #fff;
-    border-radius: 16rpx;
-    box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.15);
-    z-index: 10;
-    
-  .toc-scroll {
-      max-height: 60vh;
-      padding: 20rpx 0;
+    border-radius: 30rpx 30rpx 0 0;
+    box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+    z-index: 99;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+
+    &.toc-drawer-show {
+      transform: translateY(0);
     }
 
-  .toc-item {
-      padding: 24rpx 40rpx;
-      font-size: 28rpx;
-      color: #666;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
+    .toc-header {
+      padding: 20rpx 0 30rpx;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid #f0f0f0;
 
-      &.active {
-        color: #5a7dff;
-        background: #f8f9ff;
+      .drawer-indicator {
+        width: 60rpx;
+        height: 8rpx;
+        background: #ddd;
+        border-radius: 4rpx;
+        margin: 0 auto 20rpx;
       }
 
-    .chapter-index {
+      .toc-title {
+        font-size: 34rpx;
+        font-weight: 500;
+        color: #333;
+      }
+    }
+
+    .toc-scroll {
+      flex: 1;
+      padding: 10rpx 0;
+    }
+
+    .toc-item {
+      padding: 30rpx 40rpx;
+      font-size: 30rpx;
+      color: #333;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      border-bottom: 1rpx solid #f5f5f5;
+
+      &.active {
+        color: #4caf50;
+        background: #f8f9ff;
+        font-weight: 500;
+      }
+
+      .chapter-index {
         color: #999;
-        margin-right: 20rpx;
-        font-size: 24rpx;
+        margin-right: 30rpx;
+        font-size: 26rpx;
       }
 
       &:active {
@@ -237,42 +289,46 @@ export default {
       }
     }
   }
-.star_btn {
-      margin: 0 auto;
-      width: 50%;
-      height: 80rpx;
-      line-height: 80rpx;
-      text-align: center;
-      color: #fff;
-      font-size: 28rpx;
-      border-radius: 50rpx;
-      background: #4caf50;
+
+  .star_btn {
+    margin: 0 auto;
+    width: 50%;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    color: #fff;
+    font-size: 28rpx;
+    border-radius: 50rpx;
+    background: #4caf50;
   }
-.book-content {
+
+  .book-content {
     background: #fff;
     border-radius: 24rpx;
     padding: 40rpx;
-    box-shadow: 0 12rpx 30rpx rgba(0,0,0,0.08);
-    margin-top: 100rpx;
+    box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.08);
+    margin-top: 30rpx;
 
     &.hide-before-read {
-    .cover-wrapper,
-   .book-meta {
+
+      .cover-wrapper,
+      .book-meta {
         display: block;
       }
-    .chapter-card,
-    .pagination,
-    .action-buttons {
+
+      .chapter-card,
+      .pagination,
+      .action-buttons {
         display: none;
       }
     }
 
-  .cover-wrapper {
+    .cover-wrapper {
       padding: 20rpx;
       background: #fff;
       border-radius: 16rpx;
-      box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.06);
-      margin: -100rpx auto 40rpx;
+      box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.06);
+      margin: -70rpx auto 40rpx;
       width: fit-content;
       transition: transform 0.3s;
 
@@ -280,18 +336,18 @@ export default {
         transform: scale(0.98);
       }
 
-    .book-cover {
+      .book-cover {
         width: 400rpx;
         height: 520rpx;
         border-radius: 12rpx;
       }
     }
 
-  .book-meta {
+    .book-meta {
       text-align: center;
       margin-bottom: 50rpx;
 
-    .book-title {
+      .book-title {
         display: block;
         font-size: 40rpx;
         font-weight: 600;
@@ -299,22 +355,22 @@ export default {
         margin-bottom: 20rpx;
       }
 
-    .book-author {
+      .book-author {
         display: block;
         font-size: 28rpx;
         color: #888;
         margin-bottom: 30rpx;
       }
 
-    .divider {
+      .divider {
         width: 80rpx;
         height: 4rpx;
-        background: #5a7dff;
+        background: #4caf50;
         margin: 0 auto 30rpx;
         border-radius: 2rpx;
       }
 
-    .book-description {
+      .book-description {
         font-size: 26rpx;
         color: #666;
         line-height: 1.8;
@@ -322,13 +378,13 @@ export default {
       }
     }
 
-  .chapter-card {
+    .chapter-card {
       background: #f8f9ff;
       border-radius: 16rpx;
       padding: 30rpx;
       margin-bottom: 40rpx;
 
-    .chapter-title {
+      .chapter-title {
         display: block;
         font-size: 32rpx;
         font-weight: 500;
@@ -338,11 +394,11 @@ export default {
         border-bottom: 2rpx solid #eee;
       }
 
-    .chapter-scroll {
+      .chapter-scroll {
         max-height: 600rpx;
       }
 
-    .chapter-text {
+      .chapter-text {
         font-size: 28rpx;
         color: #555;
         line-height: 1.8;
@@ -350,42 +406,42 @@ export default {
       }
     }
 
-  .pagination {
+    .pagination {
       text-align: center;
       margin: 40rpx 0;
 
-    .page-indicator {
+      .page-indicator {
         display: inline-flex;
         align-items: baseline;
         background: #f0f2f5;
         padding: 12rpx 40rpx;
         border-radius: 100rpx;
 
-      .current {
+        .current {
           font-size: 36rpx;
           color: #4caf50;
           font-weight: 600;
         }
 
-      .separator {
+        .separator {
           font-size: 28rpx;
           color: #999;
           margin: 0 12rpx;
         }
 
-      .total {
+        .total {
           font-size: 28rpx;
           color: #666;
         }
       }
     }
 
-  .action-buttons {
+    .action-buttons {
       display: flex;
       gap: 30rpx;
       justify-content: center;
 
-    .btn {
+      .btn {
         flex: 1;
         max-width: 300rpx;
         height: 80rpx;
@@ -418,6 +474,16 @@ export default {
         }
       }
     }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 </style>

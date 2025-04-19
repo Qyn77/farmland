@@ -137,6 +137,12 @@
 			}
 		},
 		{
+			"path": "pages/community/articleUpdata",
+			"style": {
+				"navigationBarTitleText": "文章发布"
+			}
+		},
+		{
 			"path": "pages/mine/mine",
 			"style": {
 				"navigationBarTitleText": "我的",

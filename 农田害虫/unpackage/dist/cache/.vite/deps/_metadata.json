@@ -2,7 +2,14 @@
   "hash": "798da363",
   "configHash": "205f8e9e",
   "lockfileHash": "fa0547ea",
-  "browserHash": "51f98dc5",
-  "optimized": {},
+  "browserHash": "adb87798",
+  "optimized": {
+    "lodash/debounce": {
+      "src": "../../../../../node_modules/lodash/debounce.js",
+      "file": "lodash_debounce.js",
+      "fileHash": "c4ae220e",
+      "needsInterop": true
+    }
+  },
   "chunks": {}
 }

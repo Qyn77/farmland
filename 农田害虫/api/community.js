@@ -38,10 +38,10 @@ export const collectArticle = async (data) => {
 
 // 评论
 export const commentArticle = async (data) => {
-    return request.post('/posts/posts/comments', data);
+    return request.post('/common/comments', data);
 };
 
 // 查看评论
 export const getCommentList = async (postId) => {
-    return request.get(`/posts/posts/comments/${postId}`);
+    return request.get(`/common/comments/${postId}`);
 };

@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import NavIndex from '../../components/nav/navIndex';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import * as echarts from 'echarts';
 import './index.css';
 
 const Effect = () => {
@@ -25,6 +26,93 @@ const Effect = () => {
     const [historyRef, historyInView] = useInView({ threshold: 0.2, triggerOnce: true });
     const [policyRef, policyInView] = useInView({ threshold: 0.2, triggerOnce: true });
 
+    // 饼图和柱状图的引用
+    const pieChartRef = useRef(null);
+    const barChartRef = useRef(null);
+    const translationChartRef = useRef(null);
+
+    // 定义所有著作数据
+    const bookData = [
+        { id: 1, name: '本草纲目', author: '李时珍', category: '医药学', color: '#C23531' },
+        { id: 2, name: '天工开物', author: '宋应星', category: '工艺学', color: '#2F4554' },
+        { id: 3, name: '九章算术', author: '佚名', category: '数学', color: '#61A0A8' },
+        { id: 4, name: '农政全书', author: '徐光启', category: '农学', color: '#D48265' },
+        { id: 5, name: '黄帝内经', author: '佚名', category: '医药学', color: '#91C7AE' },
+        { id: 6, name: '伤寒杂病论', author: '张仲景', category: '医药学', color: '#749F83' },
+        { id: 7, name: '梦溪笔谈', author: '沈括', category: '综合科学', color: '#CA8622' },
+        { id: 8, name: '齐民要术', author: '贾思勰', category: '农学', color: '#BDA29A' },
+        { id: 9, name: '周髀算经', author: '佚名', category: '天文数学', color: '#6E7074' },
+        { id: 10, name: '神农本草经', author: '佚名', category: '医药学', color: '#546570' },
+        { id: 11, name: '水经注', author: '郦道元', category: '地理学', color: '#C4CCD3' },
+        { id: 12, name: '物理小识', author: '方以智', category: '物理学', color: '#9A60B4' },
+        { id: 13, name: '测圆海镜', author: '李冶', category: '数学', color: '#C23531' },
+        { id: 14, name: '授时历', author: '郭守敬', category: '天文学', color: '#2F4554' },
+        { id: 15, name: '几何原本', author: '徐光启(译)', category: '数学', color: '#61A0A8' }
+    ];
+
+    // 状态管理：选中的著作
+    const [selectedBooks, setSelectedBooks] = useState([bookData[0], bookData[1], bookData[6]]);
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+    const dropdownRef = useRef(null);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [filterCategory, setFilterCategory] = useState('全部');
+
+    // 处理点击外部关闭下拉菜单
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setDropdownOpen(false);
+            }
+        }
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
+    // 处理著作选择
+    const handleBookSelection = (book) => {
+        const isSelected = selectedBooks.some(selected => selected.id === book.id);
+
+        if (isSelected) {
+            // 如果已选择，则移除
+            setSelectedBooks(selectedBooks.filter(selected => selected.id !== book.id));
+        } else {
+            // 如果未选择，检查是否达到上限
+            if (selectedBooks.length >= 6) {
+                alert('最多只能选择6本书籍进行比较');
+                return;
+            }
+            // 添加新选择
+            setSelectedBooks([...selectedBooks, book]);
+        }
+    };
+
+    // 过滤书籍
+    const getFilteredBooks = () => {
+        return bookData.filter(book => {
+            // 基于搜索词过滤
+            const matchesSearch = book.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                book.author.toLowerCase().includes(searchTerm.toLowerCase());
+
+            // 基于分类过滤
+            const matchesCategory = filterCategory === '全部' || book.category === filterCategory;
+
+            return matchesSearch && matchesCategory;
+        });
+    };
+
+    // 获取唯一的分类列表
+    const categories = ['全部', ...new Set(bookData.map(book => book.category))];
+
+    // 当选中的著作变更时，更新图表
+    useEffect(() => {
+        if (translationChartRef.current && dataInView) {
+            updateTranslationChart();
+        }
+    }, [selectedBooks]);
+
     // 当元素进入视图时触发动画
     useEffect(() => {
         if (experienceInView) {
@@ -35,6 +123,8 @@ const Effect = () => {
         }
         if (dataInView) {
             dataControls.start('visible');
+            // 当数据部分进入视图时，初始化图表
+            initCharts();
         }
         if (historyInView) {
             historyControls.start('visible');
@@ -44,11 +134,407 @@ const Effect = () => {
         }
     }, [experienceControls, experienceInView, servicesControls, servicesInView, dataControls, dataInView, historyControls, historyInView, policyControls, policyInView]);
 
+    // 更新影响力评估图表
+    const updateTranslationChart = () => {
+        if (!translationChartRef.current) return;
+
+        const translationChart = echarts.getInstanceByDom(translationChartRef.current) || echarts.init(translationChartRef.current);
+
+        // 生成随机评估数据
+        function generateRandomData() {
+            // 根据不同类别的书籍调整数据值
+            let baseValues = [
+                Math.floor(65 + Math.random() * 20),  // 科学价值
+                Math.floor(60 + Math.random() * 30),  // 国际影响
+                Math.floor(55 + Math.random() * 35),  // 历史地位
+                Math.floor(70 + Math.random() * 25),  // 学术传承
+                Math.floor(50 + Math.random() * 40)   // 创新贡献
+            ];
+            return baseValues;
+        }
+
+        const seriesData = selectedBooks.map(book => ({
+            name: book.name,
+            type: 'parallel',
+            lineStyle: {
+                width: 4,
+                color: book.color,
+                opacity: 0.7
+            },
+            emphasis: {
+                lineStyle: {
+                    width: 6,
+                    opacity: 0.9
+                }
+            },
+            data: [generateRandomData()]
+        }));
+
+        const translationOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            legend: {
+                data: selectedBooks.map(book => book.name),
+                right: '5%',
+                top: '5%',
+                textStyle: {
+                    color: '#8c7b6b'
+                }
+            },
+            parallelAxis: [
+                {
+                    dim: 0,
+                    name: '科学价值',
+                    max: 100,
+                    nameLocation: 'start',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#8c7b6b'
+                        }
+                    },
+                    nameTextStyle: {
+                        color: '#8c7b6b',
+                        fontSize: 12,
+                        padding: [0, 0, 0, -10]
+                    }
+                },
+                {
+                    dim: 1,
+                    name: '国际影响',
+                    max: 100,
+                    nameLocation: 'start',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#8c7b6b'
+                        }
+                    },
+                    nameTextStyle: {
+                        color: '#8c7b6b',
+                        fontSize: 12
+                    }
+                },
+                {
+                    dim: 2,
+                    name: '历史地位',
+                    max: 100,
+                    nameLocation: 'start',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#8c7b6b'
+                        }
+                    },
+                    nameTextStyle: {
+                        color: '#8c7b6b',
+                        fontSize: 12
+                    }
+                },
+                {
+                    dim: 3,
+                    name: '学术传承',
+                    max: 100,
+                    nameLocation: 'start',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#8c7b6b'
+                        }
+                    },
+                    nameTextStyle: {
+                        color: '#8c7b6b',
+                        fontSize: 12
+                    }
+                },
+                {
+                    dim: 4,
+                    name: '创新贡献',
+                    max: 100,
+                    nameLocation: 'start',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#8c7b6b'
+                        }
+                    },
+                    nameTextStyle: {
+                        color: '#8c7b6b',
+                        fontSize: 12
+                    }
+                }
+            ],
+            parallel: {
+                left: '5%',
+                right: '13%',
+                bottom: '10%',
+                top: '20%',
+                parallelAxisDefault: {
+                    type: 'value',
+                    nameLocation: 'end',
+                    nameGap: 20,
+                    splitLine: {
+                        show: true,
+                        lineStyle: {
+                            color: 'rgba(166, 124, 82, 0.2)'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#8c7b6b',
+                        fontSize: 11
+                    }
+                }
+            },
+            series: seriesData
+        };
+
+        translationChart.setOption(translationOption);
+
+        // 窗口大小变化时重新调整图表
+        window.addEventListener('resize', () => {
+            translationChart.resize();
+        });
+    };
+
+    // 初始化ECharts图表
+    const initCharts = () => {
+        // 初始化饼图 - 古典科学著作对现代科研的创新启发程度
+        if (pieChartRef.current) {
+            const pieChart = echarts.init(pieChartRef.current);
+
+            const pieOption = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{a} <br/>{b}: {c}%'
+                },
+                legend: {
+                    orient: 'vertical',
+                    right: '5%',
+                    top: 'center',
+                    textStyle: {
+                        color: '#8c7b6b'
+                    },
+                    formatter: function (name) {
+                        const data = [
+                            { value: 32, name: '医药研发领域' },
+                            { value: 24, name: '农业科技领域' },
+                            { value: 18, name: '天文历法领域' },
+                            { value: 14, name: '数学方法领域' },
+                            { value: 12, name: '工艺技术领域' }
+                        ];
+                        let targetValue;
+                        data.forEach(function (item) {
+                            if (item.name === name) {
+                                targetValue = item.value;
+                            }
+                        });
+                        return name + ' (' + targetValue + '%)';
+                    }
+                },
+                color: ['#b3967b', '#c4b4a4', '#8b6c4e', '#e9e1d5', '#a88b6f', '#d2c0a5'],
+                series: [
+                    {
+                        name: '创新启发占比',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        center: ['40%', '50%'],  // 向左移动以给图例留出空间
+                        avoidLabelOverlap: false,
+                        itemStyle: {
+                            borderRadius: 4,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: false,
+                            position: 'center'
+                        },
+                        emphasis: {
+                            label: {
+                                show: true,
+                                fontSize: '18',
+                                fontWeight: 'bold'
+                            }
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: [
+                            { value: 32, name: '医药研发领域' },
+                            { value: 24, name: '农业科技领域' },
+                            { value: 18, name: '天文历法领域' },
+                            { value: 14, name: '数学方法领域' },
+                            { value: 12, name: '工艺技术领域' }
+                        ]
+                    }
+                ]
+            };
+
+            pieChart.setOption(pieOption);
+
+            // 窗口大小变化时重新调整图表
+            window.addEventListener('resize', () => {
+                pieChart.resize();
+            });
+        }
+
+        // 初始化柱状图 - 古典科学著作的数字化保护与传播效果
+        if (barChartRef.current) {
+            const barChart = echarts.init(barChartRef.current);
+
+            const barOption = {
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    }
+                },
+                legend: {
+                    data: ['数字化完成率', '网络访问量'],
+                    right: '5%',
+                    top: '5%',
+                    textStyle: {
+                        color: '#8c7b6b'
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['医药类著作', '农学类著作', '天文类著作', '数学类著作', '工艺类著作'],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#8c7b6b'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#8c7b6b',
+                        interval: 0
+                    }
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '数字化完成率',
+                        min: 0,
+                        max: 100,
+                        interval: 20,
+                        axisLine: {
+                            show: true,
+                            lineStyle: {
+                                color: '#8b6c4e'
+                            }
+                        },
+                        axisLabel: {
+                            formatter: '{value}%',
+                            color: '#8b6c4e'
+                        },
+                        splitLine: {
+                            lineStyle: {
+                                color: '#eae0cc',
+                                type: 'dashed'
+                            }
+                        }
+                    },
+                    {
+                        type: 'value',
+                        name: '年访问量(万次)',
+                        min: 0,
+                        max: 500,
+                        interval: 100,
+                        axisLine: {
+                            show: true,
+                            lineStyle: {
+                                color: '#a67c52'
+                            }
+                        },
+                        axisLabel: {
+                            formatter: '{value}',
+                            color: '#a67c52'
+                        },
+                        splitLine: {
+                            show: false
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        name: '数字化完成率',
+                        type: 'bar',
+                        barWidth: 25,
+                        data: [92, 85, 78, 80, 73],
+                        itemStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: '#b3967b' },
+                                { offset: 1, color: '#8b6c4e' }
+                            ]),
+                            borderRadius: [4, 4, 0, 0]
+                        },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            formatter: '{c}%',
+                            color: '#5e4c3e'
+                        }
+                    },
+                    {
+                        name: '网络访问量',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        data: [380, 245, 210, 185, 160],
+                        lineStyle: {
+                            width: 3,
+                            color: '#a67c52'
+                        },
+                        itemStyle: {
+                            color: '#a67c52',
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            formatter: '{c}万',
+                            color: '#a67c52'
+                        }
+                    }
+                ]
+            };
+
+            barChart.setOption(barOption);
+
+            // 窗口大小变化时重新调整图表
+            window.addEventListener('resize', () => {
+                barChart.resize();
+            });
+        }
+
+        // 初始化平行坐标图 - 调用更新函数
+        updateTranslationChart();
+    };
+
+    // 组件卸载时清理ECharts实例
+    useEffect(() => {
+        return () => {
+            if (pieChartRef.current) {
+                echarts.dispose(pieChartRef.current);
+            }
+            if (barChartRef.current) {
+                echarts.dispose(barChartRef.current);
+            }
+            if (translationChartRef.current) {
+                echarts.dispose(translationChartRef.current);
+            }
+        };
+    }, []);
+
     return (
         <div className="page">
-            <div className="nav">
-                <NavIndex />
-            </div>
             <div className="content" style={{ marginTop: '-1px' }}>
                 <div className="content-container">
                     <motion.div
@@ -57,10 +543,10 @@ const Effect = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                        <h1 className="main-title">中国古典<br />自然科学著作</h1>
+                        <h1 className="main-title">中国古代<br />自然科学著作</h1>
                         <p className="subtitle">
-                            探索中华文明的智慧结晶，数千年科学技术的精华汇集，
-                            影响深远的古代学术遗产。
+                            探索中华文明的科学智慧，数千年科学技术的精华汇集，
+                            影响深远的自然科学遗产。
                         </p>
 
                     </motion.div>
@@ -210,7 +696,7 @@ const Effect = () => {
                 </div>
             </motion.div>
 
-            {/* 科学著作数据展示部分 */}
+            {/* 科学著作价值影响部分 */}
             <motion.div
                 className="data-section"
                 ref={dataRef}
@@ -226,7 +712,7 @@ const Effect = () => {
                             visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
                         }}
                     >
-                        古典科学著作数据统计
+                        中国古代自然科学著作的价值影响
                     </motion.h2>
                     <motion.div
                         className="data-divider"
@@ -243,7 +729,7 @@ const Effect = () => {
                             visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.3 } }
                         }}
                     >
-                        通过数据可视化，直观了解中国古典自然科学著作在各领域的分布情况及其传播影响力
+                        中国古代自然科学著作在科学发展、文化传承和国际交流等方面具有深远的价值和影响
                     </motion.p>
 
                     <div className="data-stats-container">
@@ -255,13 +741,9 @@ const Effect = () => {
                                     visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }
                                 }}
                             >
-                                <div className="stat-number">8,400+</div>
-                                <div className="stat-label">已发现古代科技著作</div>
-                                <div className="stat-bar-container">
-                                    <div className="stat-bar" style={{ width: '84%' }}></div>
-                                </div>
-                                <div className="stat-description">
-                                    据不完全统计，中国古代科技著作超过8,400种，涵盖天文、医学、农学等多个领域
+                                <h3 className="value-title">科学研究价值</h3>
+                                <div className="value-content">
+                                    <p>系统记录了古代科学发现和技术创新，为现代科学研究提供重要参考。如《本草纲目》详细记载的药物性能至今仍具有重要研究价值，《天工开物》中的工艺技术对现代工业制造有重要启发。</p>
                                 </div>
                             </motion.div>
 
@@ -272,13 +754,9 @@ const Effect = () => {
                                     visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }
                                 }}
                             >
-                                <div className="stat-number">36%</div>
-                                <div className="stat-label">医药类著作占比</div>
-                                <div className="stat-bar-container">
-                                    <div className="stat-bar" style={{ width: '36%' }}></div>
-                                </div>
-                                <div className="stat-description">
-                                    医药类古代科技著作约占总数的36%，是保存数量最多的科技著作类型
+                                <h3 className="value-title">文化传承价值</h3>
+                                <div className="value-content">
+                                    <p>承载着中华民族的科学智慧和创新精神，体现了中国古人对自然规律的深刻认知。如《周髀算经》展现的天文历法知识，《九章算术》蕴含的数学思维方法等。</p>
                                 </div>
                             </motion.div>
 
@@ -289,13 +767,9 @@ const Effect = () => {
                                     visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }
                                 }}
                             >
-                                <div className="stat-number">42</div>
-                                <div className="stat-label">国家级珍贵古籍</div>
-                                <div className="stat-bar-container">
-                                    <div className="stat-bar" style={{ width: '42%' }}></div>
-                                </div>
-                                <div className="stat-description">
-                                    已有42部自然科学著作被列入《国家珍贵古籍名录》，受到最高级别保护
+                                <h3 className="value-title">国际交流价值</h3>
+                                <div className="value-content">
+                                    <p>促进了东西方科技文化交流，对世界科学发展做出重要贡献。众多著作被翻译成多国文字，成为沟通中外文明的重要桥梁，展现了中国古代科技的世界影响力。</p>
                                 </div>
                             </motion.div>
                         </div>
@@ -308,37 +782,9 @@ const Effect = () => {
                                     visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.4 } }
                                 }}
                             >
-                                <h3 className="chart-title">古代科技著作分类统计</h3>
-                                <div className="pie-chart-container">
-                                    <div className="pie-chart">
-                                        <div className="pie-segment segment-1" data-value="36%"></div>
-                                        <div className="pie-segment segment-2" data-value="24%"></div>
-                                        <div className="pie-segment segment-3" data-value="18%"></div>
-                                        <div className="pie-segment segment-4" data-value="12%"></div>
-                                        <div className="pie-segment segment-5" data-value="10%"></div>
-                                    </div>
-                                    <div className="pie-legend">
-                                        <div className="legend-item">
-                                            <span className="legend-color color-1"></span>
-                                            <span className="legend-text">医药类 (36%)</span>
-                                        </div>
-                                        <div className="legend-item">
-                                            <span className="legend-color color-2"></span>
-                                            <span className="legend-text">农学类 (24%)</span>
-                                        </div>
-                                        <div className="legend-item">
-                                            <span className="legend-color color-3"></span>
-                                            <span className="legend-text">天文历法 (18%)</span>
-                                        </div>
-                                        <div className="legend-item">
-                                            <span className="legend-color color-4"></span>
-                                            <span className="legend-text">数学类 (12%)</span>
-                                        </div>
-                                        <div className="legend-item">
-                                            <span className="legend-color color-5"></span>
-                                            <span className="legend-text">其他类 (10%)</span>
-                                        </div>
-                                    </div>
+                                <h3 className="chart-title">古代自然科学著作的创新启发度分析</h3>
+                                <div className="echart-container">
+                                    <div ref={pieChartRef} className="echart-box"></div>
                                 </div>
                             </motion.div>
 
@@ -349,45 +795,9 @@ const Effect = () => {
                                     visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.5 } }
                                 }}
                             >
-                                <h3 className="chart-title">古代科技著作年代分布</h3>
-                                <div className="bar-chart-container">
-                                    <div className="bar-chart">
-                                        <div className="bar-item">
-                                            <div className="bar-label">先秦</div>
-                                            <div className="bar-value-container">
-                                                <div className="bar-value" style={{ height: '15%' }}></div>
-                                            </div>
-                                            <div className="bar-percent">5%</div>
-                                        </div>
-                                        <div className="bar-item">
-                                            <div className="bar-label">汉唐</div>
-                                            <div className="bar-value-container">
-                                                <div className="bar-value" style={{ height: '30%' }}></div>
-                                            </div>
-                                            <div className="bar-percent">20%</div>
-                                        </div>
-                                        <div className="bar-item">
-                                            <div className="bar-label">宋元</div>
-                                            <div className="bar-value-container">
-                                                <div className="bar-value" style={{ height: '45%' }}></div>
-                                            </div>
-                                            <div className="bar-percent">35%</div>
-                                        </div>
-                                        <div className="bar-item">
-                                            <div className="bar-label">明代</div>
-                                            <div className="bar-value-container">
-                                                <div className="bar-value" style={{ height: '60%' }}></div>
-                                            </div>
-                                            <div className="bar-percent">25%</div>
-                                        </div>
-                                        <div className="bar-item">
-                                            <div className="bar-label">清代</div>
-                                            <div className="bar-value-container">
-                                                <div className="bar-value" style={{ height: '40%' }}></div>
-                                            </div>
-                                            <div className="bar-percent">15%</div>
-                                        </div>
-                                    </div>
+                                <h3 className="chart-title">古代自然科学著作的学科影响力分布</h3>
+                                <div className="echart-container">
+                                    <div ref={barChartRef} className="echart-box"></div>
                                 </div>
                             </motion.div>
                         </div>
@@ -399,39 +809,89 @@ const Effect = () => {
                                 visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } }
                             }}
                         >
-                            <h3 className="translations-title">重要著作国际影响</h3>
-                            <div className="translations-container">
-                                <div className="translation-item">
-                                    <div className="translation-book">《本草纲目》</div>
-                                    <div className="translation-languages">
-                                        <span className="language-tag">英语</span>
-                                        <span className="language-tag">法语</span>
-                                        <span className="language-tag">德语</span>
-                                        <span className="language-tag">日语</span>
-                                        <span className="language-tag">俄语</span>
-                                        <span className="language-tag">韩语</span>
-                                        <span className="language-tag">+12种</span>
+                            <h3 className="translations-title">重要中国古代自然科学著作的多维度影响力评估</h3>
+
+                            <div className="book-selector" ref={dropdownRef}>
+                                <div
+                                    className="selected-books"
+                                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                                >
+                                    <div>
+                                        选择中国古代自然科学著作进行对比
+                                        {selectedBooks.length > 0 && (
+                                            <span> ({selectedBooks.length}/6)</span>
+                                        )}
                                     </div>
+                                    <span className={`dropdown-arrow ${dropdownOpen ? 'open' : ''}`}></span>
                                 </div>
-                                <div className="translation-item">
-                                    <div className="translation-book">《天工开物》</div>
-                                    <div className="translation-languages">
-                                        <span className="language-tag">英语</span>
-                                        <span className="language-tag">法语</span>
-                                        <span className="language-tag">日语</span>
-                                        <span className="language-tag">德语</span>
-                                        <span className="language-tag">+8种</span>
+
+                                {dropdownOpen && (
+                                    <div className="books-dropdown">
+                                        {/* 搜索和筛选区域 */}
+                                        <div style={{ padding: '10px', borderBottom: '1px solid #ebeef5' }}>
+                                            <input
+                                                type="text"
+                                                placeholder="搜索中国古代自然科学著作或作者..."
+                                                value={searchTerm}
+                                                onChange={(e) => setSearchTerm(e.target.value)}
+                                                style={{
+                                                    width: '100%',
+                                                    padding: '8px',
+                                                    border: '1px solid #dcdfe6',
+                                                    borderRadius: '4px',
+                                                    marginBottom: '8px'
+                                                }}
+                                                onClick={(e) => e.stopPropagation()}
+                                            />
+                                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                                                {categories.map(category => (
+                                                    <span
+                                                        key={category}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setFilterCategory(category);
+                                                        }}
+                                                        style={{
+                                                            padding: '3px 8px',
+                                                            fontSize: '12px',
+                                                            background: filterCategory === category ? '#409eff' : '#f4f4f5',
+                                                            color: filterCategory === category ? 'white' : '#606266',
+                                                            borderRadius: '3px',
+                                                            cursor: 'pointer'
+                                                        }}
+                                                    >
+                                                        {category}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* 书籍列表 */}
+                                        {getFilteredBooks().map(book => (
+                                            <div
+                                                key={book.id}
+                                                className={`book-option ${selectedBooks.some(selected => selected.id === book.id) ? 'selected' : ''}`}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleBookSelection(book);
+                                                }}
+                                            >
+                                                <span className="book-color" style={{ backgroundColor: book.color }}></span>
+                                                <span className="book-name">{book.name}</span>
+                                                <span className="book-author" style={{ marginRight: '10px', color: '#909399', fontSize: '12px' }}>
+                                                    {book.author}
+                                                </span>
+                                                {selectedBooks.some(selected => selected.id === book.id) && (
+                                                    <span className="check-mark">✓</span>
+                                                )}
+                                            </div>
+                                        ))}
                                     </div>
-                                </div>
-                                <div className="translation-item">
-                                    <div className="translation-book">《农政全书》</div>
-                                    <div className="translation-languages">
-                                        <span className="language-tag">英语</span>
-                                        <span className="language-tag">日语</span>
-                                        <span className="language-tag">法语</span>
-                                        <span className="language-tag">+5种</span>
-                                    </div>
-                                </div>
+                                )}
+                            </div>
+
+                            <div className="echart-container">
+                                <div ref={translationChartRef} className="echart-box translation-chart"></div>
                             </div>
                         </motion.div>
                     </div>
@@ -454,7 +914,7 @@ const Effect = () => {
                             visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
                         }}
                     >
-                        重要科学典籍价值
+                        重要中国古代自然科学典籍价值
                     </motion.h2>
                     <motion.div
                         className="facilities-divider"
