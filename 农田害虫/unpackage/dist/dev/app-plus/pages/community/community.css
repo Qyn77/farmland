@@ -48,7 +48,36 @@
 .container[data-v-a6ef5318] {
   box-sizing: border-box;
   height: calc(100vh - 50px);
-  /* 减去导航栏高度 */
+  /* 减去顶部导航栏和底部导航栏高度 */
+  padding-bottom: 1.875rem;
+  /* 增加底部内边距，确保内容不被遮挡 */
+  /* 刷新提示样式 */
+}
+.container .refresh-tip[data-v-a6ef5318] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 0;
+}
+.container .refresh-tip .refresh-icon[data-v-a6ef5318] {
+  margin-bottom: 0.3125rem;
+}
+.container .refresh-tip .refresh-icon .loading[data-v-a6ef5318] {
+  display: inline-block;
+  animation: rotate-a6ef5318 1s linear infinite;
+}
+@keyframes rotate-a6ef5318 {
+from {
+    transform: rotate(0deg);
+}
+to {
+    transform: rotate(360deg);
+}
+}
+.container .refresh-tip .refresh-text[data-v-a6ef5318] {
+  color: #666;
+  font-size: 0.75rem;
 }
 .container .article-list[data-v-a6ef5318] {
   padding: 15px;
@@ -74,11 +103,23 @@
   font-size: 18px;
   margin-bottom: 8px;
   color: #222;
+  word-wrap: break-word;
+  /* 允许长单词换行 */
+  word-break: break-all;
+  /* 在任意字符间断行 */
+  overflow: hidden;
+  /* 溢出隐藏 */
 }
 .container .article-list .article-item .article-summary[data-v-a6ef5318] {
   color: #666;
   font-size: 14px;
   line-height: 1.4;
+  word-wrap: break-word;
+  /* 允许长单词换行 */
+  word-break: break-all;
+  /* 在任意字符间断行 */
+  overflow: hidden;
+  /* 溢出隐藏 */
 }
 .container .article-list .article-item .article-time[data-v-a6ef5318] {
   display: flex;
@@ -86,6 +127,8 @@
   color: #999;
   font-size: 12px;
   margin-top: 10px;
+  flex-wrap: wrap;
+  /* 允许在需要时换行 */
 }
 .container .article-list .article-item .article-time .iconfont[data-v-a6ef5318] {
   font-size: 12px;
@@ -118,4 +161,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 10;
+  /* 确保按钮在内容上方 */
 }

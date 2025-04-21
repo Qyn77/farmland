@@ -10,95 +10,176 @@
 }
 
 .mine-container[data-v-7c2ebfa5] {
-  /* 设置背景图片 */
-  /* background-image: url('/static/background.jpg'); */
-  /* 让背景图片覆盖整个容器 */
-  background-size: cover;
-  /* 背景图片不重复 */
-  background-repeat: no-repeat;
-  /* 背景图片居中显示 */
-  background-position: center;
-  height: 80vh;
+  min-height: 100vh;
+  background-color: #f7f9fc;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1.25rem;
 }
-.navbar[data-v-7c2ebfa5] {
-  height: 50px;
-  background-color: #4caf50;
-  color: white;
+.profile-section[data-v-7c2ebfa5] {
+  position: relative;
+  padding-top: 0;
+  margin-bottom: 0.625rem;
+  overflow: hidden;
+}
+.profile-bg[data-v-7c2ebfa5] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7.1875rem;
+  background: #4caf50;
+  z-index: 1;
+}
+.user-info[data-v-7c2ebfa5] {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0.9375rem 0.75rem;
+}
+.avatar-container[data-v-7c2ebfa5] {
+  position: relative;
+}
+.avatar[data-v-7c2ebfa5] {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  margin-right: 0.46875rem;
+  border: 0.09375rem solid #ffffff;
+  box-shadow: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.1);
+}
+.edit-badge[data-v-7c2ebfa5] {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0.15625rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: #fff;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-  /* 防止导航栏被压缩 */
+  box-shadow: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.1);
 }
-.user-info[data-v-7c2ebfa5] {
-  display: flex;
-  align-items: center;
-  background-color: rgba(255, 255, 255, 0.8);
-  /* 设置一定透明度，让背景隐约可见 */
-  padding: 20px 10px;
-  border-bottom: 2px solid #2e7d32;
-  /* 绿色分隔线 */
-  margin: 20px;
-}
-.avatar[data-v-7c2ebfa5] {
-  width: 5rem;
-  height: 5rem;
-  border-radius: 50%;
-  margin-right: 20px;
-  border: 2px solid #2e7d32;
-  /* 绿色边框 */
+.edit-badge .iconfont[data-v-7c2ebfa5] {
+  font-size: 0.6875rem;
+  color: #4caf50;
 }
 .user-details[data-v-7c2ebfa5] {
   display: flex;
   flex-direction: column;
 }
 .username[data-v-7c2ebfa5] {
-  font-size: 1.125rem;
-  font-weight: bold;
-  margin-bottom: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.125rem;
 }
 .user-email[data-v-7c2ebfa5] {
-  font-size: 0.875rem;
-  color: #999;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.card-container[data-v-7c2ebfa5] {
+  padding: 0 0.625rem;
+  margin-top: 0.625rem;
 }
 .function-list[data-v-7c2ebfa5] {
-  background-color: rgba(255, 255, 255, 0.8);
-  /* 设置一定透明度，让背景隐约可见 */
-  margin: 20px;
-  border-radius: 8px;
-  /* 添加圆角 */
+  background-color: #fff;
+  border-radius: 0.625rem;
   overflow: hidden;
-  /* 防止内容溢出圆角 */
+  box-shadow: 0 0.1875rem 0.5rem rgba(0, 0, 0, 0.05);
 }
 .function-item[data-v-7c2ebfa5] {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 15px 20px;
-  border-bottom: 1px solid #e0e0e0;
-  transition: background-color 0.3s ease;
-  font-size: 0.9375rem;
+  padding: 0.9375rem 0.75rem;
+  position: relative;
 }
-.function-item[data-v-7c2ebfa5]:hover {
-  background-color: #e8f5e9;
-  /* 绿色悬停效果 */
+.function-item[data-v-7c2ebfa5]:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 0.03125rem;
+  background-color: #f0f0f0;
+}
+.function-item[data-v-7c2ebfa5]:active {
+  background-color: #f9f9f9;
+}
+.function-icon[data-v-7c2ebfa5] {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+}
+.function-icon .iconfont[data-v-7c2ebfa5] {
+  font-size: 1.25rem;
+  color: #fff;
+}
+.function-icon.setting-icon[data-v-7c2ebfa5] {
+  background: linear-gradient(135deg, #4fc3f7, #2196f3);
+}
+.function-icon.person-icon[data-v-7c2ebfa5] {
+  background: linear-gradient(135deg, #81c784, #4caf50);
+}
+.function-icon.favourite-icon[data-v-7c2ebfa5] {
+  background: linear-gradient(135deg, #ffb74d, #ff9800);
+}
+.function-icon.community-icon[data-v-7c2ebfa5] {
+  background: linear-gradient(135deg, #9575cd, #673ab7);
+}
+.function-info[data-v-7c2ebfa5] {
+  flex: 1;
+  min-width: 0;
+}
+.function-name[data-v-7c2ebfa5] {
+  font-size: 0.9375rem;
+  color: #333;
+  font-weight: 500;
 }
 .arrow[data-v-7c2ebfa5] {
-  width: 12px;
-  height: 12px;
+  margin-left: 0.625rem;
+  font-size: 1rem;
+  color: #bbb;
 }
 .logout-btn[data-v-7c2ebfa5] {
-  position: relative;
-  top: 10px;
-  margin: 3.125rem 1.25rem;
-  background-color: #2e7d32;
-  /* 绿色按钮 */
-  color: #fff;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
+  margin: 2.5rem 1.25rem 0.9375rem;
+  height: 2.8125rem;
+  line-height: 2.8125rem;
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+  color: #f44336;
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 1.40625rem;
+  box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.05);
 }
-.logout-btn[data-v-7c2ebfa5]:hover {
-  background-color: #1b5e20;
-  /* 加深绿色悬停效果 */
+.logout-btn[data-v-7c2ebfa5]:active {
+  transform: translateY(0.0625rem);
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.05);
+}
+/* 兼容图标字体 */
+.iconfont.icon-edit[data-v-7c2ebfa5]::before {
+  content: "✎";
+}
+.iconfont.icon-right[data-v-7c2ebfa5]::before {
+  content: ">";
+}
+.iconfont.icon-setting[data-v-7c2ebfa5]::before {
+  content: "⚙️";
+}
+.iconfont.icon-person[data-v-7c2ebfa5]::before {
+  content: "👤";
+}
+.iconfont.icon-favorite[data-v-7c2ebfa5]::before {
+  content: "⭐";
+}
+.iconfont.icon-community[data-v-7c2ebfa5]::before {
+  content: "💬";
 }

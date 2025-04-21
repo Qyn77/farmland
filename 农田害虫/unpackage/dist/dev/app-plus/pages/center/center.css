@@ -1,13 +1,13 @@
 
 .video-monitor[data-v-79e02cba] {
-		width: 100%;
-		position: relative;
-		/* 创建定位上下文 */
-		overflow: hidden;
-		/* 隐藏溢出内容 */
+	width: 100%;
+	position: relative;
+	/* 创建定位上下文 */
+	overflow: hidden;
+	/* 隐藏溢出内容 */
 }
 .video-monitor uni-video[data-v-79e02cba] {
-		width: 100%;
+	width: 100%;
 }
 
 .navbar[data-v-2202255b] {

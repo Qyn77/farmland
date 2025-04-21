@@ -1,8 +1,10 @@
 .book-detail-container[data-v-a7f6e099] {
   padding: 0.9375rem;
-  min-height: 90vh;
+  min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   font-family: 'Microsoft Yahei', 'PingFang SC', sans-serif;
+  position: relative;
+  overflow: hidden;
 }
 .book-detail-container .toc-button[data-v-a7f6e099] {
   position: fixed;
@@ -16,45 +18,82 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  z-index: 9;
 }
 .book-detail-container .toc-button img[data-v-a7f6e099] {
   width: 1.5625rem;
   height: 1.5625rem;
 }
-.book-detail-container .toc-list[data-v-a7f6e099] {
+.book-detail-container .toc-mask[data-v-a7f6e099] {
   position: fixed;
-  top: 4.375rem;
-  right: 1.25rem;
-  width: 17.5rem;
-  max-height: 70vh;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 98;
+  animation: fade-in-a7f6e099 0.3s ease;
+}
+.book-detail-container .toc-drawer[data-v-a7f6e099] {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 80vh;
   background: #fff;
-  border-radius: 0.5rem;
-  box-shadow: 0 0.375rem 1.25rem rgba(0, 0, 0, 0.15);
-  z-index: 10;
+  border-radius: 0.9375rem 0.9375rem 0 0;
+  box-shadow: 0 -0.125rem 0.625rem rgba(0, 0, 0, 0.1);
+  z-index: 99;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
 }
-.book-detail-container .toc-list .toc-scroll[data-v-a7f6e099] {
-  max-height: 60vh;
-  padding: 0.625rem 0;
+.book-detail-container .toc-drawer.toc-drawer-show[data-v-a7f6e099] {
+  transform: translateY(0);
 }
-.book-detail-container .toc-list .toc-item[data-v-a7f6e099] {
-  padding: 0.75rem 1.25rem;
-  font-size: 0.875rem;
-  color: #666;
-  transition: all 0.3s;
+.book-detail-container .toc-drawer .toc-header[data-v-a7f6e099] {
+  padding: 0.625rem 0 0.9375rem;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid #f0f0f0;
+}
+.book-detail-container .toc-drawer .toc-header .drawer-indicator[data-v-a7f6e099] {
+  width: 1.875rem;
+  height: 0.25rem;
+  background: #ddd;
+  border-radius: 0.125rem;
+  margin: 0 auto 0.625rem;
+}
+.book-detail-container .toc-drawer .toc-header .toc-title[data-v-a7f6e099] {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #333;
+}
+.book-detail-container .toc-drawer .toc-scroll[data-v-a7f6e099] {
+  flex: 1;
+  padding: 0.3125rem 0;
+}
+.book-detail-container .toc-drawer .toc-item[data-v-a7f6e099] {
+  padding: 0.9375rem 1.25rem;
+  font-size: 0.9375rem;
+  color: #333;
+  transition: all 0.2s;
   display: flex;
   align-items: center;
+  border-bottom: 0.03125rem solid #f5f5f5;
 }
-.book-detail-container .toc-list .toc-item.active[data-v-a7f6e099] {
-  color: #5a7dff;
+.book-detail-container .toc-drawer .toc-item.active[data-v-a7f6e099] {
+  color: #4caf50;
   background: #f8f9ff;
+  font-weight: 500;
 }
-.book-detail-container .toc-list .toc-item .chapter-index[data-v-a7f6e099] {
+.book-detail-container .toc-drawer .toc-item .chapter-index[data-v-a7f6e099] {
   color: #999;
-  margin-right: 0.625rem;
-  font-size: 0.75rem;
+  margin-right: 0.9375rem;
+  font-size: 0.8125rem;
 }
-.book-detail-container .toc-list .toc-item[data-v-a7f6e099]:active {
+.book-detail-container .toc-drawer .toc-item[data-v-a7f6e099]:active {
   background-color: #f5f5f5;
 }
 .book-detail-container .star_btn[data-v-a7f6e099] {
@@ -73,7 +112,7 @@
   border-radius: 0.75rem;
   padding: 1.25rem;
   box-shadow: 0 0.375rem 0.9375rem rgba(0, 0, 0, 0.08);
-  margin-top: 3.125rem;
+  margin-top: 0.9375rem;
 }
 .book-detail-container .book-content.hide-before-read .cover-wrapper[data-v-a7f6e099],
 .book-detail-container .book-content.hide-before-read .book-meta[data-v-a7f6e099] {
@@ -89,7 +128,7 @@
   background: #fff;
   border-radius: 0.5rem;
   box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.06);
-  margin: -3.125rem auto 1.25rem;
+  margin: -2.1875rem auto 1.25rem;
   width: -webkit-fit-content;
   width: fit-content;
   transition: transform 0.3s;
@@ -122,7 +161,7 @@
 .book-detail-container .book-content .book-meta .divider[data-v-a7f6e099] {
   width: 2.5rem;
   height: 0.125rem;
-  background: #5a7dff;
+  background: #4caf50;
   margin: 0 auto 0.9375rem;
   border-radius: 0.0625rem;
 }
@@ -212,4 +251,12 @@
 }
 .book-detail-container .book-content .action-buttons .btn[data-v-a7f6e099]:active {
   transform: scale(0.96);
+}
+@keyframes fade-in-a7f6e099 {
+from {
+    opacity: 0;
+}
+to {
+    opacity: 1;
+}
 }

@@ -85,78 +85,78 @@ export default {
       articles: [
         {
           id: 1,
-          title: '常见农田害虫及防治方法',
-          summary: '本文介绍了几种常见的农田害虫及其有效的防治措施，帮助农民朋友有效防控病虫害。',
+          title: '2024年农业补贴政策解读',
+          summary: '加大粮食生产补贴，支持绿色农业技术推广，优化资金管理确保精准发放。强化农业保险，推动机械化和智能化转型，促进东中西部均衡发展，助力乡村振兴和农业可持续增长。',
           time: '2024-10-01',
           views: 328,
           categoryId: 'pest',
-          imageUrl: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/2024年农业补贴政策_20250419184045A028.jpg',
           featured: true
         },
         {
           id: 2,
-          title: '如何预防农田害虫滋生',
-          summary: '分享了一些预防农田害虫滋生的实用技巧，从源头减少害虫危害。',
+          title: '测土配方施肥技术指南',
+          summary: '有机农业通过生态循环和天然投入品生产安全食品，保护土壤与生物多样性，推动绿色农业转型，助力可持续发展。',
           time: '2024-10-02',
           views: 256,
           categoryId: 'pest',
-          imageUrl: 'https://images.unsplash.com/photo-1626186740396-ee7e351af02a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/测土配方施肥技术_20250419184521A037.jpg'
         },
         {
           id: 3,
-          title: '水稻高产栽培技术详解',
-          summary: '介绍水稻高产栽培的关键技术，包括品种选择、育苗管理、肥水管理等方面。',
+          title: '常见农田害虫防治方法',
+          summary: '农田害虫通过啃食、传病威胁作物产量。蚜虫、稻飞虱、棉铃虫等需针对性防治，结合轮作、生物天敌、科学用药等绿色防控技术，构建"预防为主、综合防治"体系，保障农业可持续发展。',
           time: '2024-10-03',
           views: 412,
           categoryId: 'planting',
-          imageUrl: 'https://images.unsplash.com/photo-1536632420553-45694bd4e139?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/常见农田害虫_20250419184220A030.jpg',
           featured: true
         },
         {
           id: 4,
           title: '农田生态系统中的天敌利用',
-          summary: '介绍如何利用农田生态系统中的天敌来控制害虫数量，减少化学农药使用。',
+          summary: '通过保护瓢虫、寄生蜂等天敌，结合生态种植与科学用药，构建自然控害体系，减少农药使用30%以上，实现绿色防控与农田生态平衡。',
           time: '2024-10-05',
           views: 198,
           categoryId: 'eco',
-          imageUrl: 'https://images.unsplash.com/photo-1526559341915-0fc7ce6c7764?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/农田生态系统中天敌利用_20250419184239A031.jpg'
         },
         {
           id: 5,
-          title: '测土配方施肥技术指南',
-          summary: '详细解析测土配方施肥的原理与操作方法，帮助农民实现精准施肥。',
+          title: '如何预防农田害虫滋生',
+          summary: '优选抗虫品种，改良土壤健康，加强田间管理，配合生物防治与物理阻隔，构建"预防为主、综合防控"体系，实现减药控害、稳产增收的可持续农业目标。',
           time: '2024-10-06',
           views: 235,
           categoryId: 'planting',
-          imageUrl: 'https://images.unsplash.com/photo-1535913989690-80fda53a1382?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/预防农田害虫_20250419184300A032.jpg'
         },
         {
           id: 6,
-          title: '2024年农业补贴政策解读',
-          summary: '解读最新的农业补贴政策，帮助农民了解自己可以享受的补贴项目。',
+          title: '水稻高产栽培技术详解',
+          summary: '优选良种、科学肥水、精准防病虫、合理密植，配套绿色栽培技术，实现水稻优质高产稳产，保障粮食安全。',
           time: '2024-10-08',
           views: 520,
           categoryId: 'policy',
-          imageUrl: 'https://images.unsplash.com/photo-1507608158173-1dcec673a2e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/水稻高产栽培_20250419184314A033.jpg',
           featured: true
         },
         {
           id: 7,
-          title: '智能农业设备应用指南',
-          summary: '介绍当前智能农业设备的种类、功能及其在农业生产中的应用场景。',
+          title: '有机农业与生态循环系统',
+          summary: '有机农业拒绝化学合成品，采用堆肥、轮作和天敌防治构建生态循环，确保农产品安全优质，同时改善土壤健康、减少污染，是绿色农业的重要实践。',
           time: '2024-10-10',
           views: 312,
           categoryId: 'tech',
-          imageUrl: 'https://images.unsplash.com/photo-1586528116493-a029325540fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/有机农业与生态循环系统_20250419184336A034.jpg'
         },
         {
           id: 8,
-          title: '有机农业与生态循环系统',
-          summary: '探讨有机农业的基本原则和实践方法，以及如何构建农业生态循环系统。',
+          title: '智能农业设备应用指南',
+          summary: '融合物联网、无人机与自动驾驶技术，实现精准种植、智能灌溉与高效植保，助力农业提质增效，推动产业数字化转型。',
           time: '2024-10-12',
           views: 186,
           categoryId: 'eco',
-          imageUrl: 'https://images.unsplash.com/photo-1589651420693-631e18939d53?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+          imageUrl: 'http://123.249.36.252:8082/profile/upload/2025/04/19/智能农业设备应用_20250419184357A035.jpg'
         }
       ]
     };

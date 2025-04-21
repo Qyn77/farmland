@@ -24,10 +24,11 @@
 
 <script>
 import {
-	loginUser
+	loginUser,
+	getInfo
 } from "@/api/login.js"
 import { useAccountStore } from '@/stores/account'
-
+import { useUserIdStore } from '@/stores/userId'
 
 export default {
 	data() {
@@ -87,6 +88,14 @@ export default {
 					accountStore.setAccount(this.username)
 					console.log('用户信息已存储到 Pinia');
 
+					// 获取用户信息
+					const userIdStore = useUserIdStore()
+					const Info = await getInfo()
+					if (Info.code === 200) {
+						userIdStore.setUserId(Info.user.userId)
+						console.log('用户ID已存储到 Pinia');
+						console.log(userIdStore.getUserId());
+					}
 					uni.showToast({
 						title: '登录成功',
 						icon: 'success'

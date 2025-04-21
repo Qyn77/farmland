@@ -1,6 +1,5 @@
 <template>
 	<view class="container">
-
 		<!-- 书籍列表 -->
 		<view class="bookshelf">
 			<view v-for="(book, index) in adjustedBooks" :key="book.id || index" class="book-item" :class="{

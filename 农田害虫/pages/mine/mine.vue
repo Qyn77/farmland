@@ -2,28 +2,66 @@
     <view class="mine-container">
         <!-- 导航栏 -->
         <NavBar nav-title="我的" />
+
         <!-- 用户信息部分 -->
-        <view class="user-info">
-            <image class="avatar" :src="avatarUrl" @click="handleAvatarClick"></image>
-            <view class="user-details">
-                <text class="username">{{username}}</text>
-                <text class="user-email">{{email}}</text>
+        <view class="profile-section">
+            <view class="profile-bg"></view>
+            <view class="user-info">
+                <view class="avatar-container">
+                    <image class="avatar" :src="avatarUrl" @click="handleAvatarClick"></image>
+                    <view class="edit-badge" @click="handleAvatarClick">
+                        <text class="iconfont icon-edit"></text>
+                    </view>
+                </view>
+                <view class="user-details">
+                    <text class="username">{{ username }}</text>
+                    <text class="user-email">{{ email }}</text>
+                </view>
             </view>
         </view>
 
         <!-- 功能列表 -->
-        <view class="function-list">
-            <view class="function-item" @click="handleFunctionClick('setting')">
-                <text>账号设置</text>
-            </view>
-            <view class="function-item" @click="handleFunctionClick('person')">
-                <text>个人资料</text>
-            </view>
-            <view class="function-item" @click="handleFunctionClick('favourite')">
-                <text>我的收藏</text>
-            </view>
-            <view class="function-item" @click="handleFunctionClick('community')">
-                <text>社区动态</text>
+        <view class="card-container">
+            <view class="function-list">
+                <view class="function-item" @click="handleFunctionClick('setting')">
+                    <view class="function-icon setting-icon">
+                        <text class="iconfont icon-setting"></text>
+                    </view>
+                    <view class="function-info">
+                        <text class="function-name">账号设置</text>
+                    </view>
+                    <text class="arrow iconfont icon-right"></text>
+                </view>
+
+                <view class="function-item" @click="handleFunctionClick('person')">
+                    <view class="function-icon person-icon">
+                        <text class="iconfont icon-person"></text>
+                    </view>
+                    <view class="function-info">
+                        <text class="function-name">个人资料</text>
+                    </view>
+                    <text class="arrow iconfont icon-right"></text>
+                </view>
+
+                <view class="function-item" @click="handleFunctionClick('favourite')">
+                    <view class="function-icon favourite-icon">
+                        <text class="iconfont icon-favorite"></text>
+                    </view>
+                    <view class="function-info">
+                        <text class="function-name">我的收藏</text>
+                    </view>
+                    <text class="arrow iconfont icon-right"></text>
+                </view>
+
+                <view class="function-item" @click="handleFunctionClick('community')">
+                    <view class="function-icon community-icon">
+                        <text class="iconfont icon-community"></text>
+                    </view>
+                    <view class="function-info">
+                        <text class="function-name">社区动态</text>
+                    </view>
+                    <text class="arrow iconfont icon-right"></text>
+                </view>
             </view>
         </view>
 
@@ -48,36 +86,36 @@ export default {
     created() {
         this.isUploading = false; // 添加上传状态标记
         this.lastAvatarTimestamp = 0; // 添加时间戳记录
-        
+
         this.avatarCroppedHandler = (url) => {
             // 检查时间戳防止短时间内重复触发
             const currentTimestamp = Date.now();
             const lastStoredTimestamp = uni.getStorageSync('avatar_crop_timestamp') || 0;
-            
+
             // 如果与上次时间太近（小于1秒），则忽略
-            if (currentTimestamp - this.lastAvatarTimestamp < 1000 || 
+            if (currentTimestamp - this.lastAvatarTimestamp < 1000 ||
                 currentTimestamp - lastStoredTimestamp < 1000) {
-                console.log('事件太频繁，忽略此次调用', 
+                console.log('事件太频繁，忽略此次调用',
                     currentTimestamp - this.lastAvatarTimestamp,
                     currentTimestamp - lastStoredTimestamp);
                 return;
             }
-            
+
             this.lastAvatarTimestamp = currentTimestamp;
-            
+
             // 避免重复上传
             if (this.isUploading) {
                 console.log('上传已在进行中，忽略重复请求');
                 return;
             }
-            
+
             // 显示本地头像预览
             this.avatarUrl = url;
-            
+
             // 上传头像到服务器
             this.uploadAvatarToServer(url);
         };
-        
+
         uni.$on('avatarCropped', this.avatarCroppedHandler);
     },
     // 获取个人信息
@@ -138,7 +176,7 @@ export default {
                     title: '处理中...',
                     mask: true
                 });
-                
+
                 // #ifdef H5
                 // H5环境下的处理方式
                 try {
@@ -150,25 +188,25 @@ export default {
                         bytes[i] = binaryString.charCodeAt(i);
                     }
                     const blob = new Blob([bytes], { type: 'image/png' });
-                    
+
                     // 创建临时URL
                     const tempUrl = URL.createObjectURL(blob);
-                    
+
                     // 计算文件大小
                     const sizeInBytes = Math.round(base64Content.length * 0.75);
-                    
+
                     // 构建与uni.chooseImage相似的对象
                     const tempFile = {
                         path: tempUrl,
                         size: sizeInBytes,
                         type: 'image/png',
                         name: `image_${Date.now()}.png`,
-                        
+
                         // 添加额外属性以便于upload
                         blob: blob,
                         isH5TempFile: true
                     };
-                    
+
                     uni.hideLoading();
                     return tempFile;
                 } catch (error) {
@@ -176,14 +214,14 @@ export default {
                     throw new Error('H5环境处理base64失败: ' + error.message);
                 }
                 // #endif
-                
+
                 // #ifdef MP-WEIXIN || APP-PLUS
                 // 小程序和App环境下的处理方式
                 try {
                     // 创建临时文件名
                     const tempFilePath = `${uni.env.USER_DATA_PATH}/temp_${Date.now()}.png`;
                     const base64Content = base64Data.split(',')[1];
-                    
+
                     // 写入临时文件
                     await new Promise((resolve, reject) => {
                         uni.getFileSystemManager().writeFile({
@@ -194,7 +232,7 @@ export default {
                             fail: reject
                         });
                     });
-                    
+
                     // 获取文件信息
                     const fileInfo = await new Promise((resolve, reject) => {
                         uni.getFileInfo({
@@ -203,7 +241,7 @@ export default {
                             fail: reject
                         });
                     });
-                    
+
                     // 构建与uni.chooseImage相似的对象
                     const tempFile = {
                         path: tempFilePath,
@@ -211,7 +249,7 @@ export default {
                         type: 'image/png',
                         name: tempFilePath.split('/').pop()
                     };
-                    
+
                     uni.hideLoading();
                     return tempFile;
                 } catch (error) {
@@ -219,7 +257,7 @@ export default {
                     throw new Error('小程序/App环境处理base64失败: ' + error.message);
                 }
                 // #endif
-                
+
                 uni.hideLoading();
                 throw new Error('不支持的平台');
             } catch (error) {
@@ -228,7 +266,7 @@ export default {
                 throw error;
             }
         },
-        
+
         // 上传头像到服务器
         async uploadAvatarToServer(avatarUrl) {
             // 防止重复上传
@@ -236,10 +274,10 @@ export default {
                 console.log('上传已在进行中，忽略重复请求');
                 return;
             }
-            
+
             this.isUploading = true;
             let loadingShown = false;
-            
+
             try {
                 // 显示加载提示
                 uni.showLoading({
@@ -247,9 +285,9 @@ export default {
                     mask: true
                 });
                 loadingShown = true;
-                
+
                 let tempFile;
-                
+
                 // 如果是base64数据，转换为tempFile对象
                 if (typeof avatarUrl === 'string' && avatarUrl.startsWith('data:image')) {
                     tempFile = await this.base64ToTempFileObject(avatarUrl);
@@ -263,20 +301,20 @@ export default {
                     };
                 }
                 console.log('处理后的tempFile:', tempFile);
-                
+
                 // 使用uploadAvatar上传图片，从@/api/commen导入
                 const result = await uploadAvatar(tempFile);
-                
+
                 if (loadingShown) {
                     uni.hideLoading();
                     loadingShown = false;
                 }
-                
+
                 if (result.code === 200) {
                     // 获取服务器返回的图片URL
                     let newAvatarUrl = '';
                     console.log('上传结果:', result);
-                    
+
                     if (result.data) {
                         if (typeof result.data === 'string') {
                             newAvatarUrl = result.data;
@@ -290,19 +328,19 @@ export default {
                     } else if (result.url) {
                         newAvatarUrl = result.url;
                     }
-                    
+
                     if (!newAvatarUrl) {
                         newAvatarUrl = this.avatarUrl;
                     }
-                    
+
                     // 更新本地头像显示
                     this.avatarUrl = newAvatarUrl;
-                    
+
                     uni.showToast({
                         title: '头像上传成功',
                         icon: 'success'
                     });
-                    
+
                     // 释放临时URL (H5环境)
                     // #ifdef H5
                     if (tempFile.isH5TempFile && tempFile.path) {
@@ -316,12 +354,12 @@ export default {
                 if (loadingShown) {
                     try {
                         uni.hideLoading();
-                    } catch (e) {}
+                    } catch (e) { }
                     loadingShown = false;
                 }
-                
+
                 console.error('上传错误:', error);
-                
+
                 uni.showToast({
                     title: error.message || '头像上传失败',
                     icon: 'none'
@@ -329,12 +367,12 @@ export default {
             } finally {
                 // 无论成功或失败，都重置上传状态
                 this.isUploading = false;
-                
+
                 // 确保loading被关闭
                 if (loadingShown) {
                     try {
                         uni.hideLoading();
-                    } catch (e) {}
+                    } catch (e) { }
                 }
             }
         },
@@ -345,7 +383,7 @@ export default {
                 success: res => {
                     // 先在本地更新头像预览
                     const tempFilePath = res.tempFilePaths[0];
-                    
+
                     // 跳转到头像裁剪页面
                     uni.navigateTo({
                         url: `/pages/mine/avatar?imgPath=${encodeURIComponent(tempFilePath)}`
@@ -407,43 +445,69 @@ export default {
 
 <style lang="less" scoped>
 .mine-container {
-    /* 设置背景图片 */
-    /* background-image: url('/static/background.jpg'); */
-    /* 让背景图片覆盖整个容器 */
-    background-size: cover; 
-    /* 背景图片不重复 */
-    background-repeat: no-repeat; 
-    /* 背景图片居中显示 */
-    background-position: center; 
-    height: 80vh;
+    min-height: 100vh;
+    background-color: #f7f9fc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40rpx;
 }
 
-.navbar {
-    height: 50px;
-    background-color: #4caf50;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0; /* 防止导航栏被压缩 */
+.profile-section {
+    position: relative;
+    padding-top: 0;
+    margin-bottom: 20rpx;
+    overflow: hidden;
+}
+
+.profile-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 230rpx;
+    background: #4caf50;
+    z-index: 1;
 }
 
 .user-info {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
-    background-color: rgba(255, 255, 255, 0.8); /* 设置一定透明度，让背景隐约可见 */
-    padding: 20px 10px;
-    border-bottom: 2px solid #2e7d32; /* 绿色分隔线 */
-    margin: 20px;
+    padding: 30rpx 24rpx;
+}
+
+.avatar-container {
+    position: relative;
 }
 
 .avatar {
-    width: 160rpx;
-    height: 160rpx;
+    width: 120rpx;
+    height: 120rpx;
     border-radius: 50%;
-    margin-right: 20px;
-    border: 2px solid #2e7d32; /* 绿色边框 */
+    margin-right: 15rpx;
+    border: 3rpx solid #ffffff;
+    box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.edit-badge {
+    position: absolute;
+    right: 20rpx;
+    bottom: 5rpx;
+    width: 36rpx;
+    height: 36rpx;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+
+    .iconfont {
+        font-size: 22rpx;
+        color: #4caf50;
+    }
 }
 
 .user-details {
@@ -452,54 +516,140 @@ export default {
 }
 
 .username {
-    font-size: 36rpx;
-    font-weight: bold;
-    margin-bottom: 5px;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4rpx;
 }
 
 .user-email {
-    font-size: 28rpx;
-    color: #999;
+    font-size: 24rpx;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-container {
+    padding: 0 20rpx;
+    margin-top: 20rpx;
 }
 
 .function-list {
-    background-color: rgba(255, 255, 255, 0.8); /* 设置一定透明度，让背景隐约可见 */
-    margin: 20px;
-    border-radius: 8px; /* 添加圆角 */
-    overflow: hidden; /* 防止内容溢出圆角 */
+    background-color: #fff;
+    border-radius: 20rpx;
+    overflow: hidden;
+    box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.05);
 }
 
 .function-item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 15px 20px;
-    border-bottom: 1px solid #e0e0e0;
-    transition: background-color 0.3s ease;
-	font-size:30rpx;
+    padding: 30rpx 24rpx;
+    position: relative;
 
-    &:hover {
-        background-color: #e8f5e9; /* 绿色悬停效果 */
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 24rpx;
+        right: 24rpx;
+        bottom: 0;
+        height: 1rpx;
+        background-color: #f0f0f0;
+    }
+
+    &:active {
+        background-color: #f9f9f9;
     }
 }
 
+.function-icon {
+    width: 80rpx;
+    height: 80rpx;
+    min-width: 80rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 24rpx;
+
+    .iconfont {
+        font-size: 40rpx;
+        color: #fff;
+    }
+
+    &.setting-icon {
+        background: linear-gradient(135deg, #4fc3f7, #2196f3);
+    }
+
+    &.person-icon {
+        background: linear-gradient(135deg, #81c784, #4caf50);
+    }
+
+    &.favourite-icon {
+        background: linear-gradient(135deg, #ffb74d, #ff9800);
+    }
+
+    &.community-icon {
+        background: linear-gradient(135deg, #9575cd, #673ab7);
+    }
+}
+
+.function-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.function-name {
+    font-size: 30rpx;
+    color: #333;
+    font-weight: 500;
+}
+
 .arrow {
-    width: 12px;
-    height: 12px;
+    margin-left: 20rpx;
+    font-size: 32rpx;
+    color: #bbb;
 }
 
 .logout-btn {
-	position: relative;
-	top: 10px;
-    margin: 100rpx 40rpx;
-    background-color: #2e7d32; /* 绿色按钮 */
-    color: #fff;
-    border-radius: 5px;
-    // padding: 12px;
-    transition: background-color 0.3s ease;
+    margin: 80rpx 40rpx 30rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+    color: #f44336;
+    font-weight: 500;
+    font-size: 32rpx;
+    border-radius: 45rpx;
+    box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.05);
 
-    &:hover {
-        background-color: #1b5e20; /* 加深绿色悬停效果 */
+    &:active {
+        transform: translateY(2rpx);
+        box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+    }
+}
+
+/* 兼容图标字体 */
+.iconfont {
+    &.icon-edit::before {
+        content: "✎";
+    }
+
+    &.icon-right::before {
+        content: ">";
+    }
+
+    &.icon-setting::before {
+        content: "⚙️";
+    }
+
+    &.icon-person::before {
+        content: "👤";
+    }
+
+    &.icon-favorite::before {
+        content: "⭐";
+    }
+
+    &.icon-community::before {
+        content: "💬";
     }
 }
 </style>

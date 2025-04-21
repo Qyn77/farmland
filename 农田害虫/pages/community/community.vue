@@ -2,7 +2,15 @@
   <view>
     <NavBar nav-title="社区" />
     <scroll-view class="container" scroll-y="true" refresher-enabled="true" :refresher-triggered="isRefreshing"
-      @refresherrefresh="onRefresh" refresher-threshold="80">
+      @refresherrefresh="onRefresh" refresher-threshold="80" refresher-background="#f2f2f2">
+      <!-- 刷新提示 -->
+      <view class="refresh-tip" v-if="isRefreshing">
+        <view class="refresh-icon">
+          <text class="iconfont icon-refresh loading"></text>
+        </view>
+        <text class="refresh-text">正在刷新...</text>
+      </view>
+
       <!-- 文章列表 -->
       <view class="article-list">
         <view class="article-item" v-for="article in articles" :key="article.id"
@@ -13,7 +21,6 @@
             <view>{{ article.publishTime }}</view>
             <view>
               <i class="iconfont icon-dianzan"></i> {{ article.likes || 0 }}
-              <i class="iconfont icon-pinglun"></i> {{ article.comments || 0 }}
               <i class="iconfont icon-shoucang"></i> {{ article.collects || 0 }}
             </view>
           </view>
@@ -45,28 +52,72 @@ export default {
     return {
       articles: [],
       isRefreshing: false,
-      refreshLock: false // 添加刷新锁，防止频繁触发
+      refreshLock: false, // 添加刷新锁，防止频繁触发
+      lastRefreshTime: null // 记录上次刷新时间
     };
   },
   async onLoad() {
     await this.fetchArticleList();
+    // 初始化上次刷新时间
+    this.lastRefreshTime = new Date();
+  },
+  onPullDownRefresh() {
+    // 兼容原生下拉刷新
+    this.onRefresh();
+    setTimeout(() => {
+      uni.stopPullDownRefresh();
+    }, 1000);
   },
   methods: {
     async onRefresh() {
       // 如果已经在刷新或者刷新锁激活，则不执行
       if (this.isRefreshing || this.refreshLock) return;
 
+      // 检查是否在短时间内重复刷新
+      const now = new Date();
+      if (this.lastRefreshTime && (now - this.lastRefreshTime) < 3000) {
+        uni.showToast({
+          title: '刷新太频繁，请稍后再试',
+          icon: 'none',
+          duration: 1500
+        });
+        this.isRefreshing = false;
+        return;
+      }
+
       // 激活刷新锁并设置状态
       this.refreshLock = true;
       this.isRefreshing = true;
+
+      // 显示刷新提示
+      uni.showLoading({
+        title: '刷新中...',
+        mask: false
+      });
 
       // 延迟执行，防止误触发
       setTimeout(async () => {
         try {
           await this.fetchArticleList();
+          // 更新上次刷新时间
+          this.lastRefreshTime = new Date();
+
+          // 显示刷新成功提示
+          uni.showToast({
+            title: '刷新成功',
+            icon: 'success',
+            duration: 1500
+          });
         } catch (error) {
           console.error('刷新数据失败:', error);
+          uni.showToast({
+            title: '刷新失败，请重试',
+            icon: 'error',
+            duration: 1500
+          });
         } finally {
+          // 隐藏加载提示
+          uni.hideLoading();
           // 完成后重置状态
           this.isRefreshing = false;
 
@@ -75,7 +126,7 @@ export default {
             this.refreshLock = false;
           }, 500);
         }
-      }, 300);
+      }, 800);
     },
     async fetchArticleList() {
       try {
@@ -138,7 +189,42 @@ export default {
 .container {
   box-sizing: border-box;
   height: calc(100vh - 50px);
-  /* 减去导航栏高度 */
+  /* 减去顶部导航栏和底部导航栏高度 */
+  padding-bottom: 60rpx;
+  /* 增加底部内边距，确保内容不被遮挡 */
+
+  /* 刷新提示样式 */
+  .refresh-tip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20rpx 0;
+
+    .refresh-icon {
+      margin-bottom: 10rpx;
+
+      .loading {
+        display: inline-block;
+        animation: rotate 1s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    }
+
+    .refresh-text {
+      color: #666;
+      font-size: 24rpx;
+    }
+  }
 
   .article-list {
     padding: 15px;
@@ -165,12 +251,24 @@ export default {
         font-size: 18px;
         margin-bottom: 8px;
         color: #222;
+        word-wrap: break-word;
+        /* 允许长单词换行 */
+        word-break: break-all;
+        /* 在任意字符间断行 */
+        overflow: hidden;
+        /* 溢出隐藏 */
       }
 
       .article-summary {
         color: #666;
         font-size: 14px;
         line-height: 1.4;
+        word-wrap: break-word;
+        /* 允许长单词换行 */
+        word-break: break-all;
+        /* 在任意字符间断行 */
+        overflow: hidden;
+        /* 溢出隐藏 */
       }
 
       .article-time {
@@ -179,6 +277,8 @@ export default {
         color: #999;
         font-size: 12px;
         margin-top: 10px;
+        flex-wrap: wrap;
+        /* 允许在需要时换行 */
 
         .iconfont {
           font-size: 12px;
@@ -217,6 +317,8 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 10;
+    /* 确保按钮在内容上方 */
   }
 }
 </style>

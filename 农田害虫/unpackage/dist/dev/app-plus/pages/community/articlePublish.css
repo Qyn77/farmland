@@ -277,6 +277,27 @@
 	justify-content: flex-end;
 	z-index: 9999;
 }
+ 
+/* 添加编辑器内图片样式控制 */
+[data-v-bea5ef3b] .ql-container img {
+	float: none;
+	max-width: 30% !important;
+	height: auto !important;
+	display: inline-block;
+	margin: 5px;
+	vertical-align: middle;
+}
+ 
+/* 确保图片按照插入顺序显示 */
+[data-v-bea5ef3b] .ql-container p {
+	display: block;
+	width: 100%;
+	clear: both;
+}
+[data-v-bea5ef3b] .ql-container {
+	display: flex;
+	flex-direction: column;
+}
 .submit-btn[data-v-bea5ef3b] {
 	background: #409eff;
 	color: #fff;

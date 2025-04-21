@@ -28,3 +28,8 @@ export const verifyCaptcha = async (data) => {
   return await request.post('/verifyCaptcha', data);
 };
 
+// 获取信息
+export const getInfo = async () => {
+  return request.get('/getInfo');
+};
+

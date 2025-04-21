@@ -1,5 +1,6 @@
 {
-	"pages": [{
+	"pages": [
+		{
 			"path": "pages/login/index",
 			"style": {
 				"navigationBarTitleText": "",
@@ -69,10 +70,9 @@
 			}
 		},
 		{
-			"path" : "pages/center/forecast",
-			"style" : 
-			{
-				"navigationBarTitleText" : "灾 害 预 测"
+			"path": "pages/center/forecast",
+			"style": {
+				"navigationBarTitleText": "灾 害 预 测"
 			}
 		},
 		{
@@ -193,7 +193,8 @@
 		"selectedColor": "#1aad19",
 		"backgroundColor": "#ffffff",
 		"borderStyle": "black",
-		"list": [{
+		"list": [
+			{
 				"pagePath": "pages/home/home",
 				"text": "首页",
 				"iconPath": "static/home.png",

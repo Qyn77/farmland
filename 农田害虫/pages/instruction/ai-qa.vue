@@ -1,8 +1,9 @@
 <template>
 	<view class="ai-qa-container">
 		<!-- 聊天历史区域 -->
-		<scroll-view class="chat-history" scroll-y="true" :scroll-top="scrollTop" :scroll-into-view="scrollToView"
-			:style="{ height: chatHistoryHeight + 'px' }" @scroll="handleScroll" @scrolltoupper="loadMoreHistory">
+		<scroll-view class="chat-history" :scroll-y="contentScrollable" :scroll-top="scrollTop"
+			:scroll-into-view="scrollToView" :style="{ height: chatHistoryHeight + 'px' }" @scroll="handleScroll"
+			@scrolltoupper="loadMoreHistory">
 
 			<!-- 欢迎信息 -->
 			<view v-if="chatHistory.length === 0" class="welcome-message">
@@ -10,7 +11,7 @@
 			</view>
 
 			<!-- 消息列表 -->
-			<view v-else class="message-container">
+			<view v-else class="message-container" id="messageContainer">
 				<!-- 加载更多提示 -->
 				<view v-if="chatHistory.length > 0" class="load-more-tip">
 					<text>{{ isLoadingMore ? '加载中...' : '下拉加载更多' }}</text>
@@ -41,6 +42,12 @@
 					</view>
 				</view>
 
+				<!-- 清除记录按钮 -->
+				<view v-if="chatHistory.length > 0" class="clear-history-button" @click="showClearConfirm">
+					<text class="clear-history-icon">🗑️</text>
+					<text class="clear-history-text">清除聊天记录</text>
+				</view>
+
 				<!-- 底部占位，确保滚动空间充足 -->
 				<view class="bottom-spacer" id="message-end"></view>
 			</view>
@@ -55,6 +62,22 @@
 				<text v-if="!isLoading">提问</text>
 				<view v-else class="loading-spinner"></view>
 			</button>
+		</view>
+
+		<!-- 清除历史记录确认弹窗 -->
+		<view v-if="showClearDialog" class="dialog-overlay" @click.stop="showClearDialog = false">
+			<view class="clear-dialog" @click.stop>
+				<view class="dialog-header">
+					<text class="dialog-title">确认清除</text>
+				</view>
+				<view class="dialog-content">
+					<text>确定要清除所有聊天记录吗？此操作不可撤销。</text>
+				</view>
+				<view class="dialog-footer">
+					<button class="dialog-btn cancel-btn" @click="showClearDialog = false">取消</button>
+					<button class="dialog-btn confirm-btn" @click="clearChatHistory">确认清除</button>
+				</view>
+			</view>
 		</view>
 	</view>
 </template>
@@ -92,7 +115,9 @@ export default {
 			isScrolling: false, // 新增滚动状态
 			isAdjustingHeight: false, // 新增高度调整状态
 			debouncedScroll: null, // 新增防抖函数
-			newMessageAdded: false // 新增消息添加标志
+			newMessageAdded: false, // 新增消息添加标志
+			showClearDialog: false, // 是否显示清除确认对话框
+			contentScrollable: true // 新增contentScrollable变量
 		};
 	},
 	computed: {
@@ -115,6 +140,7 @@ export default {
 		this.$nextTick(() => {
 			// 确保DOM已更新
 			setTimeout(() => {
+				this.checkContentScrollable();
 				this.forceScroll = true;
 				this.scrollToBottom();
 			}, 500); // 给足够的延迟确保布局完成
@@ -124,11 +150,17 @@ export default {
 		this.debouncedAdjustHeight = debounce(this.adjustTextareaHeight, 100);
 	},
 	onResize() {
-		this.setChatHistoryHeight()
+		this.setChatHistoryHeight();
+		this.checkContentScrollable();
 	},
 	// 页面显示时重新计算高度
 	onShow() {
 		this.setChatHistoryHeight();
+
+		// 添加延时确保DOM更新完成
+		setTimeout(() => {
+			this.checkContentScrollable();
+		}, 300);
 
 		// 页面重新显示时，强制滚动到底部
 		this.$nextTick(() => {
@@ -157,6 +189,13 @@ export default {
 					}
 
 					this.debouncedScroll();
+
+					// 消息数量变化时，检查是否应该允许滚动
+					this.$nextTick(() => {
+						setTimeout(() => {
+							this.checkContentScrollable();
+						}, 300);
+					});
 				}
 			},
 			deep: true
@@ -173,6 +212,27 @@ export default {
 		}
 	},
 	methods: {
+		// 检查内容是否需要滚动
+		checkContentScrollable() {
+			const query = uni.createSelectorQuery().in(this);
+
+			// 获取消息容器的高度
+			query.select('#messageContainer').boundingClientRect(messageRect => {
+				if (messageRect) {
+					console.log('消息容器高度:', messageRect.height);
+					console.log('聊天区域高度:', this.chatHistoryHeight);
+
+					// 如果内容高度小于或等于可视区域高度，则不允许滚动
+					if (messageRect.height <= this.chatHistoryHeight) {
+						console.log('内容不足以滚动，禁用滚动');
+						this.contentScrollable = false;
+					} else {
+						console.log('内容超出可视区域，允许滚动');
+						this.contentScrollable = true;
+					}
+				}
+			}).exec();
+		},
 		setChatHistoryHeight() {
 			try {
 				// 使用uni-app API获取系统信息
@@ -252,6 +312,13 @@ export default {
 			this.forceScroll = true;
 			this.scrollToBottom();
 
+			// 消息添加后检查是否需要滚动
+			this.$nextTick(() => {
+				setTimeout(() => {
+					this.checkContentScrollable();
+				}, 300);
+			});
+
 			// 清空输入框
 			this.question = ''
 			// 重置输入框高度为默认值
@@ -274,6 +341,13 @@ export default {
 					this.forceScroll = true;
 					// 再次调用滚动，确保AI回答显示在可见区域
 					this.scrollToBottom();
+
+					// AI回复后再次检查滚动状态
+					this.$nextTick(() => {
+						setTimeout(() => {
+							this.checkContentScrollable();
+						}, 300);
+					});
 				} else {
 					throw new Error(res.msg || '服务器响应异常')
 				}
@@ -294,11 +368,16 @@ export default {
 				// 错误信息也需要滚动到底部
 				this.forceScroll = true;
 				this.scrollToBottom();
+
+				// 错误回复后再次检查滚动状态
+				this.$nextTick(() => {
+					setTimeout(() => {
+						this.checkContentScrollable();
+					}, 300);
+				});
 			} finally {
 				this.isLoading = false
 				this.lastQuestionTime = Date.now()
-				// 不再需要这里调用滚动，因为已经在各个分支调用了
-				// this.scrollToBottom()
 				this.saveLocalHistory()
 			}
 		},
@@ -526,14 +605,18 @@ export default {
 		},
 		formatTimestamp(timestamp) {
 			const date = new Date(timestamp)
-			const now = new Date()
-			if (date.toDateString() === now.toDateString()) {
-				return date.toLocaleTimeString([], {
-					hour: '2-digit',
-					minute: '2-digit'
-				})
-			} else {
-				return date.toLocaleDateString()
+
+			try {
+				// 显示完整的年月日时分
+				return date.getFullYear() + '/' +
+					String(date.getMonth() + 1).padStart(2, '0') + '/' +
+					String(date.getDate()).padStart(2, '0') + ' ' +
+					String(date.getHours()).padStart(2, '0') + ':' +
+					String(date.getMinutes()).padStart(2, '0');
+			} catch (e) {
+				// 如果格式化失败，返回原始字符串
+				console.error('时间格式化失败:', e);
+				return timestamp;
 			}
 		},
 		// 保存聊天历史到本地存储
@@ -620,6 +703,47 @@ export default {
 					this.isUserScrolling = true; // 保持用户滚动状态
 				}
 			}, 300);
+		},
+		// 显示清除确认对话框
+		showClearConfirm() {
+			this.showClearDialog = true;
+		},
+
+		// 清除聊天历史记录
+		clearChatHistory() {
+			// 清空聊天记录
+			this.chatHistory = [];
+
+			// 重置页码
+			this.page = 1;
+
+			// 清除本地存储
+			try {
+				uni.removeStorageSync('chatHistory');
+
+				// 显示清除成功提示
+				uni.showToast({
+					title: '聊天记录已清除',
+					icon: 'success'
+				});
+
+				// 关闭确认对话框
+				this.showClearDialog = false;
+
+				// 清除历史记录后检查滚动状态
+				this.$nextTick(() => {
+					setTimeout(() => {
+						this.checkContentScrollable();
+					}, 300);
+				});
+			} catch (e) {
+				console.error('清除历史记录失败:', e);
+
+				uni.showToast({
+					title: '清除失败，请重试',
+					icon: 'none'
+				});
+			}
 		}
 	}
 };
@@ -632,7 +756,8 @@ export default {
 	height: 100vh;
 	min-height: 100%;
 	box-sizing: border-box;
-	background-color: #f9f9f9;
+	background-color: #f0f7f1; // 更柔和的浅绿色背景
+	background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z" fill="%23c5e1c8" fill-opacity="0.3" fill-rule="evenodd"/%3E%3C/svg%3E');
 	padding: 10px 0 40px 0; // 底部增加足够空间避免输入框遮挡
 	position: relative;
 	overflow: hidden;
@@ -643,12 +768,12 @@ export default {
 		left: 50%;
 		transform: translate(-50%, -50%);
 		padding: 20px;
-		background-color: #e9f7ff;
-		border-radius: 10px;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		background-color: #e8f5e9; // 绿色背景
+		border-radius: 12px;
+		box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
 		text-align: center;
 		font-size: 36rpx;
-		color: #3f3f3f;
+		color: #2e7d32; // 深绿色文字
 		width: 80%;
 		max-width: 500px;
 		z-index: 10;
@@ -657,12 +782,14 @@ export default {
 	.chat-history {
 		flex: 1;
 		width: 100%;
-		border: 1px solid #eee;
-		border-radius: 10px;
-		background-color: #fff;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		border: 1px solid #e0f2e1;
+		border-radius: 12px;
+		background-color: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 3px 8px rgba(76, 175, 80, 0.1);
 		box-sizing: border-box;
 		padding: 10px 0;
+		margin: 0 auto;
+		width: 95%;
 
 		// 优化滚动视图
 		&::-webkit-scrollbar {
@@ -683,7 +810,7 @@ export default {
 	.load-more-tip {
 		text-align: center;
 		padding: 10px 0;
-		color: #999;
+		color: #689f69;
 		font-size: 28rpx;
 	}
 
@@ -701,7 +828,9 @@ export default {
 			}
 
 			.message-content {
-				background-color: #d4f1ff;
+				background-color: #c8e6c9; // 浅绿色
+				color: #1b5e20; // 深绿色文字
+				max-width: 70%; // 确保消息气泡不会太宽
 
 				&::before {
 					content: '';
@@ -710,7 +839,7 @@ export default {
 					right: -10px;
 					border-style: solid;
 					border-width: 10px 0 10px 10px;
-					border-color: transparent transparent transparent #d4f1ff;
+					border-color: transparent transparent transparent #c8e6c9;
 				}
 			}
 		}
@@ -721,7 +850,9 @@ export default {
 			}
 
 			.message-content {
-				background-color: #e8f5e9;
+				background-color: #e8f5e9; // 更浅的绿色
+				color: #1b5e20; // 深绿色文字
+				max-width: 70%; // 确保消息气泡不会太宽
 
 				&::before {
 					content: '';
@@ -741,6 +872,7 @@ export default {
 			border-radius: 50%;
 			overflow: hidden;
 			flex-shrink: 0;
+			border: 2px solid #a5d6a7; // 绿色边框
 
 			image {
 				width: 100%;
@@ -749,17 +881,19 @@ export default {
 		}
 
 		.message-content {
-			max-width: 70%;
 			padding: 15px;
 			border-radius: 12px;
 			position: relative;
-			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			box-shadow: 0 2px 4px rgba(76, 175, 80, 0.1);
+			word-break: break-all; // 确保长单词能够换行
+			word-wrap: break-word; // 支持长单词换行
 
 			.message-text {
 				white-space: pre-wrap;
 				word-break: break-word;
 				font-size: 30rpx;
 				line-height: 1.5;
+				overflow-wrap: break-word; // 确保长文本能够换行
 			}
 
 			.message-meta {
@@ -767,27 +901,55 @@ export default {
 				justify-content: space-between;
 				align-items: center;
 				margin-top: 10px;
+				flex-wrap: wrap; // 允许元素在需要时换行
 
 				.timestamp {
 					font-size: 24rpx;
-					color: #999;
+					color: #66bb6a;
+					margin-right: 10px;
+					font-weight: 500;
+					background-color: rgba(76, 175, 80, 0.06);
+					padding: 2px 6px;
+					border-radius: 10px;
+					display: inline-block;
 				}
 
 				.action-buttons {
 					display: flex;
 					gap: 8px;
+					margin-top: 4px; // 如果换行，给按钮一些顶部间距
 
 					.action-button {
 						margin: 0;
-						padding: 0 10px;
-						height: 24px;
-						line-height: 24px;
+						padding: 0 20rpx;
+						height: 56rpx;
+						line-height: 56rpx;
 						font-size: 12px;
-						background-color: #07a24d;
+						background-color: #4caf50; // 绿色按钮
 						color: white;
 						border: none;
-						border-radius: 4px;
+						border-radius: 15px;
 						cursor: pointer;
+						white-space: nowrap; // 防止按钮文字换行
+						transition: all 0.2s ease;
+						box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+						min-width: 50px; // 确保按钮有最小宽度
+						text-align: center;
+
+						&:active {
+							transform: scale(0.95);
+							opacity: 0.85;
+						}
+
+						// 复制按钮特别样式
+						&:first-child {
+							background-color: #66bb6a;
+						}
+
+						// 重新生成按钮特别样式
+						&:last-child {
+							background-color: #43a047;
+						}
 					}
 				}
 			}
@@ -805,24 +967,32 @@ export default {
 		left: 0;
 		right: 0;
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		padding: 10px 15px;
-		background-color: #fff;
-		box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+		background-color: rgba(255, 255, 255, 0.95);
+		box-shadow: 0 -2px 10px rgba(76, 175, 80, 0.1);
 		z-index: 20;
+		border-top: 1px solid #e8f5e9;
 
 		.input-textarea {
 			flex: 1;
-			padding: 5px;
-			border: 1px solid #ddd;
+			padding: 10px 12px;
+			border: 1px solid #a5d6a7; // 绿色边框
 			border-radius: 8px;
 			margin-right: 10px;
 			font-size: 28rpx;
-			background-color: #fafafa;
+			background-color: #ffffff;
 			line-height: 1.5;
 			overflow-y: auto;
 			word-break: break-word;
-			transition: height 0.2s ease;
+			transition: all 0.2s ease;
+			color: #2e7d32; // 绿色文本
+
+			&:focus {
+				border-color: #4caf50;
+				box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+				outline: none;
+			}
 
 			&::-webkit-scrollbar {
 				width: 4px;
@@ -831,33 +1001,44 @@ export default {
 			}
 
 			&::-webkit-scrollbar-thumb {
-				background-color: #c1c1c1;
+				background-color: #a5d6a7;
 				border-radius: 4px;
 			}
 
 			&::-webkit-scrollbar-track {
-				background-color: #f1f1f1;
+				background-color: #f1f8f2;
 				border-radius: 4px;
 			}
 
 			&::placeholder {
-				color: #999;
+				color: #a5d6a7;
 			}
 		}
 
 		.ask-button {
-			padding: 0 25px;
+			padding: 0 20px;
 			height: 80rpx;
 			line-height: 80rpx;
-			background-color: #07a24d;
+			background-color: #4caf50;
 			color: white;
 			border: none;
 			border-radius: 8px;
 			font-size: 30rpx;
-			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+			font-weight: 500;
+			box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
 			white-space: nowrap;
-			align-self: flex-start;
-			margin-top: 2px;
+			transition: all 0.2s ease;
+
+			&:active {
+				transform: translateY(2px);
+				box-shadow: 0 1px 3px rgba(76, 175, 80, 0.2);
+			}
+
+			&:disabled {
+				background-color: #c8e6c9;
+				color: #81c784;
+				box-shadow: none;
+			}
 
 			.loading-spinner {
 				display: inline-block;
@@ -867,6 +1048,107 @@ export default {
 				border-top-color: white;
 				border-radius: 50%;
 				animation: spin 1s ease-in-out infinite;
+			}
+		}
+	}
+
+	.clear-history-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 10px auto 20px;
+		padding: 10px 20px;
+		background-color: rgba(244, 67, 54, 0.08);
+		border: 1px dashed #e53935;
+		border-radius: 20px;
+		width: fit-content;
+		cursor: pointer;
+		transition: all 0.2s ease;
+
+		&:active {
+			transform: scale(0.95);
+			background-color: rgba(244, 67, 54, 0.15);
+		}
+
+		.clear-history-icon {
+			font-size: 32rpx;
+			margin-right: 10px;
+		}
+
+		.clear-history-text {
+			font-size: 28rpx;
+			color: #e53935;
+			font-weight: 500;
+		}
+	}
+
+	// 弹窗相关样式
+	.dialog-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.clear-dialog {
+		width: 80%;
+		max-width: 600rpx;
+		background-color: #ffffff;
+		border-radius: 12px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		overflow: hidden;
+		animation: dialogIn 0.3s ease-out;
+
+		.dialog-header {
+			padding: 20px 20px 10px;
+			border-bottom: 1px solid #f1f8f2;
+
+			.dialog-title {
+				font-size: 36rpx;
+				font-weight: 500;
+				color: #2e7d32;
+			}
+		}
+
+		.dialog-content {
+			padding: 30px 20px;
+			font-size: 32rpx;
+			color: #333;
+			text-align: center;
+		}
+
+		.dialog-footer {
+			display: flex;
+			border-top: 1px solid #f1f8f2;
+
+			.dialog-btn {
+				flex: 1;
+				height: 100rpx;
+				line-height: 100rpx;
+				text-align: center;
+				font-size: 32rpx;
+				border: none;
+				background: none;
+
+				&.cancel-btn {
+					color: #757575;
+					border-right: 1px solid #f1f8f2;
+				}
+
+				&.confirm-btn {
+					color: #e53935;
+					font-weight: 500;
+				}
+
+				&:active {
+					background-color: #f5f5f5;
+				}
 			}
 		}
 	}
@@ -887,6 +1169,18 @@ export default {
 	to {
 		opacity: 1;
 		transform: translateY(0);
+	}
+}
+
+@keyframes dialogIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px) scale(0.9);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
 	}
 }
 

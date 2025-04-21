@@ -1,84 +1,135 @@
 <template>
     <view class="page-container">
-        <view class="personal-info-container">
-            <view class="info-section">
-                <view class="info-item">
-                    <text class="label">账&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;号</text>
-                    <view class="value non-editable">
-                        <text class="value-text">{{ account || '未填写' }}</text>
-                    </view>
-                </view>
-                <view class="info-item">
-                    <text class="label">邮&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;箱</text>
-                    <view class="value non-editable">
-                        <text class="value-text">{{ userInfo.email || '未填写' }}</text>
-                    </view>
-                </view>
-                <view class="info-item">
-                    <text class="label">用 户 名</text>
-                    <view v-if="!isEditingUsername" class="value" @tap.stop="startEditing('username')">
-                        <text class="value-text">{{ userInfo.nickName || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <input v-else ref="usernameInput" v-model="userInfo.nickName" class="input" placeholder="请输入用户名"
-                        @blur="saveEditing('username')" auto-focus />
-                </view>
-                <view class="info-item">
-                    <text class="label">性&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;别</text>
-                    <view v-if="!isEditingGender" class="value" @tap.stop="startEditing('gender')">
-                        <text class="value-text">{{ gender || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <picker v-else :value="genderOptions.indexOf(userInfo.gender)" :range="genderOptions"
-                        @change="handleGenderChange" @blur="saveEditing('gender')">
-                        <view class="picker">{{ userInfo.gender || '请选择性别' }}</view>
-                    </picker>
-                </view>
-                <view class="info-item">
-                    <text class="label">电&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;话</text>
-                    <view v-if="!isEditingPhone" class="value" @tap.stop="startEditing('phone')">
-                        <text class="value-text">{{ userInfo.phonenumber || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <input v-else ref="phoneInput" v-model="userInfo.phonenumber" class="input" placeholder="请输入电话"
-                        @blur="saveEditing('phone')" auto-focus />
-                </view>
-                <view class="info-item">
-                    <text class="label">个人简介</text>
-                    <view v-if="!isEditingIntroduction" class="value break-word"
-                        @tap.stop="startEditing('introduction')">
-                        <text class="value-text">{{ userInfo.introduction || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <textarea v-else ref="introductionTextarea" v-model="userInfo.introduction"
-                        class="textarea break-word" placeholder="请输入个人简介" @blur="saveEditing('introduction')"
-                        auto-focus></textarea>
-                </view>
-                <view class="info-item">
-                    <text class="label">个性签名</text>
-                    <view v-if="!isEditingSignature" class="value break-word" @tap.stop="startEditing('signature')">
-                        <text class="value-text">{{ userInfo.signature || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <textarea v-else ref="signatureTextarea" v-model="userInfo.signature" class="textarea break-word"
-                        placeholder="请输入个性签名" @blur="saveEditing('signature')" auto-focus></textarea>
-                </view>
-                <view class="info-item">
-                    <text class="label">出生日期</text>
-                    <view v-if="!isEditingBirthdate" class="value" @tap.stop="startEditing('birthdate')">
-                        <text class="value-text">{{ userInfo.birthdate || '未填写' }}</text>
-                        <text class="edit-icon">></text>
-                    </view>
-                    <picker v-else mode="date" :value="userInfo.birthdate" start="1900-01-01" end="2100-12-31"
-                        @change="handleBirthdateChange" @blur="saveEditing('birthdate')">
-                        <view class="picker">{{ userInfo.birthdate || '请选择出生日期' }}</view>
-                    </picker>
-                </view>
+        <!-- 顶部栏 -->
+        <view class="header">
+            <view class="user-avatar">
+                <img :src="`http://123.249.36.252:8082${userInfo.avatar}`" alt="">
             </view>
-            <view class="action-buttons">
-                <button class="save-btn" @tap="saveAllChanges">保存个人信息</button>
+            <view class="header-text">
+                <text class="title">个人信息</text>
+                <text class="subtitle">完善个人资料，获得更好的体验</text>
             </view>
         </view>
+
+        <!-- 信息列表 -->
+        <scroll-view scroll-y class="info-scroll" show-scrollbar="true">
+            <view class="info-content">
+                <view class="info-section">
+                    <!-- 账号 -->
+                    <view class="info-item">
+                        <text class="label">账号</text>
+                        <view class="value readonly">
+                            <text class="value-text">{{ account || '未设置' }}</text>
+                        </view>
+                    </view>
+
+                    <!-- 邮箱 -->
+                    <view class="info-item">
+                        <text class="label">邮箱</text>
+                        <view class="value readonly">
+                            <text class="value-text">{{ userInfo.email || '未设置' }}</text>
+                        </view>
+                    </view>
+
+                    <!-- 用户名 -->
+                    <view class="info-item">
+                        <text class="label">用户名</text>
+                        <view v-if="!isEditingUsername" class="value" @tap="startEditing('username')">
+                            <text class="value-text">{{ userInfo.nickName || '未设置' }}</text>
+                            <view class="edit-icon">
+                                <text class="iconfont icon-edit"></text>
+                            </view>
+                        </view>
+                        <view v-else class="edit-field">
+                            <input ref="usernameInput" v-model="userInfo.nickName" class="input" placeholder="请输入用户名"
+                                @blur="saveEditing('username')" auto-focus />
+                        </view>
+                    </view>
+
+                    <!-- 性别 -->
+                    <view class="info-item">
+                        <text class="label">性别</text>
+                        <view v-if="!isEditingGender" class="value" @tap="startEditing('gender')">
+                            <text class="value-text">{{ gender || '未设置' }}</text>
+                            <view class="edit-icon">
+                                <text class="iconfont icon-edit"></text>
+                            </view>
+                        </view>
+                        <view v-else class="edit-field">
+                            <picker :value="genderOptions.indexOf(userInfo.gender)" :range="genderOptions"
+                                @change="handleGenderChange" @blur="saveEditing('gender')">
+                                <view class="picker">{{ userInfo.gender || '请选择性别' }}</view>
+                            </picker>
+                        </view>
+                    </view>
+
+                    <!-- 电话 -->
+                    <view class="info-item">
+                        <text class="label">电话</text>
+                        <view v-if="!isEditingPhone" class="value" @tap="startEditing('phone')">
+                            <text class="value-text">{{ userInfo.phonenumber || '未设置' }}</text>
+                            <view class="edit-icon">
+                                <text class="iconfont icon-edit"></text>
+                            </view>
+                        </view>
+                        <view v-else class="edit-field">
+                            <input ref="phoneInput" v-model="userInfo.phonenumber" class="input" placeholder="请输入电话号码"
+                                @blur="saveEditing('phone')" auto-focus />
+                        </view>
+                    </view>
+
+                    <!-- 个人简介 -->
+                    <view class="info-item">
+                        <text class="label">个人简介</text>
+                        <view v-if="!isEditingIntroduction" class="value" @tap="startEditing('introduction')">
+                            <text class="value-text multiline">{{ userInfo.introduction || '未设置' }}</text>
+                            <view class="edit-icon">
+                                <text class="iconfont icon-edit"></text>
+                            </view>
+                        </view>
+                        <view v-else class="edit-field">
+                            <textarea ref="introductionTextarea" v-model="userInfo.introduction" class="textarea"
+                                placeholder="请输入个人简介" @blur="saveEditing('introduction')" auto-focus></textarea>
+                        </view>
+                    </view>
+
+                    <!-- 个性签名 -->
+                    <view class="info-item">
+                        <text class="label">个性签名</text>
+                        <view v-if="!isEditingSignature" class="value" @tap="startEditing('signature')">
+                            <text class="value-text multiline">{{ userInfo.signature || '未设置' }}</text>
+                            <view class="edit-icon">
+                                <text class="iconfont icon-edit"></text>
+                            </view>
+                        </view>
+                        <view v-else class="edit-field">
+                            <textarea ref="signatureTextarea" v-model="userInfo.signature" class="textarea"
+                                placeholder="请输入个性签名" @blur="saveEditing('signature')" auto-focus></textarea>
+                        </view>
+                    </view>
+
+                    <!-- 出生日期 -->
+                    <view class="info-item">
+                        <text class="label">出生日期</text>
+                        <view v-if="!isEditingBirthdate" class="value" @tap="startEditing('birthdate')">
+                            <text class="value-text">{{ userInfo.birthdate || '未设置' }}</text>
+                            <view class="edit-icon">
+                                <text class="iconfont icon-edit"></text>
+                            </view>
+                        </view>
+                        <view v-else class="edit-field">
+                            <picker mode="date" :value="userInfo.birthdate" start="1900-01-01" end="2100-12-31"
+                                @change="handleBirthdateChange" @blur="saveEditing('birthdate')">
+                                <view class="picker">{{ userInfo.birthdate || '请选择出生日期' }}</view>
+                            </picker>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 保存按钮 -->
+                <button class="save-button" @tap="saveAllChanges">保存信息</button>
+            </view>
+        </scroll-view>
     </view>
 </template>
 
@@ -96,7 +147,8 @@ export default {
                 email: '',
                 introduction: '',
                 signature: '',
-                birthdate: ''
+                birthdate: '',
+                avatar: ''
             },
             isEditingUsername: false,
             isEditingGender: false,
@@ -262,156 +314,241 @@ export default {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    background-color: #f5f5f5;
+    background-color: #f5f7fa;
+    box-sizing: border-box;
+    width: 100%;
+    position: relative;
 }
 
-.page-title {
-    font-size: 18px;
-    font-weight: 500;
+.header {
+    background: linear-gradient(120deg, #6DCAA6, #4DB38A);
+    padding: 40rpx 30rpx 60rpx;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40rpx;
+        background-color: #f5f7fa;
+        border-radius: 40rpx 40rpx 0 0;
+    }
 }
 
-.right-placeholder {
-    width: 30px;
+.user-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    min-width: 120rpx;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 30rpx;
+    border: 4rpx solid rgba(255, 255, 255, 0.4);
+
+    img {
+        width: 120rpx;
+        height: 120rpx;
+        border-radius: 50%;
+    }
 }
 
-.personal-info-container {
-    background-color: #f5f5f5;
+.header-text {
     flex: 1;
-    overflow-y: auto;
-    font-family: 'Roboto', sans-serif;
-    color: #333;
-    padding-bottom: 50px;
+    min-width: 0;
+    /* 防止子元素溢出 */
+
+    .title {
+        font-size: 36rpx;
+        font-weight: 600;
+        margin-bottom: 8rpx;
+        display: block;
+    }
+
+    .subtitle {
+        font-size: 24rpx;
+        opacity: 0.8;
+    }
+}
+
+.info-scroll {
+    flex: 1;
+    height: calc(100vh - 160rpx);
+    /* 减去header高度 */
+    box-sizing: border-box;
+    margin-top: -20rpx;
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 120rpx;
+    width: 100%;
 }
 
 .info-section {
-    background-color: #ffffff;
-    border-radius: 8px;
-    padding: 10px 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 30rpx 40rpx;
+    background-color: #fff;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    width: calc(100% - 60rpx);
+    box-sizing: border-box;
 }
 
 .info-item {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid #e0e0e0;
-    transition: background-color 0.3s;
-    margin-bottom: 5px;
-}
+    align-items: flex-start;
+    padding: 30rpx 24rpx;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
 
-.info-item:hover {
-    background-color: rgba(76, 175, 80, 0.05);
-}
-
-.label {
-    width: 80px;
-    font-weight: 600;
-    color: #424242;
-    font-size: 15px;
-}
-
-.value {
-    flex: 2;
-    color: #616161;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 24px;
-}
-
-.non-editable {
-    color: #888;
-}
-
-.value-text {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 15px;
-}
-
-.edit-icon {
-    color: #485048;
-    margin-left: 10px;
-    opacity: 0.7;
-}
-
-.input,
-.textarea {
-    flex: 2;
-    border: none;
-    // border-bottom: 1px solid #4CAF50;
-    font-size: 16px;
-    background-color: transparent;
-    padding: 5px 0;
-
-    &::placeholder {
-        font-size: 14px;
-        color: #9E9E9E;
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 24rpx;
+        right: 24rpx;
+        bottom: 0;
+        height: 1px;
+        background-color: #f0f0f0;
     }
 }
 
-.textarea {
-    min-height: 60px;
-    padding: 5px;
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
+.label {
+    width: 140rpx;
+    min-width: 140rpx;
+    font-size: 28rpx;
+    color: #666;
+    padding-top: 4rpx;
 }
 
-.picker {
+.value {
     flex: 1;
-    font-size: 14px;
-    color: #616161;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44rpx;
+    min-width: 0;
+    /* 防止子元素溢出 */
+
+    &.readonly {
+        color: #999;
+    }
 }
 
-.action-buttons {
-    margin-top: 20px;
-    margin-bottom: 15px;
-    padding: 0 5px;
-}
-
-.save-btn {
-    background-color: #4CAF50;
-    color: white;
-    border-radius: 25px;
-    font-size: 16px;
-    height: 44px;
-    line-height: 34px;
-    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
-    width: 80%;
-}
-
-.save-btn:active {
-    background-color: #388E3C;
-    transform: translateY(1px);
-}
-
-button {
-    background-color: #66bb6a;
-    color: white;
-    padding: 6px 12px;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    transition: background-color 0.3s ease;
-}
-
-button:active {
-    background-color: #388e3c;
-}
-
-.break-word {
-    word-wrap: break-word;
+.value-text {
+    font-size: 28rpx;
+    color: #333;
+    flex: 1;
     word-break: break-all;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    /* 防止子元素溢出 */
+
+    &.multiline {
+        white-space: pre-wrap;
+    }
 }
 
-uni-picker {
-    width: 75%;
-}
-
-.value,
 .edit-icon {
-    padding: 8rpx 0;
+    width: 50rpx;
+    height: 50rpx;
+    min-width: 50rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(109, 202, 166, 0.1);
+    border-radius: 25rpx;
+    margin-left: 16rpx;
+
+    .iconfont {
+        font-size: 28rpx;
+        color: #4DB38A;
+    }
+}
+
+.edit-field {
+    flex: 1;
+    min-width: 0;
+    /* 防止子元素溢出 */
+    width: 100%;
+}
+
+.input,
+.picker {
+    background-color: #f5f7fa;
+    border-radius: 8rpx;
+    height: 70rpx;
+    padding: 0 20rpx;
+    line-height: 70rpx;
+    font-size: 28rpx;
+    color: #333;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.textarea {
+    background-color: #f5f7fa;
+    border-radius: 8rpx;
+    padding: 20rpx;
+    min-height: 120rpx;
+    width: 100%;
+    font-size: 28rpx;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.save-button {
+    background: linear-gradient(120deg, #6DCAA6, #4DB38A);
+    color: #fff;
+    height: 90rpx;
+    line-height: 90rpx;
+    border-radius: 45rpx;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin: 40rpx 30rpx 80rpx;
+    box-shadow: 0 6rpx 16rpx rgba(109, 202, 166, 0.3);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    width: calc(100% - 60rpx);
+
+    &:active {
+        transform: translateY(2rpx);
+        box-shadow: 0 2rpx 8rpx rgba(109, 202, 166, 0.3);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        animation: shine 2s infinite;
+    }
+}
+
+@keyframes shine {
+    to {
+        left: 150%;
+    }
+}
+
+/* 兼容图标字体类，需要添加相应的图标库 */
+.iconfont.icon-edit::before {
+    content: '✎';
 }
 </style>

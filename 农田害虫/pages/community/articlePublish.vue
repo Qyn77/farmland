@@ -252,23 +252,24 @@ export default {
 				count: 1,
 				success: async (res) => {
 					console.log('选择的图片:', res)
-					
+
 					// 显示上传中提示
 					uni.showLoading({
 						title: '图片上传中...',
 						mask: true
 					})
-					
+
 					try {
 						// 上传图片到服务器
 						const uploadRes = await uploadImage(res.tempFiles[0])
 						console.log('上传结果:', uploadRes)
-						
+
 						if (uploadRes.code === 200) {
-							// 使用服务器返回的URL插入图片
+							// 使用服务器返回的URL插入图片，设置宽度为80%
 							this.editorCtx.insertImage({
-								src: uploadRes.url, // 注意这里使用 uploadRes.data 而不是 uploadRes.url
+								src: uploadRes.url,
 								alt: '图像',
+								width: '80%', // 设置图片宽度为编辑器宽度的80%
 								success: () => {
 									console.log('图片插入成功')
 									uni.hideLoading()
@@ -335,7 +336,7 @@ export default {
 						});
 						setTimeout(() => {
 							uni.switchTab({
-							  url: '/pages/community/community'
+								url: '/pages/community/community'
 							});
 						}, 1500);
 					} else {
@@ -460,6 +461,28 @@ export default {
 	display: flex;
 	justify-content: flex-end;
 	z-index: 9999;
+}
+
+/* 添加编辑器内图片样式控制 */
+:deep(.ql-container img) {
+	float: none;
+	max-width: 30% !important;
+	height: auto !important;
+	display: inline-block;
+	margin: 5px;
+	vertical-align: middle;
+}
+
+/* 确保图片按照插入顺序显示 */
+:deep(.ql-container p) {
+	display: block;
+	width: 100%;
+	clear: both;
+}
+
+:deep(.ql-container) {
+	display: flex;
+	flex-direction: column;
 }
 
 .submit-btn {

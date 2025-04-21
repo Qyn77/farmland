@@ -43,12 +43,61 @@
 						暂无评论，快来发表第一条评论吧~
 					</view>
 					<view class="comment-item" v-for="(comment, index) in article.comments" :key="index">
-						<view class="comment-user">
-							<uni-icons type="person" size="16" color="#4CAF50"></uni-icons>
-							<text class="username">用户{{ comment.userId }}</text>
+						<!-- 主评论 -->
+						<view class="main-comment" v-if="!comment.isOrphanReply">
+							<view class="comment-header" @tap="replyToCommentHandler(comment)">
+								<view class="user-info">
+									<image :src="comment.avatar ? 'http://123.249.36.252:8082' + comment.avatar : '/static/1.png'"
+										class="user-avatar" mode="aspectFill"></image>
+									<view class="user-name-content">
+										<text class="username">{{ comment.nickName }}</text>
+										<text class="comment-content">{{ comment.content }}</text>
+										<text class="comment-time">{{ comment.createTime }}</text>
+									</view>
+								</view>
+							</view>
 						</view>
-						<text class="comment-content">{{ comment.content }}</text>
-						<text class="comment-time">{{ comment.createTime }}</text>
+
+						<!-- 孤立的回复显示为特殊样式 -->
+						<view class="orphan-reply" v-if="comment.isOrphanReply" @tap="replyToCommentHandler(comment)">
+							<view class="user-info">
+								<image :src="comment.avatar ? 'http://123.249.36.252:8082' + comment.avatar : '/static/1.png'"
+									class="reply-avatar" mode="aspectFill"></image>
+								<view class="reply-content-area">
+									<view class="reply-user-info">
+										<text class="reply-username">{{ comment.nickName }}</text>
+									</view>
+									<view class="reply-body">
+										<text class="reply-text">
+											<text v-if="comment.answer" class="at-user">@{{ comment.answer }} </text>
+											{{ comment.content }}
+										</text>
+									</view>
+									<text class="reply-time">{{ comment.createTime }}</text>
+								</view>
+							</view>
+						</view>
+
+						<!-- 二级评论（回复） -->
+						<view class="reply-list" v-if="!comment.isOrphanReply && comment.replies && comment.replies.length > 0">
+							<view class="reply-item" v-for="(reply, replyIndex) in comment.replies" :key="replyIndex"
+								@tap="replyToCommentHandler(reply)">
+								<image :src="reply.avatar ? 'http://123.249.36.252:8082' + reply.avatar : '/static/1.png'"
+									class="reply-avatar" mode="aspectFill"></image>
+								<view class="reply-content-area">
+									<view class="reply-user-info">
+										<text class="reply-username">{{ reply.nickName }}</text>
+									</view>
+									<view class="reply-body">
+										<text class="reply-text">
+											<text v-if="reply.answer" class="at-user">@{{ reply.answer }} </text>
+											{{ reply.content }}
+										</text>
+									</view>
+									<text class="reply-time">{{ reply.createTime }}</text>
+								</view>
+							</view>
+						</view>
 					</view>
 				</view>
 			</view>
@@ -56,8 +105,9 @@
 
 		<!-- 评论输入 -->
 		<view v-if="showCommentBox" class="comment-input-box">
-			<input v-model="newComment" placeholder="留下你的宝贵评论..." class="comment-input"
-				placeholder-class="input-placeholder" />
+			<input v-model="newComment"
+				:placeholder="isReplying ? (isReplyingToSecondary ? `回复 @${replyToComment?.nickName || ''}...` : '回复...') : '留下你的宝贵评论...'"
+				class="comment-input" placeholder-class="input-placeholder" />
 			<text class="submit-btn" @tap="submitComment">发布</text>
 		</view>
 	</view>
@@ -84,7 +134,10 @@ export default {
 			showCommentBox: false,
 			newComment: '',
 			isEditing: false,
-			editorCtx: null
+			editorCtx: null,
+			replyToComment: null,
+			isReplying: false,
+			isReplyingToSecondary: false
 		};
 	},
 	async onLoad(options) {
@@ -128,6 +181,21 @@ export default {
 	},
 	methods: {
 		/**
+		 * 获取当前时间，格式化为 YYYY-MM-DD HH:MM:SS
+		 */
+		getCurrentTime() {
+			const now = new Date();
+			const year = now.getFullYear();
+			const month = String(now.getMonth() + 1).padStart(2, '0');
+			const day = String(now.getDate()).padStart(2, '0');
+			const hours = String(now.getHours()).padStart(2, '0');
+			const minutes = String(now.getMinutes()).padStart(2, '0');
+			const seconds = String(now.getSeconds()).padStart(2, '0');
+
+			return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+		},
+
+		/**
 		 * 获取文章评论列表
 		 */
 		async fetchComments() {
@@ -135,7 +203,100 @@ export default {
 				const res = await getCommentList(this.postId);
 				console.log("获取评论结果：", res);
 				if (res.code === 200) {
-					this.article.comments = res.data || [];
+					// 处理评论数据，整理回复关系
+					const comments = res.data || [];
+					console.log("原始评论数据:", comments);
+
+					// 打印关键字段，查看数据结构
+					if (comments.length > 0) {
+						console.log("评论示例数据结构:", {
+							id: comments[0].commentId,
+							father: comments[0].father,
+							所有字段: Object.keys(comments[0])
+						});
+					}
+
+					// 根据commentId和id创建全量评论映射，便于查找
+					const allCommentsMap = {};
+					comments.forEach(comment => {
+						if (comment.commentId) allCommentsMap[comment.commentId] = comment;
+						if (comment.id) allCommentsMap[comment.id] = comment;
+					});
+
+					// 找出根评论（一级评论）
+					const rootComments = comments.filter(comment => !comment.father || comment.father === 0 || comment.father === "0");
+					console.log("一级评论:", rootComments);
+
+					// 为每个根评论初始化replies数组
+					rootComments.forEach(comment => {
+						comment.replies = [];
+					});
+
+					// 创建根评论的ID映射
+					const rootCommentMap = {};
+					rootComments.forEach(comment => {
+						if (comment.commentId) rootCommentMap[comment.commentId] = comment;
+						if (comment.id) rootCommentMap[comment.id] = comment;
+					});
+
+					// 找出所有回复（非一级评论）
+					const replies = comments.filter(comment => comment.father && comment.father !== 0 && comment.father !== "0");
+					console.log("回复评论:", replies);
+
+					// 递归查找评论所属的根评论
+					function findRootComment(reply) {
+						const fatherId = reply.father;
+						const father = allCommentsMap[fatherId];
+
+						// 如果父评论不存在，就返回null
+						if (!father) return null;
+
+						// 如果父评论是根评论，直接返回
+						if (!father.father || father.father === 0 || father.father === "0") {
+							return father;
+						}
+
+						// 如果父评论也是回复，递归查找
+						return findRootComment(father);
+					}
+
+					// 处理所有回复，找到它们所属的根评论
+					replies.forEach(reply => {
+						// 递归查找根评论
+						const rootComment = findRootComment(reply);
+
+						if (rootComment) {
+							// 将回复添加到根评论的replies数组中
+							rootComment.replies.push(reply);
+							console.log(`回复[${reply.content}]添加到根评论[${rootComment.content}]下`);
+						} else {
+							// 找不到根评论，将其作为孤立回复处理
+							reply.isOrphanReply = true;
+							rootComments.push(reply);
+							console.warn("找不到回复对应的根评论:", reply);
+						}
+					});
+
+					// 对每个根评论的回复按时间排序
+					rootComments.forEach(comment => {
+						if (comment.replies && comment.replies.length > 0) {
+							comment.replies.sort((a, b) => {
+								const timeA = new Date(a.createTime || 0);
+								const timeB = new Date(b.createTime || 0);
+								return timeA - timeB; // 升序，最早的回复在前
+							});
+						}
+					});
+
+					// 按时间排序根评论
+					rootComments.sort((a, b) => {
+						const timeA = new Date(a.createTime || 0);
+						const timeB = new Date(b.createTime || 0);
+						return timeB - timeA; // 降序，最新的在前
+					});
+
+					console.log("处理后的评论数据:", rootComments);
+					this.article.comments = rootComments;
 				}
 			} catch (error) {
 				console.error("获取评论失败：", error);
@@ -204,6 +365,20 @@ export default {
 			this.fetchComments();
 		},
 
+		/**
+		 * 处理评论回复事件
+		 */
+		replyToCommentHandler(comment) {
+			this.isReplying = true;
+			this.replyToComment = comment;
+
+			// 判断是否为二级评论（回复）
+			this.isReplyingToSecondary = !!comment.father && comment.father !== 0 && comment.father !== "0";
+
+			this.showCommentBox = true;
+			console.log("回复评论:", comment, "是二级评论:", this.isReplyingToSecondary);
+		},
+
 		async submitComment() {
 			if (!this.newComment.trim()) {
 				uni.showToast({
@@ -221,9 +396,21 @@ export default {
 				const data = {
 					postId: this.postId,
 					content: this.newComment,
-					userId: this.userId,
-					nums: 0
+					userId: Number(this.userId),
+					nums: 0,
+					createTime: this.getCurrentTime()
 				};
+
+				// 如果是回复评论
+				if (this.isReplying && this.replyToComment) {
+					data.father = this.replyToComment.commentId; // 被回复评论的ID
+
+					// 只有回复二级评论时才添加answer
+					if (this.isReplyingToSecondary) {
+						data.answer = this.replyToComment.nickName;  // 被回复用户的昵称
+					}
+				}
+
 				console.log("我要提交评论了");
 				console.log(data);
 
@@ -232,7 +419,7 @@ export default {
 
 				if (res.code === 200) {
 					uni.showToast({
-						title: '评论成功',
+						title: this.isReplying ? '回复成功' : '评论成功',
 						icon: 'success'
 					});
 
@@ -242,16 +429,19 @@ export default {
 					// 清空评论内容并隐藏输入框
 					this.newComment = '';
 					this.showCommentBox = false;
+					this.isReplying = false;
+					this.replyToComment = null;
+					this.isReplyingToSecondary = false;
 				} else {
 					uni.showToast({
-						title: res.msg || '评论失败',
+						title: res.msg || (this.isReplying ? '回复失败' : '评论失败'),
 						icon: 'none'
 					});
 				}
 			} catch (error) {
 				console.error("评论提交失败：", error);
 				uni.showToast({
-					title: '评论提交失败',
+					title: this.isReplying ? '回复提交失败' : '评论提交失败',
 					icon: 'none'
 				});
 			} finally {
@@ -458,31 +648,126 @@ export default {
 			margin-bottom: 12px;
 			box-shadow: 0 2px 6px rgba(76, 175, 80, 0.05);
 
-			.comment-user {
+			.comment-header,
+			.orphan-reply {
 				display: flex;
-				align-items: center;
-				gap: 8px;
-				margin-bottom: 8px;
+				width: 100%;
+			}
 
-				.username {
-					color: #4CAF50;
-					font-size: 14px;
-				}
+			.user-info {
+				display: flex;
+				gap: 12px;
+				align-items: flex-start;
+				width: 100%;
+			}
+
+			.user-name-content {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				width: 100%;
+			}
+
+			.username {
+				font-size: 14px;
+				color: #888;
+				font-weight: 500;
 			}
 
 			.comment-content {
-				font-size: 14px;
-				color: #444;
-				line-height: 1.6;
-				display: block;
-				margin-bottom: 10px;
+				font-size: 16px;
+				color: #333;
+				line-height: 1.5;
+				margin-top: 4px;
+				word-break: break-word;
 			}
 
 			.comment-time {
 				font-size: 12px;
 				color: #999;
+				margin-top: 4px;
+			}
+
+			/* 孤立回复样式 */
+			.orphan-reply {
+				padding: 10px;
+				background-color: #f9f9f9;
+				border-radius: 8px;
+				border-left: 3px solid #ddd;
+
+				.user-info {
+					display: flex;
+					gap: 10px;
+					width: 100%;
+				}
+			}
+
+			/* 回复列表样式 */
+			.reply-list {
+				margin-top: 12px;
+				margin-left: 40px;
+				padding-left: 10px;
+				border-left: 1px solid #f0f0f0;
+			}
+
+			.reply-item {
+				display: flex;
+				gap: 10px;
+				margin-bottom: 12px;
+				padding: 8px 0;
+
+				&:last-child {
+					margin-bottom: 0;
+				}
+			}
+
+			.reply-avatar {
+				width: 60rpx;
+				height: 60rpx;
+				border-radius: 50%;
+				margin-right: 12px;
+				flex-shrink: 0;
+				overflow: hidden;
+				background-color: #f0f0f0;
+			}
+
+			.reply-content-area {
+				flex: 1;
+			}
+
+			.reply-user-info {
+				margin-bottom: 4px;
+			}
+
+			.reply-username {
+				font-size: 14px;
+				color: #888;
+				font-weight: 500;
+			}
+
+			.reply-body {
+				margin-bottom: 4px;
+			}
+
+			.reply-text {
+				font-size: 14px;
+				color: #333;
+				line-height: 1.4;
+				word-break: break-word;
+				white-space: normal;
+				width: 100%;
+				display: inline-block;
+			}
+
+			.at-user {
+				color: #1976d2;
+				font-weight: 500;
+			}
+
+			.reply-time {
+				font-size: 12px;
+				color: #999;
 				display: block;
-				text-align: right;
 			}
 		}
 	}
@@ -622,5 +907,14 @@ page {
 
 .article-body p {
 	text-indent: 2em; // 首航缩进两字符
+}
+
+.user-avatar {
+	width: 80rpx;
+	height: 80rpx;
+	border-radius: 50%;
+	overflow: hidden;
+	flex-shrink: 0;
+	background-color: #f0f0f0;
 }
 </style>

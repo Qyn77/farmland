@@ -291,6 +291,9 @@ if (uni.restoreGlobal) {
   const verifyCaptcha = async (data) => {
     return await request.post("/verifyCaptcha", data);
   };
+  const getInfo = async () => {
+    return request.get("/getInfo");
+  };
   var isVue2 = false;
   function set(target, key, val) {
     if (Array.isArray(target)) {
@@ -1753,6 +1756,24 @@ This will fail in production.`);
       getAccount
     };
   });
+  const useUserIdStore = defineStore("userId", () => {
+    const userId = vue.ref(uni.getStorageSync("userId") || "");
+    const getUserId = () => {
+      return userId.value;
+    };
+    const setUserId = (id) => {
+      userId.value = id;
+    };
+    const clearUserId = () => {
+      userId.value = "";
+    };
+    return {
+      userId,
+      getUserId,
+      setUserId,
+      clearUserId
+    };
+  });
   const _sfc_main$u = {
     data() {
       return {
@@ -1793,15 +1814,22 @@ This will fail in production.`);
               key: "token",
               data: backendToken,
               success: function() {
-                formatAppLog("log", "at pages/login/login.vue:78", "Token 存储成功");
+                formatAppLog("log", "at pages/login/login.vue:79", "Token 存储成功");
               },
               fail: function(err) {
-                formatAppLog("error", "at pages/login/login.vue:81", "Token 存储失败:", err);
+                formatAppLog("error", "at pages/login/login.vue:82", "Token 存储失败:", err);
               }
             });
             const accountStore = useAccountStore();
             accountStore.setAccount(this.username);
-            formatAppLog("log", "at pages/login/login.vue:88", "用户信息已存储到 Pinia");
+            formatAppLog("log", "at pages/login/login.vue:89", "用户信息已存储到 Pinia");
+            const userIdStore = useUserIdStore();
+            const Info = await getInfo();
+            if (Info.code === 200) {
+              userIdStore.setUserId(Info.user.userId);
+              formatAppLog("log", "at pages/login/login.vue:96", "用户ID已存储到 Pinia");
+              formatAppLog("log", "at pages/login/login.vue:97", userIdStore.getUserId());
+            }
             uni.showToast({
               title: "登录成功",
               icon: "success"
@@ -1819,7 +1847,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/login/login.vue:108", "登录失败:", error);
+          formatAppLog("error", "at pages/login/login.vue:117", "登录失败:", error);
           uni.showToast({
             title: error.msg,
             icon: "none"
@@ -2507,6 +2535,30 @@ This will fail in production.`);
     ]);
   }
   const PagesLoginForget = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$r], ["__scopeId", "data-v-79044ba6"], ["__file", "G:/桌面/farmland/农田害虫/pages/login/forget.vue"]]);
+  const getNewsInfo = () => {
+    return request({
+      url: "/news/table/list",
+      method: "get"
+    });
+  };
+  const useNewsStore = defineStore("news", () => {
+    const newsList = vue.ref([]);
+    const getNewsList = () => {
+      formatAppLog("log", "at stores/news.js:9", newsList.value);
+      return newsList.value;
+    };
+    const setNewsList = (list) => {
+      newsList.value = list;
+    };
+    const getNewsDetail = (id) => {
+      return newsList.value.find((item) => item.nid === id);
+    };
+    return {
+      getNewsList,
+      setNewsList,
+      getNewsDetail
+    };
+  });
   const _sfc_main$r = {
     props: {
       navTitle: {
@@ -2558,31 +2610,31 @@ This will fail in production.`);
     data() {
       return {
         newsList: [
-          {
-            id: 1,
-            title: "现代农业发展新趋势",
-            summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
-            imageUrl: "/static/1.png"
-          },
-          {
-            id: 2,
-            title: "现代农业发展新趋势",
-            summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
-            imageUrl: "/static/1.png"
-          },
-          {
-            id: 3,
-            title: "现代农业发展新趋势",
-            summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
-            imageUrl: "/static/1.png"
-          },
-          {
-            id: 4,
-            title: "现代农业发展新趋势",
-            summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
-            imageUrl: "/static/1.png"
-          }
-          // 其他新闻数据...
+          // {
+          //     nid: 0,
+          //     title: "现代农业发展新趋势",
+          //     summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
+          //     imageUrl: "/static/1.png"
+          // },
+          // {
+          //     id: 1,
+          //     title: "现代农业发展新趋势",
+          //     summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
+          //     imageUrl: "/static/1.png"
+          // },
+          // {
+          //     id: 2,
+          //     title: "现代农业发展新趋势",
+          //     summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
+          //     imageUrl: "/static/1.png"
+          // },
+          // {
+          //     id: 3,
+          //     title: "现代农业发展新趋势",
+          //     summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
+          //     imageUrl: "/static/1.png"
+          // },
+          // // 其他新闻数据...
         ],
         searchKeyword: "",
         filteredNews: []
@@ -2590,6 +2642,24 @@ This will fail in production.`);
     },
     created() {
       this.filteredNews = this.newsList;
+    },
+    async onLoad() {
+      try {
+        const newsStore = useNewsStore();
+        const res = await getNewsInfo();
+        formatAppLog("log", "at pages/home/home.vue:89", res);
+        if (res.code === 200) {
+          newsStore.setNewsList(res.rows);
+          formatAppLog("log", "at pages/home/home.vue:92", "设置新闻列表");
+          formatAppLog("log", "at pages/home/home.vue:93", newsStore.getNewsList());
+        }
+        res.rows.forEach((item) => {
+          formatAppLog("log", "at pages/home/home.vue:96", item);
+          this.newsList.push(item);
+        });
+      } catch (error) {
+        formatAppLog("log", "at pages/home/home.vue:100", error);
+      }
     },
     methods: {
       clearSearch() {
@@ -2610,151 +2680,168 @@ This will fail in production.`);
       },
       goToNewsDetail(news) {
         uni.navigateTo({
-          url: `/pages/home/newsDetail?id=${news.id}`
-          // 假设新闻详情页路径为 /pages/news/detail
+          url: `/pages/home/newsDetail?id=${news.nid}`
         });
       }
     }
   };
   function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
     const _component_NavBar = vue.resolveComponent("NavBar");
-    return vue.openBlock(), vue.createElementBlock(
-      vue.Fragment,
-      null,
-      [
-        vue.createCommentVNode(" 增强导航栏样式 "),
-        vue.createVNode(_component_NavBar, {
-          "nav-title": "新闻资讯",
-          "show-back": false
-        }),
-        vue.createElementVNode("view", { class: "container" }, [
-          vue.createCommentVNode(" 搜索框样式升级 "),
-          vue.createElementVNode("view", { class: "search-container" }, [
-            vue.createElementVNode("view", { class: "search-box" }, [
-              vue.createElementVNode("text"),
-              vue.withDirectives(vue.createElementVNode(
-                "input",
-                {
-                  "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.searchKeyword = $event),
-                  placeholder: "请输入关键词搜索",
-                  "placeholder-class": "placeholder-style",
-                  onInput: _cache[1] || (_cache[1] = (...args) => $options.handleSearchInput && $options.handleSearchInput(...args))
-                },
-                null,
-                544
-                /* NEED_HYDRATION, NEED_PATCH */
-              ), [
-                [vue.vModelText, $data.searchKeyword]
-              ]),
-              $data.searchKeyword ? (vue.openBlock(), vue.createElementBlock("text", {
-                key: 0,
-                onClick: _cache[2] || (_cache[2] = (...args) => $options.clearSearch && $options.clearSearch(...args)),
-                class: "cancle-btn"
-              }, "×")) : vue.createCommentVNode("v-if", true)
-            ])
-          ]),
-          vue.createCommentVNode(" 新闻列表视觉优化 "),
-          vue.createElementVNode("scroll-view", {
-            "scroll-y": "",
-            class: "news-scroll"
-          }, [
-            vue.createElementVNode("view", { class: "news-list" }, [
-              (vue.openBlock(true), vue.createElementBlock(
-                vue.Fragment,
-                null,
-                vue.renderList($data.filteredNews, (news) => {
-                  return vue.openBlock(), vue.createElementBlock("view", {
-                    class: "news-card",
-                    key: news.id,
-                    onClick: ($event) => $options.goToNewsDetail(news),
-                    onTouchstart: _cache[3] || (_cache[3] = (...args) => _ctx.handleTouchStart && _ctx.handleTouchStart(...args)),
-                    onTouchend: _cache[4] || (_cache[4] = (...args) => _ctx.handleTouchEnd && _ctx.handleTouchEnd(...args))
-                  }, [
-                    vue.createElementVNode("image", {
-                      src: news.imageUrl,
-                      mode: "aspectFill",
-                      class: "news-image"
-                    }, null, 8, ["src"]),
-                    vue.createElementVNode("view", { class: "news-content" }, [
-                      vue.createElementVNode(
-                        "text",
-                        { class: "news-title" },
-                        vue.toDisplayString(news.title),
-                        1
-                        /* TEXT */
-                      ),
-                      vue.createElementVNode(
-                        "text",
-                        { class: "news-summary" },
-                        vue.toDisplayString(news.summary),
-                        1
-                        /* TEXT */
-                      ),
-                      vue.createElementVNode("view", { class: "news-footer" }, [
-                        vue.createElementVNode("text", { class: "read-more" }, "阅读全文"),
-                        vue.createElementVNode("text", { class: "news-time" }, "3小时前")
-                      ])
+    return vue.openBlock(), vue.createElementBlock("view", { class: "page-wrapper" }, [
+      vue.createCommentVNode(" 增强导航栏样式 "),
+      vue.createVNode(_component_NavBar, {
+        "nav-title": "新闻资讯",
+        "show-back": false
+      }),
+      vue.createElementVNode("view", { class: "container" }, [
+        vue.createCommentVNode(" 搜索框样式升级 "),
+        vue.createElementVNode("view", { class: "search-container" }, [
+          vue.createElementVNode("view", { class: "search-box" }, [
+            vue.createElementVNode("text"),
+            vue.withDirectives(vue.createElementVNode(
+              "input",
+              {
+                "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.searchKeyword = $event),
+                placeholder: "请输入关键词搜索",
+                "placeholder-class": "placeholder-style",
+                onInput: _cache[1] || (_cache[1] = (...args) => $options.handleSearchInput && $options.handleSearchInput(...args))
+              },
+              null,
+              544
+              /* NEED_HYDRATION, NEED_PATCH */
+            ), [
+              [vue.vModelText, $data.searchKeyword]
+            ]),
+            $data.searchKeyword ? (vue.openBlock(), vue.createElementBlock("text", {
+              key: 0,
+              onClick: _cache[2] || (_cache[2] = (...args) => $options.clearSearch && $options.clearSearch(...args)),
+              class: "cancle-btn"
+            }, "×")) : vue.createCommentVNode("v-if", true)
+          ])
+        ]),
+        vue.createCommentVNode(" 新闻列表视觉优化 "),
+        vue.createElementVNode("scroll-view", {
+          "scroll-y": "",
+          class: "news-scroll"
+        }, [
+          vue.createElementVNode("view", { class: "news-list" }, [
+            (vue.openBlock(true), vue.createElementBlock(
+              vue.Fragment,
+              null,
+              vue.renderList($data.filteredNews, (news) => {
+                return vue.openBlock(), vue.createElementBlock("view", {
+                  class: "news-card",
+                  key: news.id || news.nid,
+                  onClick: ($event) => $options.goToNewsDetail(news),
+                  onTouchstart: _cache[3] || (_cache[3] = (...args) => _ctx.handleTouchStart && _ctx.handleTouchStart(...args)),
+                  onTouchend: _cache[4] || (_cache[4] = (...args) => _ctx.handleTouchEnd && _ctx.handleTouchEnd(...args))
+                }, [
+                  vue.createElementVNode("image", {
+                    src: news.imageUrl || "/static/1.png",
+                    mode: "aspectFill",
+                    class: "news-image"
+                  }, null, 8, ["src"]),
+                  vue.createElementVNode("view", { class: "news-content" }, [
+                    vue.createElementVNode(
+                      "text",
+                      { class: "news-title" },
+                      vue.toDisplayString(news.title),
+                      1
+                      /* TEXT */
+                    ),
+                    vue.createElementVNode(
+                      "text",
+                      { class: "news-summary" },
+                      vue.toDisplayString(news.content ? news.content.substring(0, 100) + "..." : ""),
+                      1
+                      /* TEXT */
+                    ),
+                    vue.createElementVNode("view", { class: "news-footer" }, [
+                      vue.createElementVNode("text", { class: "read-more" }, "阅读全文"),
+                      vue.createElementVNode("text", { class: "news-time" }, "3小时前")
                     ])
-                  ], 40, ["onClick"]);
-                }),
-                128
-                /* KEYED_FRAGMENT */
-              ))
-            ])
+                  ])
+                ], 40, ["onClick"]);
+              }),
+              128
+              /* KEYED_FRAGMENT */
+            ))
           ])
         ])
-      ],
-      64
-      /* STABLE_FRAGMENT */
-    );
+      ])
+    ]);
   }
   const PagesHomeHome = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$p], ["__scopeId", "data-v-07e72d3c"], ["__file", "G:/桌面/farmland/农田害虫/pages/home/home.vue"]]);
   const _sfc_main$p = {
     components: {},
     data() {
       return {
-        news: {}
+        news: {},
         // 存储新闻详情数据
+        newsId: 0,
+        formattedContent: ""
       };
     },
     onLoad(options) {
-      const newsId = parseInt(options.id);
-      this.fetchNewsDetail(newsId);
+      this.newsId = parseInt(options.id);
+      formatAppLog("log", "at pages/home/newsDetail.vue:37", "新闻ID:", this.newsId);
+      this.fetchNewsDetail();
     },
     methods: {
-      fetchNewsDetail(newsId) {
-        const allNews = [
-          {
-            id: 1,
-            title: "现代农业发展新趋势",
-            summary: "智慧农业技术正在改变传统种植方式，物联网与大数据应用提升农田管理效率...",
-            body: "详细内容：近年来，现代农业取得了快速发展，特别是在智慧农业领域，技术的应用使得农业生产效率得到了提升。物联网、人工智能、大数据等技术的结合，正在推动农业现代化进程...",
-            imageUrl: "/static/1.png",
-            time: "2025-02-16 12:00"
-          },
-          {
-            id: 2,
-            title: "数字化转型带来的商业革命",
-            summary: "数字技术正在打破传统商业模式，创造新的商机...",
-            body: "详细内容：在全球范围内，数字化转型成为推动经济发展的主要力量。通过技术创新，企业能够更好地适应市场需求和消费者偏好，进行更加精细化的经营管理...",
-            imageUrl: "/static/2.png",
-            time: "2025-02-16 14:30"
+      fetchNewsDetail() {
+        const newsStore = useNewsStore();
+        const newsDetail = newsStore.getNewsDetail(this.newsId);
+        formatAppLog("log", "at pages/home/newsDetail.vue:45", "获取到的新闻详情:", newsDetail);
+        if (newsDetail) {
+          this.news = newsDetail;
+          if (!this.news.imageUrl) {
+            this.news.imageUrl = "/static/1.png";
           }
-          // 其他新闻数据...
-        ];
-        this.news = allNews.find((news) => news.id == newsId) || {};
+          this.formatContent();
+        } else {
+          uni.showToast({
+            title: "未找到该新闻",
+            icon: "none"
+          });
+          setTimeout(() => {
+            uni.navigateBack();
+          }, 1500);
+        }
+      },
+      // 格式化内容，添加段落缩进
+      formatContent() {
+        if (!this.news.content) {
+          this.formattedContent = "";
+          return;
+        }
+        const paragraphs = this.news.content.split("\n").filter((p) => p.trim());
+        let htmlContent = "";
+        paragraphs.forEach((paragraph) => {
+          htmlContent += `<p style="text-indent: 2em; margin-bottom: 20rpx; line-height: 1.8;">${paragraph.trim()}</p>`;
+        });
+        this.formattedContent = htmlContent;
+      },
+      // 返回上一页
+      goBack() {
+        uni.navigateBack();
       }
     }
   };
   function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
-      vue.createElementVNode("image", {
-        src: $data.news.imageUrl,
-        mode: "aspectFill",
-        class: "news-image"
-      }, null, 8, ["src"]),
-      vue.createElementVNode("view", { class: "news-detail-container" }, [
-        vue.createElementVNode("view", { class: "news-content" }, [
+      vue.createCommentVNode(" 内容滚动区域 "),
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "",
+        class: "news-scroll",
+        "show-scrollbar": "true"
+      }, [
+        vue.createCommentVNode(" 图片在滚动区域内 "),
+        vue.createElementVNode("image", {
+          src: $data.news.imageUrl || "/static/1.png",
+          mode: "aspectFill",
+          class: "header-image"
+        }, null, 8, ["src"]),
+        vue.createElementVNode("view", { class: "news-detail-container" }, [
           vue.createElementVNode(
             "text",
             { class: "news-title" },
@@ -2762,32 +2849,21 @@ This will fail in production.`);
             1
             /* TEXT */
           ),
-          vue.createTextVNode(),
-          vue.createElementVNode("br"),
-          vue.createElementVNode(
-            "text",
-            { class: "news-summary" },
-            vue.toDisplayString($data.news.summary),
-            1
-            /* TEXT */
-          ),
-          vue.createElementVNode("br"),
-          vue.createElementVNode(
-            "text",
-            { class: "news-body" },
-            vue.toDisplayString($data.news.body),
-            1
-            /* TEXT */
-          ),
-          vue.createElementVNode("view", { class: "news-footer" }, [
+          vue.createElementVNode("view", { class: "news-time-bar" }, [
             vue.createElementVNode(
               "text",
               { class: "news-time" },
-              "发布于：" + vue.toDisplayString($data.news.time),
+              "发布于：" + vue.toDisplayString($data.news.createTime || "最近更新"),
               1
               /* TEXT */
             )
-          ])
+          ]),
+          vue.createElementVNode("rich-text", {
+            nodes: $data.formattedContent,
+            class: "news-body"
+          }, null, 8, ["nodes"]),
+          vue.createCommentVNode(" 添加底部安全区域 "),
+          vue.createElementVNode("view", { class: "safe-bottom-area" })
         ])
       ])
     ]);
@@ -2917,37 +2993,423 @@ This will fail in production.`);
         ],
         pestScienceData: [
           {
-            id: "002",
-            name: "蚜虫",
-            latinName: "Aphidoidea",
-            description: "蚜虫又称腻虫、蜜虫，是一类植食性昆虫...",
-            imageUrl: "/static/aphid.jpg",
-            images: ["/static/aphid.jpg"],
-            morphology: "体长1-7毫米，体型较小，多为卵圆形或梨形，体色多样...",
-            harm: "以刺吸式口器吸食植物汁液，导致植物生长发育不良，严重时造成死亡...",
-            prevention: ["生物防治：利用瓢虫等天敌", "化学防治：喷洒高效低毒农药", "物理防治：设置黄板诱捕"],
+            id: "001",
+            name: "蝗虫",
+            latinName: "Locusta migratoria",
+            description: "东亚飞蝗，成群啃食作物叶片茎秆",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片1_20250419182011A002.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片1_20250419182011A002.jpg"],
+            morphology: "体长40-60mm，绿色或褐色，后足发达，前翅狭长",
+            harm: "成群啃食叶片、茎秆，导致作物绝收",
+            prevention: [
+              "生物防治：绿僵菌、微孢子虫制剂；放养鸡鸭捕食",
+              "化学防治：高效氯氰菊酯、马拉硫磷喷雾",
+              "物理防治：诱虫灯、挖卵沟阻隔蝗蝻"
+            ],
             habits: {
-              分布区域: "全球广泛分布",
-              活动时间: "全天活动，以晴天为主",
-              繁殖周期: "年繁殖10-20代",
-              越冬方式: "以卵或成虫形式越冬"
+              分布区域: "亚洲、非洲温带和热带地区",
+              活动时间: "白天活动，夏季高发",
+              繁殖周期: "1年2代",
+              越冬方式: "以卵在土壤中越冬"
+            }
+          },
+          {
+            id: "002",
+            name: "稻飞虱",
+            latinName: "Nilaparvata lugens",
+            description: "褐飞虱，刺吸水稻汁液并传播病毒",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片2_20250419182134A003.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片2_20250419182134A003.jpg"],
+            morphology: "体长3-5mm，褐色，后足胫节有刺",
+            harm: "刺吸水稻汁液，传播病毒病",
+            prevention: [
+              "生物防治：稻田养鸭、释放缨小蜂",
+              "化学防治：吡虫啉、噻虫嗪喷雾",
+              "物理防治：黄色粘虫板、灯光诱杀"
+            ],
+            habits: {
+              分布区域: "亚洲水稻种植区",
+              活动时间: "夜间迁飞，夏季繁殖",
+              繁殖周期: "1年4-6代",
+              越冬方式: "南方终年繁殖，北方无法越冬"
             }
           },
           {
             id: "003",
-            name: "红蜘蛛",
-            latinName: "Tetranychus cinnabarinus",
-            description: "红蜘蛛，又名棉红蜘蛛，俗称大蜘蛛...",
-            imageUrl: "/static/red-spider.jpg",
-            images: ["/static/red-spider.jpg"],
-            morphology: "雌成螨体长0.4-0.5毫米，呈椭圆形，体色鲜红...",
-            harm: "以刺吸式口器吸食植物表皮细胞，造成叶片失绿、黄化、干枯...",
-            prevention: ["农业防治：加强田间管理", "生物防治：利用捕食螨", "化学防治：喷施专门杀螨剂"],
+            name: "玉米螟",
+            latinName: "Ostrinia furnacalis",
+            description: "蛀食玉米茎秆和穗部的主要害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片3_20250419182212A004.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片3_20250419182212A004.jpg"],
+            morphology: "幼虫淡黄色，背部有暗线，成虫黄褐色翅展25-35mm",
+            harm: "蛀食玉米茎秆和穗部",
+            prevention: [
+              "生物防治：释放赤眼蜂寄生卵、Bt制剂喷雾",
+              "化学防治：氯虫苯甲酰胺（康宽）灌心叶",
+              "物理防治：粉碎秸秆减少越冬虫源、性诱剂诱杀成虫"
+            ],
             habits: {
-              分布区域: "全国各地普遍分布",
-              活动时间: "春夏秋三季活动频繁",
-              繁殖周期: "15-20天一代",
-              越冬方式: "以成年雌螨在杂草或土壤中越冬"
+              分布区域: "全球温带玉米产区",
+              活动时间: "成虫夜间活动",
+              繁殖周期: "1年2-3代",
+              越冬方式: "幼虫在秸秆中越冬"
+            }
+          },
+          {
+            id: "004",
+            name: "棉铃虫",
+            latinName: "Helicoverpa armigera",
+            description: "蛀食棉花、番茄等果实的害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片4_20250419182256A006.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片4_20250419182256A006.jpg"],
+            morphology: "幼虫多色（绿/褐），成虫前翅灰黄色",
+            harm: "蛀食棉花、番茄等果实",
+            prevention: [
+              "生物防治：核型多角体病毒（NPV）、草蛉捕食幼虫",
+              "化学防治：甲维盐、茚虫威喷雾",
+              "物理防治：性诱剂诱捕器、人工摘除虫卵"
+            ],
+            habits: {
+              分布区域: "全球热带至温带",
+              活动时间: "成虫夜间活动",
+              繁殖周期: "1年4-6代",
+              越冬方式: "蛹在土壤中越冬"
+            }
+          },
+          {
+            id: "005",
+            name: "蚜虫",
+            latinName: "Myzus persicae",
+            description: "桃蚜，吸汁导致卷叶并传播病毒",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片5_20250419182338A007.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片5_20250419182338A007.jpg"],
+            morphology: "体小（1-3mm），绿色或黑色，群集嫩叶",
+            harm: "吸汁导致卷叶，传播病毒",
+            prevention: [
+              "生物防治：瓢虫、食蚜蝇、蚜茧蜂",
+              "化学防治：吡虫啉、啶虫脒喷雾",
+              "物理防治：银色地膜驱蚜、黄板诱杀"
+            ],
+            habits: {
+              分布区域: "全球广泛分布",
+              活动时间: "春秋季活跃",
+              繁殖周期: "1年10-30代（孤雌生殖）",
+              越冬方式: "卵或成虫在杂草上越冬"
+            }
+          },
+          {
+            id: "006",
+            name: "小菜蛾",
+            latinName: "Plutella xylostella",
+            description: "啃食十字花科叶片成网状的害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片6_20250419182417A008.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片6_20250419182417A008.jpg"],
+            morphology: "幼虫绿色，成虫灰褐色，翅展12-15mm",
+            harm: "啃食十字花科叶片成网状",
+            prevention: [
+              "生物防治：苏云金杆菌（Bt）、短稳杆菌",
+              "化学防治：多杀菌素（艾绿士）、虫螨腈",
+              "物理防治：防虫网覆盖、性诱剂诱杀"
+            ],
+            habits: {
+              分布区域: "全球性害虫",
+              活动时间: "昼夜活动",
+              繁殖周期: "1年10-12代",
+              越冬方式: "蛹在残叶上越冬"
+            }
+          },
+          {
+            id: "007",
+            name: "红蜘蛛",
+            latinName: "Tetranychus urticae",
+            description: "叶螨，吸食叶片汁液导致黄化",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片7_20250419183453A025.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片7_20250419183453A025.jpg"],
+            morphology: "体微小（0.5mm），红色或黄色",
+            harm: "吸食叶片汁液导致黄化",
+            prevention: [
+              "生物防治：捕食螨（如智利小植绥螨）",
+              "化学防治：阿维菌素、联苯肼酯",
+              "物理防治：喷水增湿、清除田间杂草"
+            ],
+            habits: {
+              分布区域: "全球性",
+              活动时间: "干燥高温时活跃",
+              繁殖周期: "1年10-20代",
+              越冬方式: "成虫在树皮裂缝越冬"
+            }
+          },
+          {
+            id: "008",
+            name: "稻纵卷叶螟",
+            latinName: "Cnaphalocrocis medinalis",
+            description: "幼虫卷叶取食水稻叶片的害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片8_20250419182524A010.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片8_20250419182524A010.jpg"],
+            morphology: "幼虫黄绿色，成虫翅展15-20mm，前翅有褐色纹",
+            harm: "幼虫卷叶取食",
+            prevention: [
+              "生物防治：释放赤眼蜂、稻螟赤眼蜂",
+              "化学防治：氯虫苯甲酰胺、甲维盐",
+              "物理防治：灯光诱杀成虫"
+            ],
+            habits: {
+              分布区域: "亚洲水稻区",
+              活动时间: "成虫夜间迁飞",
+              繁殖周期: "1年4-5代",
+              越冬方式: "华南地区终年繁殖"
+            }
+          },
+          {
+            id: "009",
+            name: "天牛",
+            latinName: "Anoplophora chinensis",
+            description: "星天牛，蛀食果树、林木树干",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片9_20250419182548A011.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片9_20250419182548A011.jpg"],
+            morphology: "黑色带白斑，触角长，幼虫乳白色",
+            harm: "蛀食果树、林木树干",
+            prevention: [
+              "生物防治：花绒寄甲幼虫寄生",
+              "化学防治：树干注射噻虫啉、毒死蜱",
+              "物理防治：铁丝钩杀幼虫、树干涂白防产卵"
+            ],
+            habits: {
+              分布区域: "东亚、北美",
+              活动时间: "成虫夏季白天活动",
+              繁殖周期: "1-2年1代",
+              越冬方式: "幼虫在树干内越冬"
+            }
+          },
+          {
+            id: "010",
+            name: "蛴螬",
+            latinName: "Scarabaeoidea larvae",
+            description: "金龟子幼虫，咬断作物根系的地下害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片10_20250419183725A027.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片10_20250419183725A027.jpg"],
+            morphology: '幼虫白色"C"形，成虫鞘翅坚硬',
+            harm: "咬断作物根系",
+            prevention: [
+              "生物防治：白僵菌、绿僵菌拌土",
+              "化学防治：辛硫磷颗粒剂土壤处理",
+              "物理防治：黑光灯诱杀成虫、深耕翻土曝晒幼虫"
+            ],
+            habits: {
+              分布区域: "全球土壤中",
+              活动时间: "夜间出土（成虫）",
+              繁殖周期: "1-3年1代",
+              越冬方式: "幼虫在深土中越冬"
+            }
+          },
+          {
+            id: "011",
+            name: "白粉虱",
+            latinName: "Trialeurodes vaporariorum",
+            description: "温室白粉虱，刺吸植物汁液并传播病毒",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片11_20250419183422A024.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片11_20250419183422A024.jpg"],
+            morphology: "成虫体长1-2mm，白色，翅覆盖白色蜡粉；幼虫扁平椭圆形，淡黄色",
+            harm: "刺吸植物汁液，分泌蜜露诱发煤污病，传播病毒病",
+            prevention: [
+              "生物防治：释放丽蚜小蜂",
+              "化学防治：螺虫乙酯、噻虫嗪喷雾",
+              "物理防治：黄色粘虫板诱杀成虫，温室防虫网阻隔"
+            ],
+            habits: {
+              分布区域: "全球温室及温暖地区",
+              活动时间: "白天活动，喜温暖潮湿",
+              繁殖周期: "1年10-12代（温室终年繁殖）",
+              越冬方式: "成虫或卵在杂草、温室作物上越冬"
+            }
+          },
+          {
+            id: "012",
+            name: "蓟马",
+            latinName: "Frankliniella occidentalis",
+            description: "西花蓟马，锉吸叶片花朵并传播病毒",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片12_20250419182712A014.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片12_20250419182712A014.jpg"],
+            morphology: "成虫体长1-2mm，淡黄色至褐色，翅缘有长缨毛；幼虫体型小，淡黄色",
+            harm: "锉吸叶片、花朵，导致银白色斑痕，传播番茄斑萎病毒",
+            prevention: [
+              "生物防治：捕食螨（如巴氏新小绥螨）",
+              "化学防治：乙基多杀菌素、阿维菌素",
+              "物理防治：蓝色粘虫板诱杀，清除田间杂草"
+            ],
+            habits: {
+              分布区域: "全球广泛分布",
+              活动时间: "高温干燥季节活跃",
+              繁殖周期: "1年15-20代（孤雌生殖为主）",
+              越冬方式: "成虫在土壤缝隙或残株中越冬"
+            }
+          },
+          {
+            id: "013",
+            name: "米象",
+            latinName: "Sitophilus zeamais",
+            description: "玉米象，蛀空仓储粮食的害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片13_20250419182810A016.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片13_20250419182810A016.jpg"],
+            morphology: "成虫体长2-4mm，深褐色，喙细长；幼虫乳白色，无足，蛀食粮粒",
+            harm: "蛀空仓储粮食（稻谷、玉米），导致霉变",
+            prevention: [
+              "生物防治：仓储用寄生蜂",
+              "化学防治：磷化铝熏蒸，马拉硫磷喷雾",
+              "物理防治：低温（-18℃冷冻24小时）、密封储存"
+            ],
+            habits: {
+              分布区域: "全球仓储环境",
+              活动时间: "终年活动（温度>15℃）",
+              繁殖周期: "1年4-5代",
+              越冬方式: "成虫在粮堆缝隙中越冬"
+            }
+          },
+          {
+            id: "014",
+            name: "潜叶蝇",
+            latinName: "Liriomyza sativae",
+            description: "美洲斑潜蝇，幼虫潜食叶肉导致叶片早衰",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片14_20250419182841A017.png",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片14_20250419182841A017.png"],
+            morphology: "成虫体长2mm，黑色带黄斑；幼虫蛆状，在叶内蛀食形成蛇形白斑",
+            harm: "幼虫潜食叶肉，导致叶片早衰",
+            prevention: [
+              "生物防治：潜蝇姬小蜂",
+              "化学防治：灭蝇胺、阿维菌素喷雾",
+              "物理防治：及时清除受害叶片，悬挂黄色粘板"
+            ],
+            habits: {
+              分布区域: "全球温带至热带",
+              活动时间: "成虫白天活动",
+              繁殖周期: "1年10-15代",
+              越冬方式: "蛹在土壤或残叶中越冬"
+            }
+          },
+          {
+            id: "015",
+            name: "黏虫",
+            latinName: "Mythimna separata",
+            description: "东方黏虫，暴食性群体迁移害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片15_20250419182913A018.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片15_20250419182913A018.jpg"],
+            morphology: '幼虫体色多变（绿至黑），头部有"八"字纹；成虫灰褐色，翅展35-40mm',
+            harm: "暴食性，群体迁移啃食禾本科作物叶片",
+            prevention: [
+              "生物防治：鸟类（如麻雀）、寄生蜂",
+              "化学防治：高效氯氟氰菊酯、甲维盐",
+              "物理防治：糖醋液（3:1:6糖:醋:水）诱杀成虫"
+            ],
+            habits: {
+              分布区域: "亚洲、大洋洲",
+              活动时间: "成虫夜间迁飞，幼虫昼伏夜出",
+              繁殖周期: "1年3-4代",
+              越冬方式: "华南地区终年繁殖，北方成虫迁飞而来"
+            }
+          },
+          {
+            id: "016",
+            name: "稻绿蝽",
+            latinName: "Nezara viridula",
+            description: "刺吸水稻、豆类汁液的害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片16_20250419182943A019.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片16_20250419182943A019.jpg"],
+            morphology: "成虫体长12-15mm，绿色盾形；若虫绿色带红斑",
+            harm: "刺吸水稻、豆类汁液，导致籽粒空瘪",
+            prevention: [
+              "生物防治：黄猄蚁捕食、卵寄生蜂",
+              "化学防治：氟啶虫胺腈、噻虫嗪",
+              "物理防治：人工振落捕杀若虫"
+            ],
+            habits: {
+              分布区域: "全球热带至温带",
+              活动时间: "白天活动",
+              繁殖周期: "1年2-3代",
+              越冬方式: "成虫在杂草丛中越冬"
+            }
+          },
+          {
+            id: "017",
+            name: "枣尺蠖",
+            latinName: "Sucra jujuba",
+            description: "枣尺蛾，幼虫食枣树叶片的害虫",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片17_20250419183007A020.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片17_20250419183007A020.jpg"],
+            morphology: "幼虫模拟枣枝，体色灰褐；成虫翅展30-40mm，前翅有波浪纹",
+            harm: "幼虫食枣树叶片，严重时整树光秃",
+            prevention: [
+              "生物防治：枣尺蠖肿腿蜂",
+              "化学防治：甲维盐、虫螨腈",
+              "物理防治：树干绑塑料环阻隔雌虫上树"
+            ],
+            habits: {
+              分布区域: "中国北方枣区",
+              活动时间: "幼虫4-6月危害",
+              繁殖周期: "1年1代",
+              越冬方式: "蛹在土壤中越冬"
+            }
+          },
+          {
+            id: "018",
+            name: "柑橘木虱",
+            latinName: "Diaphorina citri",
+            description: "亚洲柑橘木虱，传播柑橘黄龙病",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片18_20250419183035A021.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片18_20250419183035A021.jpg"],
+            morphology: "成虫体长3mm，青灰色，停歇时呈45°角；若虫黄色分泌蜜露",
+            harm: "传播柑橘黄龙病（HLB），致果树死亡",
+            prevention: [
+              "生物防治：跳小蜂",
+              "化学防治：噻虫啉、吡虫啉",
+              "物理防治：修剪病枝减少虫源"
+            ],
+            habits: {
+              分布区域: "亚洲、美洲柑橘产区",
+              活动时间: "温暖季节活跃",
+              繁殖周期: "1年8-10代",
+              越冬方式: "成虫在叶片背面越冬"
+            }
+          },
+          {
+            id: "019",
+            name: "二十八星瓢虫",
+            latinName: "Henosepilachna vigintioctopunctata",
+            description: "茄二十八星瓢虫，啃食茄科作物叶片",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片19_20250419183102A022.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片19_20250419183102A022.jpg"],
+            morphology: "成虫半球形，黄褐色鞘翅有28个黑斑；幼虫纺锤形带枝刺",
+            harm: "啃食茄科作物（茄子、马铃薯）叶片成网状",
+            prevention: [
+              "生物防治：寄生蜂",
+              "化学防治：溴氰菊酯、高效氯氰菊酯",
+              "物理防治：人工捕捉成虫"
+            ],
+            habits: {
+              分布区域: "亚洲、大洋洲",
+              活动时间: "白天活动",
+              繁殖周期: "1年3-4代",
+              越冬方式: "成虫在土缝或残叶下越冬"
+            }
+          },
+          {
+            id: "020",
+            name: "地老虎",
+            latinName: "Agrotis ipsilon",
+            description: "小地老虎，夜间咬断幼苗茎基部",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片20_20250419183124A023.jpg",
+            images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片20_20250419183124A023.jpg"],
+            morphology: "幼虫灰黑色，体表颗粒状；成虫灰褐色，翅展40-50mm",
+            harm: "夜间咬断幼苗茎基部，造成缺苗",
+            prevention: [
+              "生物防治：夜蛾黑卵蜂",
+              "化学防治：毒死蜱灌根、辛硫磷毒饵",
+              "物理防治：傍晚堆鲜草诱杀幼虫"
+            ],
+            habits: {
+              分布区域: "全球温带至热带",
+              活动时间: "幼虫夜间出土危害",
+              繁殖周期: "1年2-5代（南方）",
+              越冬方式: "幼虫或蛹在土壤中越冬"
             }
           }
         ],
@@ -3108,7 +3570,8 @@ This will fail in production.`);
         recognitionResult: "",
         isLoading: false,
         zoomAnimation: {},
-        fadeAnimation: {}
+        fadeAnimation: {},
+        apiError: null
       };
     },
     methods: {
@@ -3118,17 +3581,267 @@ This will fail in production.`);
           success: async (res) => {
             this.selectedImage = res.tempFilePaths[0];
             this.isLoading = true;
+            this.apiError = null;
             this.createAnimations();
-            await new Promise((resolve) => setTimeout(resolve, 1500));
-            this.recognitionResult = {
-              species: "蚜虫",
-              confidence: 92,
-              dangerLevel: 3,
-              solution: "使用吡虫啉喷雾，及时清除病叶"
-            };
-            this.isLoading = false;
+            try {
+              const base64 = await this.imageToBase64(this.selectedImage);
+              const result = await this.recognizeImage(base64);
+              if (result) {
+                this.recognitionResult = {
+                  species: result.pestName,
+                  confidence: result.confidence,
+                  dangerLevel: result.dangerLevel,
+                  solution: result.solution
+                };
+                this.saveHistory({
+                  image: this.selectedImage,
+                  result: this.recognitionResult,
+                  time: (/* @__PURE__ */ new Date()).getTime()
+                });
+              } else {
+                throw new Error("识别失败，未返回有效结果");
+              }
+            } catch (error) {
+              formatAppLog("error", "at pages/center/identify.vue:126", "识别过程出错:", error);
+              this.apiError = error.message || "识别失败，请重试";
+              uni.showToast({
+                title: this.apiError,
+                icon: "none"
+              });
+              this.recognitionResult = null;
+            } finally {
+              this.isLoading = false;
+            }
+          },
+          fail: (err) => {
+            formatAppLog("error", "at pages/center/identify.vue:138", "选择图片失败:", err);
+            uni.showToast({
+              title: "选择图片失败",
+              icon: "none"
+            });
           }
         });
+      },
+      // 图片转base64
+      imageToBase64(filePath) {
+        return new Promise((resolve, reject) => {
+          try {
+            if (typeof uni.getFileSystemManager === "function") {
+              uni.getFileSystemManager().readFile({
+                filePath,
+                encoding: "base64",
+                success: (res) => resolve(res.data),
+                fail: (err) => {
+                  formatAppLog("warn", "at pages/center/identify.vue:158", "小程序文件系统读取失败，尝试其他方法", err);
+                  this.imageUrlToBase64(filePath).then(resolve).catch(reject);
+                }
+              });
+            } else {
+              this.imageUrlToBase64(filePath).then(resolve).catch(reject);
+            }
+          } catch (err) {
+            formatAppLog("error", "at pages/center/identify.vue:168", "转换base64错误:", err);
+            reject(new Error("图片转换失败"));
+          }
+        });
+      },
+      // 通过canvas转换图片为base64
+      imageUrlToBase64(url) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.setAttribute("crossOrigin", "anonymous");
+          image.src = url;
+          image.onload = () => {
+            try {
+              const canvas = document.createElement("canvas");
+              const MAX_WIDTH = 800;
+              const MAX_HEIGHT = 800;
+              let width = image.width;
+              let height = image.height;
+              if (width > MAX_WIDTH || height > MAX_HEIGHT) {
+                const ratio = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height);
+                width = Math.floor(width * ratio);
+                height = Math.floor(height * ratio);
+              }
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(image, 0, 0, width, height);
+              const dataURL = canvas.toDataURL("image/jpeg", 0.8);
+              const base64 = dataURL.replace(/^data:image\/(png|jpeg|jpg);base64,/, "");
+              resolve(base64);
+            } catch (error) {
+              formatAppLog("error", "at pages/center/identify.vue:212", "Canvas转换失败:", error);
+              reject(new Error("Canvas转换图片失败"));
+            }
+          };
+          image.onerror = () => {
+            reject(new Error("加载图片失败"));
+          };
+        });
+      },
+      // 调用OpenRouter API识别图片
+      async recognizeImage(base64Image) {
+        const apiKey = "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";
+        try {
+          const USE_MOCK_DATA = false;
+          if (USE_MOCK_DATA)
+            ;
+          formatAppLog("log", "at pages/center/identify.vue:243", "准备调用API，图片长度:", base64Image.length);
+          if (base64Image.length > 1e6) {
+            formatAppLog("warn", "at pages/center/identify.vue:246", "图片数据超过1MB，可能导致API请求失败");
+          }
+          const response = await uni.request({
+            url: "https://openrouter.ai/api/v1/chat/completions",
+            method: "POST",
+            header: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`,
+              "HTTP-Referer": "https://farmland-app.example.com"
+            },
+            data: {
+              // 使用正确的OpenRouter免费模型ID
+              model: "openai/gpt-3.5-turbo",
+              messages: [
+                {
+                  role: "system",
+                  content: 'You are an expert in agricultural pest identification. Analyze the image and identify any pests. Provide the pest name, damage level (1-3), and control methods. Return ONLY JSON format: {"pestName":"pest name","confidence":confidence level(1-100),"dangerLevel":damage level(1-3),"solution":"prevention methods"}. If unidentifiable, return {"pestName":"Unknown pest","confidence":0,"dangerLevel":1,"solution":"Cannot determine"}'
+                },
+                {
+                  role: "user",
+                  content: [
+                    {
+                      type: "text",
+                      text: "Identify the agricultural pest in this image and return the result in JSON format."
+                    },
+                    {
+                      type: "image_url",
+                      image_url: {
+                        url: `data:image/jpeg;base64,${base64Image}`
+                      }
+                    }
+                  ]
+                }
+              ],
+              max_tokens: 500
+            },
+            timeout: 3e4
+            // 30秒超时
+          });
+          formatAppLog("log", "at pages/center/identify.vue:287", "API响应状态码:", response.statusCode);
+          if (response.statusCode === 200 && response.data && response.data.choices && response.data.choices.length > 0) {
+            formatAppLog("log", "at pages/center/identify.vue:290", "API响应成功");
+            const content = response.data.choices[0].message.content;
+            formatAppLog("log", "at pages/center/identify.vue:292", "返回内容:", content);
+            try {
+              const jsonMatch = content.match(/\{[\s\S]*\}/);
+              if (jsonMatch) {
+                const jsonStr = jsonMatch[0];
+                formatAppLog("log", "at pages/center/identify.vue:300", "提取的JSON:", jsonStr);
+                const result = JSON.parse(jsonStr);
+                if (result.pestName && !this.isChineseChar(result.pestName)) {
+                  result.pestName = this.translatePestName(result.pestName);
+                }
+                return result;
+              } else {
+                formatAppLog("warn", "at pages/center/identify.vue:310", "无法从API响应中解析JSON，返回模拟结果");
+                return this.getFallbackResult();
+              }
+            } catch (error) {
+              formatAppLog("error", "at pages/center/identify.vue:314", "解析API返回的JSON失败:", error);
+              return this.getFallbackResult();
+            }
+          } else {
+            formatAppLog("error", "at pages/center/identify.vue:319", "API请求失败，状态码:", response.statusCode);
+            if (response.data && response.data.error && (response.data.error.code === 402 || response.data.error.message && response.data.error.message.includes("credits"))) {
+              formatAppLog("error", "at pages/center/identify.vue:325", "API积分不足，需要充值或使用模拟数据");
+              return {
+                pestName: "演示模式",
+                confidence: 85,
+                dangerLevel: 2,
+                solution: "注意：API积分不足，显示模拟数据。实际使用需充值API或使用自己的API密钥。建议使用噻虫嗪等药剂防治。"
+              };
+            }
+            if (response.data && response.data.error && response.data.error.message && response.data.error.message.includes("not a valid model ID")) {
+              formatAppLog("error", "at pages/center/identify.vue:338", "模型ID无效，请查看OpenRouter支持的模型列表");
+              return {
+                pestName: "演示模式",
+                confidence: 88,
+                dangerLevel: 2,
+                solution: "注意：API模型配置错误，显示模拟数据。请使用OpenRouter支持的正确模型ID。"
+              };
+            }
+            if (response.data && response.data.error) {
+              formatAppLog("error", "at pages/center/identify.vue:348", "错误详情:", response.data.error);
+            }
+            return this.getFallbackResult();
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/center/identify.vue:353", "调用OpenRouter API失败:", error);
+          return this.getFallbackResult("API请求异常，请检查网络连接");
+        }
+      },
+      // 检查是否包含中文字符
+      isChineseChar(str) {
+        const reg = /[\u4e00-\u9fa5]/;
+        return reg.test(str);
+      },
+      // 将英文害虫名称翻译为中文
+      translatePestName(name) {
+        const pestDict = {
+          "aphid": "蚜虫",
+          "aphids": "蚜虫",
+          "mite": "螨虫",
+          "mites": "螨虫",
+          "whitefly": "粉虱",
+          "whiteflies": "粉虱",
+          "thrips": "蓟马",
+          "leafhopper": "叶蝉",
+          "leafhoppers": "叶蝉",
+          "planthopper": "飞虱",
+          "planthoppers": "飞虱",
+          "caterpillar": "毛虫",
+          "caterpillars": "毛虫",
+          "bollworm": "棉铃虫",
+          "armyworm": "粘虫",
+          "armyworms": "粘虫",
+          "corn borer": "玉米螟",
+          "rice planthopper": "稻飞虱",
+          "brown planthopper": "褐飞虱",
+          "unknown pest": "未知害虫",
+          "cannot identify": "无法识别",
+          "cannot determine": "无法确定"
+        };
+        const lowerName = name.toLowerCase();
+        for (const [eng, chn] of Object.entries(pestDict)) {
+          if (lowerName.includes(eng)) {
+            return chn;
+          }
+        }
+        return name;
+      },
+      // 获取备用识别结果
+      getFallbackResult(message = "请重新上传清晰的害虫图片，或联系农业专家进行人工识别") {
+        return {
+          pestName: "识别失败-请重试",
+          confidence: 0,
+          dangerLevel: 1,
+          solution: message
+        };
+      },
+      // 保存识别历史
+      saveHistory(record) {
+        try {
+          const historyStr = uni.getStorageSync("pest_recognition_history") || "[]";
+          const history = JSON.parse(historyStr);
+          history.unshift(record);
+          if (history.length > 20) {
+            history.pop();
+          }
+          uni.setStorageSync("pest_recognition_history", JSON.stringify(history));
+        } catch (e) {
+          formatAppLog("error", "at pages/center/identify.vue:430", "保存历史记录失败:", e);
+        }
       },
       createAnimations() {
         this.zoomAnimation = uni.createAnimation({
@@ -3232,17 +3945,41 @@ This will fail in production.`);
             ]),
             vue.createElementVNode("view", { class: "result-content" }, [
               vue.createElementVNode("view", { class: "tag-group" }, [
-                vue.createElementVNode("text", { class: "species-tag" }, "害虫种类：蚜虫"),
-                vue.createElementVNode("text", { class: "confidence-tag" }, "置信度：92%")
+                vue.createElementVNode(
+                  "text",
+                  { class: "species-tag" },
+                  "害虫种类：" + vue.toDisplayString($data.recognitionResult.species),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode(
+                  "text",
+                  { class: "confidence-tag" },
+                  "置信度：" + vue.toDisplayString($data.recognitionResult.confidence) + "%",
+                  1
+                  /* TEXT */
+                )
               ]),
               vue.createElementVNode("view", { class: "detail-list" }, [
                 vue.createElementVNode("view", { class: "detail-item" }, [
                   vue.createElementVNode("text", { class: "label" }, "危害等级："),
-                  vue.createElementVNode("text", { class: "value danger" }, "★★★")
+                  vue.createElementVNode(
+                    "text",
+                    { class: "value danger" },
+                    vue.toDisplayString($data.recognitionResult.dangerLevel === 1 ? "★" : $data.recognitionResult.dangerLevel === 2 ? "★★" : "★★★"),
+                    1
+                    /* TEXT */
+                  )
                 ]),
                 vue.createElementVNode("view", { class: "detail-item" }, [
                   vue.createElementVNode("text", { class: "label" }, "防治建议："),
-                  vue.createElementVNode("text", { class: "value" }, "使用吡虫啉喷雾，及时清除病叶")
+                  vue.createElementVNode(
+                    "text",
+                    { class: "value" },
+                    vue.toDisplayString($data.recognitionResult.solution),
+                    1
+                    /* TEXT */
+                  )
                 ])
               ])
             ])
@@ -3294,58 +4031,422 @@ This will fail in production.`);
   const pestData = [
     {
       id: "001",
-      name: "草地贪夜蛾",
-      latinName: "Spodoptera frugiperda",
-      images: [
-        "/static/pests/001-1.jpg",
-        "/static/pests/001-2.jpg"
-      ],
-      morphology: "成虫翅展32-40mm，前翅深棕色...",
-      harm: "主要危害玉米、水稻等作物...",
+      name: "蝗虫",
+      latinName: "Locusta migratoria",
+      description: "东亚飞蝗，成群啃食作物叶片茎秆",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片1_20250419182011A002.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片1_20250419182011A002.jpg"],
+      morphology: "体长40-60mm，绿色或褐色，后足发达，前翅狭长",
+      harm: "成群啃食叶片、茎秆，导致作物绝收",
       prevention: [
-        "农业防治：及时清除田间杂草",
-        "化学防治：使用氯虫苯甲酰胺等药剂",
-        "生物防治：释放天敌昆虫"
+        "生物防治：绿僵菌、微孢子虫制剂；放养鸡鸭捕食",
+        "化学防治：高效氯氰菊酯、马拉硫磷喷雾",
+        "物理防治：诱虫灯、挖卵沟阻隔蝗蝻"
       ],
       habits: {
-        分布区域: "全国主要农业区",
-        活动时间: "夜间活动",
-        繁殖周期: "每年2-4代",
-        越冬方式: "以蛹在土壤中越冬"
+        分布区域: "亚洲、非洲温带和热带地区",
+        活动时间: "白天活动，夏季高发",
+        繁殖周期: "1年2代",
+        越冬方式: "以卵在土壤中越冬"
       }
     },
     {
       id: "002",
-      name: "蚜虫",
-      latinName: "Aphidoidea",
-      description: "蚜虫又称腻虫、蜜虫，是一类植食性昆虫...",
-      imageUrl: "/static/aphid.jpg",
-      images: ["/static/aphid.jpg"],
-      morphology: "体长1-7毫米，体型较小，多为卵圆形或梨形，体色多样...",
-      harm: "以刺吸式口器吸食植物汁液，导致植物生长发育不良，严重时造成死亡...",
-      prevention: ["生物防治：利用瓢虫等天敌", "化学防治：喷洒高效低毒农药", "物理防治：设置黄板诱捕"],
+      name: "稻飞虱",
+      latinName: "Nilaparvata lugens",
+      description: "褐飞虱，刺吸水稻汁液并传播病毒",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片2_20250419182134A003.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片2_20250419182134A003.jpg"],
+      morphology: "体长3-5mm，褐色，后足胫节有刺",
+      harm: "刺吸水稻汁液，传播病毒病",
+      prevention: [
+        "生物防治：稻田养鸭、释放缨小蜂",
+        "化学防治：吡虫啉、噻虫嗪喷雾",
+        "物理防治：黄色粘虫板、灯光诱杀"
+      ],
       habits: {
-        分布区域: "全球广泛分布",
-        活动时间: "全天活动，以晴天为主",
-        繁殖周期: "年繁殖10-20代",
-        越冬方式: "以卵或成虫形式越冬"
+        分布区域: "亚洲水稻种植区",
+        活动时间: "夜间迁飞，夏季繁殖",
+        繁殖周期: "1年4-6代",
+        越冬方式: "南方终年繁殖，北方无法越冬"
       }
     },
     {
       id: "003",
-      name: "红蜘蛛",
-      latinName: "Tetranychus cinnabarinus",
-      description: "红蜘蛛，又名棉红蜘蛛，俗称大蜘蛛...",
-      imageUrl: "/static/red-spider.jpg",
-      images: ["/static/red-spider.jpg"],
-      morphology: "雌成螨体长0.4-0.5毫米，呈椭圆形，体色鲜红...",
-      harm: "以刺吸式口器吸食植物表皮细胞，造成叶片失绿、黄化、干枯...",
-      prevention: ["农业防治：加强田间管理", "生物防治：利用捕食螨", "化学防治：喷施专门杀螨剂"],
+      name: "玉米螟",
+      latinName: "Ostrinia furnacalis",
+      description: "蛀食玉米茎秆和穗部的主要害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片3_20250419182212A004.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片3_20250419182212A004.jpg"],
+      morphology: "幼虫淡黄色，背部有暗线，成虫黄褐色翅展25-35mm",
+      harm: "蛀食玉米茎秆和穗部",
+      prevention: [
+        "生物防治：释放赤眼蜂寄生卵、Bt制剂喷雾",
+        "化学防治：氯虫苯甲酰胺（康宽）灌心叶",
+        "物理防治：粉碎秸秆减少越冬虫源、性诱剂诱杀成虫"
+      ],
       habits: {
-        分布区域: "全国各地普遍分布",
-        活动时间: "春夏秋三季活动频繁",
-        繁殖周期: "15-20天一代",
-        越冬方式: "以成年雌螨在杂草或土壤中越冬"
+        分布区域: "全球温带玉米产区",
+        活动时间: "成虫夜间活动",
+        繁殖周期: "1年2-3代",
+        越冬方式: "幼虫在秸秆中越冬"
+      }
+    },
+    {
+      id: "004",
+      name: "棉铃虫",
+      latinName: "Helicoverpa armigera",
+      description: "蛀食棉花、番茄等果实的害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片4_20250419182256A006.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片4_20250419182256A006.jpg"],
+      morphology: "幼虫多色（绿/褐），成虫前翅灰黄色",
+      harm: "蛀食棉花、番茄等果实",
+      prevention: [
+        "生物防治：核型多角体病毒（NPV）、草蛉捕食幼虫",
+        "化学防治：甲维盐、茚虫威喷雾",
+        "物理防治：性诱剂诱捕器、人工摘除虫卵"
+      ],
+      habits: {
+        分布区域: "全球热带至温带",
+        活动时间: "成虫夜间活动",
+        繁殖周期: "1年4-6代",
+        越冬方式: "蛹在土壤中越冬"
+      }
+    },
+    {
+      id: "005",
+      name: "蚜虫",
+      latinName: "Myzus persicae",
+      description: "桃蚜，吸汁导致卷叶并传播病毒",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片5_20250419182338A007.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片5_20250419182338A007.jpg"],
+      morphology: "体小（1-3mm），绿色或黑色，群集嫩叶",
+      harm: "吸汁导致卷叶，传播病毒",
+      prevention: [
+        "生物防治：瓢虫、食蚜蝇、蚜茧蜂",
+        "化学防治：吡虫啉、啶虫脒喷雾",
+        "物理防治：银色地膜驱蚜、黄板诱杀"
+      ],
+      habits: {
+        分布区域: "全球广泛分布",
+        活动时间: "春秋季活跃",
+        繁殖周期: "1年10-30代（孤雌生殖）",
+        越冬方式: "卵或成虫在杂草上越冬"
+      }
+    },
+    {
+      id: "006",
+      name: "小菜蛾",
+      latinName: "Plutella xylostella",
+      description: "啃食十字花科叶片成网状的害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片6_20250419182417A008.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片6_20250419182417A008.jpg"],
+      morphology: "幼虫绿色，成虫灰褐色，翅展12-15mm",
+      harm: "啃食十字花科叶片成网状",
+      prevention: [
+        "生物防治：苏云金杆菌（Bt）、短稳杆菌",
+        "化学防治：多杀菌素（艾绿士）、虫螨腈",
+        "物理防治：防虫网覆盖、性诱剂诱杀"
+      ],
+      habits: {
+        分布区域: "全球性害虫",
+        活动时间: "昼夜活动",
+        繁殖周期: "1年10-12代",
+        越冬方式: "蛹在残叶上越冬"
+      }
+    },
+    {
+      id: "007",
+      name: "红蜘蛛",
+      latinName: "Tetranychus urticae",
+      description: "叶螨，吸食叶片汁液导致黄化",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片7_20250419183453A025.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片7_20250419183453A025.jpg"],
+      morphology: "体微小（0.5mm），红色或黄色",
+      harm: "吸食叶片汁液导致黄化",
+      prevention: [
+        "生物防治：捕食螨（如智利小植绥螨）",
+        "化学防治：阿维菌素、联苯肼酯",
+        "物理防治：喷水增湿、清除田间杂草"
+      ],
+      habits: {
+        分布区域: "全球性",
+        活动时间: "干燥高温时活跃",
+        繁殖周期: "1年10-20代",
+        越冬方式: "成虫在树皮裂缝越冬"
+      }
+    },
+    {
+      id: "008",
+      name: "稻纵卷叶螟",
+      latinName: "Cnaphalocrocis medinalis",
+      description: "幼虫卷叶取食水稻叶片的害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片8_20250419182524A010.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片8_20250419182524A010.jpg"],
+      morphology: "幼虫黄绿色，成虫翅展15-20mm，前翅有褐色纹",
+      harm: "幼虫卷叶取食",
+      prevention: [
+        "生物防治：释放赤眼蜂、稻螟赤眼蜂",
+        "化学防治：氯虫苯甲酰胺、甲维盐",
+        "物理防治：灯光诱杀成虫"
+      ],
+      habits: {
+        分布区域: "亚洲水稻区",
+        活动时间: "成虫夜间迁飞",
+        繁殖周期: "1年4-5代",
+        越冬方式: "华南地区终年繁殖"
+      }
+    },
+    {
+      id: "009",
+      name: "天牛",
+      latinName: "Anoplophora chinensis",
+      description: "星天牛，蛀食果树、林木树干",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片9_20250419182548A011.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片9_20250419182548A011.jpg"],
+      morphology: "黑色带白斑，触角长，幼虫乳白色",
+      harm: "蛀食果树、林木树干",
+      prevention: [
+        "生物防治：花绒寄甲幼虫寄生",
+        "化学防治：树干注射噻虫啉、毒死蜱",
+        "物理防治：铁丝钩杀幼虫、树干涂白防产卵"
+      ],
+      habits: {
+        分布区域: "东亚、北美",
+        活动时间: "成虫夏季白天活动",
+        繁殖周期: "1-2年1代",
+        越冬方式: "幼虫在树干内越冬"
+      }
+    },
+    {
+      id: "010",
+      name: "蛴螬",
+      latinName: "Scarabaeoidea larvae",
+      description: "金龟子幼虫，咬断作物根系的地下害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片10_20250419183725A027.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片10_20250419183725A027.jpg"],
+      morphology: '幼虫白色"C"形，成虫鞘翅坚硬',
+      harm: "咬断作物根系",
+      prevention: [
+        "生物防治：白僵菌、绿僵菌拌土",
+        "化学防治：辛硫磷颗粒剂土壤处理",
+        "物理防治：黑光灯诱杀成虫、深耕翻土曝晒幼虫"
+      ],
+      habits: {
+        分布区域: "全球土壤中",
+        活动时间: "夜间出土（成虫）",
+        繁殖周期: "1-3年1代",
+        越冬方式: "幼虫在深土中越冬"
+      }
+    },
+    {
+      id: "011",
+      name: "白粉虱",
+      latinName: "Trialeurodes vaporariorum",
+      description: "温室白粉虱，刺吸植物汁液并传播病毒",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片11_20250419183422A024.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片11_20250419183422A024.jpg"],
+      morphology: "成虫体长1-2mm，白色，翅覆盖白色蜡粉；幼虫扁平椭圆形，淡黄色",
+      harm: "刺吸植物汁液，分泌蜜露诱发煤污病，传播病毒病",
+      prevention: [
+        "生物防治：释放丽蚜小蜂",
+        "化学防治：螺虫乙酯、噻虫嗪喷雾",
+        "物理防治：黄色粘虫板诱杀成虫，温室防虫网阻隔"
+      ],
+      habits: {
+        分布区域: "全球温室及温暖地区",
+        活动时间: "白天活动，喜温暖潮湿",
+        繁殖周期: "1年10-12代（温室终年繁殖）",
+        越冬方式: "成虫或卵在杂草、温室作物上越冬"
+      }
+    },
+    {
+      id: "012",
+      name: "蓟马",
+      latinName: "Frankliniella occidentalis",
+      description: "西花蓟马，锉吸叶片花朵并传播病毒",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片12_20250419182712A014.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片12_20250419182712A014.jpg"],
+      morphology: "成虫体长1-2mm，淡黄色至褐色，翅缘有长缨毛；幼虫体型小，淡黄色",
+      harm: "锉吸叶片、花朵，导致银白色斑痕，传播番茄斑萎病毒",
+      prevention: [
+        "生物防治：捕食螨（如巴氏新小绥螨）",
+        "化学防治：乙基多杀菌素、阿维菌素",
+        "物理防治：蓝色粘虫板诱杀，清除田间杂草"
+      ],
+      habits: {
+        分布区域: "全球广泛分布",
+        活动时间: "高温干燥季节活跃",
+        繁殖周期: "1年15-20代（孤雌生殖为主）",
+        越冬方式: "成虫在土壤缝隙或残株中越冬"
+      }
+    },
+    {
+      id: "013",
+      name: "米象",
+      latinName: "Sitophilus zeamais",
+      description: "玉米象，蛀空仓储粮食的害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片13_20250419182810A016.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片13_20250419182810A016.jpg"],
+      morphology: "成虫体长2-4mm，深褐色，喙细长；幼虫乳白色，无足，蛀食粮粒",
+      harm: "蛀空仓储粮食（稻谷、玉米），导致霉变",
+      prevention: [
+        "生物防治：仓储用寄生蜂",
+        "化学防治：磷化铝熏蒸，马拉硫磷喷雾",
+        "物理防治：低温（-18℃冷冻24小时）、密封储存"
+      ],
+      habits: {
+        分布区域: "全球仓储环境",
+        活动时间: "终年活动（温度>15℃）",
+        繁殖周期: "1年4-5代",
+        越冬方式: "成虫在粮堆缝隙中越冬"
+      }
+    },
+    {
+      id: "014",
+      name: "潜叶蝇",
+      latinName: "Liriomyza sativae",
+      description: "美洲斑潜蝇，幼虫潜食叶肉导致叶片早衰",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片14_20250419182841A017.png",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片14_20250419182841A017.png"],
+      morphology: "成虫体长2mm，黑色带黄斑；幼虫蛆状，在叶内蛀食形成蛇形白斑",
+      harm: "幼虫潜食叶肉，导致叶片早衰",
+      prevention: [
+        "生物防治：潜蝇姬小蜂",
+        "化学防治：灭蝇胺、阿维菌素喷雾",
+        "物理防治：及时清除受害叶片，悬挂黄色粘板"
+      ],
+      habits: {
+        分布区域: "全球温带至热带",
+        活动时间: "成虫白天活动",
+        繁殖周期: "1年10-15代",
+        越冬方式: "蛹在土壤或残叶中越冬"
+      }
+    },
+    {
+      id: "015",
+      name: "黏虫",
+      latinName: "Mythimna separata",
+      description: "东方黏虫，暴食性群体迁移害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片15_20250419182913A018.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片15_20250419182913A018.jpg"],
+      morphology: '幼虫体色多变（绿至黑），头部有"八"字纹；成虫灰褐色，翅展35-40mm',
+      harm: "暴食性，群体迁移啃食禾本科作物叶片",
+      prevention: [
+        "生物防治：鸟类（如麻雀）、寄生蜂",
+        "化学防治：高效氯氟氰菊酯、甲维盐",
+        "物理防治：糖醋液（3:1:6糖:醋:水）诱杀成虫"
+      ],
+      habits: {
+        分布区域: "亚洲、大洋洲",
+        活动时间: "成虫夜间迁飞，幼虫昼伏夜出",
+        繁殖周期: "1年3-4代",
+        越冬方式: "华南地区终年繁殖，北方成虫迁飞而来"
+      }
+    },
+    {
+      id: "016",
+      name: "稻绿蝽",
+      latinName: "Nezara viridula",
+      description: "刺吸水稻、豆类汁液的害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片16_20250419182943A019.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片16_20250419182943A019.jpg"],
+      morphology: "成虫体长12-15mm，绿色盾形；若虫绿色带红斑",
+      harm: "刺吸水稻、豆类汁液，导致籽粒空瘪",
+      prevention: [
+        "生物防治：黄猄蚁捕食、卵寄生蜂",
+        "化学防治：氟啶虫胺腈、噻虫嗪",
+        "物理防治：人工振落捕杀若虫"
+      ],
+      habits: {
+        分布区域: "全球热带至温带",
+        活动时间: "白天活动",
+        繁殖周期: "1年2-3代",
+        越冬方式: "成虫在杂草丛中越冬"
+      }
+    },
+    {
+      id: "017",
+      name: "枣尺蠖",
+      latinName: "Sucra jujuba",
+      description: "枣尺蛾，幼虫食枣树叶片的害虫",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片17_20250419183007A020.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片17_20250419183007A020.jpg"],
+      morphology: "幼虫模拟枣枝，体色灰褐；成虫翅展30-40mm，前翅有波浪纹",
+      harm: "幼虫食枣树叶片，严重时整树光秃",
+      prevention: [
+        "生物防治：枣尺蠖肿腿蜂",
+        "化学防治：甲维盐、虫螨腈",
+        "物理防治：树干绑塑料环阻隔雌虫上树"
+      ],
+      habits: {
+        分布区域: "中国北方枣区",
+        活动时间: "幼虫4-6月危害",
+        繁殖周期: "1年1代",
+        越冬方式: "蛹在土壤中越冬"
+      }
+    },
+    {
+      id: "018",
+      name: "柑橘木虱",
+      latinName: "Diaphorina citri",
+      description: "亚洲柑橘木虱，传播柑橘黄龙病",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片18_20250419183035A021.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片18_20250419183035A021.jpg"],
+      morphology: "成虫体长3mm，青灰色，停歇时呈45°角；若虫黄色分泌蜜露",
+      harm: "传播柑橘黄龙病（HLB），致果树死亡",
+      prevention: [
+        "生物防治：跳小蜂",
+        "化学防治：噻虫啉、吡虫啉",
+        "物理防治：修剪病枝减少虫源"
+      ],
+      habits: {
+        分布区域: "亚洲、美洲柑橘产区",
+        活动时间: "温暖季节活跃",
+        繁殖周期: "1年8-10代",
+        越冬方式: "成虫在叶片背面越冬"
+      }
+    },
+    {
+      id: "019",
+      name: "二十八星瓢虫",
+      latinName: "Henosepilachna vigintioctopunctata",
+      description: "茄二十八星瓢虫，啃食茄科作物叶片",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片19_20250419183102A022.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片19_20250419183102A022.jpg"],
+      morphology: "成虫半球形，黄褐色鞘翅有28个黑斑；幼虫纺锤形带枝刺",
+      harm: "啃食茄科作物（茄子、马铃薯）叶片成网状",
+      prevention: [
+        "生物防治：寄生蜂",
+        "化学防治：溴氰菊酯、高效氯氰菊酯",
+        "物理防治：人工捕捉成虫"
+      ],
+      habits: {
+        分布区域: "亚洲、大洋洲",
+        活动时间: "白天活动",
+        繁殖周期: "1年3-4代",
+        越冬方式: "成虫在土缝或残叶下越冬"
+      }
+    },
+    {
+      id: "020",
+      name: "地老虎",
+      latinName: "Agrotis ipsilon",
+      description: "小地老虎，夜间咬断幼苗茎基部",
+      imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/图片20_20250419183124A023.jpg",
+      images: ["http://123.249.36.252:8082/profile/upload/2025/04/19/图片20_20250419183124A023.jpg"],
+      morphology: "幼虫灰黑色，体表颗粒状；成虫灰褐色，翅展40-50mm",
+      harm: "夜间咬断幼苗茎基部，造成缺苗",
+      prevention: [
+        "生物防治：夜蛾黑卵蜂",
+        "化学防治：毒死蜱灌根、辛硫磷毒饵",
+        "物理防治：傍晚堆鲜草诱杀幼虫"
+      ],
+      habits: {
+        分布区域: "全球温带至热带",
+        活动时间: "幼虫夜间出土危害",
+        繁殖周期: "1年2-5代（南方）",
+        越冬方式: "幼虫或蛹在土壤中越冬"
       }
     }
   ];
@@ -3553,6 +4654,9 @@ This will fail in production.`);
         location: "获取中...",
         latitude: 0,
         longitude: 0,
+        // 常用城市列表
+        commonCities: ["北京市", "上海市", "广州市", "深圳市", "成都市", "杭州市", "南京市", "武汉市", "西安市", "重庆市"],
+        showCityPicker: false,
         // 天气数据
         weather: {
           temperature: 25,
@@ -3560,7 +4664,7 @@ This will fail in production.`);
           weatherDesc: "晴",
           precipitation: 0
         },
-        weatherIconUrl: "/static/images/weather/sunny.png",
+        weatherIconUrl: "/static/1.png",
         // 害虫预警列表
         pestWarningList: [],
         // 弹窗数据
@@ -3570,7 +4674,7 @@ This will fail in production.`);
           {
             id: 1,
             name: "蚜虫",
-            iconUrl: "/static/images/pests/aphid.png",
+            iconUrl: "/static/1.png",
             conditions: {
               seasons: ["春季", "夏季"],
               minTemp: 15,
@@ -3683,53 +4787,185 @@ This will fail in production.`);
         uni.showLoading({
           title: "获取位置中..."
         });
-        uni.getLocation({
-          type: "gcj02",
+        this.getLocationByIP();
+      },
+      // 通过IP获取位置信息
+      getLocationByIP() {
+        this.tryMultipleLocationAPIs();
+      },
+      // 尝试多个位置API
+      tryMultipleLocationAPIs() {
+        uni.showLoading({
+          title: "获取位置中..."
+        });
+        uni.request({
+          url: "https://restapi.amap.com/v3/ip?key=e0aa38c6029bd7407d8cc45f3849f0af",
+          method: "GET",
           success: (res) => {
-            this.latitude = res.latitude;
-            this.longitude = res.longitude;
-            this.getLocationName(res.latitude, res.longitude);
+            if (res.data && res.data.status === "1" && res.data.city) {
+              this.location = res.data.city;
+              formatAppLog("log", "at pages/center/forecast.vue:286", "高德地图获取位置成功:", this.location);
+              this.getWeatherData();
+              uni.hideLoading();
+            } else {
+              this.fallbackToIpApi();
+            }
           },
-          fail: (err) => {
-            formatAppLog("error", "at pages/center/forecast.vue:268", "获取位置失败", err);
-            uni.hideLoading();
-            uni.showToast({
-              title: "获取位置失败，使用默认数据",
-              icon: "none"
-            });
-            this.location = "北京市";
-            this.getWeatherData();
+          fail: () => {
+            this.fallbackToIpApi();
           }
         });
       },
-      // 根据经纬度获取位置名称
-      getLocationName(latitude, longitude) {
-        const cities = ["北京市", "上海市", "广州市", "深圳市", "成都市", "杭州市", "南京市", "武汉市", "西安市", "重庆市"];
-        this.location = cities[Math.floor(Math.random() * cities.length)];
-        uni.hideLoading();
-        this.getWeatherData();
+      // 备用位置API
+      fallbackToIpApi() {
+        uni.request({
+          url: "https://ipapi.co/json/",
+          method: "GET",
+          success: (res) => {
+            if (res.data && res.data.city) {
+              this.location = res.data.city;
+              formatAppLog("log", "at pages/center/forecast.vue:309", "ipapi.co获取位置成功:", this.location);
+            } else {
+              this.location = "北京市";
+            }
+            this.getWeatherData();
+          },
+          fail: () => {
+            this.location = "北京市";
+            this.getWeatherData();
+          },
+          complete: () => {
+            uni.hideLoading();
+          }
+        });
       },
       // 刷新位置
       refreshLocation() {
-        this.getLocation();
+        this.tryMultipleLocationAPIs();
+      },
+      // 打开城市选择器
+      openCityPicker() {
+        this.showCityPicker = true;
+      },
+      // 选择城市
+      selectCity(city) {
+        this.location = city;
+        this.showCityPicker = false;
+        this.getWeatherData();
       },
       // 获取天气数据
       getWeatherData() {
-        const weatherTypes = [
-          { desc: "晴", icon: "/static/images/weather/sunny.png", temp: [20, 30], humidity: [40, 60] },
-          { desc: "多云", icon: "/static/images/weather/cloudy.png", temp: [18, 28], humidity: [50, 70] },
-          { desc: "阴", icon: "/static/images/weather/overcast.png", temp: [15, 25], humidity: [60, 80] },
-          { desc: "小雨", icon: "/static/images/weather/light_rain.png", temp: [13, 22], humidity: [70, 90] }
-        ];
-        const randomWeather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
-        this.weather = {
-          temperature: this.getRandomNumber(randomWeather.temp[0], randomWeather.temp[1]),
-          humidity: this.getRandomNumber(randomWeather.humidity[0], randomWeather.humidity[1]),
-          weatherDesc: randomWeather.desc,
-          precipitation: randomWeather.desc.includes("雨") ? this.getRandomNumber(1, 30) : 0
+        uni.request({
+          url: `https://devapi.qweather.com/v7/weather/now?key=8c12e2f377494829bbc9c835b667d34d&location=${encodeURIComponent(this.location)}`,
+          method: "GET",
+          success: (res) => {
+            formatAppLog("log", "at pages/center/forecast.vue:351", "和风天气API返回:", res.data);
+            if (res.data && res.data.code === "200" && res.data.now) {
+              const now2 = res.data.now;
+              this.weather = {
+                temperature: parseInt(now2.temp),
+                humidity: parseInt(now2.humidity),
+                weatherDesc: now2.text,
+                precipitation: parseFloat(now2.precip) || 0
+              };
+              this.weatherIconUrl = this.getWeatherIconFromCode(now2.icon);
+              this.generatePestWarning();
+            } else {
+              this.tryWttrWeatherAPI();
+            }
+          },
+          fail: () => {
+            this.tryWttrWeatherAPI();
+          }
+        });
+      },
+      // 尝试wttr.in天气API
+      tryWttrWeatherAPI() {
+        uni.request({
+          url: `https://wttr.in/${encodeURIComponent(this.location)}?format=j1`,
+          method: "GET",
+          header: {
+            "User-Agent": "Mozilla/5.0"
+          },
+          success: (res) => {
+            if (res.data && res.data.current_condition) {
+              const weatherData = res.data.current_condition[0];
+              this.weather = {
+                temperature: parseInt(weatherData.temp_C),
+                humidity: parseInt(weatherData.humidity),
+                weatherDesc: weatherData.weatherDesc[0].value,
+                precipitation: parseFloat(weatherData.precipMM) || 0
+              };
+              this.weatherIconUrl = this.getWeatherIcon(this.weather.weatherDesc);
+              this.generatePestWarning();
+            } else {
+              this.setDefaultWeather();
+              this.generatePestWarning();
+            }
+          },
+          fail: () => {
+            this.setDefaultWeather();
+            this.generatePestWarning();
+            uni.showToast({
+              title: "获取天气数据失败",
+              icon: "none"
+            });
+          }
+        });
+      },
+      // 从和风天气图标代码获取图标
+      getWeatherIconFromCode(iconCode) {
+        const iconMap = {
+          "100": "/static/images/weather/sunny.png",
+          // 晴
+          "101": "/static/images/weather/cloudy.png",
+          // 多云
+          "102": "/static/images/weather/cloudy.png",
+          // 少云
+          "103": "/static/images/weather/cloudy.png",
+          // 晴间多云
+          "104": "/static/images/weather/overcast.png",
+          // 阴
+          "300": "/static/images/weather/light_rain.png",
+          // 阵雨
+          "301": "/static/images/weather/light_rain.png",
+          // 强阵雨
+          "302": "/static/images/weather/light_rain.png",
+          // 雷阵雨
+          "303": "/static/images/weather/light_rain.png",
+          // 强雷阵雨
+          "304": "/static/images/weather/light_rain.png",
+          // 雷阵雨伴有冰雹
+          "305": "/static/images/weather/light_rain.png",
+          // 小雨
+          "306": "/static/images/weather/light_rain.png",
+          // 中雨
+          "307": "/static/images/weather/light_rain.png",
+          // 大雨
+          "308": "/static/images/weather/light_rain.png",
+          // 极端降雨
+          "309": "/static/images/weather/light_rain.png",
+          // 毛毛雨/细雨
+          "310": "/static/images/weather/light_rain.png",
+          // 暴雨
+          "311": "/static/images/weather/light_rain.png",
+          // 大暴雨
+          "312": "/static/images/weather/light_rain.png",
+          // 特大暴雨
+          "313": "/static/images/weather/light_rain.png",
+          // 冻雨
+          "314": "/static/images/weather/light_rain.png",
+          // 小到中雨
+          "315": "/static/images/weather/light_rain.png",
+          // 中到大雨
+          "316": "/static/images/weather/light_rain.png",
+          // 大到暴雨
+          "317": "/static/images/weather/light_rain.png",
+          // 暴雨到大暴雨
+          "318": "/static/images/weather/light_rain.png"
+          // 大暴雨到特大暴雨
         };
-        this.weatherIconUrl = randomWeather.icon;
-        this.generatePestWarning();
+        return iconMap[iconCode] || "/static/images/weather/sunny.png";
       },
       // 季节选择改变
       onSeasonChange(e) {
@@ -3852,6 +5088,34 @@ This will fail in production.`);
       // 获取随机数 (min, max)
       getRandomNumber(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
+      },
+      // 设置默认天气数据
+      setDefaultWeather() {
+        const weatherTypes = [
+          { desc: "晴", icon: "/static/images/weather/sunny.png", temp: [20, 30], humidity: [40, 60] },
+          { desc: "多云", icon: "/static/images/weather/cloudy.png", temp: [18, 28], humidity: [50, 70] }
+        ];
+        const randomWeather = weatherTypes[Math.floor(Math.random() * weatherTypes.length)];
+        this.weather = {
+          temperature: this.getRandomNumber(randomWeather.temp[0], randomWeather.temp[1]),
+          humidity: this.getRandomNumber(randomWeather.humidity[0], randomWeather.humidity[1]),
+          weatherDesc: randomWeather.desc,
+          precipitation: 0
+        };
+        this.weatherIconUrl = randomWeather.icon;
+      },
+      // 根据天气描述获取图标
+      getWeatherIcon(weatherDesc) {
+        weatherDesc = weatherDesc.toLowerCase();
+        if (weatherDesc.includes("rain") || weatherDesc.includes("雨")) {
+          return "/static/images/weather/light_rain.png";
+        } else if (weatherDesc.includes("cloud") || weatherDesc.includes("多云")) {
+          return "/static/images/weather/cloudy.png";
+        } else if (weatherDesc.includes("overcast") || weatherDesc.includes("阴")) {
+          return "/static/images/weather/overcast.png";
+        } else {
+          return "/static/images/weather/sunny.png";
+        }
       }
     }
   };
@@ -4248,78 +5512,78 @@ This will fail in production.`);
         articles: [
           {
             id: 1,
-            title: "常见农田害虫及防治方法",
-            summary: "本文介绍了几种常见的农田害虫及其有效的防治措施，帮助农民朋友有效防控病虫害。",
+            title: "2024年农业补贴政策解读",
+            summary: "加大粮食生产补贴，支持绿色农业技术推广，优化资金管理确保精准发放。强化农业保险，推动机械化和智能化转型，促进东中西部均衡发展，助力乡村振兴和农业可持续增长。",
             time: "2024-10-01",
             views: 328,
             categoryId: "pest",
-            imageUrl: "https://images.unsplash.com/photo-1586771107445-d3ca888129ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/2024年农业补贴政策_20250419184045A028.jpg",
             featured: true
           },
           {
             id: 2,
-            title: "如何预防农田害虫滋生",
-            summary: "分享了一些预防农田害虫滋生的实用技巧，从源头减少害虫危害。",
+            title: "测土配方施肥技术指南",
+            summary: "有机农业通过生态循环和天然投入品生产安全食品，保护土壤与生物多样性，推动绿色农业转型，助力可持续发展。",
             time: "2024-10-02",
             views: 256,
             categoryId: "pest",
-            imageUrl: "https://images.unsplash.com/photo-1626186740396-ee7e351af02a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/测土配方施肥技术_20250419184521A037.jpg"
           },
           {
             id: 3,
-            title: "水稻高产栽培技术详解",
-            summary: "介绍水稻高产栽培的关键技术，包括品种选择、育苗管理、肥水管理等方面。",
+            title: "常见农田害虫防治方法",
+            summary: '农田害虫通过啃食、传病威胁作物产量。蚜虫、稻飞虱、棉铃虫等需针对性防治，结合轮作、生物天敌、科学用药等绿色防控技术，构建"预防为主、综合防治"体系，保障农业可持续发展。',
             time: "2024-10-03",
             views: 412,
             categoryId: "planting",
-            imageUrl: "https://images.unsplash.com/photo-1536632420553-45694bd4e139?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/常见农田害虫_20250419184220A030.jpg",
             featured: true
           },
           {
             id: 4,
             title: "农田生态系统中的天敌利用",
-            summary: "介绍如何利用农田生态系统中的天敌来控制害虫数量，减少化学农药使用。",
+            summary: "通过保护瓢虫、寄生蜂等天敌，结合生态种植与科学用药，构建自然控害体系，减少农药使用30%以上，实现绿色防控与农田生态平衡。",
             time: "2024-10-05",
             views: 198,
             categoryId: "eco",
-            imageUrl: "https://images.unsplash.com/photo-1526559341915-0fc7ce6c7764?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/农田生态系统中天敌利用_20250419184239A031.jpg"
           },
           {
             id: 5,
-            title: "测土配方施肥技术指南",
-            summary: "详细解析测土配方施肥的原理与操作方法，帮助农民实现精准施肥。",
+            title: "如何预防农田害虫滋生",
+            summary: '优选抗虫品种，改良土壤健康，加强田间管理，配合生物防治与物理阻隔，构建"预防为主、综合防控"体系，实现减药控害、稳产增收的可持续农业目标。',
             time: "2024-10-06",
             views: 235,
             categoryId: "planting",
-            imageUrl: "https://images.unsplash.com/photo-1535913989690-80fda53a1382?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/预防农田害虫_20250419184300A032.jpg"
           },
           {
             id: 6,
-            title: "2024年农业补贴政策解读",
-            summary: "解读最新的农业补贴政策，帮助农民了解自己可以享受的补贴项目。",
+            title: "水稻高产栽培技术详解",
+            summary: "优选良种、科学肥水、精准防病虫、合理密植，配套绿色栽培技术，实现水稻优质高产稳产，保障粮食安全。",
             time: "2024-10-08",
             views: 520,
             categoryId: "policy",
-            imageUrl: "https://images.unsplash.com/photo-1507608158173-1dcec673a2e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/水稻高产栽培_20250419184314A033.jpg",
             featured: true
           },
           {
             id: 7,
-            title: "智能农业设备应用指南",
-            summary: "介绍当前智能农业设备的种类、功能及其在农业生产中的应用场景。",
+            title: "有机农业与生态循环系统",
+            summary: "有机农业拒绝化学合成品，采用堆肥、轮作和天敌防治构建生态循环，确保农产品安全优质，同时改善土壤健康、减少污染，是绿色农业的重要实践。",
             time: "2024-10-10",
             views: 312,
             categoryId: "tech",
-            imageUrl: "https://images.unsplash.com/photo-1586528116493-a029325540fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/有机农业与生态循环系统_20250419184336A034.jpg"
           },
           {
             id: 8,
-            title: "有机农业与生态循环系统",
-            summary: "探讨有机农业的基本原则和实践方法，以及如何构建农业生态循环系统。",
+            title: "智能农业设备应用指南",
+            summary: "融合物联网、无人机与自动驾驶技术，实现精准种植、智能灌溉与高效植保，助力农业提质增效，推动产业数字化转型。",
             time: "2024-10-12",
             views: 186,
             categoryId: "eco",
-            imageUrl: "https://images.unsplash.com/photo-1589651420693-631e18939d53?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+            imageUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/智能农业设备应用_20250419184357A035.jpg"
           }
         ]
       };
@@ -4536,9 +5800,9 @@ This will fail in production.`);
           {
             id: 1,
             url: "@/static/farm.mp4",
-            imgUrl: "/static/1.png",
-            title: "农田害虫防治视频教程",
-            description: "本视频详细讲解了如何识别常见农田害虫，以及使用生物防治和化学防治的方法。",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/1744717859638_20250419185244A038.jpg",
+            title: "菜地烟熏法除虫增肥教程",
+            description: "本视频介绍了天然除虫，安全增肥，绿色种植，高效护菜的方法",
             duration: "10:25",
             viewCount: "1.2万",
             showImg: true,
@@ -4547,9 +5811,9 @@ This will fail in production.`);
           {
             id: 2,
             url: "@/static/farm.mp4",
-            imgUrl: "/static/1.png",
-            title: "水稻种植技术详解",
-            description: "本视频介绍了水稻种植的全过程，包括选种、育苗、插秧、田间管理和收获等环节。",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/49a64f36c5cb2d354ad97bb7c9f0224_20250419190216A040.jpg",
+            title: "地下害虫肆虐，农民如何应对挑战",
+            description: "面对地下害虫的猖獗危害，农民需采取科学防治措施，如生物防控、合理用药和土壤管理，有效减少作物损失，确保农业稳产增收。",
             duration: "15:40",
             viewCount: "8743",
             showImg: true,
@@ -4558,9 +5822,9 @@ This will fail in production.`);
           {
             id: 3,
             url: "@/static/farm.mp4",
-            imgUrl: "/static/1.png",
-            title: "有机农业实践指南",
-            description: "通过实地案例，展示有机农业的操作方法和核心理念，助力绿色农业发展。",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/1744718059033_20250419190609A041.jpg",
+            title: "国外害虫生物防治",
+            description: "从传统天敌利用到现代基因技术：国际生物防治百年演进历程与未来趋势",
             duration: "12:18",
             viewCount: "5621",
             showImg: true,
@@ -4569,9 +5833,53 @@ This will fail in production.`);
           {
             id: 4,
             url: "@/static/farm.mp4",
-            imgUrl: "/static/1.png",
-            title: "智能农业设备使用教程",
-            description: "展示当前流行的智能农业设备的使用方法和维护技巧，提高农业生产效率。",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/1744717799532_20250419190810A042.jpg",
+            title: "农作物病虫害防治基本知识",
+            description: "掌握‘预防为主、综合防治’原则，科学运用农业、生物、物理与化学措施，有效控制病虫危害，保障作物健康生长与农产品质量安全。",
+            duration: "18:32",
+            viewCount: "7325",
+            showImg: true,
+            videoContext: null
+          },
+          {
+            id: 5,
+            url: "@/static/farm.mp4",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/没有农药的古代、如何防治虫害_20250419191302A043.jpg",
+            title: "没有农药的古代如何防治害虫",
+            description: "以虫治虫溯晋唐，养鸭驱蝗见农书；轮作选种筑生态，火诱犁耙胜天灾。千年智慧蕴其中，无药防控有奇功。",
+            duration: "18:32",
+            viewCount: "7325",
+            showImg: true,
+            videoContext: null
+          },
+          {
+            id: 6,
+            url: "@/static/farm.mp4",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/1744718132772_20250419191411A044.jpg",
+            title: "农田小英雄——赤眼蜂",
+            description: "赤眼蜂，虫卵克星，身长不足1毫米，却能寄生害虫卵块，使虫卵‘胎死腹中’，是农作物害虫的生物防治‘特种兵’。",
+            duration: "18:32",
+            viewCount: "7325",
+            showImg: true,
+            videoContext: null
+          },
+          {
+            id: 7,
+            url: "@/static/farm.mp4",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/如何科学防治地下害虫_20250419191622A045.jpg",
+            title: "如何科学防治地下害虫",
+            description: "深耕轮作破虫巢，绿肥诱杀有奇招；生物菌剂护根系，精准用药断虫扰。立体防控护丰收，土传虫害无处逃。",
+            duration: "18:32",
+            viewCount: "7325",
+            showImg: true,
+            videoContext: null
+          },
+          {
+            id: 8,
+            url: "@/static/farm.mp4",
+            imgUrl: "http://123.249.36.252:8082/profile/upload/2025/04/19/1744718407207_20250419191652A046.jpg",
+            title: "神奇的生物农药",
+            description: "源自自然，回归生态！生物农药以菌治虫、以虫克虫，无残留、不伤益虫，用自然之力守护作物健康，开启农业可持续发展新篇章。",
             duration: "18:32",
             viewCount: "7325",
             showImg: true,
@@ -4972,8 +6280,12 @@ This will fail in production.`);
         // 新增高度调整状态
         debouncedScroll: null,
         // 新增防抖函数
-        newMessageAdded: false
+        newMessageAdded: false,
         // 新增消息添加标志
+        showClearDialog: false,
+        // 是否显示清除确认对话框
+        contentScrollable: true
+        // 新增contentScrollable变量
       };
     },
     computed: {
@@ -4989,6 +6301,7 @@ This will fail in production.`);
       this.textareaHeight = this.minTextareaHeight;
       this.$nextTick(() => {
         setTimeout(() => {
+          this.checkContentScrollable();
           this.forceScroll = true;
           this.scrollToBottom();
         }, 500);
@@ -4997,10 +6310,14 @@ This will fail in production.`);
     },
     onResize() {
       this.setChatHistoryHeight();
+      this.checkContentScrollable();
     },
     // 页面显示时重新计算高度
     onShow() {
       this.setChatHistoryHeight();
+      setTimeout(() => {
+        this.checkContentScrollable();
+      }, 300);
       this.$nextTick(() => {
         setTimeout(() => {
           this.forceScroll = true;
@@ -5013,7 +6330,7 @@ This will fail in production.`);
       chatHistory: {
         handler(newVal, oldVal) {
           if (!oldVal || newVal.length !== oldVal.length) {
-            formatAppLog("log", "at pages/instruction/ai-qa.vue:147", "聊天历史变化，消息数量:", newVal.length);
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:179", "聊天历史变化，消息数量:", newVal.length);
             if (!this.debouncedScroll) {
               this.debouncedScroll = debounce$1(() => {
                 if (!this.isUserScrolling) {
@@ -5023,6 +6340,11 @@ This will fail in production.`);
               }, 200);
             }
             this.debouncedScroll();
+            this.$nextTick(() => {
+              setTimeout(() => {
+                this.checkContentScrollable();
+              }, 300);
+            });
           }
         },
         deep: true
@@ -5037,19 +6359,36 @@ This will fail in production.`);
       }
     },
     methods: {
+      // 检查内容是否需要滚动
+      checkContentScrollable() {
+        const query = uni.createSelectorQuery().in(this);
+        query.select("#messageContainer").boundingClientRect((messageRect) => {
+          if (messageRect) {
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:222", "消息容器高度:", messageRect.height);
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:223", "聊天区域高度:", this.chatHistoryHeight);
+            if (messageRect.height <= this.chatHistoryHeight) {
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:227", "内容不足以滚动，禁用滚动");
+              this.contentScrollable = false;
+            } else {
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:230", "内容超出可视区域，允许滚动");
+              this.contentScrollable = true;
+            }
+          }
+        }).exec();
+      },
       setChatHistoryHeight() {
         try {
           const systemInfo = uni.getSystemInfoSync();
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:180", "系统信息:", systemInfo);
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:240", "系统信息:", systemInfo);
           const query = uni.createSelectorQuery().in(this);
           query.select(".input-container").boundingClientRect((inputRect) => {
             if (inputRect) {
-              formatAppLog("log", "at pages/instruction/ai-qa.vue:186", "输入容器高度:", inputRect.height);
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:246", "输入容器高度:", inputRect.height);
               const inputContainerHeight = inputRect.height || 70;
               const padding = 40;
               const safetyMargin = 20;
               this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding - safetyMargin;
-              formatAppLog("log", "at pages/instruction/ai-qa.vue:195", "计算的聊天区域高度:", this.chatHistoryHeight);
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:255", "计算的聊天区域高度:", this.chatHistoryHeight);
               this.$nextTick(() => {
                 setTimeout(() => {
                   if (this.chatHistory.length > 0) {
@@ -5062,11 +6401,11 @@ This will fail in production.`);
               const inputContainerHeight = 70;
               const padding = 30;
               this.chatHistoryHeight = systemInfo.windowHeight - inputContainerHeight - padding;
-              formatAppLog("log", "at pages/instruction/ai-qa.vue:211", "使用默认计算的聊天区域高度:", this.chatHistoryHeight);
+              formatAppLog("log", "at pages/instruction/ai-qa.vue:271", "使用默认计算的聊天区域高度:", this.chatHistoryHeight);
             }
           }).exec();
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:215", "计算聊天区域高度出错:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:275", "计算聊天区域高度出错:", e);
           this.chatHistoryHeight = 500;
         }
       },
@@ -5096,6 +6435,11 @@ This will fail in production.`);
         this.newMessageAdded = true;
         this.forceScroll = true;
         this.scrollToBottom();
+        this.$nextTick(() => {
+          setTimeout(() => {
+            this.checkContentScrollable();
+          }, 300);
+        });
         this.question = "";
         this.textareaHeight = this.minTextareaHeight;
         try {
@@ -5111,11 +6455,16 @@ This will fail in production.`);
             this.newMessageAdded = true;
             this.forceScroll = true;
             this.scrollToBottom();
+            this.$nextTick(() => {
+              setTimeout(() => {
+                this.checkContentScrollable();
+              }, 300);
+            });
           } else {
             throw new Error(res.msg || "服务器响应异常");
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:281", "AI回答出错:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:355", "AI回答出错:", error);
           this.chatHistory.push({
             text: "抱歉，我现在无法回答您的问题。请稍后再试。",
             isUser: false,
@@ -5128,6 +6477,11 @@ This will fail in production.`);
           });
           this.forceScroll = true;
           this.scrollToBottom();
+          this.$nextTick(() => {
+            setTimeout(() => {
+              this.checkContentScrollable();
+            }, 300);
+          });
         } finally {
           this.isLoading = false;
           this.lastQuestionTime = Date.now();
@@ -5135,9 +6489,9 @@ This will fail in production.`);
         }
       },
       scrollToBottom() {
-        formatAppLog("log", "at pages/instruction/ai-qa.vue:306", "执行scrollToBottom");
+        formatAppLog("log", "at pages/instruction/ai-qa.vue:385", "执行scrollToBottom");
         if (this.isScrolling) {
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:310", "滚动操作正在进行中，忽略重复调用");
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:389", "滚动操作正在进行中，忽略重复调用");
           return;
         }
         this.isScrolling = true;
@@ -5151,7 +6505,7 @@ This will fail in production.`);
                 this.scrollToView = "message-end";
                 setTimeout(() => {
                   this.scrollTop = 9999999;
-                  formatAppLog("log", "at pages/instruction/ai-qa.vue:338", "设置scrollTop为最大值:", this.scrollTop);
+                  formatAppLog("log", "at pages/instruction/ai-qa.vue:417", "设置scrollTop为最大值:", this.scrollTop);
                   setTimeout(() => {
                     this.isScrolling = false;
                   }, 300);
@@ -5161,7 +6515,7 @@ This will fail in production.`);
           }, 200);
         } else {
           this.isScrolling = false;
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:350", "非强制滚动，用户可能正在浏览历史消息");
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:429", "非强制滚动，用户可能正在浏览历史消息");
         }
       },
       async regenerateAnswer(index) {
@@ -5191,7 +6545,7 @@ This will fail in production.`);
             throw new Error(res.msg || "服务器响应异常");
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:384", "重新生成回答出错:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:463", "重新生成回答出错:", error);
           uni.showToast({
             title: error.message || "重新生成失败",
             icon: "none"
@@ -5236,7 +6590,7 @@ This will fail in production.`);
             const paddingTop = parseInt(getComputedStyle(tempTextarea).paddingTop) || 0;
             const paddingBottom = parseInt(getComputedStyle(tempTextarea).paddingBottom) || 0;
             scrollHeight = scrollHeight - paddingTop - paddingBottom;
-            formatAppLog("log", "at pages/instruction/ai-qa.vue:452", "内容实际高度:", scrollHeight, "当前高度:", oldHeight);
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:531", "内容实际高度:", scrollHeight, "当前高度:", oldHeight);
             document.body.removeChild(tempTextarea);
             let newHeight = Math.max(this.minTextareaHeight, Math.min(scrollHeight, this.maxTextareaHeight));
             if (oldHeight !== newHeight) {
@@ -5251,7 +6605,7 @@ This will fail in production.`);
               }
             }
           } catch (e) {
-            formatAppLog("error", "at pages/instruction/ai-qa.vue:475", "计算输入框高度出错:", e);
+            formatAppLog("error", "at pages/instruction/ai-qa.vue:554", "计算输入框高度出错:", e);
             this.textareaHeight = this.minTextareaHeight;
           } finally {
             this.isAdjustingHeight = false;
@@ -5277,7 +6631,7 @@ This will fail in production.`);
             this.page++;
           }
         } catch (error) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:505", "加载历史记录失败:", error);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:584", "加载历史记录失败:", error);
         } finally {
           this.isLoadingMore = false;
         }
@@ -5301,14 +6655,11 @@ This will fail in production.`);
       },
       formatTimestamp(timestamp) {
         const date = new Date(timestamp);
-        const now2 = /* @__PURE__ */ new Date();
-        if (date.toDateString() === now2.toDateString()) {
-          return date.toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit"
-          });
-        } else {
-          return date.toLocaleDateString();
+        try {
+          return date.getFullYear() + "/" + String(date.getMonth() + 1).padStart(2, "0") + "/" + String(date.getDate()).padStart(2, "0") + " " + String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+        } catch (e) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:618", "时间格式化失败:", e);
+          return timestamp;
         }
       },
       // 保存聊天历史到本地存储
@@ -5316,7 +6667,7 @@ This will fail in production.`);
         try {
           uni.setStorageSync("chatHistory", JSON.stringify(this.chatHistory));
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:544", "保存历史记录失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:627", "保存历史记录失败:", e);
         }
       },
       // 从本地存储加载聊天历史
@@ -5327,7 +6678,7 @@ This will fail in production.`);
             this.chatHistory = JSON.parse(history);
           }
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:555", "加载历史记录失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:638", "加载历史记录失败:", e);
         }
       },
       // 分页加载本地历史记录
@@ -5340,7 +6691,7 @@ This will fail in production.`);
             return allHistory.slice(start, start + this.pageSize);
           }
         } catch (e) {
-          formatAppLog("error", "at pages/instruction/ai-qa.vue:568", "加载历史记录页失败:", e);
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:651", "加载历史记录页失败:", e);
         }
         return [];
       },
@@ -5355,7 +6706,7 @@ This will fail in production.`);
           scrollHeight = e.detail.scrollHeight || 9999;
           clientHeight = e.detail.scrollHeight - e.detail.deltaY || 500;
         } catch (err) {
-          formatAppLog("log", "at pages/instruction/ai-qa.vue:589", "获取滚动区域尺寸失败:", err);
+          formatAppLog("log", "at pages/instruction/ai-qa.vue:672", "获取滚动区域尺寸失败:", err);
         }
         this.lastScrollTop || 0;
         this.lastScrollTop = scrollTop;
@@ -5365,7 +6716,7 @@ This will fail in production.`);
         this.scrollTimer = setTimeout(() => {
           const isAtBottom = scrollTop + clientHeight >= scrollHeight - 20;
           if (isAtBottom) {
-            formatAppLog("log", "at pages/instruction/ai-qa.vue:610", "滚动到底部，允许自动滚动");
+            formatAppLog("log", "at pages/instruction/ai-qa.vue:693", "滚动到底部，允许自动滚动");
             this.isUserScrolling = false;
             if (this.chatHistory.length > 0 && this.newMessageAdded) {
               this.newMessageAdded = false;
@@ -5376,6 +6727,34 @@ This will fail in production.`);
             this.isUserScrolling = true;
           }
         }, 300);
+      },
+      // 显示清除确认对话框
+      showClearConfirm() {
+        this.showClearDialog = true;
+      },
+      // 清除聊天历史记录
+      clearChatHistory() {
+        this.chatHistory = [];
+        this.page = 1;
+        try {
+          uni.removeStorageSync("chatHistory");
+          uni.showToast({
+            title: "聊天记录已清除",
+            icon: "success"
+          });
+          this.showClearDialog = false;
+          this.$nextTick(() => {
+            setTimeout(() => {
+              this.checkContentScrollable();
+            }, 300);
+          });
+        } catch (e) {
+          formatAppLog("error", "at pages/instruction/ai-qa.vue:740", "清除历史记录失败:", e);
+          uni.showToast({
+            title: "清除失败，请重试",
+            icon: "none"
+          });
+        }
       }
     }
   };
@@ -5384,12 +6763,12 @@ This will fail in production.`);
       vue.createCommentVNode(" 聊天历史区域 "),
       vue.createElementVNode("scroll-view", {
         class: "chat-history",
-        "scroll-y": "true",
+        "scroll-y": $data.contentScrollable,
         "scroll-top": $data.scrollTop,
         "scroll-into-view": $data.scrollToView,
         style: vue.normalizeStyle({ height: $data.chatHistoryHeight + "px" }),
-        onScroll: _cache[0] || (_cache[0] = (...args) => $options.handleScroll && $options.handleScroll(...args)),
-        onScrolltoupper: _cache[1] || (_cache[1] = (...args) => $options.loadMoreHistory && $options.loadMoreHistory(...args))
+        onScroll: _cache[1] || (_cache[1] = (...args) => $options.handleScroll && $options.handleScroll(...args)),
+        onScrolltoupper: _cache[2] || (_cache[2] = (...args) => $options.loadMoreHistory && $options.loadMoreHistory(...args))
       }, [
         vue.createCommentVNode(" 欢迎信息 "),
         $data.chatHistory.length === 0 ? (vue.openBlock(), vue.createElementBlock("view", {
@@ -5402,7 +6781,10 @@ This will fail in production.`);
           { key: 1 },
           [
             vue.createCommentVNode(" 消息列表 "),
-            vue.createElementVNode("view", { class: "message-container" }, [
+            vue.createElementVNode("view", {
+              class: "message-container",
+              id: "messageContainer"
+            }, [
               vue.createCommentVNode(" 加载更多提示 "),
               $data.chatHistory.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
                 key: 0,
@@ -5473,6 +6855,15 @@ This will fail in production.`);
                 128
                 /* KEYED_FRAGMENT */
               )),
+              vue.createCommentVNode(" 清除记录按钮 "),
+              $data.chatHistory.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "clear-history-button",
+                onClick: _cache[0] || (_cache[0] = (...args) => $options.showClearConfirm && $options.showClearConfirm(...args))
+              }, [
+                vue.createElementVNode("text", { class: "clear-history-icon" }, "🗑️"),
+                vue.createElementVNode("text", { class: "clear-history-text" }, "清除聊天记录")
+              ])) : vue.createCommentVNode("v-if", true),
               vue.createCommentVNode(" 底部占位，确保滚动空间充足 "),
               vue.createElementVNode("view", {
                 class: "bottom-spacer",
@@ -5483,22 +6874,22 @@ This will fail in production.`);
           2112
           /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
         ))
-      ], 44, ["scroll-top", "scroll-into-view"]),
+      ], 44, ["scroll-y", "scroll-top", "scroll-into-view"]),
       vue.createCommentVNode(" 输入区域 "),
       vue.createElementVNode("view", { class: "input-container" }, [
         vue.withDirectives(vue.createElementVNode("textarea", {
-          "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.question = $event),
+          "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.question = $event),
           class: "input-textarea",
           placeholder: "请输入你的问题",
           disabled: $data.isLoading,
-          onKeypress: _cache[3] || (_cache[3] = vue.withKeys(vue.withModifiers((...args) => $options.handleEnterPress && $options.handleEnterPress(...args), ["prevent"]), ["enter"])),
+          onKeypress: _cache[4] || (_cache[4] = vue.withKeys(vue.withModifiers((...args) => $options.handleEnterPress && $options.handleEnterPress(...args), ["prevent"]), ["enter"])),
           style: vue.normalizeStyle({ height: $data.textareaHeight + "px" }),
-          onInput: _cache[4] || (_cache[4] = (...args) => $options.adjustTextareaHeight && $options.adjustTextareaHeight(...args))
+          onInput: _cache[5] || (_cache[5] = (...args) => $options.adjustTextareaHeight && $options.adjustTextareaHeight(...args))
         }, null, 44, ["disabled"]), [
           [vue.vModelText, $data.question]
         ]),
         vue.createElementVNode("button", {
-          onClick: _cache[5] || (_cache[5] = (...args) => $options.askAI && $options.askAI(...args)),
+          onClick: _cache[6] || (_cache[6] = (...args) => $options.askAI && $options.askAI(...args)),
           class: "ask-button",
           disabled: $data.isLoading || !$data.question.trim()
         }, [
@@ -5507,7 +6898,36 @@ This will fail in production.`);
             class: "loading-spinner"
           }))
         ], 8, ["disabled"])
-      ])
+      ]),
+      vue.createCommentVNode(" 清除历史记录确认弹窗 "),
+      $data.showClearDialog ? (vue.openBlock(), vue.createElementBlock("view", {
+        key: 0,
+        class: "dialog-overlay",
+        onClick: _cache[10] || (_cache[10] = vue.withModifiers(($event) => $data.showClearDialog = false, ["stop"]))
+      }, [
+        vue.createElementVNode("view", {
+          class: "clear-dialog",
+          onClick: _cache[9] || (_cache[9] = vue.withModifiers(() => {
+          }, ["stop"]))
+        }, [
+          vue.createElementVNode("view", { class: "dialog-header" }, [
+            vue.createElementVNode("text", { class: "dialog-title" }, "确认清除")
+          ]),
+          vue.createElementVNode("view", { class: "dialog-content" }, [
+            vue.createElementVNode("text", null, "确定要清除所有聊天记录吗？此操作不可撤销。")
+          ]),
+          vue.createElementVNode("view", { class: "dialog-footer" }, [
+            vue.createElementVNode("button", {
+              class: "dialog-btn cancel-btn",
+              onClick: _cache[7] || (_cache[7] = ($event) => $data.showClearDialog = false)
+            }, "取消"),
+            vue.createElementVNode("button", {
+              class: "dialog-btn confirm-btn",
+              onClick: _cache[8] || (_cache[8] = (...args) => $options.clearChatHistory && $options.clearChatHistory(...args))
+            }, "确认清除")
+          ])
+        ])
+      ])) : vue.createCommentVNode("v-if", true)
     ]);
   }
   const PagesInstructionAiQa = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$d], ["__scopeId", "data-v-4ea21d94"], ["__file", "G:/桌面/farmland/农田害虫/pages/instruction/ai-qa.vue"]]);
@@ -5668,7 +7088,9 @@ This will fail in production.`);
         },
         showTOC: false,
         currentChapter: -1,
-        isReading: false
+        isReading: false,
+        touchStartY: 0,
+        touchEndY: 0
       };
     },
     onLoad(options) {
@@ -5679,7 +7101,7 @@ This will fail in production.`);
           cover: "https://example.com/book1-cover.jpg",
           title: "《农田害虫防治大全》",
           author: "张三",
-          description: "新书的重心在于“构建一个光怪陆离却合理有趣的仙侠世界”，对于一个崭新世界基础构建，即人与精怪鬼魅如何共处人间，会比较花力气和心思。当然，“传统”仙侠的套路，也会有，也是必然是不可或缺的。",
+          description: '新书的重心在于"构建一个光怪陆离却合理有趣的仙侠世界"，对于一个崭新世界基础构建，即人与精怪鬼魅如何共处人间，会比较花力气和心思。当然，"传统"仙侠的套路，也会有，也是必然是不可或缺的。',
           chapters: [
             {
               title: "第一章 惊蛰",
@@ -5717,6 +7139,18 @@ This will fail in production.`);
     methods: {
       toggleTOC() {
         this.showTOC = !this.showTOC;
+      },
+      closeTOC() {
+        this.showTOC = false;
+      },
+      touchStart(e) {
+        this.touchStartY = e.changedTouches[0].clientY;
+      },
+      touchEnd(e) {
+        this.touchEndY = e.changedTouches[0].clientY;
+        if (this.touchEndY - this.touchStartY > 50) {
+          this.closeTOC();
+        }
       },
       goToChapter(index) {
         this.currentChapter = index;
@@ -5757,43 +7191,67 @@ This will fail in production.`);
               alt: ""
             })
           ]),
-          vue.createCommentVNode(" 目录列表添加滚动和阴影 "),
+          vue.createCommentVNode(" 目录蒙层 - 点击关闭目录 "),
           $data.showTOC ? (vue.openBlock(), vue.createElementBlock("view", {
             key: 0,
-            class: "toc-list"
-          }, [
-            vue.createElementVNode("scroll-view", {
-              "scroll-y": "",
-              class: "toc-scroll"
-            }, [
-              (vue.openBlock(true), vue.createElementBlock(
-                vue.Fragment,
-                null,
-                vue.renderList($data.book.chapters, (chapter, index) => {
-                  return vue.openBlock(), vue.createElementBlock("view", {
-                    key: index,
-                    class: vue.normalizeClass(["toc-item", { active: $data.currentChapter === index }]),
-                    onClick: ($event) => $options.goToChapter(index)
-                  }, [
-                    vue.createElementVNode(
-                      "text",
-                      { class: "chapter-index" },
-                      "第" + vue.toDisplayString(index + 1) + "章",
-                      1
-                      /* TEXT */
-                    ),
-                    vue.createTextVNode(
-                      " " + vue.toDisplayString(chapter.title),
-                      1
-                      /* TEXT */
-                    )
-                  ], 10, ["onClick"]);
-                }),
-                128
-                /* KEYED_FRAGMENT */
-              ))
-            ])
-          ])) : vue.createCommentVNode("v-if", true),
+            class: "toc-mask",
+            onClick: _cache[1] || (_cache[1] = (...args) => $options.closeTOC && $options.closeTOC(...args))
+          })) : vue.createCommentVNode("v-if", true),
+          vue.createCommentVNode(" 从底部滑出的目录列表 "),
+          $data.showTOC ? (vue.openBlock(), vue.createElementBlock(
+            "view",
+            {
+              key: 1,
+              class: vue.normalizeClass(["toc-drawer", { "toc-drawer-show": $data.showTOC }])
+            },
+            [
+              vue.createElementVNode("view", { class: "toc-header" }, [
+                vue.createElementVNode("view", { class: "drawer-indicator" }),
+                vue.createElementVNode("text", { class: "toc-title" }, "目录")
+              ]),
+              vue.createElementVNode(
+                "scroll-view",
+                {
+                  "scroll-y": "",
+                  class: "toc-scroll",
+                  onTouchstart: _cache[2] || (_cache[2] = (...args) => $options.touchStart && $options.touchStart(...args)),
+                  onTouchend: _cache[3] || (_cache[3] = (...args) => $options.touchEnd && $options.touchEnd(...args))
+                },
+                [
+                  (vue.openBlock(true), vue.createElementBlock(
+                    vue.Fragment,
+                    null,
+                    vue.renderList($data.book.chapters, (chapter, index) => {
+                      return vue.openBlock(), vue.createElementBlock("view", {
+                        key: index,
+                        class: vue.normalizeClass(["toc-item", { active: $data.currentChapter === index }]),
+                        onClick: ($event) => $options.goToChapter(index)
+                      }, [
+                        vue.createElementVNode(
+                          "text",
+                          { class: "chapter-index" },
+                          "第" + vue.toDisplayString(index + 1) + "章",
+                          1
+                          /* TEXT */
+                        ),
+                        vue.createTextVNode(
+                          " " + vue.toDisplayString(chapter.title),
+                          1
+                          /* TEXT */
+                        )
+                      ], 10, ["onClick"]);
+                    }),
+                    128
+                    /* KEYED_FRAGMENT */
+                  ))
+                ],
+                32
+                /* NEED_HYDRATION */
+              )
+            ],
+            2
+            /* CLASS */
+          )) : vue.createCommentVNode("v-if", true),
           vue.createCommentVNode(" 添加书籍内容区域的卡片式设计 "),
           vue.createElementVNode(
             "view",
@@ -5843,7 +7301,7 @@ This will fail in production.`);
               !$data.isReading ? (vue.openBlock(), vue.createElementBlock("view", {
                 key: 2,
                 class: "star_btn",
-                onClick: _cache[1] || (_cache[1] = (...args) => $options.startReading && $options.startReading(...args))
+                onClick: _cache[4] || (_cache[4] = (...args) => $options.startReading && $options.startReading(...args))
               }, "开始阅读")) : vue.createCommentVNode("v-if", true),
               vue.createCommentVNode(" 章节内容卡片式设计 "),
               $data.currentChapter >= 0 && $data.isReading ? (vue.openBlock(), vue.createElementBlock("view", {
@@ -5900,7 +7358,7 @@ This will fail in production.`);
               }, [
                 vue.createElementVNode("button", {
                   class: "btn prev-btn",
-                  onClick: _cache[2] || (_cache[2] = (...args) => $options.prevChapter && $options.prevChapter(...args)),
+                  onClick: _cache[5] || (_cache[5] = (...args) => $options.prevChapter && $options.prevChapter(...args)),
                   disabled: $data.currentChapter === 0
                 }, [
                   vue.createElementVNode("text", { class: "iconfont icon-arrow-left" }),
@@ -5908,7 +7366,7 @@ This will fail in production.`);
                 ], 8, ["disabled"]),
                 vue.createElementVNode("button", {
                   class: "btn next-btn",
-                  onClick: _cache[3] || (_cache[3] = (...args) => $options.nextChapter && $options.nextChapter(...args)),
+                  onClick: _cache[6] || (_cache[6] = (...args) => $options.nextChapter && $options.nextChapter(...args)),
                   disabled: $data.currentChapter === $data.book.chapters.length - 1
                 }, [
                   vue.createTextVNode(" 下一章 "),
@@ -5948,28 +7406,177 @@ This will fail in production.`);
       const articles = [
         {
           id: 1,
-          title: "常见农田害虫及防治方法",
+          title: "2024年农业补贴政策解读",
           summary: "本文介绍了几种常见的农田害虫及其有效的防治措施。",
           time: "2024-10-01",
-          content: "在农田中，常见的害虫有蚜虫、蝗虫等。对于蚜虫，可以使用生物防治方法，例如引入蚜虫的天敌瓢虫。而对于蝗虫，可以采用化学防治，使用合适的杀虫剂进行喷洒。同时，保持农田的清洁和合理的种植密度也有助于减少害虫的滋生。\n\n蚜虫是农作物的主要害虫之一，它们通过吸食植物的汁液来获取营养，从而导致叶片卷曲、变黄甚至枯萎。此外，蚜虫还会分泌蜜露，引起煤污病，并且能够传播多种病毒病。\n\n防治蚜虫的方法：\n1. 生物防治：引入天敌如瓢虫、草蛉等捕食蚜虫\n2. 物理防治：使用黄色粘虫板诱捕蚜虫\n3. 化学防治：使用吡虫啉、啶虫脒等杀虫剂进行喷洒\n\n蝗虫是另一种常见的农田害虫，它们主要危害禾本科作物，如水稻、小麦、玉米等。蝗虫的危害主要表现为啃食作物叶片，严重时可导致减产甚至绝收。\n\n防治蝗虫的方法：\n1. 农业防治：及时清除田间杂草，破坏其栖息地\n2. 化学防治：使用氯氰菊酯、高效氯氟氰菊酯等杀虫剂喷洒\n3. 生物防治：利用白僵菌等病原微生物进行防治",
+          content: `2024年我国农业补贴政策继续围绕促进农业高质量发展和乡村振兴的战略目标，进一步完善补贴体系，优化资金使用结构，推动农业绿色转型和现代化升级。当前，随着农业生产成本的不断上升和农产品市场竞争的加剧，农业补贴成为保障农民利益、稳定农业生产的重要工具。政策调整的背景不仅体现了国家对农业基础地位的高度关注，也反映了绿色发展和可持续发展的时代要求。
+
+近年来，我国农村经济结构逐步调整，农业从传统模式向现代化、机械化、智能化方向发展。为了适应这一趋势，2024年农业补贴政策更加注重针对性和精准性。一方面，保留并强化粮食等重点农产品的生产补贴，确保粮食安全；另一方面，加大对特色农产品、绿色有机农业的扶持力度，鼓励绿色种植和环保农业技术的推广。此外，针对不同地区的农业基础和发展水平，差异化的扶持政策成为重点，力求解决东中西部农业发展不平衡的问题，推动农村经济协调发展。
+
+资金管理方面，2024年政策强调补贴资金的透明化和规范化。借助大数据和信息化管理手段，实现补贴过程的科学监管，防止资金流失和虚假申报，确保补贴资金能够精准地流向真正需要支持的农户和生产主体。加强农业保险补贴力度，进一步完善农作物保险体系，帮助农民抵御自然灾害和市场波动带来的风险，提高农业生产的稳定性和抗风险能力。
+
+在技术推广领域，补贴重点倾向于支持农业机械购置、节水灌溉、优良种子育种、新型肥料及绿色防控技术。这些措施旨在提升农业生产效率和产品质量，同时减少环境污染，推动农业可持续发展。政策还强调通过示范项目和培训，加强农民技能提升，促进农业技术普及，形成农技推广与补贴政策相辅相成的良性循环。
+
+2024年的农业补贴政策不仅侧重于增加补贴规模，更注重政策的精细化管理和政策效益的最大化。通过建立动态评估机制，及时调整补贴策略，保障政策可以根据农业发展实际需求灵活优化。乡村振兴和绿色发展的理念贯穿政策全程，推动农业生产向绿色、智能、效益三位一体转变。
+
+在未来，随着数字农业和智慧农业的发展，农业补贴将更加依托现代信息技术，实现精准识别补贴对象和提高资金使用效率。通过多部门协同，加强财政、农业、科技、环保等领域的政策联动，推动农业补贴向服务农业转型，助力乡村宜居宜业，实现农业农村现代化的宏伟目标。
+
+总体来看，2024年的农业补贴政策体现了国家对农业稳定发展、农民增收和生态环境保护的综合考虑，体现了政策的前瞻性和务实性。随着政策的深化落实，我国农业生产有望实现更高的质量和效益，农民生活水平得到持续改善，乡村振兴战略目标稳步推进，为保障国家粮食安全和农业可持续发展奠定坚实基础。`,
           readCount: 328,
           tags: ["害虫防治", "农田管理", "生态农业"]
         },
         {
           id: 2,
-          title: "如何预防农田害虫滋生",
-          summary: "分享了一些预防农田害虫滋生的实用技巧。",
+          title: "测土配方施肥技术指南",
+          summary: "有机农业通过生态循环和天然投入品生产安全食品，保护土壤与生物多样性，推动绿色农业转型，助力可持续发展。",
           time: "2024-10-02",
-          content: "预防农田害虫滋生可以从多个方面入手。首先，要选择抗虫品种的种子进行种植。其次，定期清理农田中的杂草和残株，减少害虫的栖息地。另外，合理施肥和灌溉，增强农作物的抵抗力也是非常重要的。还可以采用轮作的方式，破坏害虫的生存环境。\n\n选择抗虫品种是预防害虫滋生的第一步。现代育种技术已经培育出许多具有抗虫性的作物品种，这些品种能够自然抵抗某些特定的害虫侵害，从源头上减少害虫的危害。\n\n合理的农田管理也是预防害虫滋生的关键。定期清除杂草不仅可以减少害虫的栖息地，还能减少与作物争夺养分的杂草。此外，及时清理残株也能减少越冬害虫的数量。\n\n科学施肥是增强作物抵抗力的重要手段。均衡的施肥能够提高作物的抗性，特别是适量的钾肥和微量元素的施用，对提高作物抗逆性有明显效果。\n\n轮作是一种有效的耕作制度，通过改变田间的作物种类，可以打破害虫的生活周期，减少害虫的累积效应。例如，禾本科作物与豆科作物的轮作，能有效减少某些专性害虫的危害。",
+          content: `有机农业是一种强调与自然和谐共处的农业生产方式，它以生态系统的健康和可持续性为核心，通过构建生态循环系统，实现资源的有效利用和环境的保护。有机农业的基本原则包括尊重生态规律、保护和改善土壤肥力、促进生物多样性、避免使用化学合成农药和化肥，以及强调预防为主的病虫害管理。这些原则共同旨在建立一个稳定、健康且富有活力的农业生态系统。
+
+在有机农业中，生态循环系统是关键环节。通过将植物、动物和微生物有机结合，形成互相依存、相互促进的循环模式。例如，畜禽产生的粪便经过堆肥处理后可以转化为有机肥料，施用于农田，改善土壤结构和养分状况；农作物的残体可以作为有机物质返回土壤，促进土壤微生物活动，增强土壤肥力。同时，轮作和间作等栽培方式有助于打破病虫害的发生周期，减少病害风险，维持生态平衡。此外，维护和促进有益昆虫及微生物种群的繁衍，有助于生物防治，减少对化学农药的依赖。
+
+有机农业的方法强调科学规划和长期管理。首先，要根据当地土壤类型、气候条件及生态特点合理选择作物种类和轮作方式，比如豆科植物固氮作用的利用可以减少对外源氮肥的依赖。其次，有机肥料的应用是提升土壤肥力的核心，通过堆肥和绿肥种植等措施，提高土壤有机质含量，改善土壤水分和养分保持能力。第三，病虫害管理采取综合防治策略，优先考虑生物防治和物理防治手段，如利用天敌昆虫、设置诱捕器，同时结合合理的耕作措施，减少病虫害发生。水资源管理方面强调节约用水与水质保护，推广雨水收集和滴灌等技术，有效防止水源污染和浪费。
+
+有机农业不仅关注农产品的品质和安全，更致力于提升环境质量和生态系统服务功能。通过有效的生态循环系统，可以减少对不可再生资源的依赖，降低环境污染风险，增强农业系统的抵御能力。随着全球对环境保护和食品安全要求的提高，有机农业的发展为实现绿色农业转型和农业可持续发展提供了坚实基础。要推动有机农业的进一步发展，需加强技术培训和推广，完善相关政策支持，提高农民的生态意识和操作技能，实现农业生产的生态友好与高效协同。`,
           readCount: 256,
           tags: ["预防措施", "种植技术", "害虫管理"]
         },
         {
           id: 3,
-          title: "农田生态系统中的天敌利用",
-          summary: "介绍如何利用农田生态系统中的天敌来控制害虫数量。",
+          title: "常见农田害虫防治方法",
+          summary: '农田害虫通过啃食、传病威胁作物产量。蚜虫、稻飞虱、棉铃虫等需针对性防治，结合轮作、生物天敌、科学用药等绿色防控技术，构建"预防为主、综合防治"体系，保障农业可持续发展。',
           time: "2024-10-05",
-          content: "利用天敌控制害虫是一种绿色环保的防治方法...",
+          content: `农田害虫是农业生产过程中不可忽视的问题，它们通过啃食植物的茎叶、根系或者吸取植物汁液，不仅直接影响作物的生长发育，还可能传播病害，导致产量下降甚至绝收。不同类型的害虫对作物造成的损害各有特点，防治这些害虫也是农业技术中一项重要内容。理解害虫的种类、危害机制及其生态特性，是有效管理和控制害虫的基础。接下来，让我们一起来了解有关农田害虫的品种以及防治它们的方法吧。
+
+在农田中，蚜虫是一类常见的吸汁性害虫。它们体型小，繁殖速度极快，往往在短时间内形成大量群体。蚜虫吸食植物汁液，使叶片失去水分和养分，导致叶片卷曲、变形甚至落叶。更重要的是，蚜虫还能携带多种植物病毒，通过刺吸活动将病原体传播至健康植株，造成病毒病大面积发生，从而严重影响作物产量和品质。蚜虫更偏爱温暖湿润的气候条件，在春夏季节繁殖尤为迅速。  
+
+稻飞虱是另一类威胁水稻生产的重要害虫。它们主要分为褐飞虱和白背飞虱两种，均通过吸食水稻叶片汁液，造成叶片出现斑驳的黄白色病斑。吸汁伤害不仅削弱植株的光合作用效率，还使植株容易倒伏。更为严重的是，稻飞虱可传播多种水稻病毒病，如稻黄矮病，这些病毒病的发生可导致水稻生长停滞、产量锐减。
+
+地老虎为地下害虫，其幼虫主要生活在土壤中，啃食作物根系和地下茎部，对植物根系的破坏使作物吸收水分和养分的能力下降，致使植株萎蔫、发育不良，甚至死亡。地老虎适应性强，具有较高的繁殖能力，且抗药性逐渐增强，使得其防控工作面临较大挑战。
+
+稻纵卷叶螟是一种水稻常见的叶内害虫，幼虫钻入叶片内侧啃食叶肉，造成叶片卷曲、干枯。由于叶片被损害，植株的光合作用减弱，影响灌浆，进而降低产量。红蜘蛛则多发生于干旱少雨的环境中，以吸食叶片表皮细胞液为生，叶片出现点状黄化斑，后期干枯脱落，严重时也会影响作物的生长发育。
+
+棉铃虫主要危害棉花作物，幼虫可钻入棉铃内部，食用籽粒，使棉铃畸形或提前脱落，直接减少产量。棉铃虫生长繁殖较快，易造成局部爆发，对棉花生产造成严重威胁。
+
+了解害虫的生态特性对防控至关重要。害虫常在温暖、湿润的季节爆发，极端气候如干旱或严寒则抑制其生长繁殖。部分害虫具有迁飞能力，能借助风力传播至较远地区，引发新的发生点。害虫的生命周期和繁殖速度决定了其对农业生产的威胁程度。
+
+针对农田害虫，科学应对需多管齐下。首先，农业管理措施包括合理轮作，改变作物配置可以打断害虫生活周期，减少其越冬和滋生环境。深翻土地则可以暴露土中的害虫卵和幼虫，减少翌季虫口密度。田间及时清除杂草和残留作物，可减少害虫的庇护所和食源，降低发生概率。同时，加强施肥管理，提高作物健康水平和抗虫能力，也是基础措施。
+
+其次，推动和利用生物防治具有较大潜力。天敌昆虫如瓢虫、寄生蜂等能够捕食或寄生害虫，帮助自然调控害虫数量。微生物防治剂，如含苏云金杆菌的制剂，针对特定害虫幼虫具有较强的杀伤力且对环境影响较小，绿色环保。生物防治不仅减少了对化学农药的依赖，还帮助维持农业生态系统的稳定。
+
+化学防治仍是重要手段之一，但应坚持科学、安全、合理使用原则。按照害虫发生量和发生规律选择合适的药剂和用药时间，采取精准施药方法，避免过度和盲目用药，降低害虫抗药性形成风险和环境压力。合理轮换不同作用机制的农药，也是延缓抗药性产生的有效措施。农民应严格按照农药使用说明操作，关注药剂的安全间隔期，避免农药残留超标。
+
+物理防治措施也可作为辅助手段。诱虫灯、粘虫板等工具对于吸引和捕杀成虫有一定效果，尤其在防控成虫数量方面表现较好。地覆盖物的使用不仅能影响害虫活动，还能调整田间的温湿环境，阻碍害虫繁殖。机械除虫如人工捕杀、清除虫巢则适合小规模农田，有助于降低害虫密度。
+
+信息技术的发展为害虫管理带来新的机遇。通过建立害虫监测网络，结合气象数据和田间虫情信息，可以实现病虫害的早期预警，指导防控决策。现代遥感技术、无人机巡查以及智能化数据分析，提升监测效率和准确度，帮助农民合理安排防治工作，减少资源浪费。
+
+综合来看，农田害虫的防控既是科学问题，也涉及生产实践。因地制宜地结合农业管理、生物防治、科学用药以及物理措施，形成综合防控体系，才能有效控制害虫发生和危害，在保障作物产量和品质的同时，减少对环境的影响。未来的发展需要加强害虫生态研究，推广绿色防控技术，同时提高农民的技术水平和科学素养，推动农业可持续健康发展。只有持续整合多方面力量，才能在复杂多变的农业生态系统中，实现害虫的有效管理。`,
+          readCount: 198,
+          tags: ["生物防治", "天敌利用", "绿色农业"]
+        },
+        {
+          id: 4,
+          title: "农田生态系统中的天敌利用",
+          summary: "通过保护瓢虫、寄生蜂等天敌，结合生态种植与科学用药，构建自然控害体系，减少农药使用30%以上，实现绿色防控与农田生态平衡。",
+          time: "2024-10-05",
+          content: `我们知道，在维持农田生态平衡的过程中，天敌的作用不可忽视。利用农田中的天敌，既是一种自然的害虫控制方式，也符合现代农业追求绿色、可持续发展的理念。合理引导和保护天敌，让它们在农田中发挥天生的“保护神”作用，可以显著减少化学农药的使用，保护土壤和环境的健康。
+
+在农田生态系统中，很多天敌都能成为害虫的“天敌”。比如，瓢虫是防治蚜虫的好帮手，它们能快速捕食大量害虫，避免害虫数量的快速增长。寄生蜂则专门寄生在害虫卵或幼虫内部，抑制害虫的繁殖，控制虫口。蜘蛛、捕食螳螂、寄生线虫等，也是自然控害的重要天敌，他们共同形成了一个复杂而有效的生态调控网络。
+
+要充分发挥天敌的作用，首先需要创造有利于它们生存和繁衍的环境。这包括留存一些自然植被或杂草，为天敌提供庇护和食物来源。在田边设立植被带或花草，可以吸引天敌停留、繁殖。维护田间的多样性，不仅能为天敌提供食物，还能平衡害虫的数量，形成一个健康的生态系统。
+
+此外，合理的农事措施也能增加天敌的数量和活跃度。例如，避免盲目使用广谱性农药，因为这些农药会同时杀死害虫和天敌，破坏生态平衡。采用生物农药或低毒绿色农药，既可以控制害虫，又不伤害天敌，让它们得以持续发挥作用。
+
+在一些特定的防控措施中，还可以主动引入天敌。比如，释放寄生蜂或捕食性昆虫，直接增强天敌的数量，从而快速压制害虫的繁殖。这种方法适用于高发虫害的时期，能在短时间内达到良好的控制效果。引入天敌时，要确保所用的天敌与本地生态环境相适应，以免引起生态失衡。
+
+保护和利用天敌，还需要加强田间管理，减少人为干扰。定期巡查田地，及时发现天敌的活动情况。如果发现天敌数量不足，可能需要采取措施增加其繁殖环境，比如增加植被或者设置专门的繁育场所。同时，还能通过宣传和培训，让农民了解天敌的价值，增强他们在农业管理中的生态意识。
+
+整体来看，合理利用天敌，不仅可以帮助农民减少农药的使用，也为实现农业的绿色生产提供了有力的技术支撑。维护和促进天敌的生存繁衍，让我们共同守护一片健康、丰饶的农田生态系统，为可持续农业添砖加瓦。`,
+          readCount: 198,
+          tags: ["生物防治", "天敌利用", "绿色农业"]
+        },
+        {
+          id: 5,
+          title: "如何预防农田害虫滋生",
+          summary: '优选抗虫品种，改良土壤健康，加强田间管理，配合生物防治与物理阻隔，构建"预防为主、综合防控"体系，实现减药控害、稳产增收的可持续农业目标。',
+          time: "2024-10-05",
+          content: `农田害虫是农业生产中挥之不去的阴影，不仅蚕食着作物的产量与品质，也让农民朋友徒增不少烦恼。想要从源头上减少这些“不速之客”的侵扰，预防工作就显得尤为重要。与其亡羊补牢，不如未雨绸缪，提早做好预防措施，才能为丰收打下坚实基础。
+
+那么，预防的第一步该怎么走呢？选对品种往往事半功倍。不同品种的农作物，面对害虫时的抵抗力各不相同。选择那些天生就对某些害虫有抵抗力的品种，无疑就像给作物穿上了一层“防护衣”，能大大减少它们被侵害的可能性。当然，品种的选择还要结合当地的气候和土壤特点，选择最适宜生长的，这样才能让作物拥有更强的生命力。
+
+有了好的品种，还需要一个健康的生长环境。健康的土壤，是孕育茁壮作物的摇篮。通过增施有机肥、合理轮作、深耕晒垡等方法，我们可以有效改善土壤的结构，提升土壤的肥力，激活土壤中的微生物。健康的土壤不仅能为作物提供充足的养分，更能增强它们的抗病虫能力，让害虫无从下手。而长期连作容易导致土壤养分失衡，病虫害积累，所以也要尽量避免。
+
+除了品种和土壤，精心的田间管理也必不可少。想象一下，如果田间杂草丛生、病残体遍地，那简直就是为害虫提供了天然的庇护所和繁殖地。因此，保持田间清洁，及时清除杂草和病残体，就像清理害虫的“家园”，能有效地控制它们的数量。此外，合理灌溉、保持田间通风透光，也能为作物创造一个更舒适的生长环境。
+
+当然，在与害虫的斗争中，我们还可以请来一些“帮手”。生物防治就是一种既环保又有效的方法，它利用天敌、寄生蜂、细菌、真菌等生物来控制害虫的数量，就像引入一支“生物军队”，专门对付那些有害的“敌人”。例如，释放瓢虫去捕食蚜虫，利用赤眼蜂去寄生鳞翅目害虫的卵，都是常见的生物防治手段。
+
+除了“生物军队”，我们还可以借助一些“物理武器”。防虫网、黄板、杀虫灯等物理防治措施，就像一道道屏障，能有效地阻止害虫进入农田或诱杀害虫。对于某些特定的害虫，还可以使用高温消毒土壤、人工捕捉等方法，将它们一网打尽。
+
+此外，轮作和间作也是古老的智慧。轮换种植不同的作物，就像改变了害虫的“菜单”，让它们难以适应。间作则能增加农田生态系统的多样性，为天敌提供更多的栖息场所，从而抑制害虫的发生。
+
+最后，也是最重要的一点，就是要时刻保持警惕。农民朋友要定期巡查田间，仔细观察作物的生长情况，一旦发现害虫的蛛丝马迹，就要及时采取相应的防治措施，绝不能让它们有蔓延的机会。
+
+预防农田害虫滋生就像一场“保卫战”，需要我们综合运用各种方法，构建一道坚固的防线。只有这样，才能保障农作物的健康生长，实现农业的可持续发展，让我们的田野更加充满生机和希望。`,
+          readCount: 198,
+          tags: ["生物防治", "天敌利用", "绿色农业"]
+        },
+        {
+          id: 6,
+          title: "水稻高产栽培技术详解",
+          summary: "优选良种、科学肥水、精准防病虫、合理密植，配套绿色栽培技术，实现水稻优质高产稳产，保障粮食安全。",
+          time: "2024-10-05",
+          content: `水稻作为主要的粮食作物，其产量直接关系到粮食安全。实现水稻高产并非易事，需要综合考虑品种选择、耕作制度、水肥管理、病虫害防治等诸多因素，并根据当地具体情况进行调整。以下将详细介绍水稻高产栽培的关键技术。
+
+首先，我们明白，良种选择与种子处理是确保高产的基础。应选择适合当地气候、土壤条件和耕作习惯的优良品种，关注品种的生育期、抗病性、抗倒伏性、米质等特性。良种应具有较强的分蘖能力、较高的有效穗数、较大的穗粒数和高结实率。进行种子处理时，可以通过晒种、浸种催芽等方式提高发芽势和发芽率，促进幼苗生长。晒种能打破种子休眠，催芽在适宜温度和湿度下可以促进萌发，避免烂种。此外，使用适当的药剂拌种可以预防恶苗病和立枯病等传染性疾病，保障幼苗健康成长。
+
+耕作制度与土壤管理也是高产的重要保障。应根据气候和耕作习惯选择合理的耕作制度，如单季稻、双季稻或稻麦轮作，以提高土地利用率。合理的耕作制度应结合当地的条件，争取得到较长的生长周期，有助于积累更多光合产物。土壤管理方面，要进行深耕整地，疏松土壤，改善通气性，为水稻生长提供良好的土壤环境。对于酸性土壤可以施用石灰进行改良，盐碱地则需排水洗盐和增施有机肥。此外，增施有机肥能改善土壤结构，提高肥力，增强土壤的保水保肥能力。
+
+其次，水分管理是水稻高产的关键环节。水稻在不同生长阶段对水分的需求不同。插秧后保持浅水层，有助于秧苗返青。在分蘖期，应保持田间湿润，促进蘖数增加。穗分化期保持一定水层，有利于籽粒的充分发育。灌浆期采用间歇灌溉，既满足水稻的需水，又避免过多水分导致的病害。成熟期会逐步停止灌溉，促使籽粒充分饱满，增强产量。
+
+肥料管理方面，基肥以有机肥为主，结合适量化肥，为不同生育期提供必要的养分。在分蘖期、穗分化期和灌浆期需要分次追肥，以满足水稻不同阶段的营养需求。氮肥的施用要控制份量，避免过量引起倒伏和病虫害，应结合实际 soil状况合理施用磷钾肥，增强水稻的抗逆性和提高籽粒质量。在后期，可以通过叶面喷施磷酸二氢钾等肥料促进灌浆，提高结实率。
+
+病虫害防治是保障产量的保障措施。应以预防为主，结合合理的田间管理，减少害虫和病菌繁殖环境。选择抗病虫的品种，实行轮作，打破病虫害的生存链。在主要的病害如稻瘟病、纹枯病和稻曲病的防控中，及时利用药剂防治是关键。同样主要害虫如二化螟、三化螟、稻飞虱和稻纵卷叶螟等发生初期，使用高效低残留的农药进行控制。应遵循药剂使用说明，注意安全，减少农药残留，提倡生物防治和物理防治相结合，以减少化学农药使用频率。
+
+田间管理还包括适时烤田、合理中耕除草等措施，防止田间杂草滋生，改善土壤通气。针对倒伏问题，应合理密植，适当施用钾肥，提高水稻的抗倒伏能力。在多台风的地区，应采取措施如深水护苗，以减少倒伏和灾害损失。
+
+总的来说，水稻高产是多方面措施协调的结果。从良种筛选、科学的耕作制度、合理的水肥管理到有效的病虫害防治，都需要结合当地实际情况进行科学安排。只有不断总结经验，持续改进栽培技术，才能实现水稻的稳产高产，为保障粮食安全提供有力支撑。`,
+          readCount: 198,
+          tags: ["生物防治", "天敌利用", "绿色农业"]
+        },
+        {
+          id: 7,
+          title: "有机农业与生态循环系统",
+          summary: "有机农业拒绝化学合成品，采用堆肥、轮作和天敌防治构建生态循环，确保农产品安全优质，同时改善土壤健康、减少污染，是绿色农业的重要实践。",
+          time: "2024-10-05",
+          content: `有机农业作为一种注重生态平衡和可持续发展的农业生产方式，强调利用自然资源和生态系统的自我调节能力，减少对化学合成物质的依赖，致力于维护土壤健康、保护生物多样性以及促进环境友好型农业生态。其核心在于建立一个有机的、和谐的生态循环系统，使作物、土壤、微生物、动物乃至周围环境形成一个紧密相连、互相支持的整体。
+
+有机农业的基本原则主要包括尊重自然规律、维持和改善土壤肥力、促进生物多样性和生态平衡、避免化学合成投入品以及强调预防为主的病虫害管理。其中，土壤管理尤为关键，因为健康的土壤是保障农作物健康成长和农田生态系统稳定的基础。通过施用有机肥料、轮作、绿肥种植和保护性耕作等措施，有机农业促进土壤结构和微生物多样性的提升，实现养分的循环利用。此外，生物多样性的维护不仅能够有效抑制病虫害，还能提升农业系统的整体抗逆能力。
+
+生态循环系统建设是有机农业的重要体现，它强调农业生态因素之间的互促互生关系。例如，利用畜禽粪便进行堆肥，既减少了废弃物的环境负担，也为作物提供了天然肥料，实现养分的回归田间。在作物生产中推行多样化栽培和作物轮作，可以破坏害虫繁殖周期，减少病害发生，同时提升农田的生态稳定性。水资源利用方面，有机农业注重雨水收集和节水灌溉技术，避免水资源浪费，保护水质。此外，合理利用自然敌害和促进有益昆虫的繁殖，也是生态循环病虫害防治的关键一环。
+
+有机农业的实施方法强调科学规划和长期管理。首先，应依据当地土壤、气候条件和生态特点，设计合理的作物组合和轮作方案，实现养分和能量的有效循环。通常轮作不仅包括不同种类的蔬菜、粮食作物，还可结合豆科植物来进行固氮增肥。其次，通过施用经过充分腐熟的有机肥料和采用覆盖作物，可以稳定土壤养分供应，改善土壤结构。再次，采用物理、生物和机械方式进行病虫害控制，减少甚至避免农药使用，如利用天敌昆虫进行生物防治、采用诱捕器捕捉害虫、及时清除病残植物等。最后，水分管理和环境保护同样重要，有机农业倡导使用环保的灌溉技术，并维护周边自然生态系统，为农作物创造良好的生长环境。
+
+总的来说，有机农业以维护生态系统健康为出发点，通过构建完整的生态循环系统，实现农业生产与自然环境的和谐共处。它不仅关注农产品的质量和安全，更致力于长期保障土地资源的可持续利用。在全球农业面临环境压力和资源限制的大背景下，有机农业为实现绿色发展和生态文明提供了切实可行的路径。推进有机农业，需要农民、科研人员、政策制定者和社会各界的共同努力，促进技术创新和推广，完善生态循环的管理体系，为人类创造一个更加健康、绿色、持久的农业未来。`,
+          readCount: 198,
+          tags: ["生物防治", "天敌利用", "绿色农业"]
+        },
+        {
+          id: 8,
+          title: "智能农业设备应用指南",
+          summary: "融合物联网、无人机与自动驾驶技术，实现精准种植、智能灌溉与高效植保，助力农业提质增效，推动产业数字化转型。",
+          time: "2024-10-05",
+          content: `智能农业设备作为现代农业转型升级的重要技术手段，正日益成为推动农业高质量发展的关键力量。本文旨在为农业从业者和相关管理部门提供一份全面的智能农业设备应用指南，帮助用户科学、规范地选择和使用智能设备，提升农业生产效率，实现绿色可持续发展。
+
+智能农业设备涵盖传感器监测系统、自动化灌溉设备、农业无人机、智能机械及农业机器人等多种类型。传感器监测系统通过部署于田间的土壤、水质、气象等传感器，实时采集环境数据，为精准管理提供数据支撑。自动化灌溉系统依据传感器反馈自动调节灌溉方案，有效控制水资源使用，防止水分过剩或不足。农业无人机具备田间巡检、精准施药、播撒种子等功能，提升作业效率的同时降低人工劳动强度。智能机械包括配备GPS和自动驾驶技术的耕作、播种、收割设备，实现高精度农业机械作业。农业机器人则在除草、采摘、包装等环节发挥作用，推动农业作业向自动化迈进。
+
+实际应用中，智能农业设备可广泛应对精准农业管理、节水节能、病虫害智能防控等多种需求。通过传感器数据与大数据分析相结合，农事活动实现科学规划，施肥、灌溉和农药施用更为合理，减少资源浪费和环境污染。智能灌溉设备根据田间实时土壤含水量与气象状况调整灌溉时间和水量，帮助节约宝贵水资源。无人机巡查辅助精准识别病虫害爆发区域，实现定点防治，提升防治效果的同时降低农药用量。此外，智能机械操作精准，自动化水平高，显著降低劳动力依赖，提升作业效率与经济效益。
+
+为确保智能农业设备发挥最佳效能，合理选型至关重要。用户应结合作物类型、土地条件和生产规模，选择符合自身需求的设备。设备采购后须通过专业技术人员进行安装和调试，确保所有系统和功能正常运行。操作人员应接受专业培训，掌握设备使用流程、数据解读及日常维护知识。设备使用过程中，需定期进行维护保养，保持传感器清洁，及时排查故障，升级软件系统，保障持续稳定运行。采用信息管理平台，对多种设备集中监控和数据分析，有助于优化管理，提高决策科学性。
+
+在推广应用层面，应加强政策支持和服务保障。政府相关部门应出台精准补贴政策，降低农户采购门槛，推动智能设备在不同规模农业主体间广泛应用。建立完善的技术培训体系和服务网络，为使用者提供操作指导和维护支持。通过示范基地建立、典型案例推广，增强农户对智能农业的认知和接受度，促进设备普及。同时，推动企业和科研机构深化产学研结合，开展智能农业设备技术创新，不断提升设备智能化水平和适用性能。
+
+未来，随着互联网、物联网和人工智能等技术的不断发展，智能农业设备将变得越来越智能、操作也更为简便。设备之间的互联互通将实现自动协作，让“智慧农场”逐步成为现实。到了那时，农民朋友或许只需在家动动指尖，借助手机或电脑，就能实时掌握田间的各种信息，进行精准管理。这不仅节省了时间和劳力，也能大大提升农业的产量和质量，让我们的农业生产变得更加高效和可持续。
+
+回想起刚才所说的内容，智能农业设备其实距离我们并不遥远。它们像一位默默付出的好伙伴，帮助我们更科学地管理土地、保护环境、提高收益。只要大家多了解、多尝试，善用这些工具，就能享受到它们带来的便利与实惠。相信在不久的将来，越来越多的农民朋友会用上智能设备，让农业变得更加轻松、美好，共同迎来一个丰收、绿色、科技更强的崭新时代。`,
           readCount: 198,
           tags: ["生物防治", "天敌利用", "绿色农业"]
         }
@@ -6073,11 +7680,6 @@ This will fail in production.`);
                   1
                   /* TEXT */
                 )
-              ]),
-              vue.createCommentVNode(" 作者信息 "),
-              vue.createElementVNode("view", { class: "author-info" }, [
-                vue.createElementVNode("view", { class: "author-avatar" }),
-                vue.createElementVNode("view", { class: "author-name" }, "农业专家")
               ])
             ]),
             vue.createCommentVNode(" 文章内容 "),
@@ -6202,31 +7804,66 @@ This will fail in production.`);
       return {
         articles: [],
         isRefreshing: false,
-        refreshLock: false
+        refreshLock: false,
         // 添加刷新锁，防止频繁触发
+        lastRefreshTime: null
+        // 记录上次刷新时间
       };
     },
     async onLoad() {
       await this.fetchArticleList();
+      this.lastRefreshTime = /* @__PURE__ */ new Date();
+    },
+    onPullDownRefresh() {
+      this.onRefresh();
+      setTimeout(() => {
+        uni.stopPullDownRefresh();
+      }, 1e3);
     },
     methods: {
       async onRefresh() {
         if (this.isRefreshing || this.refreshLock)
           return;
+        const now2 = /* @__PURE__ */ new Date();
+        if (this.lastRefreshTime && now2 - this.lastRefreshTime < 3e3) {
+          uni.showToast({
+            title: "刷新太频繁，请稍后再试",
+            icon: "none",
+            duration: 1500
+          });
+          this.isRefreshing = false;
+          return;
+        }
         this.refreshLock = true;
         this.isRefreshing = true;
+        uni.showLoading({
+          title: "刷新中...",
+          mask: false
+        });
         setTimeout(async () => {
           try {
             await this.fetchArticleList();
+            this.lastRefreshTime = /* @__PURE__ */ new Date();
+            uni.showToast({
+              title: "刷新成功",
+              icon: "success",
+              duration: 1500
+            });
           } catch (error) {
-            formatAppLog("error", "at pages/community/community.vue:68", "刷新数据失败:", error);
+            formatAppLog("error", "at pages/community/community.vue:112", "刷新数据失败:", error);
+            uni.showToast({
+              title: "刷新失败，请重试",
+              icon: "error",
+              duration: 1500
+            });
           } finally {
+            uni.hideLoading();
             this.isRefreshing = false;
             setTimeout(() => {
               this.refreshLock = false;
             }, 500);
           }
-        }, 300);
+        }, 800);
       },
       async fetchArticleList() {
         try {
@@ -6249,7 +7886,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/community.vue:102", "获取文章列表失败:", error);
+          formatAppLog("error", "at pages/community/community.vue:153", "获取文章列表失败:", error);
           uni.showToast({
             title: "获取文章列表失败",
             icon: "error"
@@ -6278,8 +7915,19 @@ This will fail in production.`);
         "refresher-enabled": "true",
         "refresher-triggered": $data.isRefreshing,
         onRefresherrefresh: _cache[1] || (_cache[1] = (...args) => $options.onRefresh && $options.onRefresh(...args)),
-        "refresher-threshold": "80"
+        "refresher-threshold": "80",
+        "refresher-background": "#f2f2f2"
       }, [
+        vue.createCommentVNode(" 刷新提示 "),
+        $data.isRefreshing ? (vue.openBlock(), vue.createElementBlock("view", {
+          key: 0,
+          class: "refresh-tip"
+        }, [
+          vue.createElementVNode("view", { class: "refresh-icon" }, [
+            vue.createElementVNode("text", { class: "iconfont icon-refresh loading" })
+          ]),
+          vue.createElementVNode("text", { class: "refresh-text" }, "正在刷新...")
+        ])) : vue.createCommentVNode("v-if", true),
         vue.createCommentVNode(" 文章列表 "),
         vue.createElementVNode("view", { class: "article-list" }, [
           (vue.openBlock(true), vue.createElementBlock(
@@ -6320,12 +7968,6 @@ This will fail in production.`);
                       1
                       /* TEXT */
                     ),
-                    vue.createElementVNode("i", { class: "iconfont icon-pinglun" }),
-                    vue.createTextVNode(
-                      " " + vue.toDisplayString(article.comments || 0) + " ",
-                      1
-                      /* TEXT */
-                    ),
                     vue.createElementVNode("i", { class: "iconfont icon-shoucang" }),
                     vue.createTextVNode(
                       " " + vue.toDisplayString(article.collects || 0),
@@ -6358,24 +8000,6 @@ This will fail in production.`);
     ]);
   }
   const PagesCommunityCommunity = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$9], ["__scopeId", "data-v-a6ef5318"], ["__file", "G:/桌面/farmland/农田害虫/pages/community/community.vue"]]);
-  const useUserIdStore = defineStore("userId", () => {
-    const userId = vue.ref(uni.getStorageSync("userId") || "");
-    const getUserId = () => {
-      return userId.value;
-    };
-    const setUserId = (id) => {
-      userId.value = id;
-    };
-    const clearUserId = () => {
-      userId.value = "";
-    };
-    return {
-      userId,
-      getUserId,
-      setUserId,
-      clearUserId
-    };
-  });
   const _sfc_main$9 = {
     data() {
       return {
@@ -6393,20 +8017,23 @@ This will fail in production.`);
         showCommentBox: false,
         newComment: "",
         isEditing: false,
-        editorCtx: null
+        editorCtx: null,
+        replyToComment: null,
+        isReplying: false,
+        isReplyingToSecondary: false
       };
     },
     async onLoad(options) {
-      formatAppLog("log", "at pages/community/articleDetail.vue:91", options);
+      formatAppLog("log", "at pages/community/articleDetail.vue:144", options);
       const userIdStore = useUserIdStore();
       this.userId = userIdStore.getUserId();
-      formatAppLog("log", "at pages/community/articleDetail.vue:95", "我要获取用户ID了");
-      formatAppLog("log", "at pages/community/articleDetail.vue:96", this.userId);
+      formatAppLog("log", "at pages/community/articleDetail.vue:148", "我要获取用户ID了");
+      formatAppLog("log", "at pages/community/articleDetail.vue:149", this.userId);
       if (options.id) {
         this.postId = options.id;
         const res = await getArticleDetail(this.postId);
-        formatAppLog("log", "at pages/community/articleDetail.vue:102", "我要获取信息了");
-        formatAppLog("log", "at pages/community/articleDetail.vue:103", res);
+        formatAppLog("log", "at pages/community/articleDetail.vue:155", "我要获取信息了");
+        formatAppLog("log", "at pages/community/articleDetail.vue:156", res);
         try {
           if (res.code === 200) {
             this.article.title = res.data.title;
@@ -6419,7 +8046,7 @@ This will fail in production.`);
             this.fetchComments();
           }
         } catch (error) {
-          formatAppLog("log", "at pages/community/articleDetail.vue:119", error);
+          formatAppLog("log", "at pages/community/articleDetail.vue:172", error);
         }
       } else {
         uni.showToast({
@@ -6430,17 +8057,96 @@ This will fail in production.`);
     },
     methods: {
       /**
+       * 获取当前时间，格式化为 YYYY-MM-DD HH:MM:SS
+       */
+      getCurrentTime() {
+        const now2 = /* @__PURE__ */ new Date();
+        const year = now2.getFullYear();
+        const month = String(now2.getMonth() + 1).padStart(2, "0");
+        const day = String(now2.getDate()).padStart(2, "0");
+        const hours = String(now2.getHours()).padStart(2, "0");
+        const minutes = String(now2.getMinutes()).padStart(2, "0");
+        const seconds = String(now2.getSeconds()).padStart(2, "0");
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+      },
+      /**
        * 获取文章评论列表
        */
       async fetchComments() {
         try {
           const res = await getCommentList(this.postId);
-          formatAppLog("log", "at pages/community/articleDetail.vue:136", "获取评论结果：", res);
+          formatAppLog("log", "at pages/community/articleDetail.vue:204", "获取评论结果：", res);
           if (res.code === 200) {
-            this.article.comments = res.data || [];
+            let findRootComment = function(reply) {
+              const fatherId = reply.father;
+              const father = allCommentsMap[fatherId];
+              if (!father)
+                return null;
+              if (!father.father || father.father === 0 || father.father === "0") {
+                return father;
+              }
+              return findRootComment(father);
+            };
+            const comments = res.data || [];
+            formatAppLog("log", "at pages/community/articleDetail.vue:208", "原始评论数据:", comments);
+            if (comments.length > 0) {
+              formatAppLog("log", "at pages/community/articleDetail.vue:212", "评论示例数据结构:", {
+                id: comments[0].commentId,
+                father: comments[0].father,
+                所有字段: Object.keys(comments[0])
+              });
+            }
+            const allCommentsMap = {};
+            comments.forEach((comment) => {
+              if (comment.commentId)
+                allCommentsMap[comment.commentId] = comment;
+              if (comment.id)
+                allCommentsMap[comment.id] = comment;
+            });
+            const rootComments = comments.filter((comment) => !comment.father || comment.father === 0 || comment.father === "0");
+            formatAppLog("log", "at pages/community/articleDetail.vue:228", "一级评论:", rootComments);
+            rootComments.forEach((comment) => {
+              comment.replies = [];
+            });
+            const rootCommentMap = {};
+            rootComments.forEach((comment) => {
+              if (comment.commentId)
+                rootCommentMap[comment.commentId] = comment;
+              if (comment.id)
+                rootCommentMap[comment.id] = comment;
+            });
+            const replies = comments.filter((comment) => comment.father && comment.father !== 0 && comment.father !== "0");
+            formatAppLog("log", "at pages/community/articleDetail.vue:244", "回复评论:", replies);
+            replies.forEach((reply) => {
+              const rootComment = findRootComment(reply);
+              if (rootComment) {
+                rootComment.replies.push(reply);
+                formatAppLog("log", "at pages/community/articleDetail.vue:271", `回复[${reply.content}]添加到根评论[${rootComment.content}]下`);
+              } else {
+                reply.isOrphanReply = true;
+                rootComments.push(reply);
+                formatAppLog("warn", "at pages/community/articleDetail.vue:276", "找不到回复对应的根评论:", reply);
+              }
+            });
+            rootComments.forEach((comment) => {
+              if (comment.replies && comment.replies.length > 0) {
+                comment.replies.sort((a, b) => {
+                  const timeA = new Date(a.createTime || 0);
+                  const timeB = new Date(b.createTime || 0);
+                  return timeA - timeB;
+                });
+              }
+            });
+            rootComments.sort((a, b) => {
+              const timeA = new Date(a.createTime || 0);
+              const timeB = new Date(b.createTime || 0);
+              return timeB - timeA;
+            });
+            formatAppLog("log", "at pages/community/articleDetail.vue:298", "处理后的评论数据:", rootComments);
+            this.article.comments = rootComments;
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/articleDetail.vue:141", "获取评论失败：", error);
+          formatAppLog("error", "at pages/community/articleDetail.vue:302", "获取评论失败：", error);
         }
       },
       /**
@@ -6458,10 +8164,10 @@ This will fail in production.`);
             collects: this.article.collects,
             userId: this.userId
           };
-          formatAppLog("log", "at pages/community/articleDetail.vue:164", "发送点赞请求，参数：", data);
-          formatAppLog("log", "at pages/community/articleDetail.vue:165", "当前postId类型:", typeof this.postId);
+          formatAppLog("log", "at pages/community/articleDetail.vue:325", "发送点赞请求，参数：", data);
+          formatAppLog("log", "at pages/community/articleDetail.vue:326", "当前postId类型:", typeof this.postId);
           const res = await collectArticle(data);
-          formatAppLog("log", "at pages/community/articleDetail.vue:169", "点赞结果:", res);
+          formatAppLog("log", "at pages/community/articleDetail.vue:330", "点赞结果:", res);
           if (res.code === 200) {
             if (this.article.isLiked) {
               this.article.likes = Math.max(0, this.article.likes - 1);
@@ -6480,7 +8186,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/articleDetail.vue:191", "点赞操作失败:", error);
+          formatAppLog("error", "at pages/community/articleDetail.vue:352", "点赞操作失败:", error);
           uni.showToast({
             title: "操作失败，请稍后再试",
             icon: "none"
@@ -6492,6 +8198,16 @@ This will fail in production.`);
       async showCommentInput() {
         this.showCommentBox = true;
         this.fetchComments();
+      },
+      /**
+       * 处理评论回复事件
+       */
+      replyToCommentHandler(comment) {
+        this.isReplying = true;
+        this.replyToComment = comment;
+        this.isReplyingToSecondary = !!comment.father && comment.father !== 0 && comment.father !== "0";
+        this.showCommentBox = true;
+        formatAppLog("log", "at pages/community/articleDetail.vue:379", "回复评论:", comment, "是二级评论:", this.isReplyingToSecondary);
       },
       async submitComment() {
         if (!this.newComment.trim()) {
@@ -6508,31 +8224,41 @@ This will fail in production.`);
           const data = {
             postId: this.postId,
             content: this.newComment,
-            userId: this.userId,
-            nums: 0
+            userId: Number(this.userId),
+            nums: 0,
+            createTime: this.getCurrentTime()
           };
-          formatAppLog("log", "at pages/community/articleDetail.vue:227", "我要提交评论了");
-          formatAppLog("log", "at pages/community/articleDetail.vue:228", data);
+          if (this.isReplying && this.replyToComment) {
+            data.father = this.replyToComment.commentId;
+            if (this.isReplyingToSecondary) {
+              data.answer = this.replyToComment.nickName;
+            }
+          }
+          formatAppLog("log", "at pages/community/articleDetail.vue:414", "我要提交评论了");
+          formatAppLog("log", "at pages/community/articleDetail.vue:415", data);
           const res = await commentArticle(data);
-          formatAppLog("log", "at pages/community/articleDetail.vue:231", "评论提交结果：", res);
+          formatAppLog("log", "at pages/community/articleDetail.vue:418", "评论提交结果：", res);
           if (res.code === 200) {
             uni.showToast({
-              title: "评论成功",
+              title: this.isReplying ? "回复成功" : "评论成功",
               icon: "success"
             });
             await this.fetchComments();
             this.newComment = "";
             this.showCommentBox = false;
+            this.isReplying = false;
+            this.replyToComment = null;
+            this.isReplyingToSecondary = false;
           } else {
             uni.showToast({
-              title: res.msg || "评论失败",
+              title: res.msg || (this.isReplying ? "回复失败" : "评论失败"),
               icon: "none"
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/articleDetail.vue:252", "评论提交失败：", error);
+          formatAppLog("error", "at pages/community/articleDetail.vue:442", "评论提交失败：", error);
           uni.showToast({
-            title: "评论提交失败",
+            title: this.isReplying ? "回复提交失败" : "评论提交失败",
             icon: "none"
           });
         } finally {
@@ -6554,9 +8280,9 @@ This will fail in production.`);
             collects: this.article.isCollected ? this.article.collects - 1 : this.article.collects + 1,
             userId: this.userId
           };
-          formatAppLog("log", "at pages/community/articleDetail.vue:281", "发送收藏请求，参数：", data);
+          formatAppLog("log", "at pages/community/articleDetail.vue:471", "发送收藏请求，参数：", data);
           const res = await collectArticle(data);
-          formatAppLog("log", "at pages/community/articleDetail.vue:285", "收藏结果:", res);
+          formatAppLog("log", "at pages/community/articleDetail.vue:475", "收藏结果:", res);
           if (res.code === 200) {
             if (this.article.isCollected) {
               this.article.collects = Math.max(0, this.article.collects - 1);
@@ -6575,7 +8301,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/community/articleDetail.vue:307", "收藏操作失败:", error);
+          formatAppLog("error", "at pages/community/articleDetail.vue:497", "收藏操作失败:", error);
           uni.showToast({
             title: "操作失败，请稍后再试",
             icon: "none"
@@ -6593,6 +8319,7 @@ This will fail in production.`);
     }
   };
   function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
+    var _a;
     const _component_uni_icons = vue.resolveComponent("uni-icons");
     return vue.openBlock(), vue.createElementBlock("view", { class: "page-wrapper" }, [
       vue.createElementVNode("scroll-view", {
@@ -6722,34 +8449,160 @@ This will fail in production.`);
                   class: "comment-item",
                   key: index
                 }, [
-                  vue.createElementVNode("view", { class: "comment-user" }, [
-                    vue.createVNode(_component_uni_icons, {
-                      type: "person",
-                      size: "16",
-                      color: "#4CAF50"
-                    }),
-                    vue.createElementVNode(
-                      "text",
-                      { class: "username" },
-                      "用户" + vue.toDisplayString(comment.userId),
-                      1
-                      /* TEXT */
-                    )
-                  ]),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "comment-content" },
-                    vue.toDisplayString(comment.content),
-                    1
-                    /* TEXT */
-                  ),
-                  vue.createElementVNode(
-                    "text",
-                    { class: "comment-time" },
-                    vue.toDisplayString(comment.createTime),
-                    1
-                    /* TEXT */
-                  )
+                  vue.createCommentVNode(" 主评论 "),
+                  !comment.isOrphanReply ? (vue.openBlock(), vue.createElementBlock("view", {
+                    key: 0,
+                    class: "main-comment"
+                  }, [
+                    vue.createElementVNode("view", {
+                      class: "comment-header",
+                      onClick: ($event) => $options.replyToCommentHandler(comment)
+                    }, [
+                      vue.createElementVNode("view", { class: "user-info" }, [
+                        vue.createElementVNode("image", {
+                          src: comment.avatar ? "http://123.249.36.252:8082" + comment.avatar : "/static/1.png",
+                          class: "user-avatar",
+                          mode: "aspectFill"
+                        }, null, 8, ["src"]),
+                        vue.createElementVNode("view", { class: "user-name-content" }, [
+                          vue.createElementVNode(
+                            "text",
+                            { class: "username" },
+                            vue.toDisplayString(comment.nickName),
+                            1
+                            /* TEXT */
+                          ),
+                          vue.createElementVNode(
+                            "text",
+                            { class: "comment-content" },
+                            vue.toDisplayString(comment.content),
+                            1
+                            /* TEXT */
+                          ),
+                          vue.createElementVNode(
+                            "text",
+                            { class: "comment-time" },
+                            vue.toDisplayString(comment.createTime),
+                            1
+                            /* TEXT */
+                          )
+                        ])
+                      ])
+                    ], 8, ["onClick"])
+                  ])) : vue.createCommentVNode("v-if", true),
+                  vue.createCommentVNode(" 孤立的回复显示为特殊样式 "),
+                  comment.isOrphanReply ? (vue.openBlock(), vue.createElementBlock("view", {
+                    key: 1,
+                    class: "orphan-reply",
+                    onClick: ($event) => $options.replyToCommentHandler(comment)
+                  }, [
+                    vue.createElementVNode("view", { class: "user-info" }, [
+                      vue.createElementVNode("image", {
+                        src: comment.avatar ? "http://123.249.36.252:8082" + comment.avatar : "/static/1.png",
+                        class: "reply-avatar",
+                        mode: "aspectFill"
+                      }, null, 8, ["src"]),
+                      vue.createElementVNode("view", { class: "reply-content-area" }, [
+                        vue.createElementVNode("view", { class: "reply-user-info" }, [
+                          vue.createElementVNode(
+                            "text",
+                            { class: "reply-username" },
+                            vue.toDisplayString(comment.nickName),
+                            1
+                            /* TEXT */
+                          )
+                        ]),
+                        vue.createElementVNode("view", { class: "reply-body" }, [
+                          vue.createElementVNode("text", { class: "reply-text" }, [
+                            comment.answer ? (vue.openBlock(), vue.createElementBlock(
+                              "text",
+                              {
+                                key: 0,
+                                class: "at-user"
+                              },
+                              "@" + vue.toDisplayString(comment.answer),
+                              1
+                              /* TEXT */
+                            )) : vue.createCommentVNode("v-if", true),
+                            vue.createTextVNode(
+                              " " + vue.toDisplayString(comment.content),
+                              1
+                              /* TEXT */
+                            )
+                          ])
+                        ]),
+                        vue.createElementVNode(
+                          "text",
+                          { class: "reply-time" },
+                          vue.toDisplayString(comment.createTime),
+                          1
+                          /* TEXT */
+                        )
+                      ])
+                    ])
+                  ], 8, ["onClick"])) : vue.createCommentVNode("v-if", true),
+                  vue.createCommentVNode(" 二级评论（回复） "),
+                  !comment.isOrphanReply && comment.replies && comment.replies.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
+                    key: 2,
+                    class: "reply-list"
+                  }, [
+                    (vue.openBlock(true), vue.createElementBlock(
+                      vue.Fragment,
+                      null,
+                      vue.renderList(comment.replies, (reply, replyIndex) => {
+                        return vue.openBlock(), vue.createElementBlock("view", {
+                          class: "reply-item",
+                          key: replyIndex,
+                          onClick: ($event) => $options.replyToCommentHandler(reply)
+                        }, [
+                          vue.createElementVNode("image", {
+                            src: reply.avatar ? "http://123.249.36.252:8082" + reply.avatar : "/static/1.png",
+                            class: "reply-avatar",
+                            mode: "aspectFill"
+                          }, null, 8, ["src"]),
+                          vue.createElementVNode("view", { class: "reply-content-area" }, [
+                            vue.createElementVNode("view", { class: "reply-user-info" }, [
+                              vue.createElementVNode(
+                                "text",
+                                { class: "reply-username" },
+                                vue.toDisplayString(reply.nickName),
+                                1
+                                /* TEXT */
+                              )
+                            ]),
+                            vue.createElementVNode("view", { class: "reply-body" }, [
+                              vue.createElementVNode("text", { class: "reply-text" }, [
+                                reply.answer ? (vue.openBlock(), vue.createElementBlock(
+                                  "text",
+                                  {
+                                    key: 0,
+                                    class: "at-user"
+                                  },
+                                  "@" + vue.toDisplayString(reply.answer),
+                                  1
+                                  /* TEXT */
+                                )) : vue.createCommentVNode("v-if", true),
+                                vue.createTextVNode(
+                                  " " + vue.toDisplayString(reply.content),
+                                  1
+                                  /* TEXT */
+                                )
+                              ])
+                            ]),
+                            vue.createElementVNode(
+                              "text",
+                              { class: "reply-time" },
+                              vue.toDisplayString(reply.createTime),
+                              1
+                              /* TEXT */
+                            )
+                          ])
+                        ], 8, ["onClick"]);
+                      }),
+                      128
+                      /* KEYED_FRAGMENT */
+                    ))
+                  ])) : vue.createCommentVNode("v-if", true)
                 ]);
               }),
               128
@@ -6763,18 +8616,12 @@ This will fail in production.`);
         key: 0,
         class: "comment-input-box"
       }, [
-        vue.withDirectives(vue.createElementVNode(
-          "input",
-          {
-            "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newComment = $event),
-            placeholder: "留下你的宝贵评论...",
-            class: "comment-input",
-            "placeholder-class": "input-placeholder"
-          },
-          null,
-          512
-          /* NEED_PATCH */
-        ), [
+        vue.withDirectives(vue.createElementVNode("input", {
+          "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newComment = $event),
+          placeholder: $data.isReplying ? $data.isReplyingToSecondary ? `回复 @${((_a = $data.replyToComment) == null ? void 0 : _a.nickName) || ""}...` : "回复..." : "留下你的宝贵评论...",
+          class: "comment-input",
+          "placeholder-class": "input-placeholder"
+        }, null, 8, ["placeholder"]), [
           [vue.vModelText, $data.newComment]
         ]),
         vue.createElementVNode("text", {
@@ -6940,10 +8787,11 @@ This will fail in production.`);
               if (uploadRes.code === 200) {
                 this.editorCtx.insertImage({
                   src: uploadRes.url,
-                  // 注意这里使用 uploadRes.data 而不是 uploadRes.url
                   alt: "图像",
+                  width: "80%",
+                  // 设置图片宽度为编辑器宽度的80%
                   success: () => {
-                    formatAppLog("log", "at pages/community/articlePublish.vue:273", "图片插入成功");
+                    formatAppLog("log", "at pages/community/articlePublish.vue:274", "图片插入成功");
                     uni.hideLoading();
                     uni.showToast({
                       title: "图片上传成功",
@@ -6951,7 +8799,7 @@ This will fail in production.`);
                     });
                   },
                   fail: (err) => {
-                    formatAppLog("error", "at pages/community/articlePublish.vue:281", "图片插入失败:", err);
+                    formatAppLog("error", "at pages/community/articlePublish.vue:282", "图片插入失败:", err);
                     uni.hideLoading();
                     uni.showToast({
                       title: "图片插入失败",
@@ -6963,7 +8811,7 @@ This will fail in production.`);
                 throw new Error(uploadRes.msg || "上传失败");
               }
             } catch (error) {
-              formatAppLog("error", "at pages/community/articlePublish.vue:293", "上传图片失败:", error);
+              formatAppLog("error", "at pages/community/articlePublish.vue:294", "上传图片失败:", error);
               uni.hideLoading();
               uni.showToast({
                 title: error.message || "图片上传失败",
@@ -6972,7 +8820,7 @@ This will fail in production.`);
             }
           },
           fail: (err) => {
-            formatAppLog("error", "at pages/community/articlePublish.vue:302", "选择图片失败:", err);
+            formatAppLog("error", "at pages/community/articlePublish.vue:303", "选择图片失败:", err);
             uni.showToast({
               title: "选择图片失败",
               icon: "none"
@@ -6984,7 +8832,7 @@ This will fail in production.`);
       async handleSubmit() {
         this.editorCtx.getContents({
           success: async (res) => {
-            formatAppLog("log", "at pages/community/articlePublish.vue:315", "提交内容:", res.html);
+            formatAppLog("log", "at pages/community/articlePublish.vue:316", "提交内容:", res.html);
             this.content = res.html;
             const data = {
               collect: "",
@@ -6995,8 +8843,8 @@ This will fail in production.`);
               collects: 0,
               categoryId: 0
             };
-            formatAppLog("log", "at pages/community/articlePublish.vue:327", data);
-            formatAppLog("log", "at pages/community/articlePublish.vue:328", typeof data.content);
+            formatAppLog("log", "at pages/community/articlePublish.vue:328", data);
+            formatAppLog("log", "at pages/community/articlePublish.vue:329", typeof data.content);
             const resApi = await addArticle(data);
             if (resApi.code === 200) {
               uni.showToast({
@@ -8086,7 +9934,7 @@ This will fail in production.`);
         if (currentTimestamp - this.lastAvatarTimestamp < 1e3 || currentTimestamp - lastStoredTimestamp < 1e3) {
           formatAppLog(
             "log",
-            "at pages/mine/mine.vue:60",
+            "at pages/mine/mine.vue:98",
             "事件太频繁，忽略此次调用",
             currentTimestamp - this.lastAvatarTimestamp,
             currentTimestamp - lastStoredTimestamp
@@ -8095,7 +9943,7 @@ This will fail in production.`);
         }
         this.lastAvatarTimestamp = currentTimestamp;
         if (this.isUploading) {
-          formatAppLog("log", "at pages/mine/mine.vue:70", "上传已在进行中，忽略重复请求");
+          formatAppLog("log", "at pages/mine/mine.vue:108", "上传已在进行中，忽略重复请求");
           return;
         }
         this.avatarUrl = url;
@@ -8106,16 +9954,16 @@ This will fail in production.`);
     // 获取个人信息
     async onLoad() {
       const res = await getUserInfo();
-      formatAppLog("log", "at pages/mine/mine.vue:86", res);
+      formatAppLog("log", "at pages/mine/mine.vue:124", res);
       this.username = res.data.nickName;
       this.email = res.data.email;
-      formatAppLog("log", "at pages/mine/mine.vue:89", this.email);
+      formatAppLog("log", "at pages/mine/mine.vue:127", this.email);
       if (res.data.avatar) {
         this.avatarUrl = "http://123.249.36.252:8082" + res.data.avatar;
       }
       const userIdStore = useUserIdStore();
       userIdStore.setUserId(res.data.userId);
-      formatAppLog("log", "at pages/mine/mine.vue:95", userIdStore.getUserId());
+      formatAppLog("log", "at pages/mine/mine.vue:133", userIdStore.getUserId());
     },
     beforeDestroy() {
       uni.$off("avatarCropped", this.avatarCroppedHandler);
@@ -8146,7 +9994,7 @@ This will fail in production.`);
             }
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:123", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:161", res.errMsg);
           }
         });
       },
@@ -8198,14 +10046,14 @@ This will fail in production.`);
           throw new Error("不支持的平台");
         } catch (error) {
           uni.hideLoading();
-          formatAppLog("error", "at pages/mine/mine.vue:227", "base64转换失败:", error);
+          formatAppLog("error", "at pages/mine/mine.vue:265", "base64转换失败:", error);
           throw error;
         }
       },
       // 上传头像到服务器
       async uploadAvatarToServer(avatarUrl) {
         if (this.isUploading) {
-          formatAppLog("log", "at pages/mine/mine.vue:236", "上传已在进行中，忽略重复请求");
+          formatAppLog("log", "at pages/mine/mine.vue:274", "上传已在进行中，忽略重复请求");
           return;
         }
         this.isUploading = true;
@@ -8227,7 +10075,7 @@ This will fail in production.`);
               name: avatarUrl.split("/").pop()
             };
           }
-          formatAppLog("log", "at pages/mine/mine.vue:265", "处理后的tempFile:", tempFile);
+          formatAppLog("log", "at pages/mine/mine.vue:303", "处理后的tempFile:", tempFile);
           const result = await uploadAvatar(tempFile);
           if (loadingShown) {
             uni.hideLoading();
@@ -8235,7 +10083,7 @@ This will fail in production.`);
           }
           if (result.code === 200) {
             let newAvatarUrl = "";
-            formatAppLog("log", "at pages/mine/mine.vue:278", "上传结果:", result);
+            formatAppLog("log", "at pages/mine/mine.vue:316", "上传结果:", result);
             if (result.data) {
               if (typeof result.data === "string") {
                 newAvatarUrl = result.data;
@@ -8268,7 +10116,7 @@ This will fail in production.`);
             }
             loadingShown = false;
           }
-          formatAppLog("error", "at pages/mine/mine.vue:323", "上传错误:", error);
+          formatAppLog("error", "at pages/mine/mine.vue:361", "上传错误:", error);
           uni.showToast({
             title: error.message || "头像上传失败",
             icon: "none"
@@ -8294,7 +10142,7 @@ This will fail in production.`);
             });
           },
           fail: (res) => {
-            formatAppLog("log", "at pages/mine/mine.vue:355", res.errMsg);
+            formatAppLog("log", "at pages/mine/mine.vue:393", res.errMsg);
             uni.showToast({
               title: "选择图片失败",
               icon: "none",
@@ -8305,7 +10153,7 @@ This will fail in production.`);
       },
       // 处理功能项点击事件
       handleFunctionClick(functionName) {
-        formatAppLog("log", "at pages/mine/mine.vue:366", `点击了 ${functionName}`);
+        formatAppLog("log", "at pages/mine/mine.vue:404", `点击了 ${functionName}`);
         if (functionName === "setting") {
           uni.navigateTo({
             url: "/pages/mine/setting"
@@ -8335,13 +10183,13 @@ This will fail in production.`);
           content: "确定要退出登录吗？",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/mine.vue:392", "用户点击确定");
+              formatAppLog("log", "at pages/mine/mine.vue:430", "用户点击确定");
               uni.clearStorageSync();
               uni.reLaunch({
                 url: "/pages/login/index"
               });
             } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/mine.vue:399", "用户点击取消");
+              formatAppLog("log", "at pages/mine/mine.vue:437", "用户点击取消");
             }
           }
         });
@@ -8354,60 +10202,97 @@ This will fail in production.`);
       vue.createCommentVNode(" 导航栏 "),
       vue.createVNode(_component_NavBar, { "nav-title": "我的" }),
       vue.createCommentVNode(" 用户信息部分 "),
-      vue.createElementVNode("view", { class: "user-info" }, [
-        vue.createElementVNode("image", {
-          class: "avatar",
-          src: $data.avatarUrl,
-          onClick: _cache[0] || (_cache[0] = (...args) => $options.handleAvatarClick && $options.handleAvatarClick(...args))
-        }, null, 8, ["src"]),
-        vue.createElementVNode("view", { class: "user-details" }, [
-          vue.createElementVNode(
-            "text",
-            { class: "username" },
-            vue.toDisplayString($data.username),
-            1
-            /* TEXT */
-          ),
-          vue.createElementVNode(
-            "text",
-            { class: "user-email" },
-            vue.toDisplayString($data.email),
-            1
-            /* TEXT */
-          )
+      vue.createElementVNode("view", { class: "profile-section" }, [
+        vue.createElementVNode("view", { class: "profile-bg" }),
+        vue.createElementVNode("view", { class: "user-info" }, [
+          vue.createElementVNode("view", { class: "avatar-container" }, [
+            vue.createElementVNode("image", {
+              class: "avatar",
+              src: $data.avatarUrl,
+              onClick: _cache[0] || (_cache[0] = (...args) => $options.handleAvatarClick && $options.handleAvatarClick(...args))
+            }, null, 8, ["src"]),
+            vue.createElementVNode("view", {
+              class: "edit-badge",
+              onClick: _cache[1] || (_cache[1] = (...args) => $options.handleAvatarClick && $options.handleAvatarClick(...args))
+            }, [
+              vue.createElementVNode("text", { class: "iconfont icon-edit" })
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "user-details" }, [
+            vue.createElementVNode(
+              "text",
+              { class: "username" },
+              vue.toDisplayString($data.username),
+              1
+              /* TEXT */
+            ),
+            vue.createElementVNode(
+              "text",
+              { class: "user-email" },
+              vue.toDisplayString($data.email),
+              1
+              /* TEXT */
+            )
+          ])
         ])
       ]),
       vue.createCommentVNode(" 功能列表 "),
-      vue.createElementVNode("view", { class: "function-list" }, [
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[1] || (_cache[1] = ($event) => $options.handleFunctionClick("setting"))
-        }, [
-          vue.createElementVNode("text", null, "账号设置")
-        ]),
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[2] || (_cache[2] = ($event) => $options.handleFunctionClick("person"))
-        }, [
-          vue.createElementVNode("text", null, "个人资料")
-        ]),
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[3] || (_cache[3] = ($event) => $options.handleFunctionClick("favourite"))
-        }, [
-          vue.createElementVNode("text", null, "我的收藏")
-        ]),
-        vue.createElementVNode("view", {
-          class: "function-item",
-          onClick: _cache[4] || (_cache[4] = ($event) => $options.handleFunctionClick("community"))
-        }, [
-          vue.createElementVNode("text", null, "社区动态")
+      vue.createElementVNode("view", { class: "card-container" }, [
+        vue.createElementVNode("view", { class: "function-list" }, [
+          vue.createElementVNode("view", {
+            class: "function-item",
+            onClick: _cache[2] || (_cache[2] = ($event) => $options.handleFunctionClick("setting"))
+          }, [
+            vue.createElementVNode("view", { class: "function-icon setting-icon" }, [
+              vue.createElementVNode("text", { class: "iconfont icon-setting" })
+            ]),
+            vue.createElementVNode("view", { class: "function-info" }, [
+              vue.createElementVNode("text", { class: "function-name" }, "账号设置")
+            ]),
+            vue.createElementVNode("text", { class: "arrow iconfont icon-right" })
+          ]),
+          vue.createElementVNode("view", {
+            class: "function-item",
+            onClick: _cache[3] || (_cache[3] = ($event) => $options.handleFunctionClick("person"))
+          }, [
+            vue.createElementVNode("view", { class: "function-icon person-icon" }, [
+              vue.createElementVNode("text", { class: "iconfont icon-person" })
+            ]),
+            vue.createElementVNode("view", { class: "function-info" }, [
+              vue.createElementVNode("text", { class: "function-name" }, "个人资料")
+            ]),
+            vue.createElementVNode("text", { class: "arrow iconfont icon-right" })
+          ]),
+          vue.createElementVNode("view", {
+            class: "function-item",
+            onClick: _cache[4] || (_cache[4] = ($event) => $options.handleFunctionClick("favourite"))
+          }, [
+            vue.createElementVNode("view", { class: "function-icon favourite-icon" }, [
+              vue.createElementVNode("text", { class: "iconfont icon-favorite" })
+            ]),
+            vue.createElementVNode("view", { class: "function-info" }, [
+              vue.createElementVNode("text", { class: "function-name" }, "我的收藏")
+            ]),
+            vue.createElementVNode("text", { class: "arrow iconfont icon-right" })
+          ]),
+          vue.createElementVNode("view", {
+            class: "function-item",
+            onClick: _cache[5] || (_cache[5] = ($event) => $options.handleFunctionClick("community"))
+          }, [
+            vue.createElementVNode("view", { class: "function-icon community-icon" }, [
+              vue.createElementVNode("text", { class: "iconfont icon-community" })
+            ]),
+            vue.createElementVNode("view", { class: "function-info" }, [
+              vue.createElementVNode("text", { class: "function-name" }, "社区动态")
+            ]),
+            vue.createElementVNode("text", { class: "arrow iconfont icon-right" })
+          ])
         ])
       ]),
       vue.createCommentVNode(" 退出登录按钮 "),
       vue.createElementVNode("button", {
         class: "logout-btn",
-        onClick: _cache[5] || (_cache[5] = (...args) => $options.handleLogout && $options.handleLogout(...args))
+        onClick: _cache[6] || (_cache[6] = (...args) => $options.handleLogout && $options.handleLogout(...args))
       }, "退出登录")
     ]);
   }
@@ -8423,7 +10308,8 @@ This will fail in production.`);
           email: "",
           introduction: "",
           signature: "",
-          birthdate: ""
+          birthdate: "",
+          avatar: ""
         },
         isEditingUsername: false,
         isEditingGender: false,
@@ -8449,7 +10335,7 @@ This will fail in production.`);
       this.account = account;
       try {
         const res = await getUserInfo(account);
-        formatAppLog("log", "at pages/mine/person.vue:123", res);
+        formatAppLog("log", "at pages/mine/person.vue:175", res);
         this.userInfo = res.data;
         if (res.data.sex === "1" || res.data.sex === "男") {
           this.gender = "男";
@@ -8459,7 +10345,7 @@ This will fail in production.`);
           this.gender = "其他";
         }
       } catch (error) {
-        formatAppLog("error", "at pages/mine/person.vue:134", "获取用户信息失败:", error);
+        formatAppLog("error", "at pages/mine/person.vue:186", "获取用户信息失败:", error);
         uni.showToast({
           title: error.msg || "获取用户信息失败",
           icon: "none"
@@ -8500,7 +10386,7 @@ This will fail in production.`);
             if (typeof uni !== "undefined" && uni.showKeyboard) {
               uni.showKeyboard({
                 defaultValue: this.userInfo[field] || "",
-                success: () => formatAppLog("log", "at pages/mine/person.vue:191", "键盘已显示")
+                success: () => formatAppLog("log", "at pages/mine/person.vue:243", "键盘已显示")
               });
             }
           }
@@ -8511,16 +10397,16 @@ This will fail in production.`);
       },
       saveEditing(field) {
         this[`isEditing${field.charAt(0).toUpperCase() + field.slice(1)}`] = false;
-        formatAppLog("log", "at pages/mine/person.vue:209", `保存 ${field}:`, this.userInfo[field]);
+        formatAppLog("log", "at pages/mine/person.vue:261", `保存 ${field}:`, this.userInfo[field]);
       },
       handleGenderChange(event) {
         this.userInfo.gender = this.genderOptions[event.detail.value];
-        formatAppLog("log", "at pages/mine/person.vue:214", "选择的性别:", this.userInfo.gender);
+        formatAppLog("log", "at pages/mine/person.vue:266", "选择的性别:", this.userInfo.gender);
         this.isEditingGender = false;
       },
       handleBirthdateChange(event) {
         this.userInfo.birthdate = event.detail.value;
-        formatAppLog("log", "at pages/mine/person.vue:220", "选择的出生日期:", this.userInfo.birthdate);
+        formatAppLog("log", "at pages/mine/person.vue:272", "选择的出生日期:", this.userInfo.birthdate);
         this.isEditingBirthdate = false;
       },
       goBack() {
@@ -8545,9 +10431,9 @@ This will fail in production.`);
               icon: "success"
             });
           }
-          formatAppLog("log", "at pages/mine/person.vue:245", res);
+          formatAppLog("log", "at pages/mine/person.vue:297", res);
         } catch (error) {
-          formatAppLog("error", "at pages/mine/person.vue:247", "保存失败:", error);
+          formatAppLog("error", "at pages/mine/person.vue:299", "保存失败:", error);
           uni.showToast({
             title: error.msg || "保存失败",
             icon: "none"
@@ -8560,234 +10446,297 @@ This will fail in production.`);
   };
   function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "page-container" }, [
-      vue.createElementVNode("view", { class: "personal-info-container" }, [
-        vue.createElementVNode("view", { class: "info-section" }, [
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "账      号"),
-            vue.createElementVNode("view", { class: "value non-editable" }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.account || "未填写"),
-                1
-                /* TEXT */
-              )
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "邮      箱"),
-            vue.createElementVNode("view", { class: "value non-editable" }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.email || "未填写"),
-                1
-                /* TEXT */
-              )
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "用 户 名"),
-            !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value",
-              onClick: _cache[0] || (_cache[0] = vue.withModifiers(($event) => $options.startEditing("username"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.nickName || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-              "input",
-              {
-                key: 1,
-                ref: "usernameInput",
-                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.nickName = $event),
-                class: "input",
-                placeholder: "请输入用户名",
-                onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username")),
-                "auto-focus": ""
-              },
-              null,
-              544
-              /* NEED_HYDRATION, NEED_PATCH */
-            )), [
-              [vue.vModelText, $data.userInfo.nickName]
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "性      别"),
-            !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value",
-              onClick: _cache[3] || (_cache[3] = vue.withModifiers(($event) => $options.startEditing("gender"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.gender || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : (vue.openBlock(), vue.createElementBlock("picker", {
-              key: 1,
-              value: $data.genderOptions.indexOf($data.userInfo.gender),
-              range: $data.genderOptions,
-              onChange: _cache[4] || (_cache[4] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
-              onBlur: _cache[5] || (_cache[5] = ($event) => $options.saveEditing("gender"))
-            }, [
-              vue.createElementVNode(
-                "view",
-                { class: "picker" },
-                vue.toDisplayString($data.userInfo.gender || "请选择性别"),
-                1
-                /* TEXT */
-              )
-            ], 40, ["value", "range"]))
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "电      话"),
-            !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value",
-              onClick: _cache[6] || (_cache[6] = vue.withModifiers(($event) => $options.startEditing("phone"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.phonenumber || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-              "input",
-              {
-                key: 1,
-                ref: "phoneInput",
-                "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $data.userInfo.phonenumber = $event),
-                class: "input",
-                placeholder: "请输入电话",
-                onBlur: _cache[8] || (_cache[8] = ($event) => $options.saveEditing("phone")),
-                "auto-focus": ""
-              },
-              null,
-              544
-              /* NEED_HYDRATION, NEED_PATCH */
-            )), [
-              [vue.vModelText, $data.userInfo.phonenumber]
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "个人简介"),
-            !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value break-word",
-              onClick: _cache[9] || (_cache[9] = vue.withModifiers(($event) => $options.startEditing("introduction"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.introduction || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-              "textarea",
-              {
-                key: 1,
-                ref: "introductionTextarea",
-                "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $data.userInfo.introduction = $event),
-                class: "textarea break-word",
-                placeholder: "请输入个人简介",
-                onBlur: _cache[11] || (_cache[11] = ($event) => $options.saveEditing("introduction")),
-                "auto-focus": ""
-              },
-              null,
-              544
-              /* NEED_HYDRATION, NEED_PATCH */
-            )), [
-              [vue.vModelText, $data.userInfo.introduction]
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "个性签名"),
-            !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value break-word",
-              onClick: _cache[12] || (_cache[12] = vue.withModifiers(($event) => $options.startEditing("signature"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.signature || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : vue.withDirectives((vue.openBlock(), vue.createElementBlock(
-              "textarea",
-              {
-                key: 1,
-                ref: "signatureTextarea",
-                "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.signature = $event),
-                class: "textarea break-word",
-                placeholder: "请输入个性签名",
-                onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("signature")),
-                "auto-focus": ""
-              },
-              null,
-              544
-              /* NEED_HYDRATION, NEED_PATCH */
-            )), [
-              [vue.vModelText, $data.userInfo.signature]
-            ])
-          ]),
-          vue.createElementVNode("view", { class: "info-item" }, [
-            vue.createElementVNode("text", { class: "label" }, "出生日期"),
-            !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("view", {
-              key: 0,
-              class: "value",
-              onClick: _cache[15] || (_cache[15] = vue.withModifiers(($event) => $options.startEditing("birthdate"), ["stop"]))
-            }, [
-              vue.createElementVNode(
-                "text",
-                { class: "value-text" },
-                vue.toDisplayString($data.userInfo.birthdate || "未填写"),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("text", { class: "edit-icon" }, ">")
-            ])) : (vue.openBlock(), vue.createElementBlock("picker", {
-              key: 1,
-              mode: "date",
-              value: $data.userInfo.birthdate,
-              start: "1900-01-01",
-              end: "2100-12-31",
-              onChange: _cache[16] || (_cache[16] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
-              onBlur: _cache[17] || (_cache[17] = ($event) => $options.saveEditing("birthdate"))
-            }, [
-              vue.createElementVNode(
-                "view",
-                { class: "picker" },
-                vue.toDisplayString($data.userInfo.birthdate || "请选择出生日期"),
-                1
-                /* TEXT */
-              )
-            ], 40, ["value"]))
-          ])
+      vue.createCommentVNode(" 顶部栏 "),
+      vue.createElementVNode("view", { class: "header" }, [
+        vue.createElementVNode("view", { class: "user-avatar" }, [
+          vue.createElementVNode("img", {
+            src: `http://123.249.36.252:8082${$data.userInfo.avatar}`,
+            alt: ""
+          }, null, 8, ["src"])
         ]),
-        vue.createElementVNode("view", { class: "action-buttons" }, [
+        vue.createElementVNode("view", { class: "header-text" }, [
+          vue.createElementVNode("text", { class: "title" }, "个人信息"),
+          vue.createElementVNode("text", { class: "subtitle" }, "完善个人资料，获得更好的体验")
+        ])
+      ]),
+      vue.createCommentVNode(" 信息列表 "),
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "",
+        class: "info-scroll",
+        "show-scrollbar": "true"
+      }, [
+        vue.createElementVNode("view", { class: "info-content" }, [
+          vue.createElementVNode("view", { class: "info-section" }, [
+            vue.createCommentVNode(" 账号 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "账号"),
+              vue.createElementVNode("view", { class: "value readonly" }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text" },
+                  vue.toDisplayString($data.account || "未设置"),
+                  1
+                  /* TEXT */
+                )
+              ])
+            ]),
+            vue.createCommentVNode(" 邮箱 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "邮箱"),
+              vue.createElementVNode("view", { class: "value readonly" }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text" },
+                  vue.toDisplayString($data.userInfo.email || "未设置"),
+                  1
+                  /* TEXT */
+                )
+              ])
+            ]),
+            vue.createCommentVNode(" 用户名 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "用户名"),
+              !$data.isEditingUsername ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "value",
+                onClick: _cache[0] || (_cache[0] = ($event) => $options.startEditing("username"))
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text" },
+                  vue.toDisplayString($data.userInfo.nickName || "未设置"),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "edit-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-edit" })
+                ])
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "edit-field"
+              }, [
+                vue.withDirectives(vue.createElementVNode(
+                  "input",
+                  {
+                    ref: "usernameInput",
+                    "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.userInfo.nickName = $event),
+                    class: "input",
+                    placeholder: "请输入用户名",
+                    onBlur: _cache[2] || (_cache[2] = ($event) => $options.saveEditing("username")),
+                    "auto-focus": ""
+                  },
+                  null,
+                  544
+                  /* NEED_HYDRATION, NEED_PATCH */
+                ), [
+                  [vue.vModelText, $data.userInfo.nickName]
+                ])
+              ]))
+            ]),
+            vue.createCommentVNode(" 性别 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "性别"),
+              !$data.isEditingGender ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "value",
+                onClick: _cache[3] || (_cache[3] = ($event) => $options.startEditing("gender"))
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text" },
+                  vue.toDisplayString($data.gender || "未设置"),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "edit-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-edit" })
+                ])
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "edit-field"
+              }, [
+                vue.createElementVNode("picker", {
+                  value: $data.genderOptions.indexOf($data.userInfo.gender),
+                  range: $data.genderOptions,
+                  onChange: _cache[4] || (_cache[4] = (...args) => $options.handleGenderChange && $options.handleGenderChange(...args)),
+                  onBlur: _cache[5] || (_cache[5] = ($event) => $options.saveEditing("gender"))
+                }, [
+                  vue.createElementVNode(
+                    "view",
+                    { class: "picker" },
+                    vue.toDisplayString($data.userInfo.gender || "请选择性别"),
+                    1
+                    /* TEXT */
+                  )
+                ], 40, ["value", "range"])
+              ]))
+            ]),
+            vue.createCommentVNode(" 电话 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "电话"),
+              !$data.isEditingPhone ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "value",
+                onClick: _cache[6] || (_cache[6] = ($event) => $options.startEditing("phone"))
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text" },
+                  vue.toDisplayString($data.userInfo.phonenumber || "未设置"),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "edit-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-edit" })
+                ])
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "edit-field"
+              }, [
+                vue.withDirectives(vue.createElementVNode(
+                  "input",
+                  {
+                    ref: "phoneInput",
+                    "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $data.userInfo.phonenumber = $event),
+                    class: "input",
+                    placeholder: "请输入电话号码",
+                    onBlur: _cache[8] || (_cache[8] = ($event) => $options.saveEditing("phone")),
+                    "auto-focus": ""
+                  },
+                  null,
+                  544
+                  /* NEED_HYDRATION, NEED_PATCH */
+                ), [
+                  [vue.vModelText, $data.userInfo.phonenumber]
+                ])
+              ]))
+            ]),
+            vue.createCommentVNode(" 个人简介 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "个人简介"),
+              !$data.isEditingIntroduction ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "value",
+                onClick: _cache[9] || (_cache[9] = ($event) => $options.startEditing("introduction"))
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text multiline" },
+                  vue.toDisplayString($data.userInfo.introduction || "未设置"),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "edit-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-edit" })
+                ])
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "edit-field"
+              }, [
+                vue.withDirectives(vue.createElementVNode(
+                  "textarea",
+                  {
+                    ref: "introductionTextarea",
+                    "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $data.userInfo.introduction = $event),
+                    class: "textarea",
+                    placeholder: "请输入个人简介",
+                    onBlur: _cache[11] || (_cache[11] = ($event) => $options.saveEditing("introduction")),
+                    "auto-focus": ""
+                  },
+                  null,
+                  544
+                  /* NEED_HYDRATION, NEED_PATCH */
+                ), [
+                  [vue.vModelText, $data.userInfo.introduction]
+                ])
+              ]))
+            ]),
+            vue.createCommentVNode(" 个性签名 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "个性签名"),
+              !$data.isEditingSignature ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "value",
+                onClick: _cache[12] || (_cache[12] = ($event) => $options.startEditing("signature"))
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text multiline" },
+                  vue.toDisplayString($data.userInfo.signature || "未设置"),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "edit-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-edit" })
+                ])
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "edit-field"
+              }, [
+                vue.withDirectives(vue.createElementVNode(
+                  "textarea",
+                  {
+                    ref: "signatureTextarea",
+                    "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.userInfo.signature = $event),
+                    class: "textarea",
+                    placeholder: "请输入个性签名",
+                    onBlur: _cache[14] || (_cache[14] = ($event) => $options.saveEditing("signature")),
+                    "auto-focus": ""
+                  },
+                  null,
+                  544
+                  /* NEED_HYDRATION, NEED_PATCH */
+                ), [
+                  [vue.vModelText, $data.userInfo.signature]
+                ])
+              ]))
+            ]),
+            vue.createCommentVNode(" 出生日期 "),
+            vue.createElementVNode("view", { class: "info-item" }, [
+              vue.createElementVNode("text", { class: "label" }, "出生日期"),
+              !$data.isEditingBirthdate ? (vue.openBlock(), vue.createElementBlock("view", {
+                key: 0,
+                class: "value",
+                onClick: _cache[15] || (_cache[15] = ($event) => $options.startEditing("birthdate"))
+              }, [
+                vue.createElementVNode(
+                  "text",
+                  { class: "value-text" },
+                  vue.toDisplayString($data.userInfo.birthdate || "未设置"),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "edit-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-edit" })
+                ])
+              ])) : (vue.openBlock(), vue.createElementBlock("view", {
+                key: 1,
+                class: "edit-field"
+              }, [
+                vue.createElementVNode("picker", {
+                  mode: "date",
+                  value: $data.userInfo.birthdate,
+                  start: "1900-01-01",
+                  end: "2100-12-31",
+                  onChange: _cache[16] || (_cache[16] = (...args) => $options.handleBirthdateChange && $options.handleBirthdateChange(...args)),
+                  onBlur: _cache[17] || (_cache[17] = ($event) => $options.saveEditing("birthdate"))
+                }, [
+                  vue.createElementVNode(
+                    "view",
+                    { class: "picker" },
+                    vue.toDisplayString($data.userInfo.birthdate || "请选择出生日期"),
+                    1
+                    /* TEXT */
+                  )
+                ], 40, ["value"])
+              ]))
+            ])
+          ]),
+          vue.createCommentVNode(" 保存按钮 "),
           vue.createElementVNode("button", {
-            class: "save-btn",
+            class: "save-button",
             onClick: _cache[18] || (_cache[18] = (...args) => $options.saveAllChanges && $options.saveAllChanges(...args))
-          }, "保存个人信息")
+          }, "保存信息")
         ])
       ])
     ]);
@@ -8810,7 +10759,7 @@ This will fail in production.`);
     },
     methods: {
       async changePassword() {
-        formatAppLog("log", "at pages/mine/setting.vue:54", "邮箱:", this.email, "旧密码:", this.oldPassword, "新密码:", this.newPassword);
+        formatAppLog("log", "at pages/mine/setting.vue:127", "邮箱:", this.email, "旧密码:", this.oldPassword, "新密码:", this.newPassword);
         if (this.email === "" || this.oldPassword === "" || this.newPassword === "") {
           uni.showToast({
             title: "请输入完整信息",
@@ -8871,141 +10820,246 @@ This will fail in production.`);
         }
       },
       clearCache() {
-        uni.clearStorageSync();
-        uni.showToast({
-          title: "缓存清除成功",
-          icon: "success"
+        uni.showLoading({
+          title: "清除中...",
+          mask: true
         });
+        setTimeout(() => {
+          uni.clearStorageSync();
+          uni.hideLoading();
+          uni.showToast({
+            title: "缓存清除成功",
+            icon: "success"
+          });
+        }, 800);
       },
       deleteAccount() {
         uni.showModal({
-          title: "提示",
-          content: "确定要注销账号吗？此操作不可逆！",
+          title: "账号注销",
+          content: "确定要注销账号吗？此操作不可逆，您的所有数据将被永久删除！",
+          confirmColor: "#f5222d",
+          cancelColor: "#666",
           success: (res) => {
             if (res.confirm) {
-              formatAppLog("log", "at pages/mine/setting.vue:135", "用户点击确定，执行账号注销操作");
-              uni.showToast({
-                title: "账号注销成功",
-                icon: "success"
+              uni.showLoading({
+                title: "处理中...",
+                mask: true
               });
-              uni.reLaunch({
-                url: "/pages/login/index"
-              });
-            } else if (res.cancel) {
-              formatAppLog("log", "at pages/mine/setting.vue:145", "用户点击取消");
+              setTimeout(() => {
+                uni.hideLoading();
+                uni.showToast({
+                  title: "账号注销成功",
+                  icon: "success"
+                });
+                setTimeout(() => {
+                  uni.reLaunch({
+                    url: "/pages/login/index"
+                  });
+                }, 1500);
+              }, 1e3);
             }
           }
         });
       },
       togglePasswordInput() {
         this.showPasswordInput = !this.showPasswordInput;
-        this.email = "";
-        this.oldPassword = "";
-        this.newPassword = "";
+        if (!this.showPasswordInput) {
+          this.email = "";
+          this.oldPassword = "";
+          this.newPassword = "";
+        }
       }
     }
   };
   function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", { class: "settings-container" }, [
-      vue.createCommentVNode(" 密码修改 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("view", { class: "title-button-row" }, [
-          vue.createElementVNode("text", { class: "item-label" }, "密码修改"),
-          vue.createElementVNode(
-            "button",
-            {
-              onClick: _cache[0] || (_cache[0] = (...args) => $options.togglePasswordInput && $options.togglePasswordInput(...args)),
-              class: "seeting"
-            },
-            vue.toDisplayString($data.showPasswordInput ? "取消" : "编辑"),
-            1
-            /* TEXT */
-          )
+    return vue.openBlock(), vue.createElementBlock("scroll-view", {
+      "scroll-y": "",
+      class: "settings-container"
+    }, [
+      vue.createCommentVNode(" 背景装饰元素 "),
+      vue.createElementVNode("view", { class: "bg-decoration" }),
+      vue.createElementVNode("view", { class: "bg-circle circle-1" }),
+      vue.createElementVNode("view", { class: "bg-circle circle-2" }),
+      vue.createCommentVNode(" 关于我们(移到顶部) "),
+      vue.createElementVNode("view", { class: "about-section" }, [
+        vue.createElementVNode("view", { class: "about-icon" }, [
+          vue.createElementVNode("text", { class: "about-icon-text" }, "🌱")
         ]),
-        $data.showPasswordInput ? (vue.openBlock(), vue.createElementBlock(
+        vue.createElementVNode("view", { class: "about-title" }, "农田害虫识别系统"),
+        vue.createElementVNode("view", { class: "about-desc" }, "专业的农业害虫识别与防治平台")
+      ]),
+      vue.createCommentVNode(" 页面顶部标题 "),
+      vue.createElementVNode("view", { class: "page-header" }, [
+        vue.createElementVNode("text", { class: "page-title" }, "系统设置")
+      ]),
+      vue.createCommentVNode(" 内容区域 "),
+      vue.createElementVNode("view", { class: "content-container" }, [
+        vue.createCommentVNode(" 密码修改 "),
+        vue.createElementVNode(
           "view",
           {
-            key: 0,
-            class: vue.normalizeClass(["input-container", { "fade-in": $data.showPasswordInput, "fade-out": !$data.showPasswordInput }])
+            class: vue.normalizeClass(["setting-card", { "active": $data.showPasswordInput }])
           },
           [
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.email = $event),
-                type: "text",
-                placeholder: "请输入邮箱",
-                class: "input-field"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.email]
+            vue.createElementVNode("view", { class: "title-button-row" }, [
+              vue.createElementVNode("view", { class: "item-label" }, [
+                vue.createElementVNode("text", { class: "icon-text" }, "🔐"),
+                vue.createElementVNode("text", null, "密码修改")
+              ]),
+              vue.createElementVNode(
+                "view",
+                {
+                  onClick: _cache[0] || (_cache[0] = (...args) => $options.togglePasswordInput && $options.togglePasswordInput(...args)),
+                  class: vue.normalizeClass(["edit-button", { "cancel": $data.showPasswordInput }])
+                },
+                [
+                  vue.createElementVNode(
+                    "text",
+                    { class: "button-text" },
+                    vue.toDisplayString($data.showPasswordInput ? "取消" : "编辑"),
+                    1
+                    /* TEXT */
+                  )
+                ],
+                2
+                /* CLASS */
+              )
             ]),
-            vue.withDirectives(vue.createElementVNode(
-              "input",
+            $data.showPasswordInput ? (vue.openBlock(), vue.createElementBlock("view", {
+              key: 0,
+              class: "divider"
+            })) : vue.createCommentVNode("v-if", true),
+            $data.showPasswordInput ? (vue.openBlock(), vue.createElementBlock(
+              "view",
               {
-                "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.oldPassword = $event),
-                type: "password",
-                placeholder: "请输入旧密码",
-                class: "input-field"
+                key: 1,
+                class: vue.normalizeClass(["input-container", { "fade-in": $data.showPasswordInput, "fade-out": !$data.showPasswordInput }])
               },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.oldPassword]
-            ]),
-            vue.withDirectives(vue.createElementVNode(
-              "input",
-              {
-                "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newPassword = $event),
-                type: "password",
-                placeholder: "请输入新密码",
-                class: "input-field"
-              },
-              null,
-              512
-              /* NEED_PATCH */
-            ), [
-              [vue.vModelText, $data.newPassword]
-            ]),
-            vue.createElementVNode("button", {
-              onClick: _cache[4] || (_cache[4] = (...args) => $options.changePassword && $options.changePassword(...args)),
-              class: "action-button"
-            }, "修 改")
+              [
+                vue.createElementVNode("view", { class: "input-wrapper" }, [
+                  vue.createElementVNode("text", { class: "input-icon" }, "📧"),
+                  vue.withDirectives(vue.createElementVNode(
+                    "input",
+                    {
+                      "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.email = $event),
+                      type: "text",
+                      placeholder: "请输入邮箱",
+                      class: "input-field"
+                    },
+                    null,
+                    512
+                    /* NEED_PATCH */
+                  ), [
+                    [vue.vModelText, $data.email]
+                  ])
+                ]),
+                vue.createElementVNode("view", { class: "input-wrapper" }, [
+                  vue.createElementVNode("text", { class: "input-icon" }, "🔒"),
+                  vue.withDirectives(vue.createElementVNode(
+                    "input",
+                    {
+                      "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.oldPassword = $event),
+                      type: "password",
+                      placeholder: "请输入旧密码",
+                      class: "input-field"
+                    },
+                    null,
+                    512
+                    /* NEED_PATCH */
+                  ), [
+                    [vue.vModelText, $data.oldPassword]
+                  ])
+                ]),
+                vue.createElementVNode("view", { class: "input-wrapper" }, [
+                  vue.createElementVNode("text", { class: "input-icon" }, "🔑"),
+                  vue.withDirectives(vue.createElementVNode(
+                    "input",
+                    {
+                      "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.newPassword = $event),
+                      type: "password",
+                      placeholder: "请输入新密码",
+                      class: "input-field"
+                    },
+                    null,
+                    512
+                    /* NEED_PATCH */
+                  ), [
+                    [vue.vModelText, $data.newPassword]
+                  ])
+                ]),
+                vue.createElementVNode("button", {
+                  onClick: _cache[4] || (_cache[4] = (...args) => $options.changePassword && $options.changePassword(...args)),
+                  class: "action-button pulse"
+                }, [
+                  vue.createElementVNode("text", null, "确认修改")
+                ])
+              ],
+              2
+              /* CLASS */
+            )) : vue.createCommentVNode("v-if", true)
           ],
           2
           /* CLASS */
-        )) : vue.createCommentVNode("v-if", true)
-      ]),
-      vue.createCommentVNode(" 清除缓存 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("text", { class: "item-label" }, "清除缓存"),
-        vue.createElementVNode("button", {
-          onClick: _cache[5] || (_cache[5] = (...args) => $options.clearCache && $options.clearCache(...args)),
-          class: "action-button"
-        }, "清 除")
-      ]),
-      vue.createCommentVNode(" 账号注销 "),
-      vue.createElementVNode("view", { class: "setting-item" }, [
-        vue.createElementVNode("text", { class: "item-label" }, "账号注销"),
-        vue.createElementVNode("button", {
-          onClick: _cache[6] || (_cache[6] = (...args) => $options.deleteAccount && $options.deleteAccount(...args)),
-          class: "action-button danger-button"
-        }, "注销")
-      ]),
-      vue.createCommentVNode(" 版本展示 "),
-      vue.createElementVNode("view", { class: "setting-item version" }, [
-        vue.createElementVNode("text", { class: "item-label" }, "版本信息"),
-        vue.createElementVNode(
-          "text",
-          { class: "item-value" },
-          vue.toDisplayString($data.appVersion),
-          1
-          /* TEXT */
-        )
+        ),
+        vue.createCommentVNode(" 清除缓存 "),
+        vue.createElementVNode("view", { class: "setting-card" }, [
+          vue.createElementVNode("view", { class: "setting-row" }, [
+            vue.createElementVNode("view", { class: "item-label" }, [
+              vue.createElementVNode("text", { class: "icon-text" }, "🗑️"),
+              vue.createElementVNode("text", null, "清除缓存"),
+              vue.createElementVNode("view", { class: "badge" }, [
+                vue.createElementVNode("text", null, "缓存可释放")
+              ])
+            ]),
+            vue.createElementVNode("view", { class: "card-right" }, [
+              vue.createElementVNode("button", {
+                onClick: _cache[5] || (_cache[5] = (...args) => $options.clearCache && $options.clearCache(...args)),
+                class: "action-button mini btn-effect"
+              }, [
+                vue.createElementVNode("text", null, "清除")
+              ])
+            ])
+          ])
+        ]),
+        vue.createCommentVNode(" 账号注销 "),
+        vue.createElementVNode("view", { class: "setting-card danger-card" }, [
+          vue.createElementVNode("view", { class: "setting-row" }, [
+            vue.createElementVNode("view", { class: "item-label" }, [
+              vue.createElementVNode("text", { class: "icon-text" }, "❌"),
+              vue.createElementVNode("text", null, "账号注销")
+            ]),
+            vue.createElementVNode("view", { class: "card-right" }, [
+              vue.createElementVNode("button", {
+                onClick: _cache[6] || (_cache[6] = (...args) => $options.deleteAccount && $options.deleteAccount(...args)),
+                class: "action-button mini danger btn-effect"
+              }, [
+                vue.createElementVNode("text", null, "注销")
+              ])
+            ])
+          ]),
+          vue.createElementVNode("view", { class: "tip-text" }, "注销账号将永久删除您的所有数据，请谨慎操作")
+        ]),
+        vue.createCommentVNode(" 版本展示 "),
+        vue.createElementVNode("view", { class: "setting-card" }, [
+          vue.createElementVNode("view", { class: "setting-row" }, [
+            vue.createElementVNode("view", { class: "item-label" }, [
+              vue.createElementVNode("text", { class: "icon-text" }, "ℹ️"),
+              vue.createElementVNode("text", null, "版本信息")
+            ]),
+            vue.createElementVNode(
+              "text",
+              { class: "version-value" },
+              vue.toDisplayString($data.appVersion),
+              1
+              /* TEXT */
+            )
+          ])
+        ]),
+        vue.createCommentVNode(" 底部版权信息 "),
+        vue.createElementVNode("view", { class: "footer" }, [
+          vue.createElementVNode("text", null, "农田害虫识别系统 © 2023"),
+          vue.createElementVNode("text", null, "保护农作物，守护丰收")
+        ])
       ])
     ]);
   }
@@ -9013,40 +11067,30 @@ This will fail in production.`);
   const _sfc_main$3 = {
     data() {
       return {
-        articles: [
-          {
-            id: 1,
-            title: "第一篇文章标题",
-            summary: "这是第一篇文章的简要内容。",
-            publishTime: "2024-10-01"
-          },
-          {
-            id: 2,
-            title: "第二篇文章标题",
-            summary: "这是第二篇文章的简要内容。",
-            publishTime: "2024-10-02"
-          }
-        ]
+        articles: []
       };
     },
     async onLoad() {
       const userIdStore = useUserIdStore();
       const userId = userIdStore.getUserId();
-      formatAppLog("log", "at pages/mine/favourite.vue:45", userId);
-      const res = await getMyCollectList(userId);
+      formatAppLog("log", "at pages/mine/favourite.vue:64", userId);
       uni.showLoading({
         title: "加载中...",
         mask: true
       });
       try {
+        const res = await getMyCollectList(userId);
         if (res.code === 200 && res.rows && res.rows.length > 0) {
           this.articles = res.rows.map((item) => ({
             id: item.id,
             title: item.title,
             summary: removeHtmlTags(item.content, 100),
-            publishTime: item.publishTime || "2024-10-01"
+            publishTime: item.publishTime || "2024-10-01",
+            likes: item.likes,
+            collects: item.collects,
+            postId: item.postId
           }));
-          formatAppLog("log", "at pages/mine/favourite.vue:63", this.articles);
+          formatAppLog("log", "at pages/mine/favourite.vue:87", this.articles);
         }
       } catch (error) {
         uni.showToast({
@@ -9067,6 +11111,14 @@ This will fail in production.`);
   };
   function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
+      vue.createCommentVNode(" 页面标题 "),
+      vue.createElementVNode("view", { class: "page-header" }, [
+        vue.createElementVNode("view", { class: "header-title" }, [
+          vue.createElementVNode("text", { class: "title-icon iconfont icon-shoucang" }),
+          vue.createElementVNode("text", { class: "title-text" }, "我的收藏")
+        ]),
+        vue.createElementVNode("view", { class: "header-divider" })
+      ]),
       vue.createCommentVNode(" 文章列表 "),
       $data.articles.length > 0 ? (vue.openBlock(), vue.createElementBlock("view", {
         key: 0,
@@ -9079,40 +11131,79 @@ This will fail in production.`);
             return vue.openBlock(), vue.createElementBlock("view", {
               class: "article-item",
               key: article.id,
-              onClick: ($event) => $options.goToArticleDetail(article.id)
+              onClick: ($event) => $options.goToArticleDetail(article.postId)
             }, [
-              vue.createElementVNode(
-                "view",
-                { class: "article-title" },
-                vue.toDisplayString(article.title),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-summary" },
-                vue.toDisplayString(article.summary),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-time" },
-                vue.toDisplayString(article.publishTime),
-                1
-                /* TEXT */
-              )
+              vue.createElementVNode("view", { class: "article-content" }, [
+                vue.createElementVNode(
+                  "view",
+                  { class: "article-title" },
+                  vue.toDisplayString(article.title),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode(
+                  "view",
+                  { class: "article-summary" },
+                  vue.toDisplayString(article.summary),
+                  1
+                  /* TEXT */
+                ),
+                vue.createElementVNode("view", { class: "article-meta" }, [
+                  vue.createElementVNode("view", { class: "meta-date" }, [
+                    vue.createElementVNode("text", { class: "iconfont icon-time" }),
+                    vue.createElementVNode(
+                      "text",
+                      null,
+                      vue.toDisplayString(article.publishTime),
+                      1
+                      /* TEXT */
+                    )
+                  ]),
+                  vue.createElementVNode("view", { class: "meta-stats" }, [
+                    vue.createElementVNode("view", { class: "stat-item" }, [
+                      vue.createElementVNode("text", { class: "iconfont icon-dianzan" }),
+                      vue.createElementVNode(
+                        "text",
+                        null,
+                        vue.toDisplayString(article.likes || 0),
+                        1
+                        /* TEXT */
+                      )
+                    ]),
+                    vue.createElementVNode("view", { class: "stat-item" }, [
+                      vue.createElementVNode("text", { class: "iconfont icon-shoucang" }),
+                      vue.createElementVNode(
+                        "text",
+                        null,
+                        vue.toDisplayString(article.collects || 0),
+                        1
+                        /* TEXT */
+                      )
+                    ])
+                  ])
+                ])
+              ])
             ], 8, ["onClick"]);
           }),
           128
           /* KEYED_FRAGMENT */
         ))
-      ])) : (vue.openBlock(), vue.createElementBlock("view", {
-        key: 1,
-        class: "article-list"
-      }, [
-        vue.createElementVNode("view", { class: "no-posts" }, "暂无收藏...")
-      ]))
+      ])) : (vue.openBlock(), vue.createElementBlock(
+        vue.Fragment,
+        { key: 1 },
+        [
+          vue.createCommentVNode(" 空状态 "),
+          vue.createElementVNode("view", { class: "empty-state" }, [
+            vue.createElementVNode("view", { class: "empty-icon" }, [
+              vue.createElementVNode("text", { class: "iconfont icon-empty" })
+            ]),
+            vue.createElementVNode("view", { class: "empty-text" }, "暂无收藏内容"),
+            vue.createElementVNode("view", { class: "empty-subtext" }, "你的收藏列表空空如也，去社区看看吧")
+          ])
+        ],
+        2112
+        /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
+      ))
     ]);
   }
   const PagesMineFavourite = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-8e4ff433"], ["__file", "G:/桌面/farmland/农田害虫/pages/mine/favourite.vue"]]);
@@ -9122,47 +11213,72 @@ This will fail in production.`);
         articles: [],
         showMenu: [false, false],
         deleteArticleId: null,
-        deleteArticleIndex: null
+        deleteArticleIndex: null,
+        isRefreshing: false
       };
     },
     created() {
       this.initMenuState();
     },
     async onLoad() {
-      const userIdStore = useUserIdStore();
-      const userId = userIdStore.getUserId();
-      formatAppLog("log", "at pages/mine/community.vue:48", userId);
-      uni.showLoading({
-        title: "加载中...",
-        mask: true
-      });
-      try {
-        const res = await getMyArticleList(userId);
-        formatAppLog("log", "at pages/mine/community.vue:58", res);
-        if (res.code === 200) {
-          this.articles = res.rows.map((item) => ({
-            id: item.id,
-            title: item.title,
-            summary: removeHtmlTags(item.content, 100),
-            publishTime: item.createTime || "2024-10-01",
-            likes: item.likes || 0,
-            comments: item.comments || 0,
-            collects: item.collects || 0,
-            postId: item.postId
-          }));
-          this.initMenuState();
-        }
-      } catch (error) {
-        formatAppLog("error", "at pages/mine/community.vue:74", "获取文章列表失败:", error);
-        uni.showToast({
-          title: error.msg || "获取文章列表失败",
-          icon: "none"
-        });
-      } finally {
-        uni.hideLoading();
-      }
+      await this.loadArticles();
     },
     methods: {
+      /**
+       * 加载文章列表数据
+       */
+      async loadArticles() {
+        const userIdStore = useUserIdStore();
+        const userId = userIdStore.getUserId();
+        formatAppLog("log", "at pages/mine/community.vue:106", userId);
+        uni.showLoading({
+          title: "加载中...",
+          mask: true
+        });
+        try {
+          const res = await getMyArticleList(userId);
+          formatAppLog("log", "at pages/mine/community.vue:116", res);
+          if (res.code === 200) {
+            this.articles = res.rows.map((item) => ({
+              id: item.id,
+              title: item.title,
+              summary: removeHtmlTags(item.content, 100),
+              publishTime: item.createTime || "2024-10-01",
+              likes: item.likes || 0,
+              comments: item.comments || 0,
+              collects: item.collects || 0,
+              postId: item.postId
+            }));
+            this.initMenuState();
+          }
+        } catch (error) {
+          formatAppLog("error", "at pages/mine/community.vue:132", "获取文章列表失败:", error);
+          uni.showToast({
+            title: error.msg || "获取文章列表失败",
+            icon: "none"
+          });
+        } finally {
+          uni.hideLoading();
+        }
+      },
+      /**
+       * 处理下拉刷新事件
+       */
+      async onRefresh() {
+        this.isRefreshing = true;
+        try {
+          await this.loadArticles();
+          uni.showToast({
+            title: "刷新成功",
+            icon: "success",
+            duration: 1e3
+          });
+        } catch (error) {
+          formatAppLog("error", "at pages/mine/community.vue:156", "刷新失败:", error);
+        } finally {
+          this.isRefreshing = false;
+        }
+      },
       /**
        * 处理容器点击事件，关闭所有菜单
        * 当点击页面空白区域时，关闭所有打开的菜单
@@ -9258,7 +11374,7 @@ This will fail in production.`);
             });
           }
         } catch (error) {
-          formatAppLog("error", "at pages/mine/community.vue:194", "删除失败:", error);
+          formatAppLog("error", "at pages/mine/community.vue:271", "删除失败:", error);
           uni.showToast({
             title: error.msg || "删除失败",
             icon: "none"
@@ -9286,6 +11402,14 @@ This will fail in production.`);
         this.closeAllMenus();
       },
       /**
+       * 跳转到发布页面
+       */
+      goToPublish() {
+        uni.navigateTo({
+          url: "/pages/community/articlePublish"
+        });
+      },
+      /**
        * 测试菜单切换功能
        */
       testToggle() {
@@ -9297,68 +11421,137 @@ This will fail in production.`);
     }
   };
   function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("view", {
-      class: "container",
-      onClick: _cache[0] || (_cache[0] = vue.withModifiers((...args) => $options.onContainerClick && $options.onContainerClick(...args), ["stop"]))
-    }, [
-      vue.createElementVNode("view", { class: "article-list" }, [
-        $data.articles.length > 0 ? (vue.openBlock(true), vue.createElementBlock(
-          vue.Fragment,
-          { key: 0 },
-          vue.renderList($data.articles, (article, index) => {
-            return vue.openBlock(), vue.createElementBlock("view", {
-              class: "article-item",
-              key: article.id,
-              onClick: vue.withModifiers(($event) => $options.goToArticleDetail(article.postId), ["stop"])
-            }, [
-              vue.createElementVNode(
-                "view",
-                { class: "article-title" },
-                vue.toDisplayString(article.title),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-summary" },
-                vue.toDisplayString(article.summary),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode(
-                "view",
-                { class: "article-time" },
-                vue.toDisplayString(article.publishTime),
-                1
-                /* TEXT */
-              ),
-              vue.createElementVNode("view", {
-                class: "more-btn",
-                onClick: vue.withModifiers(($event) => $options.toggleMenu(index), ["stop"])
+    return vue.openBlock(), vue.createElementBlock("view", { class: "container" }, [
+      vue.createCommentVNode(" 页面标题 "),
+      vue.createElementVNode("view", { class: "page-header" }, [
+        vue.createElementVNode("view", { class: "header-title" }, [
+          vue.createElementVNode("text", { class: "title-icon iconfont icon-community" }),
+          vue.createElementVNode("text", { class: "title-text" }, "我的动态")
+        ]),
+        vue.createElementVNode("view", { class: "header-divider" })
+      ]),
+      vue.createElementVNode("scroll-view", {
+        "scroll-y": "true",
+        class: "scroll-container",
+        "refresher-enabled": "true",
+        "refresher-triggered": $data.isRefreshing,
+        onRefresherrefresh: _cache[0] || (_cache[0] = (...args) => $options.onRefresh && $options.onRefresh(...args)),
+        onClick: _cache[1] || (_cache[1] = vue.withModifiers((...args) => $options.onContainerClick && $options.onContainerClick(...args), ["stop"]))
+      }, [
+        vue.createElementVNode("view", { class: "article-list" }, [
+          $data.articles.length > 0 ? (vue.openBlock(true), vue.createElementBlock(
+            vue.Fragment,
+            { key: 0 },
+            vue.renderList($data.articles, (article, index) => {
+              return vue.openBlock(), vue.createElementBlock("view", {
+                class: "article-item",
+                key: article.id,
+                onClick: vue.withModifiers(($event) => $options.goToArticleDetail(article.postId), ["stop"])
               }, [
-                vue.createElementVNode("text", null, "...")
-              ], 8, ["onClick"]),
-              $data.showMenu[index] ? (vue.openBlock(), vue.createElementBlock("view", {
-                key: 0,
-                class: "action-menu"
-              }, [
+                vue.createElementVNode("view", { class: "article-content" }, [
+                  vue.createElementVNode(
+                    "view",
+                    { class: "article-title" },
+                    vue.toDisplayString(article.title),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode(
+                    "view",
+                    { class: "article-summary" },
+                    vue.toDisplayString(article.summary),
+                    1
+                    /* TEXT */
+                  ),
+                  vue.createElementVNode("view", { class: "article-meta" }, [
+                    vue.createElementVNode("view", { class: "meta-date" }, [
+                      vue.createElementVNode("text", { class: "iconfont icon-time" }),
+                      vue.createElementVNode(
+                        "text",
+                        null,
+                        vue.toDisplayString(article.publishTime),
+                        1
+                        /* TEXT */
+                      )
+                    ]),
+                    vue.createElementVNode("view", { class: "meta-stats" }, [
+                      vue.createElementVNode("view", { class: "stat-item" }, [
+                        vue.createElementVNode("text", { class: "iconfont icon-dianzan" }),
+                        vue.createElementVNode(
+                          "text",
+                          null,
+                          vue.toDisplayString(article.likes || 0),
+                          1
+                          /* TEXT */
+                        )
+                      ]),
+                      vue.createElementVNode("view", { class: "stat-item" }, [
+                        vue.createElementVNode("text", { class: "iconfont icon-shoucang" }),
+                        vue.createElementVNode(
+                          "text",
+                          null,
+                          vue.toDisplayString(article.collects || 0),
+                          1
+                          /* TEXT */
+                        )
+                      ])
+                    ])
+                  ])
+                ]),
                 vue.createElementVNode("view", {
-                  class: "menu-item",
-                  onClick: vue.withModifiers(($event) => $options.showDeleteConfirm(article.id, index), ["stop"])
-                }, "删除", 8, ["onClick"]),
-                vue.createElementVNode("view", {
-                  class: "menu-item",
-                  onClick: vue.withModifiers(($event) => $options.editArticle(article.postId), ["stop"])
-                }, "编辑", 8, ["onClick"])
-              ])) : vue.createCommentVNode("v-if", true)
-            ], 8, ["onClick"]);
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        )) : (vue.openBlock(), vue.createElementBlock("view", {
-          key: 1,
-          class: "no-posts"
-        }, "暂无社区动态..."))
+                  class: "more-btn",
+                  onClick: vue.withModifiers(($event) => $options.toggleMenu(index), ["stop"])
+                }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-more" })
+                ], 8, ["onClick"]),
+                $data.showMenu[index] ? (vue.openBlock(), vue.createElementBlock("view", {
+                  key: 0,
+                  class: "action-menu"
+                }, [
+                  vue.createElementVNode("view", {
+                    class: "menu-item",
+                    onClick: vue.withModifiers(($event) => $options.showDeleteConfirm(article.id, index), ["stop"])
+                  }, [
+                    vue.createElementVNode("text", { class: "iconfont icon-delete" }),
+                    vue.createElementVNode("text", null, "删除")
+                  ], 8, ["onClick"]),
+                  vue.createElementVNode("view", {
+                    class: "menu-item",
+                    onClick: vue.withModifiers(($event) => $options.editArticle(article.postId), ["stop"])
+                  }, [
+                    vue.createElementVNode("text", { class: "iconfont icon-edit" }),
+                    vue.createElementVNode("text", null, "编辑")
+                  ], 8, ["onClick"])
+                ])) : vue.createCommentVNode("v-if", true)
+              ], 8, ["onClick"]);
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          )) : (vue.openBlock(), vue.createElementBlock(
+            vue.Fragment,
+            { key: 1 },
+            [
+              vue.createCommentVNode(" 空状态 "),
+              vue.createElementVNode("view", { class: "empty-state" }, [
+                vue.createElementVNode("view", { class: "empty-icon" }, [
+                  vue.createElementVNode("text", { class: "iconfont icon-empty" })
+                ]),
+                vue.createElementVNode("view", { class: "empty-text" }, "暂无社区动态"),
+                vue.createElementVNode("view", { class: "empty-subtext" }, "快去发布你的第一条动态吧")
+              ])
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          ))
+        ])
+      ], 40, ["refresher-triggered"]),
+      vue.createCommentVNode(" 发布按钮 "),
+      vue.createElementVNode("view", {
+        class: "publish-button",
+        onClick: _cache[2] || (_cache[2] = (...args) => $options.goToPublish && $options.goToPublish(...args))
+      }, [
+        vue.createElementVNode("text", { class: "button-icon iconfont icon-add" }),
+        vue.createElementVNode("text", { class: "button-text" }, "发布")
       ])
     ]);
   }
