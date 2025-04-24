@@ -10,7 +10,7 @@ const Experiment = () => {
     const boxes = [
         {
             id: '指南针',
-            image: '/山水1.jpg',
+            image: '/work/sn/home.jpg',
             text: '司南指向',
             description: '沈括《梦溪笔谈》记载的北宋磁石指南实验',
             period: '北宋',
@@ -20,7 +20,7 @@ const Experiment = () => {
         },
         {
             id: '浑天仪',
-            image: '/山水2.jpg',
+            image: '/work/hty/home.jpg',
             text: '浑天仪观星',
             description: '张衡发明的东汉天文观测仪器',
             period: '东汉',
@@ -30,7 +30,7 @@ const Experiment = () => {
         },
         {
             id: '日晷',
-            image: '/山水1.jpg',
+            image: '/work/rc/home.jpg',
             text: '日晷测时',
             description: '《周髀算经》记载的古代计时技术',
             period: '周朝',
@@ -40,7 +40,7 @@ const Experiment = () => {
         },
         {
             id: '水运仪象台',
-            image: '/山水2.jpg',
+            image: '/work/syy/home.jpg',
             text: '水运仪象台',
             description: '苏颂设计的北宋水力驱动天文钟',
             period: '北宋',
@@ -572,13 +572,40 @@ const Experiment = () => {
 
                         <div className={styles.experimentSimulation}>
                             <div className={styles.simulationArea}>
-                                <div className={styles.simulationScene}>
-                                    <img
-                                        src={`/experiments/${selectedExperiment}_${experimentStage}.jpg`}
-                                        alt={`${currentExperiment.title}实验场景`}
-                                        className={styles.sceneImage}
-                                    />
-
+                                <div
+                                    className={styles.simulationScene}
+                                    style={{
+                                        backgroundImage: `url(${selectedExperiment === '指南针'
+                                            ? `/work/sn/${experimentStage === 0 ? 'home' :
+                                                experimentStage === 1 ? '2' :
+                                                    experimentStage === 2 ? '3' :
+                                                        '4'
+                                            }${experimentStage === 1 ? '.webp' : '.jpg'}`
+                                            : selectedExperiment === '浑天仪'
+                                                ? `/work/hty/${experimentStage === 0 ? 'home' :
+                                                    experimentStage === 1 ? '1' :
+                                                        experimentStage === 2 ? '2' :
+                                                            '3'
+                                                }.jpg`
+                                                : selectedExperiment === '日晷'
+                                                    ? `/work/rc/${experimentStage === 0 ? '1' :
+                                                        experimentStage === 1 ? '2' :
+                                                            experimentStage === 2 ? '3' :
+                                                                '4'
+                                                    }.jpg`
+                                                    : selectedExperiment === '水运仪象台'
+                                                        ? `/work/syy/${experimentStage === 0 ? 'home' :
+                                                            experimentStage === 1 ? '2' :
+                                                                experimentStage === 2 ? '3' :
+                                                                    '4'
+                                                        }.jpg`
+                                                        : `/experiments/${selectedExperiment}_${experimentStage}.jpg`
+                                            })`,
+                                        backgroundSize: 'cover',
+                                        backgroundPosition: 'center',
+                                        backgroundRepeat: 'no-repeat'
+                                    }}
+                                >
                                     <div className={styles.interactiveElements} onClick={handleNextStage}>
                                         <div className={styles.actionButton}>
                                             {completed ? '查看实验结果' : currentExperiment.stages[experimentStage].action}

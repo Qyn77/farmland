@@ -1,5 +1,4 @@
 import React, { useRef, useEffect } from 'react';
-import NavIndex from '../../components/nav/navIndex';
 import styles from './home.module.less';
 
 import { useInView } from 'react-intersection-observer';
@@ -24,7 +23,7 @@ const classicBooks = [
     period: "明朝",
     description: "收录药物1892种，附方11096个，是世界医学史上的巨大成就。集16世纪以前中国药物学成就之大成，被达尔文誉为\"古代中国的百科全书\"。",
     impact: "对欧洲医学与药物学发展产生深远影响，被译为多国语言，推动了西方本草学的发展。",
-    imageUrl: "https://images.unsplash.com/photo-1577037834769-203ceb59d0f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+    imageUrl: "/home/book/bc.jpg"
   },
   {
     id: 2,
@@ -33,7 +32,7 @@ const classicBooks = [
     period: "明朝",
     description: "详尽记述了中国古代农业和手工业生产技术，涵盖冶金、制瓷、造纸、纺织等多个领域，被誉为\"中国17世纪的工艺百科全书\"。",
     impact: "成为研究中国古代科技史的重要文献，对后世工艺技术发展产生重大推动作用。",
-    imageUrl: "https://images.unsplash.com/photo-1589305233834-9d9921ffbe2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+    imageUrl: "/home/book/tg.jpg"
   },
   {
     id: 3,
@@ -42,43 +41,16 @@ const classicBooks = [
     period: "明朝",
     description: "中国古代最全面的农学著作之一，汇集了明代以前农业科技成就，涉及农田水利、农具改良、作物栽培等方面。",
     impact: "奠定了中国古代农学体系基础，对东亚农业发展产生重要影响，推动农业科学化进程。",
-    imageUrl: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 4,
-    title: "《齐民要术》",
-    author: "贾思勰 (约公元533-544)",
-    period: "北魏",
-    description: "中国现存最早的农书全本，记录了北方地区的农业技术和经验，包含农作物栽培、畜牧养殖、食品加工等内容。",
-    impact: "为研究中国古代农业技术提供了珍贵资料，对日本、朝鲜等东亚国家农业技术传播有重要作用。",
-    imageUrl: "https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 5,
-    title: "《梦溪笔谈》",
-    author: "沈括 (1031-1095)",
-    period: "北宋",
-    description: "记录了宋代科学技术成就，涉及天文、地理、数学、物理、生物等多个领域，是中国科学史上的重要著作。",
-    impact: "展现了宋代科技的发达水平，被英国学者李约瑟誉为\"中国科学史的里程碑\"。",
-    imageUrl: "https://images.unsplash.com/photo-1532153955177-f59af40d6472?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 6,
-    title: "《农桑辑要》",
-    author: "司农司 (编)",
-    period: "元朝",
-    description: "元代官方编纂的农业技术指导书，内容包括耕作技术、水利灌溉、农具使用等，是古代农学的重要文献。",
-    impact: "代表了元代农业技术的高度发展，对后世农业生产方式产生深远影响。",
-    imageUrl: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+    imageUrl: "/home/book/nz.jpg"
   }
 ];
 
 // 示例图片数据
 const slides = [
-  { id: 1, image: './山水1.jpg' },
-  { id: 2, image: './山水2.jpg' },
-  { id: 3, image: './山水1.jpg' },
-  { id: 4, image: './山水2.jpg' },
+  { id: 1, image: '/home/swiper/1.jpg' },
+  { id: 2, image: '/home/swiper/2.jpg' },
+  { id: 3, image: '/home/swiper/3.jpg' },
+  { id: 4, image: '/home/swiper/4.jpg' },
 ];
 
 // 定义新的中国古典科学著作影响数据
@@ -576,7 +548,6 @@ const Home = () => {
                   visible: { opacity: 1, scale: 1, transition: { duration: 0.6, delay: 0.6 } }
                 }}
               >
-                <img src="/path/to/signature.png" alt="古匠印记" />
               </motion.div>
             </motion.div>
             {/* 右侧图片部分 */}
@@ -586,13 +557,13 @@ const Home = () => {
             >
               <div className={styles.imageWrapper}>
                 <motion.img
-                  src="山水2.jpg"
+                  src="/home/end-images/g2.jpg"
                   alt="Scenic Lake View 1"
                   className={`${styles.image} ${styles.image1}`}
                   whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}
                 />
                 <motion.img
-                  src="/山水1.jpg"
+                  src="/home/end-images/g1.jpg"
                   alt="Scenic Lake View 2"
                   className={`${styles.image} ${styles.image2}`}
                   whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}
@@ -623,7 +594,7 @@ const Home = () => {
             >
               <div className={styles.journeyImageContainer}>
                 <motion.img
-                  src="/山水1.jpg"
+                  src="/home/end-images/t1.webp"
                   alt="Scenic Lake View 1"
                   className={`${styles.journeyPhoto} ${styles.journeyPhotoOne}`}
                   whileHover={{
@@ -632,7 +603,7 @@ const Home = () => {
                   }}
                 />
                 <motion.img
-                  src="/山水2.jpg"
+                  src="/home/end-images/t2.webp"
                   alt="Scenic Lake View 2"
                   className={`${styles.journeyPhoto} ${styles.journeyPhotoTwo}`}
                   whileHover={{
@@ -675,7 +646,6 @@ const Home = () => {
                   visible: { opacity: 1, scale: 1, transition: { duration: 0.6, delay: 0.9 } }
                 }}
               >
-                <img src="/signature.png" alt="天文传承" />
               </motion.div>
             </motion.div>
           </div>

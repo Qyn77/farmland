@@ -27,6 +27,7 @@ const Works = () => {
     const [pageLoaded, setPageLoaded] = useState(false);
     const [bgcImage, setBgcImage] = useState('/山水1.jpg');
     const [bgcPosition, setBgcPosition] = useState({ x: 0, y: 0 });
+    const [isMouseInBgc, setIsMouseInBgc] = useState(false);
     const bgcRef = useRef(null);
 
     useEffect(() => {
@@ -35,7 +36,7 @@ const Works = () => {
 
         // 背景视差效果
         const handleMouseMove = (e) => {
-            if (bgcRef.current) {
+            if (bgcRef.current && isMouseInBgc) {
                 const { width, height } = bgcRef.current.getBoundingClientRect();
                 const x = (e.clientX / width - 0.5) * 20;
                 const y = (e.clientY / height - 0.5) * 20;
@@ -43,20 +44,41 @@ const Works = () => {
             }
         };
 
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
+        const handleMouseEnter = () => {
+            setIsMouseInBgc(true);
+        };
+
+        const handleMouseLeave = () => {
+            setIsMouseInBgc(false);
+            // 鼠标离开时缓慢恢复到中心位置
+            setBgcPosition({ x: 0, y: 0 });
+        };
+
+        if (bgcRef.current) {
+            bgcRef.current.addEventListener('mousemove', handleMouseMove);
+            bgcRef.current.addEventListener('mouseenter', handleMouseEnter);
+            bgcRef.current.addEventListener('mouseleave', handleMouseLeave);
+        }
+
+        return () => {
+            if (bgcRef.current) {
+                bgcRef.current.removeEventListener('mousemove', handleMouseMove);
+                bgcRef.current.removeEventListener('mouseenter', handleMouseEnter);
+                bgcRef.current.removeEventListener('mouseleave', handleMouseLeave);
+            }
+        };
+    }, [isMouseInBgc]);
 
     // 根据标签页改变背景图片
     useEffect(() => {
         const bgImages = [
-            '/山水1.jpg',
-            '/山水1.jpg',  // 农学
-            '/山水2.jpg',  // 医学
-            '/山水1.jpg',  // 天文学
-            '/山水2.jpg',  // 数学
-            '/山水1.jpg',  // 工学
-            '/山水2.jpg',  // 其他
+            '/type/gs/gs.jpg',
+            '/type/nx/nx.jpg',  // 农学
+            '/type/yx/yx.jpg',  // 医学
+            '/type/tw/tw.jpg',  // 天文学
+            '/type/sx/sx.jpg',  // 数学
+            '/type/gx/gx.jpg',  // 工学
+            '/type/qt/qt.avif',  // 其他
         ];
 
         setBgcImage(bgImages[activeTab]);

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import NavIndex from '../../components/nav/navIndex';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import * as echarts from 'echarts';
@@ -590,7 +589,7 @@ const Effect = () => {
                         whileHover={{ scale: 1.03 }}
                         transition={{ duration: 0.3 }}
                     >
-                        <img src="/山水1.jpg" alt="古代自然科学著作" className="about-picture" />
+                        <img src="/public/effect/top/3.jpg" alt="古代自然科学著作" className="about-picture" />
                     </motion.div>
                     <motion.div
                         className="experience-content"
@@ -933,7 +932,9 @@ const Effect = () => {
                             }}
                         >
                             <div className="facility-icon-wrapper">
-                                <div className="facility-icon bed-icon"></div>
+                                <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: '50%' }}>
+                                    <img src="/public/effect/book/tg.jpg" alt="天工开物" className="about-picture" />
+                                </div>
                             </div>
                             <h3 className="facility-title">《天工开物》</h3>
                             <p className="facility-description">
@@ -949,7 +950,9 @@ const Effect = () => {
                             }}
                         >
                             <div className="facility-icon-wrapper">
-                                <div className="facility-icon bathroom-icon"></div>
+                                <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: '50%' }}>
+                                    <img src="/public/effect/book/bc.jpg" alt="天工开物" className="about-picture" />
+                                </div>
                             </div>
                             <h3 className="facility-title">《本草纲目》</h3>
                             <p className="facility-description">
@@ -965,7 +968,9 @@ const Effect = () => {
                             }}
                         >
                             <div className="facility-icon-wrapper">
-                                <div className="facility-icon ac-icon"></div>
+                                <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: '50%' }}>
+                                    <img src="/public/effect/book/mx.jpg" alt="天工开物" className="about-picture" />
+                                </div>
                             </div>
                             <h3 className="facility-title">《梦溪笔谈》</h3>
                             <p className="facility-description">
@@ -981,7 +986,9 @@ const Effect = () => {
                             }}
                         >
                             <div className="facility-icon-wrapper">
-                                <div className="facility-icon catering-icon"></div>
+                                <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: '50%' }}>
+                                    <img src="/public/effect/book/jz.jpg" alt="天工开物" className="about-picture" />
+                                </div>
                             </div>
                             <h3 className="facility-title">《九章算术》</h3>
                             <p className="facility-description">
@@ -996,7 +1003,9 @@ const Effect = () => {
                             }}
                         >
                             <div className="facility-icon-wrapper">
-                                <div className="facility-icon catering-icon"></div>
+                                <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: '50%' }}>
+                                    <img src="/public/effect/book/hd.jpg" alt="天工开物" className="about-picture" />
+                                </div>
                             </div>
                             <h3 className="facility-title">《黄帝内经》</h3>
                             <p className="facility-description">
@@ -1011,7 +1020,9 @@ const Effect = () => {
                             }}
                         >
                             <div className="facility-icon-wrapper">
-                                <div className="facility-icon catering-icon"></div>
+                                <div style={{ width: '100%', height: '100%', overflow: 'hidden', borderRadius: '50%' }}>
+                                    <img src="/public/effect/book/nz.jpg" alt="天工开物" className="about-picture" />
+                                </div>
                             </div>
                             <h3 className="facility-title">《农政全书》</h3>
                             <p className="facility-description">

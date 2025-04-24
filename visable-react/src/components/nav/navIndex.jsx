@@ -40,6 +40,10 @@ const NavIndex = () => {
                     价值影响
                     <div className={styles.underline}></div>
                 </li>
+                <li className={`${styles.navItem} ${getActiveClass('/visualization')}`} onClick={() => navigateTo('/visualization')}>
+                    可视化大屏
+                    <div className={styles.underline}></div>
+                </li>
             </ul>
         </nav>
     );
