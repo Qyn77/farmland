@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.blog.mapper.TUsersMapper">
+    
+    <resultMap type="TUsers" id="TUsersResult">
+        <result property="userId"    column="user_id"    />
+        <result property="username"    column="username"    />
+        <result property="collect"    column="collect"    />
+    </resultMap>
+
+    <sql id="selectTUsersVo">
+        select user_id, username, collect from t_users
+    </sql>
+
+    <select id="selectTUsersList" parameterType="TUsers" resultMap="TUsersResult">
+        <include refid="selectTUsersVo"/>
+    </select>
+    
+    <select id="selectTUsersByUserId" parameterType="Long" resultMap="TUsersResult">
+        <include refid="selectTUsersVo"/>
+        where user_id = #{userId}
+    </select>
+
+    <insert id="insertTUsers" parameterType="TUsers" useGeneratedKeys="true" keyProperty="userId">
+        insert into t_users
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">username,</if>
+            <if test="collect != null and collect != ''">collect,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">#{username},</if>
+            <if test="collect != null and collect != ''">#{collect},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTUsers" parameterType="TUsers">
+        update t_users
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="collect != null and collect != ''">collect = #{collect},</if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteTUsersByUserId" parameterType="Long">
+        delete from t_users where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteTUsersByUserIds" parameterType="String">
+        delete from t_users where user_id in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+</mapper>

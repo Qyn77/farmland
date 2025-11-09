@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.blog.mapper.TPostsMapper">
+    
+    <resultMap type="TPosts" id="TPostsResult">
+        <result property="postId"    column="post_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="title"    column="title"    />
+        <result property="content"    column="content"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="likes"    column="likes"    />
+        <result property="collects"    column="collects"    />
+        <result property="id"    column="id"    />
+    </resultMap>
+
+    <sql id="selectTPostsVo">
+        select id, post_id, user_id, title, content, category_id, likes, collects,create_time from t_posts
+    </sql>
+
+    <select id="selectTPostsList" parameterType="TPosts" resultMap="TPostsResult">
+        <include refid="selectTPostsVo"/>
+    </select>
+
+
+
+    <select id="selectTPostsByPostId" parameterType="Long" resultMap="TPostsResult">
+        <include refid="selectTPostsVo"/>
+        where post_id = #{postId}
+    </select>
+
+    <select id="selectTPostsByUserId" parameterType="Long" resultMap="TPostsResult">
+        <include refid="selectTPostsVo"/>
+        where user_id = #{userId}
+    </select>
+
+
+    <select id="selectTPostsByUserIds" parameterType="String" resultMap="TPostsResult">
+        <include refid="selectTPostsVo"/>
+        where post_id IN
+        <foreach item="postId" collection="array" open="(" separator="," close=")">
+            #{postId}
+        </foreach>
+    </select>
+
+
+    <insert id="insertTPosts" parameterType="TPosts" useGeneratedKeys="true" keyProperty="id">
+        insert into t_posts
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="postId != null">post_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="likes != null">likes,</if>
+            <if test="collects != null">collects,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="postId != null">#{postId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="likes != null">#{likes},</if>
+            <if test="collects != null">#{collects},</if>
+            <if test="createTime != null">#{createTime},</if>
+
+
+         </trim>
+    </insert>
+
+    <update id="updateTPosts" parameterType="TPosts">
+        update t_posts
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="postId != null">post_id = #{postId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="likes != null">likes = #{likes},</if>
+            <if test="collects != null">collects = #{collects},</if>
+            <if test="createTime != null">collects = #{createTime},</if>
+        </trim>
+        where post_id = #{postId}
+    </update>
+
+    <delete id="deleteTPostsByPostId" parameterType="Long">
+        delete from t_posts where post_id = #{postId}
+    </delete>
+
+    <delete id="deleteTPostsByPostIds" parameterType="String">
+        delete from t_posts where post_id in 
+        <foreach item="postId" collection="array" open="(" separator="," close=")">
+            #{postId}
+        </foreach>
+    </delete>
+</mapper>

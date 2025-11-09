@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.insect.mapper.InsectMapper">
+
+    <!-- 结果映射 -->
+    <resultMap type="Insect" id="InsectResult">
+        <result property="insectId" column="insect_id" />
+        <result property="insectName" column="insect_name" />
+        <result property="insectEnglish" column="insect_english" />
+        <result property="feature" column="feature" />
+        <result property="warn" column="warn" />
+        <result property="method" column="method" />
+        <result property="distribution" column="distribution" />
+        <result property="event" column="event" />
+        <result property="cycle" column="cycle" />
+        <result property="overWinter" column="over_winter" />
+    </resultMap>
+
+
+    <sql id="selectBInsectVo">
+        select insect_id, insect_name, insect_english, feature,warn,method, distribution,event,cycle,over_winter from b_insect
+    </sql>
+
+
+
+    <!-- 查询所有的昆虫 -->
+    <select id="selectBInsectVo" resultMap="InsectResult">
+        <include refid="selectBInsectVo" />
+    </select>
+    <!-- 根据章节号查询 -->
+    <select id="selectBInsectByInsectId" parameterType="int" resultMap="InsectResult">
+        <include refid="selectBInsectVo" />
+        where insect_id = #{insect_id}
+    </select>
+
+
+
+</mapper>

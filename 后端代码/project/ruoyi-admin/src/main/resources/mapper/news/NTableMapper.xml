@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.news.mapper.NTableMapper">
+    <resultMap type="com.ruoyi.news.domain.NTable" id="NTableResult">
+        <result property="nId" column="n_id"/>
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+    </resultMap>
+
+    <sql id="selectNTableVo">
+        select  n_id, title, content from n_table
+    </sql>
+
+    <select id="selectNTableList" parameterType="com.ruoyi.news.domain.NTable" resultMap="NTableResult">
+        <include refid="selectNTableVo"/>
+
+    </select>
+
+    <select id="selectNTableById" parameterType="java.lang.Long" resultMap="NTableResult">
+        <include refid="selectNTableVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectNTableByNId" parameterType="java.lang.Integer" resultMap="NTableResult">
+        <include refid="selectNTableVo"/>
+        where n_id = #{nId}
+    </select>
+
+    <insert id="insertNTable" parameterType="com.ruoyi.news.domain.NTable" useGeneratedKeys="true" keyProperty="id">
+        insert into n_table
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nId != null">n_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="content != null and content != ''">content,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nId != null">#{nId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null and content != ''">#{content},</if>
+        </trim>
+    </insert>
+
+    <update id="updateNTable" parameterType="com.ruoyi.news.domain.NTable">
+        update n_table
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nId != null">n_id = #{nId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+        </trim>
+        where n_id = #{nId}
+    </update>
+
+    <delete id="deleteNTableById" parameterType="java.lang.Long">
+        delete from n_table where id = #{id}
+    </delete>
+
+    <delete id="deleteNTableByIds" parameterType="java.lang.Long">
+        delete from n_table where id in 
+        <foreach collection="array" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper> 
